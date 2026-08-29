@@ -1,0 +1,1090 @@
+[
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 0,
+  "end": 3485,
+  "kind": "webpage",
+  "section": "Το Τμήμα",
+  "page": null,
+  "natural_key": "το-τμημα",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Το Τμήμα",
+   "section": "Το Τμήμα",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/hm-ty.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 3487,
+  "end": 8296,
+  "kind": "webpage",
+  "section": "Ιστορία",
+  "page": null,
+  "natural_key": "ιστορια",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Ιστορία",
+   "section": "Ιστορία",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/istoria.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 8298,
+  "end": 10420,
+  "kind": "webpage",
+  "section": "Δομή και Όργανα",
+  "page": null,
+  "natural_key": "δομη-και-οργανα",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Δομή και Όργανα",
+   "section": "Δομή και Όργανα",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/domi-kai-organa.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 10422,
+  "end": 12019,
+  "kind": "webpage",
+  "section": "Γραμματεία",
+  "page": null,
+  "natural_key": "γραμματεια",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Γραμματεία",
+   "section": "Γραμματεία",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/secretariat.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 12021,
+  "end": 12419,
+  "kind": "webpage",
+  "section": "Εσωτερικός Κανονισμός του Πανεπιστημίου Πατρών",
+  "page": null,
+  "natural_key": "εσωτερικος-κανονισμος-του-πανεπιστημιου-πατρων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Εσωτερικός Κανονισμός του Πανεπιστημίου Πατρών",
+   "section": "Εσωτερικός Κανονισμός του Πανεπιστημίου Πατρών",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/esoterikos-kanonismos-tou-panepistimiou-patron.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 12421,
+  "end": 18233,
+  "kind": "webpage",
+  "section": "Επιτροπές Τμήματος",
+  "page": null,
+  "natural_key": "επιτροπες-τμηματος",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Επιτροπές Τμήματος",
+   "section": "Επιτροπές Τμήματος",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/epitropes.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 18235,
+  "end": 18732,
+  "kind": "webpage",
+  "section": "Υγεία και Ασφάλεια",
+  "page": null,
+  "natural_key": "υγεια-και-ασφαλεια",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Υγεία και Ασφάλεια",
+   "section": "Υγεία και Ασφάλεια",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/health-and-safety.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 18734,
+  "end": 18873,
+  "kind": "webpage",
+  "section": "Ορκομωσίες",
+  "page": null,
+  "natural_key": "ορκομωσιες",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Ορκομωσίες",
+   "section": "Ορκομωσίες",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/departments-events/orkomosies.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 18875,
+  "end": 19736,
+  "kind": "webpage",
+  "section": "Υποδοχή Πρωτοετών",
+  "page": null,
+  "natural_key": "υποδοχη-πρωτοετων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Υποδοχή Πρωτοετών",
+   "section": "Υποδοχή Πρωτοετών",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/departments-events/ypodoxi-protoeton.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 19738,
+  "end": 22220,
+  "kind": "webpage",
+  "section": "Διαπανεπιστημιακό Κέντρο (Hub) Τεχνητής Νοημοσύνης - Δωρεά Φ. Σωτηρόπουλου",
+  "page": null,
+  "natural_key": "διαπανεπιστημιακο-κεντρο-hub-τεχνητης-νοημοσυνης-δωρεα-φ-σωτηροπουλου",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Διαπανεπιστημιακό Κέντρο (Hub) Τεχνητής Νοημοσύνης - Δωρεά Φ. Σωτηρόπουλου",
+   "section": "Διαπανεπιστημιακό Κέντρο (Hub) Τεχνητής Νοημοσύνης - Δωρεά Φ. Σωτηρόπουλου",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/to-diapanepistimiako-kentro-hub-texnitis-noimosynis-dorea-f-sotiropoulou.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 22222,
+  "end": 32798,
+  "kind": "webpage",
+  "section": "Απόφοιτοι",
+  "page": null,
+  "natural_key": "αποφοιτοι",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Απόφοιτοι",
+   "section": "Απόφοιτοι",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/alumni.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 32800,
+  "end": 34474,
+  "kind": "webpage",
+  "section": "Διεθνής Συμβουλευτική Επιτροπή",
+  "page": null,
+  "natural_key": "διεθνης-συμβουλευτικη-επιτροπη",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Διεθνής Συμβουλευτική Επιτροπή",
+   "section": "Διεθνής Συμβουλευτική Επιτροπή",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/advisory-board.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 34476,
+  "end": 35849,
+  "kind": "webpage",
+  "section": "Ημερήσιες Διατάξεις",
+  "page": null,
+  "natural_key": "ημερησιες-διαταξεις",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Ημερήσιες Διατάξεις",
+   "section": "Ημερήσιες Διατάξεις",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/hmerisies.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 35851,
+  "end": 36275,
+  "kind": "webpage",
+  "section": "Γραφείο Ισότητας των Φύλων και Καταπολέμησης των Διακρίσεων",
+  "page": null,
+  "natural_key": "γραφειο-ισοτητας-των-φυλων-και-καταπολεμησης-των-διακρισεων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Γραφείο Ισότητας των Φύλων και Καταπολέμησης των Διακρίσεων",
+   "section": "Γραφείο Ισότητας των Φύλων και Καταπολέμησης των Διακρίσεων",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/grafeio-isotitas-ton-fylon-kai-katapolemisis-ton-diakriseon.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 36277,
+  "end": 36901,
+  "kind": "webpage",
+  "section": "Κέντρο Ψυχολογικής και Συμβουλευτικής Υποστήριξης του Πανεπιστημίου Πατρών",
+  "page": null,
+  "natural_key": "κεντρο-ψυχολογικης-και-συμβουλευτικης-υποστηριξης-του-πανεπιστημιου-πα",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Κέντρο Ψυχολογικής και Συμβουλευτικής Υποστήριξης του Πανεπιστημίου Πατρών",
+   "section": "Κέντρο Ψυχολογικής και Συμβουλευτικής Υποστήριξης του Πανεπιστημίου Πατρών",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/kentro-psyxologikis-kai-symvouleftikis-ypostiriksis-tou-panepistimiou-patron.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 36903,
+  "end": 37638,
+  "kind": "webpage",
+  "section": "Μονάδα Ισότιμης Πρόσβασης",
+  "page": null,
+  "natural_key": "μοναδα-ισοτιμης-προσβασης",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Μονάδα Ισότιμης Πρόσβασης",
+   "section": "Μονάδα Ισότιμης Πρόσβασης",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/monada-isotimhs-prosvasis.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 37640,
+  "end": 41622,
+  "kind": "webpage",
+  "section": "Εκπαίδευση",
+  "page": null,
+  "natural_key": "εκπαιδευση",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Εκπαίδευση",
+   "section": "Εκπαίδευση",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/mm-education.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 41624,
+  "end": 42198,
+  "kind": "webpage",
+  "section": "Οδηγός Σπουδών",
+  "page": null,
+  "natural_key": "οδηγος-σπουδων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Οδηγός Σπουδών",
+   "section": "Οδηγός Σπουδών",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/curriculum.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 42200,
+  "end": 43347,
+  "kind": "webpage",
+  "section": "Πρόγραμμα Σπουδών",
+  "page": null,
+  "natural_key": "προγραμμα-σπουδων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Πρόγραμμα Σπουδών",
+   "section": "Πρόγραμμα Σπουδών",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/undergraduate/programma-spoudwn.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 43349,
+  "end": 43884,
+  "kind": "webpage",
+  "section": "Διατάξεις Δήλωσης Μαθημάτων",
+  "page": null,
+  "natural_key": "διαταξεις-δηλωσης-μαθηματων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Διατάξεις Δήλωσης Μαθημάτων",
+   "section": "Διατάξεις Δήλωσης Μαθημάτων",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/undergraduate/diatakseis-dilwsis-mathimatwn.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 43886,
+  "end": 44044,
+  "kind": "webpage",
+  "section": "Κανόνες Αποφοίτησης",
+  "page": null,
+  "natural_key": "κανονες-αποφοιτησης",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Κανόνες Αποφοίτησης",
+   "section": "Κανόνες Αποφοίτησης",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/undergraduate/apofoitisi.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 44046,
+  "end": 45619,
+  "kind": "webpage",
+  "section": "Χρήσιμα Έντυπα",
+  "page": null,
+  "natural_key": "χρησιμα-εντυπα",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Χρήσιμα Έντυπα",
+   "section": "Χρήσιμα Έντυπα",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/undergraduate/usefu-forms.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 45621,
+  "end": 46007,
+  "kind": "webpage",
+  "section": "Πρακτική Άσκηση",
+  "page": null,
+  "natural_key": "πρακτικη-ασκηση",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Πρακτική Άσκηση",
+   "section": "Πρακτική Άσκηση",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/undergraduate/practise-menu.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 46009,
+  "end": 47598,
+  "kind": "webpage",
+  "section": "Διπλωματικές Εργασίες",
+  "page": null,
+  "natural_key": "διπλωματικες-εργασιες",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Διπλωματικές Εργασίες",
+   "section": "Διπλωματικές Εργασίες",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/undergraduate/diploma-theses.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 47600,
+  "end": 47827,
+  "kind": "webpage",
+  "section": "Διάρκεια φοίτησης",
+  "page": null,
+  "natural_key": "διαρκεια-φοιτησης",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Διάρκεια φοίτησης",
+   "section": "Διάρκεια φοίτησης",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/undergraduate/diarkeia-foitisis.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 47829,
+  "end": 48034,
+  "kind": "webpage",
+  "section": "Στατιστικά Μαθημάτων Εξεταστικής Περιόδου",
+  "page": null,
+  "natural_key": "στατιστικα-μαθηματων-εξεταστικης-περιοδου",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Στατιστικά Μαθημάτων Εξεταστικής Περιόδου",
+   "section": "Στατιστικά Μαθημάτων Εξεταστικής Περιόδου",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/undergraduate/statistika.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 48036,
+  "end": 49239,
+  "kind": "webpage",
+  "section": "Μεταπτυχιακή Εκπαίδευση",
+  "page": null,
+  "natural_key": "μεταπτυχιακη-εκπαιδευση",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Μεταπτυχιακή Εκπαίδευση",
+   "section": "Μεταπτυχιακή Εκπαίδευση",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/programmata-metaptyxiakon-spoudwn.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 49241,
+  "end": 49649,
+  "kind": "webpage",
+  "section": "Πρόγραμμα Διδακτορικών Σπουδών",
+  "page": null,
+  "natural_key": "προγραμμα-διδακτορικων-σπουδων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Πρόγραμμα Διδακτορικών Σπουδών",
+   "section": "Πρόγραμμα Διδακτορικών Σπουδών",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/postgraduate-regulations.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 49651,
+  "end": 56248,
+  "kind": "webpage",
+  "section": "Εκπόνηση Διδακτορικής Διατριβής",
+  "page": null,
+  "natural_key": "εκπονηση-διδακτορικης-διατριβης",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Εκπόνηση Διδακτορικής Διατριβής",
+   "section": "Εκπόνηση Διδακτορικής Διατριβής",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/postgraduate-regulations/postgraduate-regulation.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 56250,
+  "end": 56521,
+  "kind": "webpage",
+  "section": "Ωρολόγιο Πρόγραμμα Μαθημάτων-Εξετάσεων",
+  "page": null,
+  "natural_key": "ωρολογιο-προγραμμα-μαθηματων-εξετασεων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Ωρολόγιο Πρόγραμμα Μαθημάτων-Εξετάσεων",
+   "section": "Ωρολόγιο Πρόγραμμα Μαθημάτων-Εξετάσεων",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/schedule.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 56523,
+  "end": 56832,
+  "kind": "webpage",
+  "section": "Σύμβουλος Καθηγητής",
+  "page": null,
+  "natural_key": "συμβουλος-καθηγητης",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Σύμβουλος Καθηγητής",
+   "section": "Σύμβουλος Καθηγητής",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/assistant-professor.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 56834,
+  "end": 57988,
+  "kind": "webpage",
+  "section": "ΕΡΑΣΜΟΣ+",
+  "page": null,
+  "natural_key": "ερασμος",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "ΕΡΑΣΜΟΣ+",
+   "section": "ΕΡΑΣΜΟΣ+",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/erasmos.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 57990,
+  "end": 65618,
+  "kind": "webpage",
+  "section": "Κινητικότητα για Σπουδές",
+  "page": null,
+  "natural_key": "κινητικοτητα-για-σπουδες",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Κινητικότητα για Σπουδές",
+   "section": "Κινητικότητα για Σπουδές",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/erasmos/kinitikotita-gia-spoudes.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 65620,
+  "end": 70533,
+  "kind": "webpage",
+  "section": "Κινητικότητα για Πρακτική Άσκηση",
+  "page": null,
+  "natural_key": "κινητικοτητα-για-πρακτικη-ασκηση",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Κινητικότητα για Πρακτική Άσκηση",
+   "section": "Κινητικότητα για Πρακτική Άσκηση",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/erasmos/kinitikotita-gia-praktiki-askisi.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 70535,
+  "end": 77375,
+  "kind": "webpage",
+  "section": "Κανονισμός Διαχείρισης Παραπόνων και Ενστάσεων Φοιτητών",
+  "page": null,
+  "natural_key": "κανονισμος-διαχειρισης-παραπονων-και-ενστασεων-φοιτητων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Κανονισμός Διαχείρισης Παραπόνων και Ενστάσεων Φοιτητών",
+   "section": "Κανονισμός Διαχείρισης Παραπόνων και Ενστάσεων Φοιτητών",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/kanonismo-s-diaxei-risis-parapo-non-kai-ensta-seon-foitito-n.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 77377,
+  "end": 80791,
+  "kind": "webpage",
+  "section": "Ξενόγλωσσο Κοινό Προπτυχιακό Πρόγραμμα Σπουδών",
+  "page": null,
+  "natural_key": "ξενογλωσσο-κοινο-προπτυχιακο-προγραμμα-σπουδων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Ξενόγλωσσο Κοινό Προπτυχιακό Πρόγραμμα Σπουδών",
+   "section": "Ξενόγλωσσο Κοινό Προπτυχιακό Πρόγραμμα Σπουδών",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/ksenoglosso-koino-proptyxiako-programma-spoudon.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 80793,
+  "end": 82066,
+  "kind": "webpage",
+  "section": "Ποιότητα",
+  "page": null,
+  "natural_key": "ποιοτητα",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Ποιότητα",
+   "section": "Ποιότητα",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/diasfalisi-poiotitas.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 82068,
+  "end": 89870,
+  "kind": "webpage",
+  "section": "Πολιτική Ποιότητας",
+  "page": null,
+  "natural_key": "πολιτικη-ποιοτητας",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Πολιτική Ποιότητας",
+   "section": "Πολιτική Ποιότητας",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/quality.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 89872,
+  "end": 90400,
+  "kind": "webpage",
+  "section": "Εσωτερικές Αξιολογήσεις Τμήματος",
+  "page": null,
+  "natural_key": "εσωτερικες-αξιολογησεις-τμηματος",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Εσωτερικές Αξιολογήσεις Τμήματος",
+   "section": "Εσωτερικές Αξιολογήσεις Τμήματος",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/int-evaluation-menu.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 90402,
+  "end": 91286,
+  "kind": "webpage",
+  "section": "Πιστοποίηση Προπτυχιακού Προγράμματος Σπουδών",
+  "page": null,
+  "natural_key": "πιστοποιηση-προπτυχιακου-προγραμματος-σπουδων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Πιστοποίηση Προπτυχιακού Προγράμματος Σπουδών",
+   "section": "Πιστοποίηση Προπτυχιακού Προγράμματος Σπουδών",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/pistopoiisi-proptyxiakoy-programmatos-spoudon.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 91288,
+  "end": 92021,
+  "kind": "webpage",
+  "section": "Έρευνα",
+  "page": null,
+  "natural_key": "ερευνα",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Έρευνα",
+   "section": "Έρευνα",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/research.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 92023,
+  "end": 97581,
+  "kind": "webpage",
+  "section": "Τομείς",
+  "page": null,
+  "natural_key": "τομεις",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Τομείς",
+   "section": "Τομείς",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/divisions.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 97583,
+  "end": 99079,
+  "kind": "webpage",
+  "section": "Τομέας Τηλεπικοινωνιών και Τεχνολογίας Πληροφορίας (Τ.&Τ.Π.)",
+  "page": null,
+  "natural_key": "τομεας-τηλεπικοινωνιων-και-τεχνολογιας-πληροφοριας-τ-τ-π",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Τομέας Τηλεπικοινωνιών και Τεχνολογίας Πληροφορίας (Τ.&Τ.Π.)",
+   "section": "Τομέας Τηλεπικοινωνιών και Τεχνολογίας Πληροφορίας (Τ.&Τ.Π.)",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/divisions/division-of-telecommunications-information-technology.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 99081,
+  "end": 100709,
+  "kind": "webpage",
+  "section": "Τομέας Συστημάτων Ηλεκτρικής Ενέργειας (Σ.Η.Ε.)",
+  "page": null,
+  "natural_key": "τομεας-συστηματων-ηλεκτρικης-ενεργειας-σ-η-ε",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Τομέας Συστημάτων Ηλεκτρικής Ενέργειας (Σ.Η.Ε.)",
+   "section": "Τομέας Συστημάτων Ηλεκτρικής Ενέργειας (Σ.Η.Ε.)",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/divisions/division-of-electric-power-systems.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 100711,
+  "end": 102496,
+  "kind": "webpage",
+  "section": "Τομέας Ηλεκτρονικής και Υπολογιστών (Η.&Υ.)",
+  "page": null,
+  "natural_key": "τομεας-ηλεκτρονικης-και-υπολογιστων-η-υ",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Τομέας Ηλεκτρονικής και Υπολογιστών (Η.&Υ.)",
+   "section": "Τομέας Ηλεκτρονικής και Υπολογιστών (Η.&Υ.)",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/divisions/division-of-electronics-and-computers.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 102498,
+  "end": 104248,
+  "kind": "webpage",
+  "section": "Τομέας Συστημάτων και Αυτόματου Ελέγχου (Σ.&Α.Ε.)",
+  "page": null,
+  "natural_key": "τομεας-συστηματων-και-αυτοματου-ελεγχου-σ-α-ε",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Τομέας Συστημάτων και Αυτόματου Ελέγχου (Σ.&Α.Ε.)",
+   "section": "Τομέας Συστημάτων και Αυτόματου Ελέγχου (Σ.&Α.Ε.)",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/divisions/division-of-systems-and-control.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 104250,
+  "end": 107367,
+  "kind": "webpage",
+  "section": "Εργαστήρια",
+  "page": null,
+  "natural_key": "εργαστηρια",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Εργαστήρια",
+   "section": "Εργαστήρια",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/labs.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 107369,
+  "end": 108296,
+  "kind": "webpage",
+  "section": "Εργαστήρια Τομέα Τηλεπικοινωνιών και Τεχνολογίας Πληροφορίας",
+  "page": null,
+  "natural_key": "εργαστηρια-τομεα-τηλεπικοινωνιων-και-τεχνολογιας-πληροφοριας",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Εργαστήρια Τομέα Τηλεπικοινωνιών και Τεχνολογίας Πληροφορίας",
+   "section": "Εργαστήρια Τομέα Τηλεπικοινωνιών και Τεχνολογίας Πληροφορίας",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/labs/ergastirio-efarmosmenis-ilektronikis-optikis-2.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 108298,
+  "end": 109207,
+  "kind": "webpage",
+  "section": "Εργαστήρια Τομέα Συστημάτων Ηλεκτρικής Ενέργειας",
+  "page": null,
+  "natural_key": "εργαστηρια-τομεα-συστηματων-ηλεκτρικης-ενεργειας",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Εργαστήρια Τομέα Συστημάτων Ηλεκτρικής Ενέργειας",
+   "section": "Εργαστήρια Τομέα Συστημάτων Ηλεκτρικής Ενέργειας",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/labs/ergastiria-tomea-systimaton-ilektrikis-energeias.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 109209,
+  "end": 109841,
+  "kind": "webpage",
+  "section": "Εργαστήρια Τομέα Ηλεκτρονικής & Υπολογιστών",
+  "page": null,
+  "natural_key": "εργαστηρια-τομεα-ηλεκτρονικης-υπολογιστων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Εργαστήρια Τομέα Ηλεκτρονικής & Υπολογιστών",
+   "section": "Εργαστήρια Τομέα Ηλεκτρονικής & Υπολογιστών",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/labs/ergastiria-tomea-ilektronikis-ypologiston.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 109843,
+  "end": 110594,
+  "kind": "webpage",
+  "section": "Εργαστήρια Τομέα Συστημάτων & Αυτομάτου Ελέγχου",
+  "page": null,
+  "natural_key": "εργαστηρια-τομεα-συστηματων-αυτοματου-ελεγχου",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Εργαστήρια Τομέα Συστημάτων & Αυτομάτου Ελέγχου",
+   "section": "Εργαστήρια Τομέα Συστημάτων & Αυτομάτου Ελέγχου",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/labs/ergastiria-tomea-systimaton-aftomatou-elegxou.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 110596,
+  "end": 110925,
+  "kind": "webpage",
+  "section": "Εργαστήρια Τμήματος",
+  "page": null,
+  "natural_key": "εργαστηρια-τμηματος",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Εργαστήρια Τμήματος",
+   "section": "Εργαστήρια Τμήματος",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/labs/ergastiria-tmimatos.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 110927,
+  "end": 112224,
+  "kind": "webpage",
+  "section": "Προσωπικό",
+  "page": null,
+  "natural_key": "προσωπικο",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Προσωπικό",
+   "section": "Προσωπικό",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/personnel.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 112226,
+  "end": 113558,
+  "kind": "webpage",
+  "section": "Μέλη Διδακτικού Ερευνητικού Προσωπικού (ΔΕΠ)",
+  "page": null,
+  "natural_key": "μελη-διδακτικου-ερευνητικου-προσωπικου-δεπ",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Μέλη Διδακτικού Ερευνητικού Προσωπικού (ΔΕΠ)",
+   "section": "Μέλη Διδακτικού Ερευνητικού Προσωπικού (ΔΕΠ)",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/faculty.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 113560,
+  "end": 114452,
+  "kind": "webpage",
+  "section": "Μέλη Εργαστηριακού Διδακτικού Προσωπικού (Ε.ΔΙ.Π)",
+  "page": null,
+  "natural_key": "μελη-εργαστηριακου-διδακτικου-προσωπικου-ε-δι-π",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Μέλη Εργαστηριακού Διδακτικού Προσωπικού (Ε.ΔΙ.Π)",
+   "section": "Μέλη Εργαστηριακού Διδακτικού Προσωπικού (Ε.ΔΙ.Π)",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/edip.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 114454,
+  "end": 114882,
+  "kind": "webpage",
+  "section": "Μέλη Ειδικού Τεχνικού Εργαστηριακού Προσωπικού (Ε.Τ.Ε.Π.)",
+  "page": null,
+  "natural_key": "μελη-ειδικου-τεχνικου-εργαστηριακου-προσωπικου-ε-τ-ε-π",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Μέλη Ειδικού Τεχνικού Εργαστηριακού Προσωπικού (Ε.Τ.Ε.Π.)",
+   "section": "Μέλη Ειδικού Τεχνικού Εργαστηριακού Προσωπικού (Ε.Τ.Ε.Π.)",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/etep.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 114884,
+  "end": 115453,
+  "kind": "webpage",
+  "section": "Διοικητικό Προσωπικό",
+  "page": null,
+  "natural_key": "διοικητικο-προσωπικο",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Διοικητικό Προσωπικό",
+   "section": "Διοικητικό Προσωπικό",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/administrative-staff.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 115455,
+  "end": 116547,
+  "kind": "webpage",
+  "section": "Ομότιμοι Καθηγητές",
+  "page": null,
+  "natural_key": "ομοτιμοι-καθηγητες",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Ομότιμοι Καθηγητές",
+   "section": "Ομότιμοι Καθηγητές",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/emeriti.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 116549,
+  "end": 117003,
+  "kind": "webpage",
+  "section": "Επίτιμοι Καθηγητές και Διδάκτορες",
+  "page": null,
+  "natural_key": "επιτιμοι-καθηγητες-και-διδακτορες",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Επίτιμοι Καθηγητές και Διδάκτορες",
+   "section": "Επίτιμοι Καθηγητές και Διδάκτορες",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/honoris-causa.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 117005,
+  "end": 117868,
+  "kind": "webpage",
+  "section": "Διατελέσαντες Καθηγητές-Διδάσκοντες",
+  "page": null,
+  "natural_key": "διατελεσαντες-καθηγητες-διδασκοντες",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Διατελέσαντες Καθηγητές-Διδάσκοντες",
+   "section": "Διατελέσαντες Καθηγητές-Διδάσκοντες",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/diatelesantes-kathigites-didaskontes.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 117870,
+  "end": 122899,
+  "kind": "webpage",
+  "section": "Πολιτική Υποστήριξης Προσωπικού",
+  "page": null,
+  "natural_key": "πολιτικη-υποστηριξης-προσωπικου",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Πολιτική Υποστήριξης Προσωπικού",
+   "section": "Πολιτική Υποστήριξης Προσωπικού",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/politiki-yposti-riksis-prosopikou.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 122901,
+  "end": 124135,
+  "kind": "webpage",
+  "section": "ΚΥΠΕΣ",
+  "page": null,
+  "natural_key": "κυπες",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "ΚΥΠΕΣ",
+   "section": "ΚΥΠΕΣ",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/kypes.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 124137,
+  "end": 126892,
+  "kind": "webpage",
+  "section": "Χώροι, Προσωπικό, Υπολογιστικοί Πόροι",
+  "page": null,
+  "natural_key": "χωροι-προσωπικο-υπολογιστικοι-ποροι",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Χώροι, Προσωπικό, Υπολογιστικοί Πόροι",
+   "section": "Χώροι, Προσωπικό, Υπολογιστικοί Πόροι",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/xoroi-prosopiko-ypologistikoi-poroi-kypes.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 126894,
+  "end": 130610,
+  "kind": "webpage",
+  "section": "Υπηρεσίες",
+  "page": null,
+  "natural_key": "υπηρεσιες",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Υπηρεσίες",
+   "section": "Υπηρεσίες",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/ypiresies-kypes.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 130612,
+  "end": 134479,
+  "kind": "webpage",
+  "section": "Οδηγίες",
+  "page": null,
+  "natural_key": "οδηγιες",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Οδηγίες",
+   "section": "Οδηγίες",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/odigies-kypes.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 134481,
+  "end": 134862,
+  "kind": "webpage",
+  "section": "Πρόγραμμα Αιθουσών",
+  "page": null,
+  "natural_key": "προγραμμα-αιθουσων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Πρόγραμμα Αιθουσών",
+   "section": "Πρόγραμμα Αιθουσών",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/programma-aithouson-kypes.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 134864,
+  "end": 135015,
+  "kind": "webpage",
+  "section": "Κανονισμός Λειτουργίας",
+  "page": null,
+  "natural_key": "κανονισμος-λειτουργιας",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Κανονισμός Λειτουργίας",
+   "section": "Κανονισμός Λειτουργίας",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/kanonismos-leitourgias-kypes.html"
+  }
+ },
+ {
+  "corpus_id": "navigation_page_info_fixed",
+  "start": 135017,
+  "end": 135331,
+  "kind": "webpage",
+  "section": "Αποστολή Αιτημάτων",
+  "page": null,
+  "natural_key": "αποστολη-αιτηματων",
+  "meta": {
+   "kind": "webpage",
+   "page_title": "Αποστολή Αιτημάτων",
+   "section": "Αποστολή Αιτημάτων",
+   "source_file": "..\\storage\\uploads\\navigation_page_info_fixed.json",
+   "source_url": "https://www.ece.upatras.gr/index.php/el/apostoli-aitimaton-kypes.html"
+  }
+ }
+]

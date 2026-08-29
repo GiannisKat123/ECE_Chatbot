@@ -1,0 +1,61 @@
+{
+ "table": [
+  {
+   "embed_model": "bge_m3",
+   "strategy": "Sentence_1",
+   "pipeline": "vector",
+   "n": 2002,
+   "recall": 0.5062798634812287,
+   "precision": 0.17542662116040955,
+   "mrr": 0.3428097405059862,
+   "ndcg": 0.6742368453420662,
+   "iou": 0.11497691401488475,
+   "best_iou": 0.4932524231331216,
+   "waste_chars": 4296.946757679181,
+   "abstention_rate": 0.0
+  }
+ ],
+ "diagnostics": {
+  "bge_m3|Sentence_1": {
+   "n_chunks": 4398,
+   "min_coverage": 0.8567470473596469,
+   "per_corpus": {
+    "navigation_page_info_fixed": {
+     "n_chunks": 726,
+     "coverage": 0.994147682349203,
+     "median_chars": 106,
+     "p95_chars": 552,
+     "max_chars": 5391
+    },
+    "staff": {
+     "n_chunks": 84,
+     "coverage": 0.9988620238152366,
+     "median_chars": 1486,
+     "p95_chars": 4757,
+     "max_chars": 9997
+    },
+    "study_guide": {
+     "n_chunks": 3455,
+     "coverage": 0.8567470473596469,
+     "median_chars": 71,
+     "p95_chars": 397,
+     "max_chars": 6195
+    },
+    "monasept2026_v1 (1)": {
+     "n_chunks": 74,
+     "coverage": 0.9899608058859932,
+     "median_chars": 191,
+     "p95_chars": 225,
+     "max_chars": 229
+    },
+    "zigasept2026_v1 (1)": {
+     "n_chunks": 59,
+     "coverage": 0.9901569792108612,
+     "median_chars": 193,
+     "p95_chars": 238,
+     "max_chars": 263
+    }
+   }
+  }
+ }
+}

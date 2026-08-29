@@ -1,0 +1,117 @@
+# ─────────────────────────────────────────────────────────────────────────
+# API service
+# ─────────────────────────────────────────────────────────────────────────
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+python-multipart>=0.0.9
+
+# ─────────────────────────────────────────────────────────────────────────
+# Persistence
+# ─────────────────────────────────────────────────────────────────────────
+sqlalchemy>=2.0.30
+psycopg[binary]>=3.1
+pgvector>=0.2.5
+
+# ─────────────────────────────────────────────────────────────────────────
+# Auth
+# ─────────────────────────────────────────────────────────────────────────
+bcrypt>=4.1
+python-jose[cryptography]>=3.3
+# NOTE: python-jose' last release was 2021 and it carries open CVEs
+# (CVE-2024-33663 algorithm confusion, CVE-2024-33664 JWT bomb). If you are
+# only signing and verifying your own tokens, `pyjwt[crypto]>=2.9` covers
+# that use and is actively maintained. Left as-is here because swapping an
+# auth library is your call, not a requirements-file decision.
+
+# ─────────────────────────────────────────────────────────────────────────
+# LLM / embeddings
+# ─────────────────────────────────────────────────────────────────────────
+# Pinned to a minor range on purpose. This code uses `index.delete_nodes`,
+# `BM25Retriever.from_defaults(stemmer=..., language=[...])` and
+# `CondensePlusContextChatEngine`, all of which moved or changed signature
+# across 0.10 -> 0.14. An unpinned `llama-index-core` is the most likely
+# thing in this file to break a deploy quietly.
+llama-index-core>=0.14,<0.15
+llama-index-embeddings-openai>=0.3
+llama-index-llms-openai>=0.3
+llama-index-llms-ollama
+
+# Local multilingual embeddings + cross-encoder rerank.
+llama-index-embeddings-huggingface>=0.5
+llama-index-postprocessor-sbert-rerank>=0.4
+sentence-transformers>=3.0
+# torch: unpinned pulls the CUDA build (~2.5 GB). For a CPU-only API box:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+
+# config.py defaults to ECE_LLM_PROVIDER=anthropic. Either set it to
+# "openai" to use the packages above, or uncomment this:
+# llama-index-llms-anthropic>=0.7
+
+# ─────────────────────────────────────────────────────────────────────────
+# Vector store — PICK ONE
+# ─────────────────────────────────────────────────────────────────────────
+# Your list had both. They are alternative backends for the same index, and
+# keeping both invites two sources of truth for the same vectors: a
+# `refresh` writes to one, queries read from the other, and the mismatch
+# shows up as stale answers rather than as an error. Postgres is the better
+# fit here since pgvector/psycopg/sqlalchemy are already in the stack.
+llama-index-vector-stores-postgres>=0.4
+# llama-index-vector-stores-chroma>=0.4
+# chromadb>=0.5
+
+# ─────────────────────────────────────────────────────────────────────────
+# Retrieval — sparse half
+# ─────────────────────────────────────────────────────────────────────────
+llama-index-retrievers-bm25>=0.5
+# Greek Snowball stemmer. Not optional: it folds case, diacritics and
+# inflection in one pass, and without it "Μικροκύματα" in a question does
+# not match "ΜΙΚΡΟΚΥΜΑΤΑ" in the exam table.
+PyStemmer>=2.2
+# REMOVED: rank-bm25. `llama-index-retrievers-bm25` is built on `bm25s`,
+# not `rank_bm25`, so it was never imported — and rank_bm25 has no way to
+# pass a stemmer or a custom stopword list, which is the entire reason the
+# Greek retrieval works at all.
+
+# ─────────────────────────────────────────────────────────────────────────
+# Document extraction
+# ─────────────────────────────────────────────────────────────────────────
+pdfplumber>=0.11      # exam-schedule tables, via word-level coordinates
+pypdf>=4.2
+openpyxl>=3.1         # .xlsx (pandas engine)
+striprtf>=0.0.26      # .rtf
+tiktoken>=0.7
+
+# ADDED — required by ingest/generic.py, the fallback parser for documents
+# nobody has written a specific parser for. Without these, an uploaded
+# .docx or .pptx raises ImportError and yields zero records, which is
+# indistinguishable from "the file had nothing in it".
+python-docx>=1.1      # .docx  (imports as `docx`)
+python-pptx>=0.6.23   # .pptx  (imports as `pptx`)
+pandas>=2.2           # .xlsx / .csv table extraction
+beautifulsoup4>=4.12  # .html
+chardet>=5.2          # encoding detection; Greek scrapes are often cp1253
+
+
+ollama
+
+# ─────────────────────────────────────────────────────────────────────────
+# Optional
+# ─────────────────────────────────────────────────────────────────────────
+# PyYAML>=6.0         # only if you keep the eval set as .yaml; .json needs nothing
+
+# ─────────────────────────────────────────────────────────────────────────
+# SYSTEM DEPENDENCY — not installable via pip
+# ─────────────────────────────────────────────────────────────────────────
+# `poppler-utils` provides `pdftotext`, which ingest/study_guide.py shells
+# out to. Its `-layout` flag is what keeps the curriculum tables parseable;
+# without it those pages collapse into unusable word soup. This is the one
+# dependency that passes on a dev laptop and fails in a slim container.
+#
+#   Debian/Ubuntu:  apt-get install -y poppler-utils
+#   Alpine:         apk add poppler-utils
+#   macOS:          brew install poppler
+pydantic[email]
+docling

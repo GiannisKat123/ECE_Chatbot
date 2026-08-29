@@ -1,0 +1,62 @@
+[
+  {
+    "firstname": "ΧΑΡΗΣ",
+    "lastname": "ΔΡΑΚΟΝΤΑΕΙΔΗΣ",
+    "lab": null,
+    "google_scholar": null,
+    "email": "kiterdra@upatras.gr",
+    "telephone": "+302610996442\n",
+    "contact_hours": null,
+    "office": null,
+    "description": null,
+    "personal_website": null,
+    "link": "http://150.140.184.148/didaktiko-prosopiko/",
+    "member_title": "ΗΜΤΥ",
+    "courses": null
+  },
+  {
+    "firstname": "ΧΡΗΣΤΟΣ",
+    "lastname": "ΣΤΑΥΡΟΥΛΟΠΟΥΛΟΣ",
+    "lab": "ΚΥΠΕΣ",
+    "google_scholar": null,
+    "email": "cstavr@upatras.gr",
+    "telephone": "+302610996802",
+    "contact_hours": null,
+    "office": null,
+    "description": "Βιογραφικό",
+    "personal_website": null,
+    "link": "https://www.ece.upatras.gr/index.php/el/etep/stavroulopoulos-xristos.html",
+    "member_title": "ΚΥΠΕΣ",
+    "courses": []
+  },
+  {
+    "firstname": "ΚΩΝΣΤΑΝΤΙΝΟΣ",
+    "lastname": "ΠΕΤΡΟΥ",
+    "lab": null,
+    "google_scholar": null,
+    "email": "petrou@upatras.gr",
+    "telephone": "+3026109976469\n",
+    "contact_hours": null,
+    "office": null,
+    "description": null,
+    "personal_website": null,
+    "link": "http://150.140.184.148/didaktiko-prosopiko/",
+    "member_title": "Τομέας Σ.Η.Ε.",
+    "courses": null
+  },
+  {
+    "firstname": "ΓΙΩΡΓΟΣ",
+    "lastname": "ΤΖΟΥΡΑΣ",
+    "lab": null,
+    "google_scholar": null,
+    "email": "tzouras@ece.upatras.gr",
+    "telephone": "+302610996447\n",
+    "contact_hours": null,
+    "office": null,
+    "description": null,
+    "personal_website": null,
+    "link": "http://150.140.184.148/didaktiko-prosopiko/",
+    "member_title": "Τομέας Η&Υ",
+    "courses": null
+  }
+]

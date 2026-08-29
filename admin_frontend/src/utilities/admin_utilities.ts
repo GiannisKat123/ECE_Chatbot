@@ -1,0 +1,170 @@
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import type { UserDetails } from "../models/Type";
+import { admins } from "../api/endpoints";
+import { ApiError } from "../api/client";
+
+const message = (err: unknown, fallback: string) =>
+    err instanceof ApiError ? err.message : fallback
+
+// Mirrors api/models.py AdminCreate. Kept here as well as on the server so the
+// person gets told before a round trip, not because the client is trusted --
+// the server rejects the same cases regardless.
+export const MIN_PASSWORD = 12
+
+export const passwordProblem = (value: string): string => {
+    if (value.length < MIN_PASSWORD) return `Ο κωδικός χρειάζεται τουλάχιστον ${MIN_PASSWORD} χαρακτήρες`
+    const classes = [
+        /[a-zα-ω]/.test(value),
+        /[A-ZΑ-Ω]/.test(value),
+        /[0-9]/.test(value),
+        /[^\p{L}\p{N}]/u.test(value),
+    ].filter(Boolean).length
+    // Length alone lets through "aaaaaaaaaaaa".
+    if (classes < 3) return 'Ο κωδικός χρειάζεται πεζά, κεφαλαία, αριθμούς ή σύμβολα (τουλάχιστον τρία από τα τέσσερα)'
+    return ''
+}
+
+export const usernameProblem = (value: string): string => {
+    const name = value.trim()
+    if (name.length < 3) return 'Το όνομα χρήστη χρειάζεται τουλάχιστον 3 χαρακτήρες'
+    if (!/^[A-Za-z0-9._-]+$/.test(name)) return 'Το όνομα χρήστη δέχεται μόνο λατινικούς χαρακτήρες, αριθμούς και . _ -'
+    return ''
+}
+
+const useAdminLogic = () => {
+    const [accounts, setAccounts] = useState<UserDetails[]>([])
+    const [username, setUsername] = useState('')
+    // Least privilege by default, matching the server's own default. Someone
+    // who does not consciously choose "admin" should not create one.
+    const [role, setRole] = useState<'admin' | 'editor'>('editor')
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+    const [confirm, setConfirm] = useState('')
+    const [isLoading, setIsLoading] = useState(true)
+    const [isSaving, setIsSaving] = useState(false)
+    const [busy, setBusy] = useState<string | null>(null)
+    const [pendingDelete, setPendingDelete] = useState<UserDetails | null>(null)
+    const [errorMsg, setErrorMsg] = useState('')
+    const [notice, setNotice] = useState('')
+
+    const userRef = useRef<HTMLInputElement>(null)
+    // Same guard login_utilities uses: the request can outlive the component if
+    // the person navigates away mid-save.
+    const mounted = useRef(true)
+
+    useEffect(() => {
+        mounted.current = true
+        return () => { mounted.current = false }
+    }, [])
+
+    useEffect(() => { userRef.current?.focus() }, [])
+
+    const load = useCallback(async () => {
+        setIsLoading(true)
+        try {
+            setAccounts(await admins.list())
+            setErrorMsg('')
+        }
+        catch (err) { setErrorMsg(message(err, 'Δεν ήταν δυνατή η φόρτωση των λογαριασμών')) }
+        finally { if (mounted.current) setIsLoading(false) }
+    }, [])
+
+    useEffect(() => { void load() }, [load])
+
+    // Everything wrong with the form, in the order the fields appear. The button
+    // reads the first one; showing all four at once is noise while typing.
+    const validationError =
+        usernameProblem(username)
+        || (!email.trim() ? 'Συμπλήρωσε ένα email' : '')
+        || passwordProblem(password)
+        || (password !== confirm ? 'Οι δύο κωδικοί δεν ταιριάζουν' : '')
+
+    const reset = () => {
+        setUsername(''); setEmail(''); setPassword(''); setConfirm('')
+        setRole('editor')
+        setErrorMsg(''); setNotice('')
+    }
+
+    const remove = async (account: UserDetails) => {
+        setBusy(account.username)
+        setErrorMsg(''); setNotice('')
+        try {
+            await admins.remove(account.username)
+            if (!mounted.current) return
+            setAccounts((prev) => prev.filter((a) => a.username !== account.username))
+            setNotice(`Ο λογαριασμός ${account.username} διαγράφηκε`)
+        }
+        catch (err) {
+            if (!mounted.current) return
+            // The server refuses self-deletion and removing the last
+            // administrator; both come back as a message worth showing verbatim.
+            setErrorMsg(message(err, 'Δεν ήταν δυνατή η διαγραφή του λογαριασμού'))
+        }
+        finally {
+            if (mounted.current) { setBusy(null); setPendingDelete(null) }
+        }
+    }
+
+    const create = async (event?: FormEvent) => {
+        event?.preventDefault()
+        if (isSaving) return
+        if (validationError) {
+            setErrorMsg(validationError)
+            return
+        }
+
+        // Snapshot before the await, as config_utilities does: the fields are
+        // cleared on success and reading them afterwards would race the user.
+        const payload = {
+            username: username.trim().toLowerCase(),
+            email: email.trim(),
+            password,
+            role,
+        }
+
+        setIsSaving(true)
+        setErrorMsg('')
+        setNotice('')
+        try {
+            const created = await admins.create(payload)
+            if (!mounted.current) return
+            // Trust the response rather than the payload: the server lower-cases
+            // the username and may normalise the email.
+            setAccounts((prev) => [...prev, created].sort((a, b) => a.username.localeCompare(b.username)))
+            reset()
+            setNotice(`Ο λογαριασμός ${created.username} δημιουργήθηκε και μπορεί να συνδεθεί άμεσα`)
+            userRef.current?.focus()
+        }
+        catch (err) {
+            if (!mounted.current) return
+            setErrorMsg(message(err, 'Δεν ήταν δυνατή η δημιουργία του λογαριασμού'))
+            // The username may be taken, so it stays. The passwords do not: a
+            // failed submit leaving them on screen is the one field worth clearing.
+            setPassword('')
+            setConfirm('')
+        }
+        finally { if (mounted.current) setIsSaving(false) }
+    }
+
+    return {
+        accounts,
+        username, setUsername,
+        role, setRole,
+        busy,
+        pendingDelete, setPendingDelete,
+        remove,
+        email, setEmail,
+        password, setPassword,
+        confirm, setConfirm,
+        isLoading, isSaving,
+        errorMsg, setErrorMsg,
+        notice,
+        userRef,
+        validationError,
+        create,
+        reset,
+        reload: load,
+    }
+}
+
+export default useAdminLogic
