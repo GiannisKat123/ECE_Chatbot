@@ -1,290 +1,264 @@
-"""Routing: file -> parser, then dedupe and cross-link.
+"""
+Choosing a parser by looking inside the document.
 
-Two changes driven by "other files can be uploaded too":
+WHY NOT FILENAMES
+-----------------
+The files this corpus is built from are called `jan2026_v3.pdf`,
+`monasept2026_v1__1_.pdf`, `zigasept2026_v1__1_.pdf`, `earino202526.pdf` and
+`Ωρολόγιο_πρόγραμμα_προπτυχιακών_μαθημάτων_χειμερινού_εξαμήνου_2025-26_v3.pdf`.
+Two of those are the same document type under names that share no substring;
+one is a copy-of-a-copy suffix from a browser download. They are re-issued
+every term with a new name, a new version suffix, and occasionally a new
+naming convention entirely, by an administrator who has no reason to know that
+a RAG pipeline is pattern-matching on it.
 
-1. **Routing always resolves.** There is no `None` case any more. Every
-   file gets a parser, and the generic one is the last route in the list,
-   matching everything. The previous behaviour — return `None`, skip the
-   file, log nothing — meant a newly uploaded document quietly did not
-   exist as far as the bot was concerned. That is the worst failure mode
-   available here, because it is indistinguishable from "the answer isn't
-   in the documents".
+A filename rule would work until the next term and then fail silently: the
+document indexes through the generic chunker, loses `semester`, `date`,
+`room` and `examiners`, and the only symptom is that the assistant stops
+answering questions about exams. That is precisely the quiet failure
+`ingestion._health` was written to catch AFTER the fact.
 
-2. **Detection is content-first, filename-second.** A specific parser
-   claims a file by recognising its *contents*. `monasept2026_v1.pdf`,
-   `exams_october_FINAL_v3.pdf` and `πρόγραμμα.pdf` all route to the exam
-   parser because all three contain "ΠΡΟΓΡΑΜΜΑ ΕΞΕΤΑΣΤΙΚΗΣ ΠΕΡΙΟΔΟΥ".
-   JSON is claimed by schema for the same reason: `staff.json` renamed to
-   `people_2027.json` still routes to the staff parser, because what
-   identifies it is that its objects carry a `staff_category`.
+So routing reads the document. Each parser scores a probe of it from 0 to 1
+and the highest score above THRESHOLD wins.
+
+HOW A PARSER SCORES
+-------------------
+Scores are built from evidence that survives redesign:
+
+  * vocabulary in the first page ("ΠΡΟΓΡΑΜΜΑ ΕΞΕΤΑΣΕΩΝ")
+  * the ROLES its table headers resolve to, via table_fields._ALIASES --
+    a table with date + course + examiner columns is an exam schedule
+    whatever those columns are called and in whatever order they appear
+  * shape (one wide table per page vs a hundred pages of prose)
+
+No single signal is decisive, so a redesign that removes one still routes. A
+redesign that removes all of them routes to the generic parser, which is the
+correct outcome: degraded metadata, document still searchable.
+
+ADDING A PARSER
+---------------
+Write a module in `parsers/` exposing:
+
+    KIND      str, a short name for logs
+    EXPECTED  {record_kind: (low, high)} -- the health band ingestion._health
+              reads. Set it from a real run and keep it tight; this is the
+              only thing that catches a parser which still runs but has
+              stopped seeing most of its document.
+    score(probe) -> float
+    parse(path) -> Iterable[Record]
+
+then add it to PARSERS below. Nothing else changes.
+
+A scorer that only makes sense for one format should say so on its first
+line -- `if probe.suffix != ".pdf": return 0.0`. `probe.text` is Docling's
+markdown export, so a spreadsheet full of the right vocabulary really can
+score on a parser written for a PDF, and routing there produces a parser
+exception rather than a useful record.
 """
 
 from __future__ import annotations
 
 import json
 import logging
-import re
-from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
+from functools import cached_property
 from pathlib import Path
+from typing import Any, Callable
 
-from doc_parsing.models import Record
-from funcs.rag.normalize import norm_text, norm_title
-from doc_parsing import (exam_schedule, generic, json_sources, study_guide,
-                         timetable)
-from doc_parsing.pdf_text import sniff_text
+from doc_parsing import grids, loader
 
 log = logging.getLogger(__name__)
 
-Parser = Callable[[str], Iterator[Record]]
+# Below this, no parser is confident enough and the document goes to the
+# generic parser. Deliberately not high: a tier-1 parser that guesses wrong
+# still degrades to `generic_chunks` inside ingestion.build_chunks, via either
+# the exception path or the EXPECTED health band. A parser that never runs
+# degrades nothing and helps nobody.
+THRESHOLD = 0.45
+
+# How much of the text a scorer sees. Enough for the masthead and the first
+# table of a 133-page guide, small enough that scoring is not itself a cost.
+PROBE_CHARS = 6000
+
+
+@dataclass
+class Probe:
+    """What a scorer is allowed to look at. Built once, shared by all of them."""
+
+    path: Path
+    document: Any = None                 # DoclingDocument, or None
+    error: Exception | None = None
+
+    @cached_property
+    def suffix(self) -> str:
+        return self.path.suffix.lower()
+
+    @cached_property
+    def text(self) -> str:
+        """Accent-stripped upper-case text, for vocabulary tests."""
+        if self.document is None:
+            return ""
+        try:
+            raw = self.document.export_to_markdown()
+        except Exception:
+            return ""
+        return grids.strip_accents(raw[:PROBE_CHARS]).upper()
+
+    @cached_property
+    def n_pages(self) -> int:
+        if self.document is None:
+            return 0
+        return len(getattr(self.document, "pages", {}) or {})
+
+    @cached_property
+    def tables(self) -> list:
+        if self.document is None:
+            return []
+        return list(getattr(self.document, "tables", []) or [])
+
+    @cached_property
+    def header_roles(self) -> list[set[str]]:
+        """The set of canonical roles each table's header resolves to."""
+        out: list[set[str]] = []
+        for table in self.tables[:12]:
+            rows = grids.table_grid(table)
+            index = grids.header_row(rows)
+            if index is None:
+                out.append(set())
+                continue
+            out.append(set(grids.role_columns(rows[index])))
+        return out
+
+    @cached_property
+    def json(self) -> Any:
+        if self.suffix != ".json":
+            return None
+        try:
+            return json.loads(self.path.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+
+    def has_all(self, *needles: str) -> bool:
+        return all(grids.strip_accents(n).upper() in self.text for n in needles)
+
+    def has_any(self, *needles: str) -> bool:
+        return any(grids.strip_accents(n).upper() in self.text for n in needles)
+
+    def tables_with_roles(self, *roles: str) -> int:
+        wanted = set(roles)
+        return sum(1 for found in self.header_roles if wanted <= found)
 
 
 @dataclass
 class Route:
-    name: str
-    parser: Parser
     tier: int
-    suffixes: tuple[str, ...] = ()
-    content_markers: tuple[str, ...] = ()      # claim by PDF text
-    json_keys: tuple[str, ...] = ()            # claim by JSON schema
-    filename_pattern: str | None = None        # documentation / tie-break only
-    catch_all: bool = False
-
-    def matches(self, path: Path) -> bool:
-        if self.catch_all:
-            return True
-        if self.suffixes and path.suffix.lower() not in self.suffixes:
-            return False
-        if self.json_keys:
-            return _json_has_keys(path, self.json_keys)
-        if self.content_markers:
-            return _sniff(path, self.content_markers)
-        return False
+    name: str
+    parser: Callable | None = None
+    score: float = 0.0
+    scores: dict[str, float] = field(default_factory=dict)
 
 
-ROUTES: list[Route] = [
-    Route(
-        name="exam_schedule",
-        parser=exam_schedule.parse,
-        tier=1,
-        suffixes=(".pdf",),
-        content_markers=("ΠΡΟΓΡΑΜΜΑ ΕΞΕΤΑΣΤΙΚΗΣ ΠΕΡΙΟΔΟΥ",),
-        filename_pattern=r"(mona|ziga|exam|εξεταστικ)",
-    ),
-    Route(
-        name="timetable",
-        parser=timetable.parse,
-        tier=1,
-        suffixes=(".pdf",),
-        # Both the winter and the spring programme. Listed BEFORE study_guide
-        # because the guide's markers are broad enough that a timetable
-        # mentioning "ΠΕΡΙΕΧΟΜΕΝΟ ΜΑΘΗΜΑΤΩΝ" anywhere would be claimed by it.
-        content_markers=("ΠΡΟΓΡΑΜΜΑ ΧΕΙΜΕΡΙΝΟΥ ΕΞΑΜΗΝΟΥ",
-                         "ΠΡΟΓΡΑΜΜΑ ΕΑΡΙΝΟΥ ΕΞΑΜΗΝΟΥ"),
-        filename_pattern=r"(ωρολογιο|earino|xeimerino|χειμεριν|εαριν)",
-    ),
-    Route(
-        name="study_guide",
-        parser=study_guide.parse,
-        tier=1,
-        suffixes=(".pdf",),
-        content_markers=("ΟΔΗΓΟΣ ΠΡΟΠΤΥΧΙΑΚΩΝ ΣΠΟΥΔΩΝ", "ΠΕΡΙΕΧΟΜΕΝΟ ΜΑΘΗΜΑΤΩΝ"),
-    ),
-    Route(
-        name="staff_json",
-        parser=json_sources.parse_staff,
-        tier=1,
-        suffixes=(".json",),
-        json_keys=("staff_category",),
-    ),
-    Route(
-        name="navigation_json",
-        parser=json_sources.parse_navigation,
-        tier=1,
-        suffixes=(".json",),
-        json_keys=("page_link",),
-    ),
-    # Always last, always matches. This is what makes the pipeline safe to
-    # point at a directory whose future contents you do not control.
-    Route(name="generic", parser=generic.parse, tier=2, catch_all=True),
-]
+def _parsers() -> list:
+    """Imported lazily so a broken parser cannot break app startup."""
+    from doc_parsing.parsers import (
+        course_timetable,
+        exam_schedule,
+        navigation_json,
+        regulation_table,
+        staff_json,
+        study_guide,
+        weekly_timetable,
+    )
+    # staff_json and navigation_json rather than the json_sources module they
+    # share: the EXPECTED health band is per-parser, and one parser covering
+    # both scrapes declared bands neither file could meet on its own.
+    #
+    # weekly_timetable and course_timetable for a different reason: they read
+    # the same facts from two documents laid out differently -- a day/hour
+    # matrix and one small table per course -- and emit the same
+    # `timetable_course` records. Neither can score the other's document, so
+    # ordering between them does not matter, but both must be listed or the
+    # per-course file falls to the generic chunker on 0.40.
+    return [exam_schedule, weekly_timetable, course_timetable, study_guide,
+            regulation_table, staff_json, navigation_json]
 
 
-def _sniff(path: Path, markers: tuple[str, ...], pages: int = 4) -> bool:
-    if path.suffix.lower() != ".pdf":
-        return False
-    text = sniff_text(path, pages)
-    if not text:
-        return False
-    haystack = norm_text(text)
-    return any(norm_text(m) in haystack for m in markers)
+def _generic_parser() -> Callable | None:
+    """
+    The tier-2 parser, imported at the point of use.
 
+    Lazy for the same reason `_parsers()` is. `parsers.generic` reaches
+    `doc_parsing.loader`, which reaches Docling; a module that fails while
+    EXECUTING would otherwise make this registry unimportable and take every
+    ingest down with it, including the tier-1 routes that never touch it.
 
-def _json_has_keys(path: Path, keys: tuple[str, ...]) -> bool:
+    Returns None if it cannot be imported. `ingestion.build_chunks` already
+    treats a parser of None as "use ingestion.generic_chunks", so the cost is
+    degraded metadata on tier-2 documents rather than a failed ingest.
+    """
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        from doc_parsing.parsers import generic
     except Exception:
-        return False
-    for item in _first_objects(data, limit=5):
-        flat = set(item) | {
-            k for v in item.values() if isinstance(v, dict) for k in v
-        }
-        if all(k in flat for k in keys):
-            return True
-    return False
+        log.exception("Generic parser unavailable; tier 2 falls back to the "
+                      "size-based chunker")
+        return None
+    return generic.parse
 
 
-def _first_objects(node, limit: int, depth: int = 0):
-    if depth > 3:
-        return
-    if isinstance(node, list):
-        for item in node[:limit]:
-            if isinstance(item, dict):
-                yield item
-    elif isinstance(node, dict):
-        for value in node.values():
-            yield from _first_objects(value, limit, depth + 1)
+def build_probe(path: Path) -> Probe:
+    if path.suffix.lower() not in loader.DOCLING_SUFFIXES:
+        return Probe(path=path)
+    try:
+        return Probe(path=path, document=loader.load(path))
+    except Exception as exc:
+        # Not fatal. A document docling cannot convert is still a document the
+        # generic chunker can read, and losing it entirely is the one outcome
+        # worse than losing its metadata.
+        log.warning("docling could not convert %s (%s); routing without it",
+                    path.name, exc)
+        return Probe(path=path, error=exc)
 
 
 def pick_route(path: str | Path) -> Route:
-    """Always returns a Route. The generic one is the floor."""
-    p = Path(path)
-    for route in ROUTES:
+    """
+    The parser for this document, or the tier-2 generic parser.
+
+    `funcs.ingestion.build_chunks` reads `route.parser` to parse and
+    `route.tier` only to decide whether the EXPECTED health band applies.
+
+    FIX: tier 2 used to be returned with `parser=None`, and this docstring said
+    a tier-2 Route needs none. build_chunks treats a missing parser as "use
+    ingestion.generic_chunks", so EVERY document that reached tier 2 -- every
+    spreadsheet, every JSON, every PDF and Word file without a specialised
+    parser -- went to the size-based splitter instead. None of them ever
+    produced a table row record, a section stack or a page number, and the only
+    trace was one warning line per ingest.
+    """
+    path = Path(path)
+    probe = build_probe(path)
+
+    scores: dict[str, float] = {}
+    best = None
+    best_score = 0.0
+
+    for module in _parsers():
         try:
-            if route.matches(p):
-                return route
-        except Exception as exc:
-            log.warning("route %s errored on %s: %s", route.name, p.name, exc)
-    return ROUTES[-1]
+            value = float(module.score(probe))
+        except Exception:
+            log.exception("Scorer %s raised on %s; treating as 0",
+                          module.__name__, path.name)
+            value = 0.0
+        value = max(0.0, min(1.0, value))
+        scores[getattr(module, "KIND", module.__name__)] = round(value, 3)
+        if value > best_score:
+            best, best_score = module, value
 
+    if best is None or best_score < THRESHOLD:
+        log.info("%s -> generic parser (best score %.2f: %s)",
+                 path.name, best_score, scores)
+        return Route(tier=2, name="generic", parser=_generic_parser(),
+                     score=best_score, scores=scores)
 
-def load_dir(directory: str | Path) -> list[Record]:
-    """Parse every file in a directory. Nothing is skipped silently."""
-    records: list[Record] = []
-    for path in sorted(Path(directory).iterdir()):
-        if path.is_dir() or path.name.startswith("."):
-            continue
-        route = pick_route(path)
-        try:
-            produced = list(route.parser(str(path)))
-        except Exception as exc:
-            # One malformed upload must not take down the whole index build.
-            log.error("%s failed under parser %s: %s", path.name, route.name, exc)
-            produced = []
-
-        if not produced:
-            log.warning("%s produced 0 records (parser: %s)", path.name, route.name)
-        elif route.tier > 1:
-            log.info(
-                "%s -> generic parser (%d records). Worth a specific parser "
-                "if this document gets queried often.", path.name, len(produced)
-            )
-        records.extend(produced)
-    return dedupe(records)
-
-
-def routing_report(directory: str | Path) -> list[dict]:
-    """What each file routed to and how much it produced, for `cli inspect`."""
-    rows = []
-    for path in sorted(Path(directory).iterdir()):
-        if path.is_dir() or path.name.startswith("."):
-            continue
-        route = pick_route(path)
-        try:
-            n, error = len(list(route.parser(str(path)))), ""
-        except Exception as exc:
-            n, error = 0, f"{type(exc).__name__}: {exc}"[:70]
-        rows.append({
-            "file": path.name, "parser": route.name,
-            "tier": route.tier, "records": n, "error": error,
-        })
-    return rows
-
-
-def dedupe(records: Iterable[Record]) -> list[Record]:
-    """Collapse the same fact appearing in several files.
-
-    The September schedule ships both as a merged all-semesters PDF and as
-    an even-semesters-only PDF; ~59 exams are in both. Without this, every
-    query about a 2nd-semester exam returns the same answer twice and eats
-    half the context window doing it.
-    """
-    seen: dict[str, Record] = {}
-    for rec in records:
-        prior = seen.get(rec.node_id)
-        if prior is None:
-            seen[rec.node_id] = rec
-            continue
-        if prior.content_hash != rec.content_hash:
-            keep, drop = _prefer(prior, rec)
-            keep.metadata["conflicting_source"] = drop.source_file
-            seen[rec.node_id] = keep
-    return list(seen.values())
-
-
-def _prefer(a: Record, b: Record) -> tuple[Record, Record]:
-    """Same identity, different content — which one wins.
-
-    Tier first: a specific parser's version of a fact beats the generic
-    parser's version of the same fact, always. This matters when someone
-    uploads a file that a tier-1 parser partially claims and the generic
-    parser would otherwise also have produced rows for.
-    """
-    tier_a = a.metadata.get("tier", 1)
-    tier_b = b.metadata.get("tier", 1)
-    if tier_a != tier_b:
-        return (a, b) if tier_a < tier_b else (b, a)
-    return (a, b) if len(a.text) >= len(b.text) else (b, a)
-
-
-def cross_link(records: list[Record]) -> list[Record]:
-    """Attach the study guide's course code to exam records.
-
-    The exam PDF names courses in shouty unaccented Greek and never gives a
-    code; the study guide gives codes and title-case names. Joining them on
-    the normalized title lets a student ask "τι ύλη έχει το μάθημα που
-    εξετάζεται την Τρίτη;" and get both the schedule and the syllabus.
-    """
-    by_title: dict[str, str] = {}
-    for rec in records:
-        if rec.kind in ("course_syllabus", "curriculum_row"):
-            code = rec.metadata.get("course_code")
-            title = norm_title(rec.metadata.get("course"))
-            if code and title:
-                by_title.setdefault(title, code)
-
-    titles = list(by_title)
-    for rec in records:
-        if rec.kind != "exam" or rec.metadata.get("course_code"):
-            continue
-        target = norm_title(rec.metadata.get("course", ""))
-        code = by_title.get(target) or _fuzzy(target, titles, by_title)
-        if code:
-            rec.metadata["course_code"] = code
-    return records
-
-
-def _fuzzy(target: str, titles: list[str], by_title: dict[str, str]) -> str | None:
-    """Substring containment, then token overlap.
-
-    Exam titles are often a slash-joined pair of the current and the legacy
-    course name ("ΨΗΦΙΑΚΗ ΛΟΓΙΚΗ/ΕΙΣΑΓΩΓΗ ΣΤΗ ΨΗΦΙΑΚΗ ΛΟΓΙΚΗ"), so exact
-    equality misses a lot. Deliberately conservative: a wrong code is worse
-    than no code, because it would splice the wrong syllabus onto an exam.
-    """
-    if not target:
-        return None
-    for part in re.split(r"\s*/\s*", target):
-        part = part.strip()
-        if part in by_title:
-            return by_title[part]
-    best, best_score = None, 0.0
-    tokens = set(target.split())
-    for title in titles:
-        other = set(title.split())
-        if not other:
-            continue
-        score = len(tokens & other) / len(tokens | other)
-        if score > best_score:
-            best, best_score = title, score
-    return by_title[best] if best and best_score >= 0.75 else None
+    log.info("%s -> %s (%.2f) %s", path.name, best.KIND, best_score, scores)
+    return Route(tier=1, name=best.KIND, parser=best.parse,
+                 score=best_score, scores=scores)

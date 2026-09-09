@@ -10,6 +10,13 @@ which is what DocumentChunk.node_id already stores.
 
 Everything here is process-local and rebuilt from disk on restart. Nothing in
 this module touches the database.
+
+A note on what "on disk" means here. The index is an in-memory object that
+persists by rewriting its ENTIRE contents to disk on every write. Deleting the
+persist files while the process is running therefore does nothing: the next
+ingest calls persist() and recreates every node from memory, plus the new ones.
+Removing a document means removing it from memory first -- which is what
+delete_by_document and purge below do.
 """
 
 from __future__ import annotations
@@ -140,25 +147,116 @@ def delete_nodes(node_ids: list[str]) -> int:
     return len(node_ids)
 
 
-def delete_by_document(document_id: UUID | str) -> int:
+def node_ids_for_document(document_id: UUID | str) -> list[str]:
     """
-    Remove every node carrying this document_id.
+    Every node id in the docstore carrying this document_id.
 
-    The node-id path is preferred (the caller has them from the database);
-    this is the fallback for when those ids are missing or stale, and it is
-    the only thing that can clean up an orphaned generation of vectors.
+    Read from the DOCSTORE, not from the vector store's metadata copy. The
+    copy overwrites the reserved keys document_id / doc_id / ref_doc_id with
+    node.ref_doc_id, so a filter against it matched the string "None" on every
+    vector indexed before build_nodes set a SOURCE relationship. The docstore
+    keeps the metadata exactly as build_nodes wrote it.
     """
     target = str(document_id)
+    return [
+        node_id
+        for node_id, node in vector_index().docstore.docs.items()
+        if str((node.metadata or {}).get("document_id")) == target
+    ]
+
+
+def delete_by_document(document_id: UUID | str) -> int:
+    """
+    Remove every node belonging to one document, from memory and from disk.
+
+    Two passes, because the corpus can hold two generations of node at once:
+
+    * The metadata sweep works on anything build_nodes ever produced, including
+      nodes indexed before SOURCE relationships existed.
+    * delete_ref_doc is the library's own path and also clears the ref-doc
+      bookkeeping the metadata sweep leaves behind. It only reaches nodes with
+      a ref_doc_id, so on its own it silently misses the older generation.
+
+    FIX: this called `_get_index()` and `settings.PERSIST_DIR`, neither of
+    which exists in this module. The NameError was raised outside the try, so
+    every call failed -- taking out the pre-insert delete in
+    build_document_index and the orphan sweep in delete_document_nodes at the
+    same time. That is why reingesting a document added a second generation
+    instead of replacing the first, and why the corpus only ever grew.
+    """
+    target = str(document_id)
+
     with _lock:
         index = vector_index()
-        stale = [
+        before = len(index.docstore.docs)
+
+        stale = node_ids_for_document(target)
+        if stale:
+            try:
+                index.delete_nodes(stale)
+            except Exception:
+                log.exception("Metadata sweep failed for %s; trying per-node",
+                              target)
+                for node_id in stale:
+                    try:
+                        index.delete_nodes([node_id])
+                    except Exception:
+                        log.warning("Could not delete node %s", node_id)
+
+        try:
+            index.delete_ref_doc(target, delete_from_docstore=True)
+        except Exception:
+            # Expected for documents indexed before build_nodes set a SOURCE
+            # relationship: there is no ref doc to delete. The sweep above
+            # already removed their nodes.
+            log.debug("No ref doc for %s (pre-SOURCE generation)", target)
+
+        removed = before - len(index.docstore.docs)
+        _persist()
+        invalidate()
+
+    log.info("Deleted %d nodes for document %s", removed, target)
+    return removed
+
+
+def prune_to(known_ids) -> int:
+    """
+    Drop every node whose document_id is not in `known_ids`.
+
+    The repair for a corpus that has drifted from the database -- a Document
+    row deleted without its nodes, or a reingest that minted a new id while the
+    old generation stayed. Both happened while delete_by_document was raising
+    NameError on every call.
+
+    Call with the ids of the documents that should exist, e.g.
+    indexing._allowed_documents(session) or every Document row.
+    """
+    keep = {str(d) for d in known_ids}
+
+    with _lock:
+        index = vector_index()
+        orphans = [
             node_id
             for node_id, node in index.docstore.docs.items()
-            if (node.metadata or {}).get("document_id") == target
+            if str((node.metadata or {}).get("document_id")) not in keep
         ]
-        if not stale:
+        if not orphans:
+            log.info("No orphaned nodes")
             return 0
-        return delete_nodes(stale)
+
+        by_doc: dict[str, int] = {}
+        for node_id in orphans:
+            doc = str((index.docstore.docs[node_id].metadata or {})
+                      .get("document_id"))
+            by_doc[doc] = by_doc.get(doc, 0) + 1
+        for doc, count in sorted(by_doc.items(), key=lambda kv: -kv[1]):
+            log.warning("Orphaned: %s (%d nodes)", doc, count)
+
+        removed = delete_nodes(orphans)
+
+    log.info("Pruned %d orphaned nodes across %d documents",
+             removed, len(by_doc))
+    return removed
 
 
 def all_nodes() -> list[TextNode]:
@@ -189,13 +287,33 @@ def reset() -> None:
 
 
 def purge() -> None:
-    """Delete the persisted index from disk. Irreversible."""
+    """
+    Drop the entire corpus. Irreversible.
+
+    Memory first, then disk, and the whole directory rather than a list of
+    filenames. Removing the files alone accomplishes nothing while the process
+    is running -- the index is in memory and the next persist() rewrites every
+    one of them. Naming the files individually also misses whatever else
+    llama-index wrote there (image__vector_store.json, graph_store.json, a
+    default__vector_store.json under a different key).
+
+    FIX: this used to leave _retriever_key set. A rebuild that happened to
+    produce the same cache key would then hand back a retriever built over the
+    corpus that was just deleted.
+    """
+    global _index, _retriever, _retriever_key
     with _lock:
-        shutil.rmtree(_persist_dir(), ignore_errors=True)
-        reset()
+        _index = None
+        _retriever = None
+        _retriever_key = None
+        directory = _persist_dir()
+        if directory.exists():
+            shutil.rmtree(directory)
+        directory.mkdir(parents=True, exist_ok=True)
+    log.info("Corpus purged")
 
 
-def get_retriever(cache_key: str):
+def get_retriever(cache_key: str, rules=None):
     """
     The hybrid retriever over the current corpus, rebuilt when `cache_key`
     changes.
@@ -217,17 +335,40 @@ def get_retriever(cache_key: str):
             return _retriever
 
         nodes = all_nodes()
-        _retriever = HybridRetriever(vector_index(), nodes)
+        _retriever = HybridRetriever(vector_index(), nodes, rules=rules)
         _retriever_key = cache_key
-        log.info("Built hybrid retriever over %d nodes", len(nodes))
+        log.info("Built hybrid retriever over %d nodes (rules=%s)",
+                 len(nodes), "none" if rules is None or rules.is_empty else "active")
         return _retriever
 
 
 def stats() -> dict:
-    """Small summary for diagnostics and the readiness endpoint."""
+    """
+    Small summary for diagnostics and the readiness endpoint.
+
+    Counts by document_id as well as by source: `source` is the index name and
+    several documents share one, so it could not show a duplicated generation
+    of a single document -- which is the failure this module actually had.
+    """
     index = vector_index()
     docs: dict[str, int] = {}
+    by_document: dict[str, int] = {}
     for node in index.docstore.docs.values():
-        name = (node.metadata or {}).get("source") or "unknown"
+        metadata = node.metadata or {}
+        name = metadata.get("source") or "unknown"
         docs[name] = docs.get(name, 0) + 1
-    return {"nodes": len(index.docstore.docs), "sources": docs}
+        doc_id = str(metadata.get("document_id"))
+        by_document[doc_id] = by_document.get(doc_id, 0) + 1
+
+    embeddings = None
+    data = getattr(index.vector_store, "data", None)
+    if data is not None and hasattr(data, "embedding_dict"):
+        embeddings = len(data.embedding_dict)
+
+    return {
+        "nodes": len(index.docstore.docs),
+        "embeddings": embeddings,
+        "documents": len(by_document),
+        "sources": docs,
+        "by_document": by_document,
+    }

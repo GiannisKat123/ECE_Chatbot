@@ -3,7 +3,18 @@ import re
 import unicodedata
 from typing import Callable
 
-GREEK_TO_LATIN = str.maketrans("ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ", "ABEZHIKMNOPTYX")
+# FIX: this module used to declare its own GREEK_TO_LATIN, COURSE_CODE,
+# _canonical, fold and codes_in -- byte-for-byte copies of funcs/identifiers.py
+# that had already drifted (identifiers.fold folds room labels, this one never
+# did). One definition now, imported. See the note at the top of identifiers.py
+# about the same off-by-one being fixed independently in five files.
+from funcs.identifiers import (  # noqa: F401  (re-exported for rules.py)
+    COURSE_CODE,
+    GREEK_TO_LATIN,
+    LATIN_TO_GREEK,
+    codes_in,
+    fold,
+)
  
 GREEK_SUFFIXES = sorted(
     ["ιων", "εων", "ουσ", "εισ", "ων", "ου", "ησ", "οσ", "ασ", "εσ",
@@ -15,8 +26,6 @@ GREEK_SUFFIXES = sorted(
 _WORD_RE = re.compile(r"[^\W_]{2,}|[\w][\w.@+-]*[\w]", re.UNICODE)
 _GREEK_WORD_RE = re.compile(r"[a-zα-ω0-9_@.]{2,}")
 _GREEK_CHARS = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]")
-# FIX: see identifiers.py -- `\d{3,4}` missed ECE_IMP01/02/03.
-COURSE_CODE = re.compile(r"\bECE[_\-]?[A-ZΑ-Ω]{0,4}\d{2,4}\b", re.IGNORECASE)
  
 def deaccent(s:str) -> str:
     return "".join(
@@ -101,23 +110,3 @@ def _apply_norm(value:str, how:str) -> str:
     if how == 'upper': return value.upper()
     if how == 'lower': return value.lower()
     return value
-
-def _canonical(match: re.Match) -> str:
-    return match.group(0).upper().translate(GREEK_TO_LATIN).replace("-", "_")
- 
- 
-def fold(text: str) -> str:
-    """
-    Rewrite every course code in `text` to its canonical Latin-uppercase form.
- 
-    Everything that is not a course code is untouched, so Greek prose survives
-    intact for the Greek stemmer to handle.
-    """
-    if not text:
-        return text
-    return COURSE_CODE.sub(_canonical, text)
- 
- 
-def codes_in(text: str) -> list[str]:
-    """Canonical course codes mentioned in the text. Useful for metadata."""
-    return sorted({_canonical(m) for m in COURSE_CODE.finditer(text or "")})

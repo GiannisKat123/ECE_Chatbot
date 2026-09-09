@@ -93,7 +93,7 @@ def make_retriever_factory(use_hybrid: bool = False, rerank_fn=None):
             def retrieve(question: str, top_k: int):
                 hits = hybrid.retrieve(QueryBundle(question))
                 return rerank_fn(hits, question, top_k) if rerank_fn else hits[:top_k]
-            return retrieve
+            return retrieve 
 
         def retrieve(question: str, top_k: int):
             hits = index.as_retriever(similarity_top_k=top_k).retrieve(question)

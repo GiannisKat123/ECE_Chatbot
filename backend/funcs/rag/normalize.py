@@ -10,9 +10,12 @@ _HOMOGLYPHS = str.maketrans({
 })
 
 _WS = re.compile(r'\s+')
-# FIX: `{1,3}` letters + exactly `{3}` digits. ECE_IMP01 has three letters and
-# two digits, so find_course_codes() never saw it.
-_COURSE_CODE = re.compile(r"\bECE[_\s]?([A-ZΑ-Ω]{1,4})\s?(\d{2,4})\b", re.IGNORECASE)
+# FIX: this file declared a THIRD course-code regex, subtly different from the
+# one in identifiers.py (it required at least one letter, so a bare ECE705 was
+# invisible here and visible there) and from the one in the ECE_UPATRAS preset.
+# find_course_codes now delegates, so there is exactly one definition to keep
+# correct.
+from funcs.identifiers import COURSE_CODE as _COURSE_CODE, codes_in as _codes_in
 _TITLE_NOISE = {"ΠΠΣ", "ΕΡΓΑΣΤΗΡΙΟ", "ΕΞΕΤΑΣΗ", "ΕΡΓΑΣΙΩΝ", "ΜΕΡΟΣ"}
 
 def strip_accents(text:str) -> str:
@@ -32,8 +35,10 @@ def norm_code(code:str | None) -> str:
     return folded
 
 def find_course_codes(text:str) -> list[str]:
+    """Canonical course codes in `text`, in order of first appearance."""
     seen: dict[str, None] = {}
-    for m in _COURSE_CODE.finditer(text): seen.setdefault(norm_code(f"ECE_{m.group(1)}{m.group(2)}"), None)
+    for code in _codes_in(text or ""):
+        seen.setdefault(norm_code(code), None)
     return list(seen)
 
 def norm_title(text:str | None) -> str:

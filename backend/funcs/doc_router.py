@@ -59,29 +59,52 @@ _cache: dict[tuple, tuple[float, set[str] | None]] = {}
 _lock = threading.Lock()
 
 
-ROUTER_SYSTEM = """Είσαι δρομολογητής ερωτήσεων για τα έγγραφα ενός πανεπιστημιακού τμήματος.
+# The router prompts live in the database and are edited from the dashboard.
+# They are fetched on FIRST USE rather than at import, which fixes two problems
+# that were in the same two lines:
+#
+#   * `funcs` imports this module, and this module imported `get_prompt` from
+#     funcs at module level -- so importing funcs ran a half-initialised
+#     doc_router that reached back into a half-initialised funcs. Moving the
+#     import inside a function breaks the loop: by the time anyone routes a
+#     question, funcs has finished importing.
+#
+#   * `get_prompt` is @transactional. Calling it at module level opened a
+#     database session while the module was still being imported, before the
+#     app had started one.
+#
+# Cached after the first fetch, which is what the module-level constants gave
+# us. invalidate() clears it, so an edited prompt now takes effect without a
+# restart -- which the constants could not do.
+_prompts: tuple[str, str] | None = None
 
-Σου δίνεται μια ερώτηση φοιτητή και ένας κατάλογος εγγράφων με σύντομη
-περιγραφή του καθενός. Διάλεξε ΠΟΙΑ έγγραφα μπορεί να περιέχουν την απάντηση.
 
-Κανόνες:
-- Διάλεξε ΟΛΑ όσα μπορεί να βοηθήσουν, όχι μόνο το καλύτερο. Δύο ή τρία είναι
-  συνηθισμένο.
-- Αν η ερώτηση συνδυάζει θέματα (π.χ. ποιος διδάσκει ένα μάθημα ΚΑΙ πότε
-  εξετάζεται), διάλεξε έγγραφα και για τα δύο σκέλη.
-- Αν δεν είσαι σίγουρος, ΣΥΜΠΕΡΙΛΑΒΕ το έγγραφο. Το να αποκλείσεις το σωστό
-  έγγραφο σημαίνει ότι η ερώτηση δεν θα απαντηθεί καθόλου· το να συμπεριλάβεις
-  ένα περιττό κοστίζει ελάχιστα.
-- Αν καμία περιγραφή δεν ταιριάζει, επίστρεψε ΟΛΑ τα ids.
+def _router_prompts() -> tuple[str, str] | None:
+    """
+    The (system, user) templates, fetched once and cached.
 
-Απάντησε ΜΟΝΟ με JSON: {"ids": [1, 3]}"""
+    Returns None when either is missing. It used to do
+    `get_prompt(...).context` unguarded: get_prompt returns None for an
+    unknown type, so an install that had never saved the router prompts
+    raised AttributeError on every question. choose() caught it and failed
+    open, so routing was off and the only evidence was a traceback per query.
+    Not configured is a normal state, not an error.
+    """
+    global _prompts
+    if _prompts is None:
+        # `funcs.funcs`, NOT `funcs`. `funcs` is the package this module lives
+        # in; get_prompt is defined in the module funcs/funcs.py inside it, and
+        # the package does not re-export it. Importing from the package gives
+        # "cannot import name 'get_prompt' from 'funcs' (unknown location)".
+        from funcs.funcs import get_prompt
 
-ROUTER_USER = """Ερώτηση: {question}
-
-Έγγραφα:
-{catalogue}
-
-Ποια έγγραφα μπορεί να περιέχουν την απάντηση;"""
+        system = get_prompt(prompt_type="router_system")
+        user = get_prompt(prompt_type="router_user")
+        if system is None or user is None:
+            log.info("Router prompts are not configured; skipping the router")
+            return None
+        _prompts = (system.context, user.context)
+    return _prompts
 
 
 def _catalogue(documents: list[dict]) -> str:
@@ -160,14 +183,16 @@ def choose(session, question: str, allowed: dict[str, str],
     try:
         if chat is None:
             from funcs.rag.load_models import json_chat as chat
-        reply = chat(ROUTER_SYSTEM,
-                     ROUTER_USER.format(question=question,
+        prompts = _router_prompts()
+        if prompts is None:
+            return None
+        router_system, router_user = prompts
+        reply = chat(router_system,
+                     router_user.format(question=question,
                                         catalogue=_catalogue(documents)))
-        print(ROUTER_SYSTEM)
-        print(ROUTER_USER)
-        print(reply)
+
         indices = _parse_ids(reply, len(documents))
-        print(indices)
+        log.debug("Router reply for %r: %s -> %s", question[:60], reply, indices)
         if indices and len(indices) < len(documents):
             result = {documents[i - 1]["id"] for i in sorted(indices)}
             log.info("Router kept %d/%d documents: %s",
@@ -175,6 +200,13 @@ def choose(session, question: str, allowed: dict[str, str],
                      ", ".join(documents[i - 1]["name"] for i in sorted(indices)))
         # indices covering everything is the same as no opinion, and saying so
         # keeps the caller's code path identical.
+    except json.JSONDecodeError:
+        # The model answered with something that is not an object. Recoverable,
+        # and not worth a traceback on every query: json_chat has already
+        # logged what came back, and the outcome -- keep every document -- is
+        # exactly the same as having no opinion.
+        log.info("Router reply was not JSON; keeping every document")
+        result = None
     except Exception:
         # Fails open. See the module docstring: a wrong exclusion is silent and
         # total, a wrong inclusion is a rounding error.
@@ -199,6 +231,13 @@ def _uuid(value: str):
 
 
 def invalidate() -> None:
-    """Drop the cache. Call after a document is added, edited or removed."""
+    """
+    Drop the caches. Call after a document is added, edited or removed.
+
+    Also clears the cached router prompts, so editing one in the dashboard
+    takes effect without restarting the process.
+    """
+    global _prompts
     with _lock:
         _cache.clear()
+        _prompts = None

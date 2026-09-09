@@ -1,0 +1,54 @@
+/*
+ * Tailwind v4: configuration lives in CSS, so there is no tailwind.config.js
+ * and no postcss.config.js. Content scanning is automatic.
+ */
+@import "tailwindcss";
+
+@theme {
+    /*
+     * Taken from the department site: the navy of the top bar, hero overlay
+     * and footer bands, plus the maroon of the seal in the logo.
+     *
+     * Named by role rather than by hue, so the widget reads as part of the
+     * site rather than as a bolted-on third-party thing -- which is exactly
+     * how a differently-coloured bubble in the corner reads.
+     */
+    --color-navy: #1f3357;
+    --color-navy-dark: #16233d;
+    --color-navy-light: #2c4677;
+    --color-maroon: #8f2434;
+
+    --animate-rise: rise 160ms ease-out;
+    --animate-blink: blink 1s steps(2, start) infinite;
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* steps(2) so it reads as a text cursor rather than a pulse. */
+@keyframes blink {
+    0%, 100% { visibility: visible; }
+    50% { visibility: hidden; }
+}
+
+/*
+ * `all: initial` cuts inheritance from the host page. A shadow root blocks
+ * selectors, not inherited properties -- a theme setting `line-height: 3` or a
+ * custom font on `body` still reaches in without this.
+ */
+/*
+ * Tailwind v4 removed `cursor: pointer` on buttons from preflight -- v3 had
+ * it, v4 follows the browser default of `cursor: default`. Every button in
+ * this widget therefore showed an arrow, which made the source rows read as
+ * static text and the whole component feel dead. Restored globally rather
+ * than per-button so a new control cannot forget it.
+ */
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+:host {
+    all: initial;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}

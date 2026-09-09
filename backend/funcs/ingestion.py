@@ -197,8 +197,11 @@ def build_chunks(document_path: str, config: ChunkingConfig) -> list[Chunk]:
 
     route = pick_route(path)
 
-    if route.tier > 1:
-        log.info("%s -> general chunker (%s)", path.name, route.name)
+    # New registries return the Docling generic parser for tier 2. Keep this
+    # guard for old registries and partially deployed workers.
+    if route.parser is None:
+        log.warning("%s -> legacy general chunker (%s has no parser)",
+                    path.name, route.name)
         return generic_chunks(path, config)
 
     try:
@@ -218,7 +221,8 @@ def build_chunks(document_path: str, config: ChunkingConfig) -> list[Chunk]:
         return generic_chunks(path, config)
 
     # The parser ran and produced something. Is that something plausible?
-    problems = _health(route, records)
+    # Health bands apply only to specialised parsers, not the catch-all.
+    problems = _health(route, records) if route.tier == 1 else []
     if problems:
         mode = str(getattr(settings, "TIER1_FALLBACK", "auto") or "auto").lower()
         log.error(

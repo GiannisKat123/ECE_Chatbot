@@ -41,7 +41,8 @@ from typing import Any, Iterable
 # listing every record in the file shares. Ranking the listing first made all
 # forty staff citations point at /didaktiko-prosopiko/, which is a link that
 # answers nothing about the person the passage is about.
-URL_KEYS = ("url", "link", "personal_website", "source_url", "document_link")
+URL_KEYS = ("url", "link", "page_link", "personal_website", "source_url",
+            "document_link")
 
 # What the passage IS. Order matters -- a staff record has both a name and a
 # lab, and the name is what identifies it.
@@ -186,7 +187,7 @@ def normalize(meta: dict, *, kind: str | None = None) -> dict:
         out["url"] = url
     else:
         out.pop("url", None)
-    for key in ("document_link", "source_url", "link"):
+    for key in ("document_link", "source_url", "link", "page_link"):
         out.pop(key, None)
 
     # `source` means the index name downstream (build_nodes sets it). Drop any
@@ -211,6 +212,33 @@ def normalize(meta: dict, *, kind: str | None = None) -> dict:
     else:
         out.pop("page", None)
         out.pop("pages", None)
+
+    # -- numeric fields -----------------------------------------------------
+    # `semester` reaches here as 7 from one parser and "7" from the next --
+    # structured._base says so explicitly and works around it with .astext.
+    # The retrieval layer could not: QueryHints.infer produces ints, and
+    # `"7" in (None, 7)` is False, so apply_semester_filter silently DROPPED
+    # every correctly-tagged chunk whose parser happened to emit a string.
+    # An excluding filter with no logging is the failure mode doc_router.py's
+    # docstring calls the worst this codebase can produce.
+    #
+    # One canonical type, fixed at the point every parser converges. A value
+    # that is not a plausible semester is dropped rather than coerced: a
+    # `semester` of "όλα" is a parse error, and keeping it would put a chunk in
+    # a bucket no query can name.
+    for key in ("semester", "page"):
+        raw = out.get(key)
+        if raw in (None, ""):
+            continue
+        try:
+            value = int(str(raw).strip())
+        except (TypeError, ValueError):
+            out.pop(key, None)
+            continue
+        if key == "semester" and not (1 <= value <= 12):
+            out.pop(key, None)
+            continue
+        out[key] = value
 
     # -- redundant normalised copies ---------------------------------------
     # course_norm / lastname_norm / courses_norm exist for matching during

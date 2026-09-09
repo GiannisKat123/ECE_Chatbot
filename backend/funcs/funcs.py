@@ -27,18 +27,12 @@ from database.daos.prompt_dao import PromptDao
 from database.daos.chunking_config_dao import ChunkingConfigDao
 from database.daos.retrieval_config_dao import RetrievalConfigDao
 
-from funcs import doc_router
-from funcs.prompts import defaults as prompt_defaults
 from funcs import indexing
 from funcs.chunk_creation import Chunk, table_extraction_report
 # Routing lives in ingestion.py: a tier-1 parser claims the file and emits
 # records carrying kind/semester/date, or it falls through to the general
 # chunker. build_chunks is re-exported so existing callers keep working.
 from funcs.ingestion import build_chunks
-
-MIN_DATED_RECORD_RATIO: float = 0.80
-TABLE_HEALTH_MIN_RECORDS: int = 20
-MAX_ORPHAN_DATES: int = 15
 
 log = logging.getLogger(__name__)
 
@@ -50,8 +44,32 @@ prompt_dao = PromptDao()
 config_dao = ChunkingConfigDao()
 retrieval_config_dao = RetrievalConfigDao()
 
-PROMPT_DEFAULTS = prompt_defaults('ece_upatras')
+MIN_DATED_RECORD_RATIO: float = 0.80
+TABLE_HEALTH_MIN_RECORDS: int = 20
+MAX_ORPHAN_DATES: int = 15
 
+REQUIRED_PLACEHOLDERS = {
+    'system': {"{retrieved_context}", "{query}"},
+    # {history} is deliberately NOT required. A condense template without it
+    # still functions -- it just cannot resolve follow-ups -- and requiring it
+    # would 422 every prompt already saved in the database.
+    'condense': {"{query}"},
+    'refusal': set(),
+    'guard': {"{query}"},
+    'off_topic': set(),
+    # doc_router fetches these two by name. This dict is ALSO the whitelist
+    # of valid prompt types (fast_api.upsert_prompt rejects anything absent
+    # from it), so a prompt the code reads and the dashboard cannot save is a
+    # prompt that only ever falls back -- which is why every router call was
+    # raising AttributeError on `.context` and silently keeping every
+    # document.
+    'router_system': set(),
+    # choose() does router_user.format(question=..., catalogue=...). A
+    # template missing either placeholder does NOT raise -- str.format
+    # ignores unused keyword arguments -- it sends the model a prompt with no
+    # question or no document list and the reply is arbitrary.
+    'router_user': {"{question}", "{catalogue}"},
+}
 
 @transactional
 def login_user(session: Session, username: str, password: str) -> UserDetails | ErrorMessage:
@@ -201,7 +219,6 @@ def list_admins(session: Session) -> list[UserDetails]:
 @transactional
 def create_token(session: Session, username: str, token: str, expires_at) -> bool:
     user = user_dao.fetchUser(session, username)
-    print(user)
     if user is None:
         return False
     session_dao.create(session, SessionModel(user.id, token, expires_at))
@@ -222,6 +239,13 @@ def session_is_active(session: Session, token: str) -> bool:
     return bool(row and row.is_active)
 
 ##### Documents
+
+
+def _invalidate_doc_router() -> None:
+    """Import the router only after ``funcs`` has finished initialising."""
+    from funcs import doc_router
+
+    doc_router.invalidate()
 
 
 @transactional
@@ -251,16 +275,17 @@ def get_doc_index(session: Session, index_name: str | None = None) -> list[Docum
 
 @transactional
 def create_doc(session: Session, document: Document) -> Document:
+    
     # The router caches its decisions against the document catalogue; a new
     # document changes it.
-    doc_router.invalidate()
+    _invalidate_doc_router()
     return document_dao.create(session, document)
 
 
 @transactional
 def update_doc(session: Session, document_id: UUID, **fields) -> Document | None:
     # An edited description is exactly what the router reads.
-    doc_router.invalidate()
+    _invalidate_doc_router()
     return document_dao.updateDocument(session, document_id, **fields)
 
 
@@ -465,6 +490,29 @@ def get_prompt(session: Session, prompt_type: str) -> Prompt | None:
     return prompt_dao.fetchPrompt(session, prompt_type=prompt_type)
 
 
+PRESETS = {
+    "generic": {
+        "system": get_prompt(prompt_type='generic_answer').context,
+        "condense": get_prompt(prompt_type='generic_normalize').context,
+        "refusal": get_prompt(prompt_type='generic_refusal').context,
+        "guard": get_prompt(prompt_type='generic_guard').context,
+        "off_topic": get_prompt(prompt_type='generic_off_topic').context,
+    },
+    "ece_upatras": {
+        "system": get_prompt(prompt_type='answer_prompt').context,
+        "condense": get_prompt(prompt_type='normalize_prompt').context,
+        "refusal": get_prompt(prompt_type='refusal_prompt').context,
+        "guard": get_prompt(prompt_type='guard_prompt').context,
+        "off_topic": get_prompt(prompt_type='off_topic_prompt').context,
+    },
+}
+ 
+ 
+def defaults(preset: str = "generic") -> dict[str, str]:
+    return PRESETS.get(preset, PRESETS["generic"])
+ 
+PROMPT_DEFAULTS = defaults('ece_upatras')
+
 @transactional
 def update_prompt(session: Session, prompt_id: UUID, prompt_type: str, text: str) -> Prompt | None:
     return prompt_dao.updatePrompt(session, prompt_id, prompt_type, text)
@@ -523,6 +571,7 @@ def run_playground(
     history: list[dict] | None = None,
     where: dict | None = None,
 ) -> dict:
+    
     answer_template = get_prompt(prompt_type='system')
     normalize_template = get_prompt(prompt_type='condense')
     guard_template = get_prompt(prompt_type='guard')
@@ -556,6 +605,9 @@ def prepare_playground(
     history: list[dict] | None = None,
     where: dict | None = None,
 ) -> dict:
+    
+    
+
     answer_template = get_prompt(prompt_type='system')
     normalize_template = get_prompt(prompt_type='condense')
     guard_template = get_prompt(prompt_type='guard')

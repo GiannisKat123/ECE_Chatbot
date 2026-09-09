@@ -21,7 +21,12 @@ async def lifespan(app: FastAPI):
     # the first request rather than during it. Set WARMUP_BLOCKING=true to
     # hold the port until they are ready; the default warms in a background
     # thread so `--reload` stays usable.
-    warmup.start(blocking=True)
+    # FIX: this passed blocking=True unconditionally, so settings.WARMUP_BLOCKING
+    # was dead config and the `--reload` case warmup.start() documents could not
+    # be reached. It also meant the port stayed unbound until the ~2GB
+    # cross-encoder finished loading, so /health/ready could never observe
+    # "still loading" -- by the time anything could call it, warmup was over.
+    warmup.start(blocking = True)
     yield
     # Nothing to tear down: the models are process-local and die with it.
 

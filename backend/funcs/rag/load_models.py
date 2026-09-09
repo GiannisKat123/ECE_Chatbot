@@ -29,7 +29,6 @@ from typing import Sequence, Iterator
 from llama_index.core.llms import ChatMessage, MessageRole
 from llama_index.core import Settings as LlamaSettings
 from llama_index.llms.ollama import Ollama
-from llama_index.core.llms import ChatMessage, MessageRole
 from llama_index.core.postprocessor import SentenceTransformerRerank
 from llama_index.core.schema import NodeWithScore, QueryBundle
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
@@ -139,7 +138,8 @@ def llm(temperature: float = 0.0):
         )
         
     raise ValueError(
-        f"Unknown LLM_PROVIDER: {settings.LLM_PROVIDER!r} (expected 'openai')"
+        f"Unknown LLM_PROVIDER: {settings.LLM_PROVIDER!r} "
+        "(expected 'openai' or 'ollama')"
     )
 
 
@@ -161,7 +161,7 @@ def configure() -> None:
 
 def rerank(
     nodes: Sequence[NodeWithScore],
-    query: str,
+    query: str | QueryBundle,
     top_n: int | None = None,
 ) -> list[NodeWithScore]:
     """
@@ -171,44 +171,37 @@ def rerank(
     circuits: SentenceTransformerRerank raises on an empty node list rather
     than returning one, and "nothing was retrieved" is a normal outcome for an
     out-of-corpus question, not an error.
+
+    FIX: there used to be a second function, `rerank_fn`, doing the same job
+    against the same cached model with three differences, every one of them a
+    bug. It took no lock, so a query running through it could observe `top_n`
+    mid-mutation from this function -- the race the lock was introduced to
+    prevent. Its docstring claimed the cached reranker is built with
+    top_n=settings.TOP_K when reranker() builds it with
+    max(POOL_SIZE, TOP_K), so its "clamped to TOP_K" warning fired on request
+    sizes that were in fact servable. And it printed that warning to stdout.
+    One function now, accepting the str-or-QueryBundle argument that was
+    rerank_fn's only real reason to exist.
     """
     if not nodes:
         return []
 
     limit = top_n or settings.TOP_K
+    bundle = query if isinstance(query, QueryBundle) else QueryBundle(query)
     model = reranker()
 
     with _rerank_lock:
         # top_n is a truncation applied after scoring, so raising it here costs
         # nothing and lets one instance serve every request size.
         model.top_n = max(limit, len(nodes))
-        scored = model.postprocess_nodes(
-            list(nodes), query_bundle=QueryBundle(query)
-        )
+        scored = model.postprocess_nodes(list(nodes), query_bundle=bundle)
 
     return scored[:limit]
 
-def rerank_fn(nodes: Sequence[NodeWithScore], query: str | QueryBundle,
-              top_n: int | None = None) -> list[NodeWithScore]:
-    """Cross-encoder rerank, returning at most `top_n` nodes.
- 
-    SentenceTransformerRerank is a postprocessor object, not a function —
-    passing it straight into the sweep raises "'SentenceTransformerRerank'
-    object is not callable" on every reranked cell.
- 
-    top_n is applied by slicing rather than by rebuilding the model: the
-    cached reranker is constructed once with top_n=settings.TOP_K, and results
-    come back sorted descending, so slicing is equivalent. Requests above
-    TOP_K cannot be served and are clamped.
-    """
-    bundle = query if isinstance(query, QueryBundle) else QueryBundle(query)
-    ranked = reranker().postprocess_nodes(list(nodes), query_bundle=bundle)
-    if top_n is None:
-        return ranked
-    if top_n > settings.TOP_K:
-        print(f"rerank top_n={top_n} clamped to TOP_K={settings.TOP_K}; "
-              f"raise settings.TOP_K to widen the reranked output")
-    return ranked[:top_n]
+
+# Kept so anything still importing the old name keeps working. Same function,
+# same lock, same semantics.
+rerank_fn = rerank
 
 def complete(
     prompt: str,
@@ -225,17 +218,82 @@ def complete(
     return (response.message.content or "").strip()
 
 
+def _first_json_object(text: str) -> str | None:
+    """
+    The first balanced {...} in `text`, or None.
+
+    Scanned rather than regexed because the object contains braces and quoted
+    strings of its own. Quotes and escapes are tracked so a brace inside a
+    string value cannot close the object early -- which matters here, where
+    the values are Greek sentences.
+    """
+    start = text.find("{")
+    if start < 0:
+        return None
+
+    depth = 0
+    in_string = False
+    escaped = False
+    for index in range(start, len(text)):
+        char = text[index]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start:index + 1]
+    return None
+
+
 def json_chat(system: str, user: str, temperature: float = 0.0) -> dict:
     """
     One system/user exchange, parsed as JSON.
 
-    Raises ValueError on an empty response and json.JSONDecodeError on
-    unparseable output. Both are retried by the query expander.
+    Raises ValueError on an empty response, and json.JSONDecodeError on output
+    that holds no parseable object. Every caller treats both as recoverable:
+    the expander falls back to the original query, the router keeps every
+    document, the relevance guard lets the question through.
+
+    FIX: this parsed the whole response after stripping a ``` fence, so ANY
+    text around the object failed -- a leading "Sure, here is the JSON:", a
+    trailing explanation, a reasoning model's preamble. And the raw text was
+    discarded, so the log showed a JSONDecodeError at a character offset with
+    no way to see what the model had actually said. Now the object is located
+    inside the response, and a failure logs what came back.
     """
     raw = complete(user, system=system, temperature=temperature)
     if not raw:
         raise ValueError("empty model response")
-    return json.loads(_FENCE_RE.sub("", raw))
+
+    stripped = _FENCE_RE.sub("", raw).strip()
+    for candidate in (stripped, _first_json_object(stripped)):
+        if not candidate:
+            continue
+        try:
+            parsed = json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict):
+            return parsed
+        # A bare list is a model answering the question without the wrapper
+        # the prompt asked for. The callers all read a key, so wrapping it
+        # here would guess which one; better to say what happened.
+        log.warning("Model returned a %s, not an object: %.200s",
+                    type(parsed).__name__, raw)
+        break
+
+    log.warning("Unparseable JSON from the model: %.400s", raw)
+    raise json.JSONDecodeError("no JSON object in the model response", raw, 0)
 
 
 def warm() -> None:
@@ -251,10 +309,13 @@ def stream_complete(
 ) -> Iterator[str]:
     
     messages = []
-    if system: messages.append(ChatMessage(roel = MessageRole.SYSTEM, content=system))
-    messages.append(ChatMessage(role = MessageRole.USER, content=prompt))
+    # FIX: this said `roel=`. ChatMessage would have raised TypeError on the
+    # first streamed request that carried a system prompt. Latent only because
+    # indexing.stream_answer passes the prompt alone today.
+    if system:
+        messages.append(ChatMessage(role=MessageRole.SYSTEM, content=system))
+    messages.append(ChatMessage(role=MessageRole.USER, content=prompt))
     
     for chunk in llm(temperature).stream_chat(messages):
         delta = getattr(chunk, 'delta', None)
         if delta: yield delta
-        

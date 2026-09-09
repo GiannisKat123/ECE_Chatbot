@@ -22,7 +22,7 @@ from funcs.utils import create_access_token, require_admin, require_staff, COOKI
 from database.config.config import settings
 from database.entities.document import Document, DocumentStatus
 from funcs.storage import UploadRejected, save_upload, verify_extractable
-from funcs.prompts import REQUIRED_PLACEHOLDERS
+from funcs.funcs import REQUIRED_PLACEHOLDERS
 from funcs import rules as rules_mod
 from uuid import UUID
 from threading import BoundedSemaphore, Lock

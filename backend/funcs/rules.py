@@ -7,7 +7,7 @@ from typing import Any
 # library's, which `inspect`, `linecache` and `pdb` all import. FastAPI
 # builds every route signature through `inspect`, so the collision breaks
 # route registration in a way that points nowhere near this file.
-from funcs.text_tokenize import GREEK_TO_LATIN
+from funcs.identifiers import COURSE_CODE as _COURSE_CODE, GREEK_TO_LATIN
 
 
 def _deaccent(value: str) -> str:
@@ -258,8 +258,12 @@ ECE_UPATRAS: dict = {
     "identifier_boosts": [
         {
             "name": "course_code",
-            # FIX: \d{3,4} -> \d{2,4} so the shipped preset also matches ECE_IMP01/02/03.
-            "pattern": r"ECE_[A-ZΑ-Ω]{1,4}\d{2,4}",
+            # FIX: this was a fourth hand-written spelling of the course-code
+            # pattern, and it disagreed with identifiers.COURSE_CODE about
+            # ECE705 (no letters) and ECE-GE203 (hyphen). Taken from the one
+            # definition so the preset cannot drift from the folding that runs
+            # at index time.
+            "pattern": _COURSE_CODE.pattern,
             "metadata_key": "course_code",
             "normalise": "greek_upper",
             "weight": 1.0,

@@ -6,13 +6,17 @@ import { ApiError } from "../api/client";
 export const REQUIRED: Record<PromptKind,string[]> = {
     system: ['{retrieved_context}', '{query}'],
     condense: ['{query}'],
-    refusal: []
+    refusal: [],
+    router_system: [],
+    router_user: ['{question}', '{catalogue}'],
 }
 
 export const OPTIONAL: Record<PromptKind, string[]> = {
     system: ['{history}', '{department_website}'],
     condense: [],
-    refusal: []
+    refusal: [],
+    router_system: [],
+    router_user: [],
 }
 
 export const PROMPT_KINDS: { key: PromptKind; el: string; hint: string }[] = [
@@ -30,6 +34,11 @@ export const PROMPT_KINDS: { key: PromptKind; el: string; hint: string }[] = [
         key: 'refusal',
         el: 'Απάντηση άγνοιας',
         hint: 'What the assistant falls back to when the documents do not answer the question.'
+    },
+    {
+        key: 'router_system',
+        el: 'Στόχευση σε συγκεκριμένα αρχεία',
+        hint: 'Document Routing for better retrieval.'
     }
 ]
 

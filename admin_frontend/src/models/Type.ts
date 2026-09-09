@@ -3,7 +3,7 @@
 // Narrow comparisons use ROLES below.
 export type Role = 'admin' | 'editor' | string;
 export type DocStatus = 'pending' | 'processing' | 'ready' | 'failed';
-export type PromptKind = 'system' | 'condense' | 'refusal';
+export type PromptKind = 'system' | 'condense' | 'refusal' | 'router_system' | 'router_user';
 export type ChunkStrategy = 'char' | 'token';
 export type SourceCounts = Record<string, number>;
 export type RuleLanguage = 'auto' | 'greek' | 'generic'

@@ -23,7 +23,7 @@ import logging
 from typing import Any, Iterator
 from uuid import UUID
 
-from llama_index.core.schema import MetadataMode, NodeWithScore, QueryBundle, TextNode
+from llama_index.core.schema import MetadataMode, NodeWithScore, QueryBundle, TextNode, NodeRelationship, RelatedNodeInfo
 from core.rag_architecture import QueryHints
 
 from database.config.config import settings
@@ -48,6 +48,19 @@ LLM_VISIBLE = {
     "group", "fields_empty", "teaching_status", "content_type",
     "subject_area", "directs_lab", "research_interests", "education",
     "session_type", "period",
+}
+
+# Metadata the EMBEDDING may see, prepended to the chunk text.
+#
+# `title`, `page_title` and `url` were excluded, which is right for a
+# guide_section -- `section` carries the heading. It is wrong for a webpage
+# record: those have no `section`, and their body is a list of filenames and
+# dates. The only place the word "Ανακοινώσεις" appears is the title and the
+# URL slug, so excluding both left the announcements page embedded as noise and
+# unreachable by a question that names it.
+EMBED_VISIBLE = {
+    "section", "kind", "course", "course_title",
+    "title", "page_title", "url",
 }
 
 
@@ -102,6 +115,7 @@ def build_nodes(
         metadata = _clean_metadata(chunk.metadata)
         metadata.update({
             "document_id": str(document_id),
+            "source_document_id": str(document_id),
             "document_name": document_name,
             "source": index_name,
             "chunk_index": position,
@@ -117,14 +131,18 @@ def build_nodes(
             id_=f"{document_id}:{position}",
             metadata=metadata,
         )
+        
+        node.relationships[NodeRelationship.SOURCE] = RelatedNodeInfo(
+            node_id=str(document_id)
+        )
+        
         # Everything not in LLM_VISIBLE stays queryable but out of the prompt.
         node.excluded_llm_metadata_keys = [
             k for k in metadata if k not in LLM_VISIBLE
         ]
         # The embedding should see the heading context, not the bookkeeping.
         node.excluded_embed_metadata_keys = [
-            k for k in metadata
-            if k not in ("section", "kind", "course", "course_title")
+            k for k in metadata if k not in EMBED_VISIBLE
         ]
         nodes.append(node)
 
@@ -212,19 +230,44 @@ def _matches(node: TextNode, where: dict | None) -> bool:
     return True
 
 
-def _cache_key(session) -> str:
+def _retrieval_rules(session):
     """
-    Identity of everything the retriever is built from.
+    The stored ruleset, and the cache key identifying everything the retriever
+    is built from.
 
-    The stored ruleset's updated_on covers an admin editing the rules; the
-    node count covers an ingest. Both change the retriever and neither is
-    visible to it otherwise.
+    The ruleset's updated_on covers an admin editing the rules; the node count
+    covers an ingest. Both change the retriever and neither is visible to it
+    otherwise.
+
+    FIX: this used to return the key alone, and the parsed RuleSet was never
+    built at all outside request validation -- so the cached retriever was
+    correctly invalidated whenever the rules changed, and then rebuilt
+    identically. The ruleset is loaded here and handed to the retriever.
+
+    A ruleset that no longer compiles must not take retrieval down: an admin
+    can save one through the API today and a later code change can narrow what
+    parse() accepts. An unparseable ruleset logs and degrades to no rules,
+    which is the behaviour every deployment had until now anyway.
     """
     from database.daos.retrieval_config_dao import RetrievalConfigDao
+    from funcs import rules as rules_mod
 
     stored = RetrievalConfigDao().fetchConfig(session)
     stamp = stored.updated_on.isoformat() if stored.updated_on else "new"
-    return f"{stamp}|{len(store.all_nodes())}"
+    key = f"{stamp}|{len(store.all_nodes())}"
+
+    try:
+        ruleset = rules_mod.parse(stored.rules)
+    except rules_mod.RuleError:
+        log.exception("Stored ruleset does not compile; retrieving without rules")
+        ruleset = rules_mod.parse(None)
+
+    return ruleset, key
+
+
+def _cache_key(session) -> str:
+    """Backwards-compatible shim for callers that only want the key."""
+    return _retrieval_rules(session)[1]
 
 
 def _pipeline(hybrid, scoped_rerank, limit):
@@ -264,12 +307,16 @@ def retrieve(
 ) -> list[NodeWithScore]:
     """
     Retrieve for one question, in the shape settings.RETRIEVAL_MODE selects.
-
+ 
     Two things hold across every mode:
-
-    * Document scoping runs BEFORE the cross-encoder, inside the rerank
-      callback. Filtering afterwards lets a deselected document occupy a slot
-      and push a valid passage out of top_n.
+ 
+    * Document scoping runs BEFORE retrieval, inside the retriever, as
+      metadata filters on the vector store and as a pre-filtered corpus for
+      BM25 and the kind pools. It used to run in the rerank callback, on a
+      list that had already been cut to POOL_SIZE -- so a deselected document
+      occupied pool slots, pushed valid passages out, and what reached the
+      reranker was whatever happened to survive. With one document selected
+      out of many, that was frequently a single node.
     * The reranker scores against what the user actually typed. The folded and
       condensed forms are retrieval artefacts, and a cross-encoder reads them
       as slightly wrong Greek.
@@ -278,60 +325,86 @@ def retrieve(
     if not allowed:
         log.info("No selected, ready documents -- nothing to retrieve")
         return []
-
+ 
     # Narrow to the documents whose DESCRIPTION suggests they could answer this
-    # question. Runs before retrieval, so an excluded document never competes
-    # for a slot -- the same reasoning as the scoping below, one level up.
-    #
-    # Returns None whenever it is unsure, and None means "keep everything". A
-    # wrong exclusion here is invisible and total: the passage that would have
-    # answered is never retrieved and the assistant says it found nothing. See
-    # funcs/doc_router.py.
+    # question. Returns None whenever it is unsure, and None means "keep
+    # everything": a wrong exclusion here is invisible and total.
     if settings.ROUTE_BY_DESCRIPTION:
         chosen = doc_router.choose(session, raw_question or question, allowed)
         if chosen:
             allowed = {k: v for k, v in allowed.items() if k in chosen}
-
+ 
     limit = top_n or settings.TOP_K
     target = raw_question or question
-    hybrid = store.get_retriever(_cache_key(session))
-
+    ruleset, cache_key = _retrieval_rules(session)
+    hybrid = store.get_retriever(cache_key, rules=ruleset)
+ 
+    doc_ids = list(allowed)
+ 
+    # The selected documents and the indexed ones must be the same generation.
+    # A reingest mints a new Document.id while the previous generation of nodes
+    # can still be in the store, and then EVERY scoped retrieval matches
+    # nothing -- which looks exactly like a broken filter.
+    indexed = {str((n.metadata or {}).get("document_id")) for n in hybrid.all_nodes}
+    log.debug("[indexing] selected=%s", doc_ids)
+    missing = [d for d in doc_ids if d not in indexed]
+    if missing:
+        # The database and the index hold different generations of these
+        # documents. Every scoped retrieval for them matches nothing, which
+        # is indistinguishable from a broken filter unless it is said out
+        # loud. Reindex them.
+        log.warning("Selected documents absent from the index: %s "
+                    "(indexed: %s)", missing, sorted(indexed))
+ 
     def scoped_rerank(nodes, _query, n):
-        keep = [
-            nws for nws in nodes
-            if (nws.node.metadata or {}).get("document_id") in allowed
-            and _matches(nws.node, where)
-        ]
-        if not keep:
+        """
+        Rerank only.
+ 
+        No document or `where` filtering here any more: retrieve_with_hints was
+        given the scope, so nothing out of scope can reach this point.
+        """
+        log.debug("[rerank] in=%d n=%d enabled=%s pool=%d", len(nodes), n,
+                  settings.RERANK_ENABLED, settings.POOL_SIZE)
+        if not nodes:
             return []
-
-        # POOL_SIZE caps each variant's own result list inside
-        # HybridRetriever, but nothing caps the UNION after RRF -- so
-        # multi_query hands the cross-encoder roughly variant_count x
-        # POOL_SIZE nodes and the slowest stage in the pipeline scales with a
-        # setting that was never meant to control it.
-        #
-        # Truncating here is safe because the list is already RRF-ordered:
-        # what is dropped is what every variant ranked lowest. `n` is the
-        # floor so a large top_n is never starved by a small POOL_SIZE.
+ 
         ceiling = max(settings.POOL_SIZE, n)
-        if len(keep) > ceiling:
-            log.debug("Trimming rerank pool %d -> %d", len(keep), ceiling)
-            keep = keep[:ceiling]
-
+        keep = list(nodes[:ceiling])
+ 
         if not settings.RERANK_ENABLED:
-            return keep[:n]
-        return models.rerank(keep, target, n)
-
+            result = keep[:n]
+            log.debug("[rerank] disabled -> top-n out=%d", len(result))
+            return result
+ 
+        result = models.rerank(keep, target, n)
+        log.debug("[rerank] out=%d", len(result))
+        return result
+ 
     mode, pipeline = _pipeline(hybrid, scoped_rerank, limit)
-    folded = QueryBundle(identifiers.fold(question))
-
+ 
+    # Two folds, and they are different things. identifiers.fold handles the
+    # patterns hard-coded for this corpus; rule_engine.fold_query handles the
+    # ones an admin configured.
+    from funcs.rag import rule_engine
+    folded = QueryBundle(rule_engine.fold_query(ruleset,
+                                                identifiers.fold(question)))
+ 
+    log.info(
+        "retrieve mode=%s docs=%d/%d top_n=%d where=%s",
+        mode, len(allowed), len(_allowed_documents(session)), limit,
+        sorted(where) if where else "-",
+    )
+ 
     if mode == 'graph':
         # The compiled graph folds each variant itself, so it takes the raw
         # question. Its state key is 'query'.
-        state = pipeline.invoke({"query": question})
+        state = pipeline.invoke({
+            "query": question,
+            "doc_ids": doc_ids,
+            "where": where or {},
+        })
         return state.get("reranked") or []
-
+ 
     if mode == 'multi':
         # ONE call, held in a variable. Each invocation runs the entire
         # pipeline -- an LLM expansion call, one retrieval per variant, and a
@@ -339,22 +412,25 @@ def retrieve(
         # when adding a debug line) doubles the latency and the token spend of
         # every query, and the two runs disagree because expansion is not
         # deterministic.
-        result = pipeline.retrieve(question, force_expand=True)
+        result = pipeline.retrieve(question, force_expand=True,
+                                   allowed_docs=allowed, where=where)
         log.info(
             "multi_query: %d variants -> %d fused -> %d reranked",
             len(result.variants), len(result.fused), len(result.reranked),
         )
         return result.reranked
-
+ 
+    hints = QueryHints.infer(folded.query_str, hybrid.today)
+ 
     if mode == 'vector':
-        # Dense only: skip BM25 and the per-kind pools entirely.
-        hints = QueryHints.infer(folded.query_str, hybrid.today)
-        hits = hybrid.vector(hints).retrieve(folded)
+        # Dense only: skip BM25 and the per-kind pools entirely. The scope goes
+        # to the vector retriever as metadata filters.
+        hits = hybrid.vector(hints, doc_ids, where).retrieve(folded)
     else:
-        hits = hybrid.retrieve(folded)
-
+        hits = hybrid.retrieve_with_hints(folded, hints,
+                                          doc_ids=doc_ids, where=where)
+ 
     return scoped_rerank(hits, question, limit)
-
 
 # ---------------------------------------------------------------------------
 # answering
@@ -853,6 +929,61 @@ def answer(
     }
 
 
+def _past_exams(results: list[NodeWithScore]) -> str | None:
+    """
+    Every exam that was retrieved has already been sat.
+
+    The companion to DateAwarePostProcessor no longer DROPPING past exams. It
+    used to delete them, so a course whose exams were all in the past returned
+    nothing and the assistant answered "δεν βρέθηκε" -- telling the student the
+    course does not exist when the truth is that its exam is over. Now the
+    passage survives, which creates the opposite risk: the model reads
+    "Ημερομηνία: 12/06/2026" and presents it as upcoming.
+
+    So this says it out loud. Fires only when EVERY retrieved exam is past: one
+    future exam among them is the answer and needs no warning.
+
+    ΣΗΜΕΡΙΝΗ ΗΜΕΡΟΜΗΝΙΑ is already at the top of the context; what was missing
+    was the instruction to compare against it.
+    """
+    today = date.today()
+    exams = [h for h in results
+             if (h.node.metadata or {}).get("kind") == "exam"]
+    if not exams:
+        return None
+
+    past: list[tuple[str, date]] = []
+    for hit in exams:
+        metadata = hit.node.metadata or {}
+        try:
+            when = date.fromisoformat(str(metadata.get("date") or ""))
+        except (TypeError, ValueError):
+            # An undated or non-ISO exam is not evidence either way, and
+            # treating it as past would warn on a schedule that simply parsed
+            # its dates badly.
+            return None
+        if when >= today:
+            return None
+        name = (metadata.get("course") or metadata.get("course_title")
+                or metadata.get("title") or "?")
+        past.append((str(name), when))
+
+    listed = "; ".join(f"{name} — {when.isoformat()}" for name, when in past[:8])
+    log.info("All %d retrieved exam(s) are in the past", len(past))
+
+    return (
+        "ΠΡΟΣΟΧΗ — ΟΙ ΕΞΕΤΑΣΕΙΣ ΑΥΤΕΣ ΕΧΟΥΝ ΗΔΗ ΓΙΝΕΙ\n"
+        f"Όλες οι εξετάσεις στα αποσπάσματα έχουν παρελθοντική ημερομηνία: "
+        f"{listed}.\n"
+        "ΜΗΝ πεις ότι το μάθημα δεν υπάρχει ή ότι δεν βρέθηκε: υπάρχει, αλλά "
+        "η εξέτασή του έχει περάσει. ΜΗΝ παρουσιάσεις την ημερομηνία σαν "
+        "επικείμενη.\n"
+        "ΑΠΑΝΤΗΣΕ πότε έγινε η εξέταση και ότι στα διαθέσιμα έγγραφα δεν "
+        "υπάρχει νεότερη ημερομηνία. Πρότεινε να ελεγχθούν οι ανακοινώσεις "
+        "του Τμήματος για την επόμενη εξεταστική."
+    )
+
+
 def _build_prompt(
     question: str,
     results: list[NodeWithScore],
@@ -897,6 +1028,13 @@ def _build_prompt(
     absent = missing_entity.detect(question, results)
     if absent:
         context = f"{absent}\n\n---\n\n{context}"
+
+    # Same placement, same reason: the model has to know these dates are in
+    # the past BEFORE it reads them, not after it has drafted "η εξέταση θα
+    # γίνει στις...".
+    stale = _past_exams(results)
+    if stale:
+        context = f"{stale}\n\n---\n\n{context}"
 
     # Prepended, not appended: it is the authoritative answer to "how many",
     # and a model reading the retrieved passages first will have already
@@ -1016,7 +1154,7 @@ def _off_topic() -> str:
     a link invites the reader to believe the question could be answered
     somewhere on that site, which for a recipe or a football score it cannot.
     """
-    from funcs.prompts import DEFAULTS
+    from funcs import DEFAULTS
 
     return DEFAULTS.get("off_topic") or DEFAULTS["refusal"]
 

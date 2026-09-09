@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ECE chat widget — local test</title>
+
+    <!--
+        A stand-in for the WordPress page. The styles below are deliberately
+        hostile: a heavy base font-size, a line-height, a global box-sizing
+        change and an aggressive `* { color }`. If the widget survives these it
+        will survive a real theme, because this is exactly the class of rule
+        that leaks through when the shadow root is missing or `:host { all:
+        initial }` is not doing its job.
+    -->
+    <style>
+        * { color: #2f6f4f; box-sizing: content-box; }
+        body {
+            font-family: Georgia, serif;
+            font-size: 20px;
+            line-height: 2.4;
+            margin: 0;
+            padding: 40px;
+            background: #f4f1ea;
+        }
+        button { font-size: 28px; letter-spacing: 3px; }
+        h1 { font-size: 32px; }
+        .card { max-width: 720px; background: #fff; border: 1px solid #ddd; padding: 24px; }
+        code { background: #eee; padding: 2px 5px; font-family: monospace; }
+        .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+        .row button { font-size: 15px; letter-spacing: 0; padding: 8px 14px; cursor: pointer; }
+        #log { margin-top: 20px; font-family: monospace; font-size: 13px; line-height: 1.5; white-space: pre-wrap; background: #111; color: #ddd; padding: 14px; border-radius: 6px; min-height: 80px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Δοκιμαστική σελίδα</h1>
+        <p>
+            This page fakes a WordPress theme with intentionally aggressive CSS.
+            The widget bubble should appear bottom-right, unaffected by any of it.
+        </p>
+        <p>
+            API: <code id="api-label"></code>
+        </p>
+
+        <!-- <div class="row">
+            <button onclick="ECEChat.open()">open()</button>
+            <button onclick="ECEChat.close()">close()</button>
+            <button onclick="ECEChat.clear()">clear()</button>
+            <button onclick="ECEChat.ask('Πότε είναι η εξεταστική περίοδος;')">ask(…)</button>
+            <button onclick="burst(12)">burst 12 → expect 429</button>
+            <button onclick="burst(6, true)">6 at once → expect 503</button>
+        </div> -->
+
+        <div id="log">ready.</div>
+    </div>
+
+    <!--
+        Must run BEFORE the bundle: mount() reads window.ECE_CHAT_API and bails
+        out with a console error if it is missing.
+    -->
+    <script>
+        window.ECE_CHAT_API = 'http://150.140.186.244:8090/api';
+        document.getElementById('api-label').textContent = window.ECE_CHAT_API;
+
+        var out = document.getElementById('log');
+        function say(s) { out.textContent += '\n' + s; out.scrollTop = out.scrollHeight; }
+
+        // Sequential burst: trips the per-IP rate limit (10/min by default).
+        // Concurrent burst: trips the concurrency cap (3 by default) instead.
+        // They fail differently on purpose -- 429 means "too often", 503 means
+        // "too many at once" -- and confusing the two sends you tuning the
+        // wrong setting.
+        async function burst(n, parallel) {
+            say((parallel ? 'concurrent' : 'sequential') + ' burst of ' + n + '…');
+            var body = JSON.stringify({ question: 'δοκιμή ' + Date.now(), history: [] });
+            var call = function (i) {
+                return fetch(window.ECE_CHAT_API + '/chat/query/stream', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: body
+                }).then(function (r) { say('  #' + i + ' -> ' + r.status); return r.status; })
+                  .catch(function (e) { say('  #' + i + ' -> network error: ' + e.message); });
+            };
+            if (parallel) {
+                await Promise.all(Array.from({ length: n }, function (_, i) { return call(i + 1); }));
+            } else {
+                for (var i = 1; i <= n; i++) await call(i);
+            }
+            say('done.');
+        }
+    </script>
+
+    <script src="./dist/ece-chat-widget.js"></script>
+</body>
+</html>

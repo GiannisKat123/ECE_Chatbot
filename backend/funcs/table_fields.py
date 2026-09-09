@@ -128,6 +128,19 @@ _ALIASES: dict[str, str] = {
     "LASTNAME": "lastname", "ΕΠΩΝΥΜΟ": "lastname", "SURNAME": "lastname",
     "FIRSTNAME": "firstname", "ΟΝΟΜΑ": "firstname",
     "ΟΝΟΜΑΤΕΠΩΝΥΜΟ": "person", "NAME": "person", "FULLNAME": "person",
+    # Added for the study guide. Its curriculum and contact tables print
+    # headers no other document in the corpus uses, and until these existed
+    # `grids.header_row` could not find a header row in either -- so both
+    # tables were skipped and the guide produced prose records only. Exact
+    # keys, per the note above: 'ΩΡΕΣΔΙΔΑΣΚΑΛΙΑΣ' must NOT resolve to the
+    # `time` role, which is why prefix matching is not used here.
+    "ΚΩΔΙΚΟΣΜΑΘΗΜΑΤΟΣ": "course_code", "ΚΩΔΙΚΟΣ": "course_code",
+    "ΤΙΤΛΟΣΜΑΘΗΜΑΤΟΣ": "course", "ΤΙΤΛΟΣ": "course",
+    "ECTS": "ects", "ΠΙΣΤΩΤΙΚΕΣΜΟΝΑΔΕΣ": "ects",
+    "ΩΡΕΣΔΙΔΑΣΚΑΛΙΑΣ": "teaching_hours",
+    "ΑΝΑΘΕΣΕΙΣ": "teachers", "ΑΝΑΘΕΣΗ": "teachers",
+    "ΤΗΛΕΦΩΝΟΕΠΙΚΟΙΝΩΝΙΑΣ": "telephone", "ΤΗΛΕΦΩΝΟ": "telephone",
+    "ΔΙΕΥΘΥΝΣΗΗΛΕΚΤΡΟΝΙΚΟΥΤΑΧΥΔΡΟΜΕΙΟΥ": "email", "EMAIL": "email",
 }
 
 _WEEKDAYS = {
@@ -150,7 +163,15 @@ _DATE_SHAPED_RE = re.compile(
 _TIME_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*[-–—]\s*(\d{1,2})(?::(\d{2}))?\b")
 
 _GROUP_RE = re.compile(r"\bΟΜΑΔΑ\s+([ΑΒ])\b")
-_TRACK_RE = re.compile(r"\bΚΑΤΕΥΘΥΝΣΗ\s+(.+)$")
+_TRACK_RE = re.compile(r"\bΚΑΤΕΥΘΥΝΣ(?:Η|ΕΙΣ)\s*:?\s*(.+)$")
+
+# Two timetable pages print the track as a bare heading, without the word
+# ΚΑΤΕΥΘΥΝΣΗ. Keep this list deliberately exact: broad keyword inference here
+# would misclassify a course title or the department masthead as a track.
+_BARE_TRACKS = {
+    "ΣΥΣΤΗΜΑΤΑ, ΕΛΕΓΧΟΣ ΚΑΙ ΡΟΜΠΟΤΙΚΗ",
+    "ΣΥΣΤΗΜΑΤΑ ΕΛΕΓΧΟΣ ΚΑΙ ΡΟΜΠΟΤΙΚΗ",
+}
 
 
 # --------------------------------------------------------------------------
@@ -220,14 +241,36 @@ def semester_in(text: str) -> int | None:
     if at < 0:
         return None
 
+    # Both spellings are TRIED, and the first that yields a plausible semester
+    # wins.
+    #
+    # FIX 1: the forward pattern was `[Α-Ω]*\s*`, which cannot cross a Latin
+    # letter. The 4th and 6th semester tables print "ΕΞΑΜΗΝ O 4o" -- the
+    # ordinal Ο typed as a Latin O and separated by a space -- so
+    # _LATIN_CONFUSABLES folded the letter but the character class still
+    # stopped at it, and those tables came out with no semester at all.
+    # Bounded at ten characters and non-greedy, so "ΕΞΑΜΗΝΟ ΚΑΤΕΥΘΥΝΣΗ ... 8"
+    # cannot match across an unrelated word.
+    #
+    # FIX 2: the backward pattern was tried first and, if it matched, the
+    # forward one was never reached -- even when what it had matched was
+    # nonsense. Docling merges the masthead into the banner, giving
+    # "ΠΡΟΓΡΑΜΜΑ ... ΣΕΠΤΕΜΒΡΙΟΥ 2026 ΕΞΑΜΗΝ O 4o", where the backward pattern
+    # reads the tail of the YEAR as "26", finds 26 out of range and returns
+    # None. Every table whose banner docling happened to merge lost its
+    # semester, which is most of them.
+    candidates = []
     m = re.search(r"(\d{1,2})\s*Ο?[ΥΣ]?\s*$", t[:at])       # "2ου ΕΞΑΜΗΝΟΥ"
-    if not m:
-        m = re.match(r"[Α-Ω]*\s*(\d{1,2})", t[at:])          # "ΕΞΑΜΗΝΟ 7ο"
-    if not m:
-        return None
+    if m:
+        candidates.append(int(m.group(1)))
+    m = re.match(r"[Α-ΩA-Z\s]{0,10}?(\d{1,2})", t[at:])      # "ΕΞΑΜΗΝΟ 7ο"
+    if m:
+        candidates.append(int(m.group(1)))
 
-    n = int(m.group(1))
-    return n if 1 <= n <= 10 else None
+    for n in candidates:
+        if 1 <= n <= 10:
+            return n
+    return None
 
 
 def group_in(text: str) -> str | None:
@@ -249,9 +292,12 @@ def track_in(text: str) -> str | None:
     '7Ο ΕΞΑΜΗΝΟ' appears once per κατεύθυνση, so semester on its own does not
     identify a table. The pair does.
     """
-    m = _TRACK_RE.search(_strip_accents(str(text or "")).upper())
+    folded = " ".join(
+        _strip_accents(str(text or "")).upper().split()
+    ).strip(" ,")
+    m = _TRACK_RE.search(folded)
     if not m:
-        return None
+        return folded if folded in _BARE_TRACKS else None
     name = " ".join(m.group(1).split()).strip(" ,")
     return name or None
 
@@ -344,6 +390,18 @@ def canonical_fields(
 
     if by_role.get("room"):
         out["room"] = by_role["room"]
+    if by_role.get("course_code"):
+        out["course_code"] = by_role["course_code"]
+    if by_role.get("ects"):
+        out["ects"] = by_role["ects"]
+    if by_role.get("teaching_hours"):
+        out["teaching_hours"] = by_role["teaching_hours"]
+    if by_role.get("teachers"):
+        out["teachers"] = by_role["teachers"]
+    if by_role.get("telephone"):
+        out["telephone"] = by_role["telephone"]
+    if by_role.get("email"):
+        out["email"] = by_role["email"]
     if by_role.get("course"):
         out["course"] = by_role["course"]
         aliases = split_aliases(by_role["course"])
