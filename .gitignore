@@ -6,3 +6,4 @@ venv/
 storage/
 *.sqlite3
 .pytest_cache/
+ECE_Chatbot.code-workspace
