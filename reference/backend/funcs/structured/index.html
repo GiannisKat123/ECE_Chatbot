@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/funcs/structured/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>structured - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "structured";
+        var mkdocs_page_input_path = "reference/backend/funcs/structured.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/funcs/structured/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >funcs</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../storage/">storage</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">structured</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured.log">log</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured.FILTERABLE">FILTERABLE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured.CONTAINS">CONTAINS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured.MAX_ROWS">MAX_ROWS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured.StructuredError">StructuredError</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured._validate">_validate</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured._base">_base</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured.missing">missing</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured.count">count</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured.records">records</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured.extremes">extremes</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured.having">having</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured.duplicates">duplicates</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured.distinct">distinct</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.structured.summarise">summarise</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">funcs</li>
+      <li class="breadcrumb-item active">structured</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/funcs/structured.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="funcsstructured"><code>funcs.structured</code><a class="headerlink" href="#funcsstructured" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Structured queries over node metadata.</p>
+<p>Retrieval answers "what does the corpus say about X". It cannot answer "how
+many" or "list every" -- it returns TOP_K passages ranked by similarity, and a
+question with 47 correct answers gets 10 of them. The model then summarises
+those 10 and states a total, confidently and wrongly.</p>
+<p><code>table_fields.wants_full_list</code> and the "ΤΑ ΠΑΡΑΚΑΤΩ N ΑΠΟΣΠΑΣΜΑΤΑ ΕΙΝΑΙ ΟΛΑ ΤΑ
+ΣΧΕΤΙΚΑ" prompt already try to compensate. They cannot: if the right rows were
+never retrieved, no instruction recovers them.</p>
+<p>This module goes at the rows directly. DocumentChunk.chunk_metadata is JSONB,
+so the corpus is already queryable -- what was missing is a vocabulary shared
+by every parser, which metadata_schema now provides.</p>
+<p>Deliberately NOT text-to-SQL. The operations here are fixed and the arguments
+are validated against a whitelist, so a model choosing between them cannot
+express anything the code does not already do. A generated query would need a
+read-only role, a statement timeout and a SELECT-only parser, and would still
+fail in ways nobody can debug from a chat transcript.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.structured.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.structured.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.structured.FILTERABLE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">FILTERABLE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.structured.FILTERABLE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">FILTERABLE = frozenset({'kind', 'semester', 'track', 'course_code', 'course', 'academic_year', 'exam_period', 'date', 'day', 'room', 'staff_rank', 'staff_category', 'lab', 'section', 'source', 'teaching_status', 'subject_area', 'directs_lab', 'research_interests', 'education', 'session_type', 'period', 'group', 'examiners', 'examiners_norm', 'teachers', 'scheduling_note', 'content_type', 'office', 'telephone', 'email', 'contact_hours', 'google_scholar', 'personal_website', 'courses', 'time', 'fields_empty'})</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.structured.CONTAINS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">CONTAINS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.structured.CONTAINS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">CONTAINS = frozenset({'examiners', 'examiners_norm', 'teachers', 'courses', 'scheduling_note', 'fields_empty', 'staff_category', 'lab', 'subject_area', 'directs_lab', 'research_interests', 'education', 'day'})</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.structured.MAX_ROWS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">MAX_ROWS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.structured.MAX_ROWS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">MAX_ROWS = 60</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="funcs.structured.StructuredError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">StructuredError</span>
+
+
+<a href="#funcs.structured.StructuredError" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="ValueError">ValueError</span></code></p>
+
+
+
+        <p>A query that cannot be run as asked.</p>
+
+
+
+
+
+
+
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.structured._validate" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_validate</span>
+
+
+<a href="#funcs.structured._validate" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_validate(filters: dict[str, Any]) -&gt; dict[str, Any]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Reject filter keys that are not in FILTERABLE and drop empty values.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/structured.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _validate(filters: dict[str, Any]) -&gt; dict[str, Any]:
+    """Reject filter keys that are not in FILTERABLE and drop empty values."""
+    unknown = sorted(set(filters) - FILTERABLE)
+    if unknown:
+        raise StructuredError(f"Not a filterable field: {', '.join(unknown)}")
+    return {k: v for k, v in filters.items() if v not in (None, "")}</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.structured._base" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_base</span>
+
+
+<a href="#funcs.structured._base" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_base(session: Session, filters: dict[str, Any])</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Rows from selected, ready documents matching every filter.</p>
+<p>Joined to Document rather than filtered on chunk metadata alone: a
+deselected document's chunks are still in the table, and counting them
+would make the structured path disagree with what retrieval can see. Two
+subsystems answering the same question differently is worse than either
+being wrong.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/structured.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _base(session: Session, filters: dict[str, Any]):
+    """
+    Rows from selected, ready documents matching every filter.
+
+    Joined to Document rather than filtered on chunk metadata alone: a
+    deselected document's chunks are still in the table, and counting them
+    would make the structured path disagree with what retrieval can see. Two
+    subsystems answering the same question differently is worse than either
+    being wrong.
+    """
+    stmt = (
+        select(DocumentChunk)
+        .join(Document, Document.id == DocumentChunk.document_id)
+        .where(
+            Document.selected.is_(True),
+            Document.status == DocumentStatus.READY.value,
+        )
+    )
+
+    for key, value in filters.items():
+        # .astext compares as text, so 7 and "7" both match a JSONB number.
+        # Postgres stores the int unquoted; the parsers are not consistent
+        # about which they emit, and casting the column would fail on the rows
+        # that hold a string.
+        column = DocumentChunk.chunk_metadata[key].astext
+        if key in CONTAINS:
+            # LIKE metacharacters escaped so a value holding % or _ is matched
+            # literally rather than as a wildcard.
+            needle = (str(value).replace("\\", "\\\\")
+                      .replace("%", "\\%").replace("_", "\\_"))
+            stmt = stmt.where(column.ilike(f"%{needle}%", escape="\\"))
+        else:
+            stmt = stmt.where(column == str(value))
+
+    return stmt</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.structured.missing" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">missing</span>
+
+
+<a href="#funcs.structured.missing" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">missing(session: Session, key: str, limit: int = MAX_ROWS, **filters: Any) -&gt; tuple[int, list[DocumentChunk]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Rows where <code>key</code> has no value, and how many there are in total.</p>
+<p>Split out for the same reason as extremes(): aggregation's <code>missing</code> branch
+used to fetch a capped page of rows and filter it in Python, so "ποια
+μαθήματα δεν έχουν προγραμματισμένη ημερομηνία" searched 60 of several
+hundred exam rows and reported what it found there as the complete answer.
+Absence is the one question where a partial scan is worthless -- the rows
+you did not look at are exactly the candidates.</p>
+<p>"No value" means the key is absent, JSON null, or an empty string. All three
+occur: metadata_schema drops empties, the exam parser writes an explicit
+null date, and some parsers write "".</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/structured.py</code></summary>
+              <pre class="highlight"><code class="language-python">def missing(session: Session, key: str, limit: int = MAX_ROWS,
+            **filters: Any) -&gt; tuple[int, list[DocumentChunk]]:
+    """
+    Rows where `key` has no value, and how many there are in total.
+
+    Split out for the same reason as extremes(): aggregation's `missing` branch
+    used to fetch a capped page of rows and filter it in Python, so "ποια
+    μαθήματα δεν έχουν προγραμματισμένη ημερομηνία" searched 60 of several
+    hundred exam rows and reported what it found there as the complete answer.
+    Absence is the one question where a partial scan is worthless -- the rows
+    you did not look at are exactly the candidates.
+
+    "No value" means the key is absent, JSON null, or an empty string. All three
+    occur: metadata_schema drops empties, the exam parser writes an explicit
+    null date, and some parsers write "".
+    """
+    if key not in FILTERABLE:
+        raise StructuredError(f"Not a checkable field: {key}")
+    clean = _validate(filters)
+
+    column = DocumentChunk.chunk_metadata[key].astext
+    condition = column.is_(None) | (column == "")
+
+    total = session.execute(
+        _base(session, clean).where(condition)
+        .with_only_columns(func.count(DocumentChunk.id))
+    ).scalar_one()
+
+    rows = list(session.execute(
+        _base(session, clean).where(condition)
+        .order_by(DocumentChunk.document_id, DocumentChunk.chunk_id)
+        .limit(min(limit, MAX_ROWS))
+    ).scalars())
+
+    return total, rows</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.structured.count" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">count</span>
+
+
+<a href="#funcs.structured.count" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">count(session: Session, **filters: Any) -&gt; int</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>How many records match. The question 'πόσα' asks exactly this.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/structured.py</code></summary>
+              <pre class="highlight"><code class="language-python">def count(session: Session, **filters: Any) -&gt; int:
+    """How many records match. The question 'πόσα' asks exactly this."""
+    clean = _validate(filters)
+    stmt = _base(session, clean).with_only_columns(func.count(DocumentChunk.id))
+    return session.execute(stmt).scalar_one()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.structured.records" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">records</span>
+
+
+<a href="#funcs.structured.records" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">records(session: Session, limit: int = MAX_ROWS, **filters: Any) -&gt; list[DocumentChunk]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Every matching record, capped.</p>
+<p>Ordered by document then chunk_id so a listing follows the order of the
+source document rather than insertion order -- a curriculum listed out of
+semester order reads as wrong even when every row is right.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/structured.py</code></summary>
+              <pre class="highlight"><code class="language-python">def records(session: Session, limit: int = MAX_ROWS, **filters: Any) -&gt; list[DocumentChunk]:
+    """
+    Every matching record, capped.
+
+    Ordered by document then chunk_id so a listing follows the order of the
+    source document rather than insertion order -- a curriculum listed out of
+    semester order reads as wrong even when every row is right.
+    """
+    clean = _validate(filters)
+    stmt = (
+        _base(session, clean)
+        .order_by(DocumentChunk.document_id, DocumentChunk.chunk_id)
+        .limit(min(limit, MAX_ROWS))
+    )
+    return list(session.execute(stmt).scalars())</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.structured.extremes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">extremes</span>
+
+
+<a href="#funcs.structured.extremes" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">extremes(session: Session, key: str = 'date', last: bool = False, **filters: Any) -&gt; tuple[str | None, list[DocumentChunk]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The rows holding the smallest (or largest) value of <code>key</code>, ties included.</p>
+<p>Split out of <code>records()</code> because a superlative CANNOT be answered from a
+capped page of rows. aggregation.run used to ask for records(limit=MAX_ROWS)
+-- 60 rows ordered by document_id, chunk_id -- and then take the min in
+Python, so "η πρώτη εξέταση της περιόδου" returned the earliest of an
+arbitrary 60 out of several hundred. It answered 7/9 where the true first
+exam is 27/8, and confidently, because the ordering it did was correct over
+the set it was given.</p>
+<p>The ordering therefore happens in the database, over the whole matching set.
+Two statements rather than one window function: the first finds the extreme
+value, the second returns every row carrying it. Ties are the common case --
+four exams share 27/8 -- and naming one of four is the failure this exists
+to prevent.</p>
+<p>Values are compared as text, which is correct for the ISO dates exam records
+store ('2026-08-27' sorts lexicographically) and wrong for anything numeric.
+Callers must only pass a key whose values are ISO dates or otherwise
+lexicographically ordered; <code>date</code> is the only one in use.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/structured.py</code></summary>
+              <pre class="highlight"><code class="language-python">def extremes(
+    session: Session,
+    key: str = "date",
+    last: bool = False,
+    **filters: Any,
+) -&gt; tuple[str | None, list[DocumentChunk]]:
+    """
+    The rows holding the smallest (or largest) value of `key`, ties included.
+
+    Split out of `records()` because a superlative CANNOT be answered from a
+    capped page of rows. aggregation.run used to ask for records(limit=MAX_ROWS)
+    -- 60 rows ordered by document_id, chunk_id -- and then take the min in
+    Python, so "η πρώτη εξέταση της περιόδου" returned the earliest of an
+    arbitrary 60 out of several hundred. It answered 7/9 where the true first
+    exam is 27/8, and confidently, because the ordering it did was correct over
+    the set it was given.
+
+    The ordering therefore happens in the database, over the whole matching set.
+    Two statements rather than one window function: the first finds the extreme
+    value, the second returns every row carrying it. Ties are the common case --
+    four exams share 27/8 -- and naming one of four is the failure this exists
+    to prevent.
+
+    Values are compared as text, which is correct for the ISO dates exam records
+    store ('2026-08-27' sorts lexicographically) and wrong for anything numeric.
+    Callers must only pass a key whose values are ISO dates or otherwise
+    lexicographically ordered; `date` is the only one in use.
+    """
+    if key not in FILTERABLE:
+        raise StructuredError(f"Not a sortable field: {key}")
+    clean = _validate(filters)
+
+    column = DocumentChunk.chunk_metadata[key].astext
+    ordering = column.desc() if last else column.asc()
+
+    best = session.execute(
+        _base(session, clean)
+        .with_only_columns(column)
+        .where(column.isnot(None), column != "")
+        .order_by(ordering)
+        .limit(1)
+    ).scalar()
+
+    if best is None:
+        return None, []
+
+    rows = list(session.execute(
+        _base(session, clean)
+        .where(column == best)
+        .order_by(DocumentChunk.document_id, DocumentChunk.chunk_id)
+        .limit(MAX_ROWS)
+    ).scalars())
+
+    return best, rows</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.structured.having" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">having</span>
+
+
+<a href="#funcs.structured.having" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">having(session: Session, key: str, limit: int = MAX_ROWS, **filters: Any) -&gt; tuple[int, list[DocumentChunk]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Rows where <code>key</code> DOES have a value. The mirror of missing().</p>
+<p>"ποια μέλη ΔΕΠ έχουν γραφείο καταγεγραμμένο" is not a missing-question and
+not a plain list-question: it asks which records have a field filled in.
+Without this it fell through to retrieval, which returned the ten staff
+passages that rank highest for "γραφείο" -- none of which is the same set as
+"the ones whose office field is non-empty". Ground truth is two people; the
+answer named three others.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/structured.py</code></summary>
+              <pre class="highlight"><code class="language-python">def having(session: Session, key: str, limit: int = MAX_ROWS,
+           **filters: Any) -&gt; tuple[int, list[DocumentChunk]]:
+    """
+    Rows where `key` DOES have a value. The mirror of missing().
+
+    "ποια μέλη ΔΕΠ έχουν γραφείο καταγεγραμμένο" is not a missing-question and
+    not a plain list-question: it asks which records have a field filled in.
+    Without this it fell through to retrieval, which returned the ten staff
+    passages that rank highest for "γραφείο" -- none of which is the same set as
+    "the ones whose office field is non-empty". Ground truth is two people; the
+    answer named three others.
+    """
+    if key not in FILTERABLE:
+        raise StructuredError(f"Not a checkable field: {key}")
+    clean = _validate(filters)
+
+    column = DocumentChunk.chunk_metadata[key].astext
+    condition = column.isnot(None) &amp; (column != "")
+
+    total = session.execute(
+        _base(session, clean).where(condition)
+        .with_only_columns(func.count(DocumentChunk.id))
+    ).scalar_one()
+
+    rows = list(session.execute(
+        _base(session, clean).where(condition)
+        .order_by(DocumentChunk.document_id, DocumentChunk.chunk_id)
+        .limit(min(limit, MAX_ROWS))
+    ).scalars())
+
+    return total, rows</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.structured.duplicates" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">duplicates</span>
+
+
+<a href="#funcs.structured.duplicates" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">duplicates(session: Session, key: str, **filters: Any) -&gt; list[tuple[str, list[DocumentChunk]]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Values of <code>key</code> shared by more than one record, with the records.</p>
+<p>"δύο καθηγητές έχουν τον ίδιο σύνδεσμο Google Scholar -- ποιοι;" is a
+question about a COLLISION, and a collision is invisible to retrieval: each
+record is unremarkable on its own and the two are not near each other in
+embedding space. Only a GROUP BY sees it. The same query answers the wider
+"which of these look like scrape errors", since a shared email or phone is
+the signature of exactly that.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/structured.py</code></summary>
+              <pre class="highlight"><code class="language-python">def duplicates(session: Session, key: str, **filters: Any
+               ) -&gt; list[tuple[str, list[DocumentChunk]]]:
+    """
+    Values of `key` shared by more than one record, with the records.
+
+    "δύο καθηγητές έχουν τον ίδιο σύνδεσμο Google Scholar -- ποιοι;" is a
+    question about a COLLISION, and a collision is invisible to retrieval: each
+    record is unremarkable on its own and the two are not near each other in
+    embedding space. Only a GROUP BY sees it. The same query answers the wider
+    "which of these look like scrape errors", since a shared email or phone is
+    the signature of exactly that.
+    """
+    if key not in FILTERABLE:
+        raise StructuredError(f"Not a groupable field: {key}")
+    clean = _validate(filters)
+
+    column = DocumentChunk.chunk_metadata[key].astext
+    shared = session.execute(
+        _base(session, clean)
+        .with_only_columns(column)
+        .where(column.isnot(None), column != "")
+        .group_by(column)
+        .having(func.count(DocumentChunk.id) &gt; 1)
+    ).scalars().all()
+
+    out: list[tuple[str, list[DocumentChunk]]] = []
+    for value in shared:
+        rows = list(session.execute(
+            _base(session, clean).where(column == value)
+            .order_by(DocumentChunk.document_id, DocumentChunk.chunk_id)
+        ).scalars())
+        if len(rows) &gt; 1:
+            out.append((value, rows))
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.structured.distinct" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">distinct</span>
+
+
+<a href="#funcs.structured.distinct" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">distinct(session: Session, key: str, **filters: Any) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The distinct values of <code>key</code> among matching records.</p>
+<p>Answers "which tracks exist", "which exam periods are covered" -- questions
+about the shape of the corpus rather than its contents, which retrieval
+cannot answer at all.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/structured.py</code></summary>
+              <pre class="highlight"><code class="language-python">def distinct(session: Session, key: str, **filters: Any) -&gt; list[str]:
+    """
+    The distinct values of `key` among matching records.
+
+    Answers "which tracks exist", "which exam periods are covered" -- questions
+    about the shape of the corpus rather than its contents, which retrieval
+    cannot answer at all.
+    """
+    if key not in FILTERABLE:
+        raise StructuredError(f"Not a groupable field: {key}")
+    clean = _validate(filters)
+
+    column = DocumentChunk.chunk_metadata[key].astext
+    stmt = (
+        _base(session, clean)
+        .with_only_columns(column)
+        .where(column.isnot(None))
+        .distinct()
+        .order_by(column)
+    )
+    return [v for v in session.execute(stmt).scalars() if v]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.structured.summarise" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">summarise</span>
+
+
+<a href="#funcs.structured.summarise" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">summarise(session: Session, **filters: Any) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Count plus rows, which is what an exhaustive question actually needs.</p>
+<p>The count is computed independently of the row cap, so an answer can say
+"47 μαθήματα" while showing 60 of them -- rather than the model counting
+the passages it was handed and reporting that.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/structured.py</code></summary>
+              <pre class="highlight"><code class="language-python">def summarise(session: Session, **filters: Any) -&gt; dict:
+    """
+    Count plus rows, which is what an exhaustive question actually needs.
+
+    The count is computed independently of the row cap, so an answer can say
+    "47 μαθήματα" while showing 60 of them -- rather than the model counting
+    the passages it was handed and reporting that.
+    """
+    clean = _validate(filters)
+    total = count(session, **clean)
+    rows = records(session, **clean) if total else []
+    return {
+        "total": total,
+        "shown": len(rows),
+        "truncated": total &gt; len(rows),
+        "rows": rows,
+        "filters": clean,
+    }</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../storage/" class="btn btn-neutral float-left" title="storage"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../table_fields/" class="btn btn-neutral float-right" title="table_fields">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../storage/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../table_fields/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

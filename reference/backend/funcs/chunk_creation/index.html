@@ -1,0 +1,4125 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/funcs/chunk_creation/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>chunk_creation - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "chunk_creation";
+        var mkdocs_page_input_path = "reference/backend/funcs/chunk_creation.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/funcs/chunk_creation/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >funcs</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">chunk_creation</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.__all__">__all__</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._RESERVED_META">_RESERVED_META</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._PAGE_RE">_PAGE_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._SLIDE_RE">_SLIDE_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._SHEET_RE">_SHEET_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._MD_HEAD_RE">_MD_HEAD_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._TABLE_RE">_TABLE_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._TABLE_SEP_RE">_TABLE_SEP_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._FENCE_RE">_FENCE_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._NUM_HEAD_RE">_NUM_HEAD_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._DATE_ROW_RE">_DATE_ROW_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._ASSIGNMENT_RE">_ASSIGNMENT_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._NUMERIC_ROW_RE">_NUMERIC_ROW_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._OOXML_PROPS">_OOXML_PROPS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._PLACEHOLDERS">_PLACEHOLDERS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._TOOL_TITLE_RE">_TOOL_TITLE_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._FILENAME_TITLE_RE">_FILENAME_TITLE_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._PDF_DATE_RE">_PDF_DATE_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._ABBREV">_ABBREV</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._SENT_RE">_SENT_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.CELL_BREAK">CELL_BREAK</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._ROW_RE">_ROW_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._SEP_RE">_SEP_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._FILLABLE_BLANK">_FILLABLE_BLANK</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._DATA_CELL_RE">_DATA_CELL_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._BANNER_MAX_CHARS">_BANNER_MAX_CHARS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._ANCHOR_RES">_ANCHOR_RES</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._CONNECTOR_RE">_CONNECTOR_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._OPENS_LOWER_RE">_OPENS_LOWER_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._OPENS_PUNCT_RE">_OPENS_PUNCT_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.DEFAULT_SEPARATORS">DEFAULT_SEPARATORS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.ExtractionError">ExtractionError</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.Row">Row</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.chunk_creation.Row.fields">fields</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.chunk_creation.Row.index">index</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.chunk_creation.Row.needs_review">needs_review</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.chunk_creation.Row.header_recovered">header_recovered</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.chunk_creation.Row.render">render</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.Chunk">Chunk</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.chunk_creation.Chunk.text">text</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.chunk_creation.Chunk.metadata">metadata</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.chunk_creation.Chunk.embed_text">embed_text</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.chunk_creation.Chunk.to_dict">to_dict</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._looks_like_header">_looks_like_header</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._is_header_continuation">_is_header_continuation</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._join_header">_join_header</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.parse_markdown_table">parse_markdown_table</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._table_width">_table_width</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._banner_semester">_banner_semester</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._semester_candidates">_semester_candidates</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._banner_for">_banner_for</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._forward_fill">_forward_fill</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._cell_lines">_cell_lines</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._is_continuation">_is_continuation</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._fold_continuations">_fold_continuations</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._anchor_groups">_anchor_groups</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._align_cell">_align_cell</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._split_stacked">_split_stacked</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.rows_from_table">rows_from_table</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._make_counter">_make_counter</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._is_heading_line">_is_heading_line</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._parse_blocks">_parse_blocks</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._split_table">_split_table</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._split_code">_split_code</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._sentences">_sentences</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._split_prose">_split_prose</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._tail">_tail</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._absorb_runts">_absorb_runts</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._record_chunks">_record_chunks</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.chunk_text">chunk_text</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.table_extraction_report">table_extraction_report</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._clean_property">_clean_property</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._pdf_date">_pdf_date</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._pdf_metadata">_pdf_metadata</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._ooxml_metadata">_ooxml_metadata</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._epub_metadata">_epub_metadata</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.document_metadata">document_metadata</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.chunk_document">chunk_document</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.to_jsonl">to_jsonl</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.chunk_by_chars">chunk_by_chars</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.chunk_document_by_chars">chunk_document_by_chars</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation._recursive_split">_recursive_split</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.chunk_creation.split_chars">split_chars</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">funcs</li>
+      <li class="breadcrumb-item active">chunk_creation</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/funcs/chunk_creation.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="funcschunk_creation"><code>funcs.chunk_creation</code><a class="headerlink" href="#funcschunk_creation" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Splitting extracted document text into chunks for indexing.</p>
+<p>Pipeline (<code>chunk_document</code> -&gt; <code>chunk_text</code>):</p>
+<ol>
+<li><code>extract</code> the file to text (see extract_file_contents.py).</li>
+<li><code>_parse_blocks</code> cuts the text into blocks -- headings, prose, tables,
+   code, lists -- remembering each block's page/slide/sheet and its section
+   path (the stack of headings above it).</li>
+<li>Blocks are packed into chunks of at most <code>max_tokens</code>, with
+   <code>overlap_tokens</code> of the previous chunk repeated at the start of the next.
+   Tables are kept apart from prose; a large table is split by rows with its
+   header repeated, and record-like tables become one chunk per row so each
+   row's fields are searchable metadata.</li>
+<li>Chunks below <code>min_tokens</code> are merged into a neighbour; short repeated
+   chunks (headers, footers) are dropped.</li>
+</ol>
+<p>Each <code>Chunk</code> carries metadata (section, page, document title, file name,
+...); <code>embed_text</code> is what is actually embedded. <code>chunk_by_chars</code> /
+<code>chunk_document_by_chars</code> run the same pipeline measuring sizes in
+characters (the 'char' strategy).</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation.__all__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">__all__</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation.__all__" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">__all__ = ['Chunk', 'chunk_text', 'chunk_by_chars', 'chunk_document', 'chunk_document_by_chars', 'split_chars', 'document_metadata', 'to_jsonl', 'table_extraction_report', 'parse_markdown_table', 'rows_from_table', 'ExtractionError']</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._RESERVED_META" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_RESERVED_META</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._RESERVED_META" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_RESERVED_META = {'kind', 'n_chars', 'n_tokens', 'hash', 'source', 'pages', 'section', 'sheet', 'slide', 'part', 'index', 'total', 'id', 'has_overlap', 'needs_review', 'text', 'table_caption', 'header_recovered'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._PAGE_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_PAGE_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._PAGE_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_PAGE_RE = re.compile('^\\[page (\\d+)\\]$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._SLIDE_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_SLIDE_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._SLIDE_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_SLIDE_RE = re.compile('^##\\s+Slide\\s+(\\d+)$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._SHEET_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_SHEET_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._SHEET_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_SHEET_RE = re.compile('^##\\s+Sheet:\\s*(.+)$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._MD_HEAD_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_MD_HEAD_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._MD_HEAD_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_MD_HEAD_RE = re.compile('^(#{1,6})\\s+(.+?)\\s*#*$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._TABLE_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_TABLE_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._TABLE_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_TABLE_RE = re.compile('^\\s*\\|.*\\|\\s*$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._TABLE_SEP_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_TABLE_SEP_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._TABLE_SEP_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_TABLE_SEP_RE = re.compile('^\\s*\\|[\\s:|-]+\\|\\s*$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._FENCE_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_FENCE_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._FENCE_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_FENCE_RE = re.compile('^\\s*```')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._NUM_HEAD_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_NUM_HEAD_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._NUM_HEAD_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_NUM_HEAD_RE = re.compile('^((?:\\d+\\.){1,3}\\d*|[IVXLC]+\\.)\\s+\\S.{0,70}$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._DATE_ROW_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_DATE_ROW_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._DATE_ROW_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_DATE_ROW_RE = re.compile('^\\d{1,2}\\.\\d{1,2}\\.\\d{2,4}\\s*(?:[-–—]|$)')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._ASSIGNMENT_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ASSIGNMENT_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._ASSIGNMENT_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ASSIGNMENT_RE = re.compile('[=:]\\s*\\S')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._NUMERIC_ROW_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_NUMERIC_ROW_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._NUMERIC_ROW_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_NUMERIC_ROW_RE = re.compile('^[\\d.,\\s]+[-–—][\\d.,\\s]+')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._OOXML_PROPS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_OOXML_PROPS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._OOXML_PROPS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_OOXML_PROPS = {'title': 'title', 'creator': 'author', 'subject': 'subject', 'description': 'description', 'keywords': 'keywords', 'lastModifiedBy': 'last_modified_by', 'created': 'created', 'modified': 'modified', 'category': 'category'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._PLACEHOLDERS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_PLACEHOLDERS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._PLACEHOLDERS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_PLACEHOLDERS = {'untitled', 'unspecified', 'anonymous', 'unknown', 'none', 'default', 'n/a', 'na', '(none)', 'no title', 'document', 'title', 'author', 'subject', '-'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._TOOL_TITLE_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_TOOL_TITLE_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._TOOL_TITLE_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_TOOL_TITLE_RE = re.compile('^(microsoft\\s+(word|powerpoint|excel)\\s*-\\s*|untitled\\s*\\d*$)', re.I)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._FILENAME_TITLE_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_FILENAME_TITLE_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._FILENAME_TITLE_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_FILENAME_TITLE_RE = re.compile('^[\\w ,()\\-]+\\.(docx?|pptx?|xlsx?|pdf|tex|pages|odt|rtf)$', re.I)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._PDF_DATE_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_PDF_DATE_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._PDF_DATE_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_PDF_DATE_RE = re.compile('^D:(\\d{4})(\\d{2})(\\d{2})(\\d{2})?(\\d{2})?(\\d{2})?')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._ABBREV" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ABBREV</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._ABBREV" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ABBREV = {'mr', 'mrs', 'ms', 'dr', 'prof', 'st', 'fig', 'eq', 'no', 'vs', 'etc', 'al', 'inc', 'ltd', 'jr', 'sr', 'e.g', 'i.e', 'cf', 'approx'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._SENT_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_SENT_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._SENT_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_SENT_RE = re.compile('(?&lt;=[.!?])\\s+')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation.CELL_BREAK" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">CELL_BREAK</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation.CELL_BREAK" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">CELL_BREAK = '&lt;br&gt;'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._ROW_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ROW_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._ROW_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ROW_RE = re.compile('^\\s*\\|(.*)\\|\\s*$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._SEP_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_SEP_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._SEP_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_SEP_RE = re.compile('^\\s*\\|[\\s:|-]+\\|\\s*$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._FILLABLE_BLANK" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_FILLABLE_BLANK</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._FILLABLE_BLANK" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_FILLABLE_BLANK = {'', '-', '—'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._DATA_CELL_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_DATA_CELL_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._DATA_CELL_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_DATA_CELL_RE = re.compile('ECE[_\\-]?[A-ZΑ-Ω]{0,4}\\d{3,4}|\\d{1,2}\\s*[/.\\-]\\s*\\d{1,2}\\s*[/.\\-]\\s*\\d{2,4}|\\S+@\\S+\\.\\S+|^\\d{1,2}\\s*(?:\\+\\s*\\d{1,2})?$', re.IGNORECASE)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._BANNER_MAX_CHARS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_BANNER_MAX_CHARS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._BANNER_MAX_CHARS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_BANNER_MAX_CHARS = 40</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._ANCHOR_RES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ANCHOR_RES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._ANCHOR_RES" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ANCHOR_RES = (re.compile('^\\d{1,2}\\s*[/.\\-]\\s*\\d{1,2}(?:\\s*[/.\\-]\\s*\\d{2,4})?\\b'), re.compile('^\\d{1,2}[:.]\\d{2}\\b'), re.compile('^ECE[_\\-]?[A-ZΑ-Ω]{0,4}\\d{3,4}', re.IGNORECASE), re.compile('^\\d{1,2}(?:\\s*\\+\\s*\\d{1,2})?$'), re.compile('^[A-ZΑ-Ω][A-ZΑ-Ω0-9/\\-]{0,7}$'), re.compile('^[A-ZΑ-Ω][A-ZΑ-Ωa-zα-ωάέήίόύώϊϋΐΰ]+'))</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._CONNECTOR_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_CONNECTOR_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._CONNECTOR_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_CONNECTOR_RE = re.compile('^(?:και|της|του|των|στο|στη|για|the|of|and|for)\\b', re.IGNORECASE)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._OPENS_LOWER_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_OPENS_LOWER_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._OPENS_LOWER_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_OPENS_LOWER_RE = re.compile('^[a-zα-ωάέήίόύώϊϋΐΰ(\\[]')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation._OPENS_PUNCT_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_OPENS_PUNCT_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation._OPENS_PUNCT_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_OPENS_PUNCT_RE = re.compile('^[-–—&amp;+/,·]')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.chunk_creation.DEFAULT_SEPARATORS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DEFAULT_SEPARATORS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation.DEFAULT_SEPARATORS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">DEFAULT_SEPARATORS = ['\n\n', '\n', '. ', '? ', '! ', '; ', ', ', ' ', '']</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="funcs.chunk_creation.ExtractionError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ExtractionError</span>
+
+
+<a href="#funcs.chunk_creation.ExtractionError" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="Exception">Exception</span></code></p>
+
+
+
+        <p>Raised when a file cannot be parsed</p>
+
+
+
+
+
+
+
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="funcs.chunk_creation.Row" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Row</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation.Row" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">Row(fields: dict[str, str], index: int, needs_review: bool = False, header_recovered: bool = False)</code></pre>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One row of a parsed table.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>fields</code></b>
+                  (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="str">str</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Column header -&gt; cell value.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>index</code></b>
+                  (<code><span title="int">int</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Row position in the table.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>needs_review</code></b>
+                  (<code><span title="bool">bool</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Set when the row looked malformed.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>header_recovered</code></b>
+                  (<code><span title="bool">bool</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Set when the header came from a neighbouring table.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.chunk_creation.Row.fields" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">fields</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation.Row.fields" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">fields: dict[str, str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.chunk_creation.Row.index" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">index</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation.Row.index" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">index: int</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.chunk_creation.Row.needs_review" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">needs_review</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation.Row.needs_review" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">needs_review: bool = False</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.chunk_creation.Row.header_recovered" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">header_recovered</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation.Row.header_recovered" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">header_recovered: bool = False</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.chunk_creation.Row.render" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">render</span>
+
+
+<a href="#funcs.chunk_creation.Row.render" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">render(context: list[str] | None = None) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The row as text: optional '[section &gt; path]' line, then one 'header: value' line per non-empty cell.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def render(self, context: list[str] | None = None) -&gt; str:
+    """
+    The row as text: optional '[section &gt; path]' line, then one 'header: value' line per non-empty cell.
+    """
+    head = " &gt; ".join(context) if context else ""
+    body = "\n".join(f"{k}: {v}" for k, v in self.fields.items() if v)
+    return f"[{head}]\n{body}" if head else body</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="funcs.chunk_creation.Chunk" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Chunk</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation.Chunk" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">Chunk(text: str, metadata: dict = dict())</code></pre>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One chunk ready for indexing.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>text</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The chunk's text.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>metadata</code></b>
+                  (<code><span title="dict">dict</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Where it came from and what it is (section, page, kind, ...).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.chunk_creation.Chunk.text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">text</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation.Chunk.text" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">text: str</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.chunk_creation.Chunk.metadata" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">metadata</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.chunk_creation.Chunk.metadata" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">metadata: dict = field(default_factory=dict)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.chunk_creation.Chunk.embed_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">embed_text</span>
+
+
+<a href="#funcs.chunk_creation.Chunk.embed_text" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">embed_text() -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text that is embedded: a short header (document title or file name, section) followed by the chunk text.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def embed_text(self) -&gt; str:
+    """
+    Text that is embedded: a short header (document title or file name, section) followed by the chunk text.
+    """
+    m = self.metadata
+    bits = []
+    for key in ('document_title', 'filename'):
+        if m.get(key):
+            bits.append(str(m[key]))
+            break
+
+    # `section` and `pages` are a list and a list of ints INSIDE this module,
+    # but funcs.metadata_schema.normalize() rewrites them into strings
+    # before indexing.build_nodes() calls embed_text(). Joining a string
+    # with " &gt; " iterates its characters, and "32"[0]-"32"[-1] is "3-2", so
+    # every node was embedded behind a prefix like
+    #
+    #     [Β &gt; α &gt; θ &gt; μ &gt; ο &gt; λ &gt; ό &gt; γ &gt; η &gt; σ &gt; η | pages 3-2]
+    #
+    # That prefix is what gets embedded and BM25-indexed. Both shapes are
+    # accepted now rather than assuming the pre-normalisation one.
+    section = m.get('section')
+    if section:
+        bits.append(section if isinstance(section, str)
+                    else " &gt; ".join(str(s) for s in section))
+    if m.get('sheet'):
+        bits.append(f"sheet {m['sheet']}")
+    if m.get('slide'):
+        bits.append(f"slide {m['slide']}")
+    pages = m.get('pages')
+    if pages:
+        if isinstance(pages, str):
+            # Already the display form: "31" or "31-33".
+            bits.append(f"pages {pages}" if "-" in pages else f"page {pages}")
+        elif len(pages) == 1:
+            bits.append(f"page {pages[0]}")
+        else:
+            bits.append(f"pages {pages[0]}-{pages[-1]}")
+    header = ' | '.join(bits)
+    return f"[{header}]\n{self.text}" if header else self.text</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.chunk_creation.Chunk.to_dict" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_dict</span>
+
+
+<a href="#funcs.chunk_creation.Chunk.to_dict" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">to_dict() -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p><code>{'text': ..., 'metadata': ...}</code> for JSON export.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def to_dict(self) -&gt; dict:
+    """``{'text': ..., 'metadata': ...}`` for JSON export."""
+    return {'text': self.text, 'metadata': self.metadata}</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._looks_like_header" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_looks_like_header</span>
+
+
+<a href="#funcs.chunk_creation._looks_like_header" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_looks_like_header(cells: list[str]) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>True if a row has at least 2 filled cells and none of them looks like data (dates, numbers, ...).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _looks_like_header(cells: list[str]) -&gt; bool:
+    """
+    True if a row has at least 2 filled cells and none of them looks like data (dates, numbers, ...).
+    """
+    filled = [c.strip() for c in cells if c and c.strip()]
+    if len(filled) &lt; 2:
+        return False
+    return not any(_DATA_CELL_RE.search(c) for c in filled)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._is_header_continuation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_is_header_continuation</span>
+
+
+<a href="#funcs.chunk_creation._is_header_continuation" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_is_header_continuation(row: list[str], following: list[str] | None) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Is <code>row</code> the second physical line of a wrapped header?</p>
+<p>Word wraps 'Κωδικός Μαθήματος' onto two lines inside one cell and pdfplumber
+hands back two rows. The tell is not the shape of <code>row</code> -- a vertically
+merged column repeats its value, so the continuation can be just as full as
+the header -- but the contrast with what follows it: header text carries no
+course code, no email, no bare count, and the row after a continuation does.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _is_header_continuation(row: list[str], following: list[str] | None) -&gt; bool:
+    """
+    Is `row` the second physical line of a wrapped header?
+
+    Word wraps 'Κωδικός Μαθήματος' onto two lines inside one cell and pdfplumber
+    hands back two rows. The tell is not the shape of `row` -- a vertically
+    merged column repeats its value, so the continuation can be just as full as
+    the header -- but the contrast with what follows it: header text carries no
+    course code, no email, no bare count, and the row after a continuation does.
+    """
+    filled = [c.strip() for c in row if c and c.strip()]
+    if not filled or len(filled) &gt; len(row):
+        return False
+    if any(_DATA_CELL_RE.search(c) for c in filled):
+        return False
+    if any(len(c) &gt; 60 or len(c.split()) &gt; 3 for c in filled):
+        return False
+    # Without a data row underneath, `row` is the data and there is nothing to
+    # continue into.
+    return bool(following) and any(
+        _DATA_CELL_RE.search(c.strip()) for c in following if c and c.strip()
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._join_header" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_join_header</span>
+
+
+<a href="#funcs.chunk_creation._join_header" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_join_header(head: list[str], cont: list[str]) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Merge a continuation line into the header, dropping repeated cells.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _join_header(head: list[str], cont: list[str]) -&gt; list[str]:
+    """Merge a continuation line into the header, dropping repeated cells."""
+    out = []
+    for a, b in zip(head, cont):
+        a, b = (a or "").strip(), (b or "").strip()
+        if not b or b == a:
+            out.append(a)
+        elif not a:
+            out.append(b)
+        else:
+            out.append(f"{a} {b}")
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation.parse_markdown_table" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">parse_markdown_table</span>
+
+
+<a href="#funcs.chunk_creation.parse_markdown_table" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">parse_markdown_table(block: str, fallback_header: list[str] | None = None) -&gt; tuple[list[str], list[list[str]], list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Return (header, rows, captions).</p>
+<p>Captions are the one-cell banner rows a table carries above its real
+header -- "8Ο ΕΞΑΜΗΝΟ", "ΟΜΑΔΑ Α", "ΚΑΤΕΥΘΥΝΣΗ ΕΠΙΚΟΙΝΩΝΙΕΣ". Taking them
+as the header, which is what reading line 0 unconditionally does, costs
+both the column names and the banner. They are the most reliable statement
+of semester, track and group in the document.</p>
+<p>When the first real row is data rather than titles, the table is a
+continuation across a page break. <code>fallback_header</code> -- the header of the
+preceding table of the same width -- restores the columns and keeps the row
+that would otherwise have been eaten.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def parse_markdown_table(
+    block: str,
+    fallback_header: list[str] | None = None,
+) -&gt; tuple[list[str], list[list[str]], list[str]]:
+    """
+    Return (header, rows, captions).
+
+    Captions are the one-cell banner rows a table carries above its real
+    header -- "8Ο ΕΞΑΜΗΝΟ", "ΟΜΑΔΑ Α", "ΚΑΤΕΥΘΥΝΣΗ ΕΠΙΚΟΙΝΩΝΙΕΣ". Taking them
+    as the header, which is what reading line 0 unconditionally does, costs
+    both the column names and the banner. They are the most reliable statement
+    of semester, track and group in the document.
+
+    When the first real row is data rather than titles, the table is a
+    continuation across a page break. `fallback_header` -- the header of the
+    preceding table of the same width -- restores the columns and keeps the row
+    that would otherwise have been eaten.
+    """
+    lines = [l for l in block.splitlines() if _ROW_RE.match(l)]
+    lines = [l for l in lines if not _SEP_RE.match(l)]
+    if len(lines) &lt; 2:
+        return [], [], []
+
+    def cells(line: str) -&gt; list[str]:
+        """Cells of one markdown table line, stripped."""
+        return [c.strip() for c in _ROW_RE.match(line).group(1).split("|")]
+
+    rows = [cells(l) for l in lines]
+    width = max(len(r) for r in rows)
+    rows = [(r + [""] * width)[:width] for r in rows]
+
+    captions: list[str] = []
+    while len(rows) &gt; 1 and width &gt; 1:
+        filled = [c for c in rows[0] if c.strip()]
+        if len(filled) &gt; 1:
+            break
+        if filled:
+            captions.append(filled[0].strip())
+        rows.pop(0)
+
+    if len(rows) &lt; 2:
+        return [], [], captions
+
+    if _looks_like_header(rows[0]):
+        header, body = rows[0], rows[1:]
+        # One continuation line only. Three-line headers exist but every line
+        # consumed is a data row at risk if the guess is wrong.
+        if body and _is_header_continuation(
+                body[0], body[1] if len(body) &gt; 1 else None):
+            header = _join_header(header, body[0])
+            body = body[1:]
+        return header, body, captions
+
+    if fallback_header and len(fallback_header) == width:
+        return list(fallback_header), rows, captions
+    return [f"col{i + 1}" for i in range(width)], rows, captions</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._table_width" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_table_width</span>
+
+
+<a href="#funcs.chunk_creation._table_width" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_table_width(block: str) -&gt; int</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Number of columns of a markdown table block (widest row, separator lines ignored).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _table_width(block: str) -&gt; int:
+    """Number of columns of a markdown table block (widest row, separator lines ignored)."""
+    rows = [_ROW_RE.match(l) for l in block.splitlines()]
+    widths = [len(m.group(1).split("|")) for m in rows
+              if m and not _SEP_RE.match(m.string)]
+    return max(widths, default=0)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._banner_semester" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_banner_semester</span>
+
+
+<a href="#funcs.chunk_creation._banner_semester" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_banner_semester(text: str) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The last semester-announcing line in a block, or None.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _banner_semester(text: str) -&gt; str | None:
+    """The last semester-announcing line in a block, or None."""
+    found = None
+    for line in (text or "").splitlines():
+        line = line.strip()
+        if (line and len(line) &lt;= _BANNER_MAX_CHARS
+                and table_fields.semester_in(line) is not None):
+            found = line
+    return found</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._semester_candidates" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_semester_candidates</span>
+
+
+<a href="#funcs.chunk_creation._semester_candidates" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_semester_candidates(blocks: list[dict]) -&gt; dict[int, str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Every semester banner in the document, keyed by block index.</p>
+<p>The exam schedule prints "ΕΞΑΜΗΝΟ 1ο" in the page header rather than as a
+row inside the grid, so <code>captions</code> never sees it. It then reaches blocks by
+one of two routes depending on what surrounds it, and both are collected:</p>
+<ul>
+<li>as a heading -- "ΕΞΑΜΗΝΟ 1ο" passes _is_heading_line (two words, one
+    lowercase omicron), so it goes onto the section stack and appears in no
+    block's text at all;</li>
+<li>as prose, when a neighbouring line stopped the heading test firing.</li>
+</ul>
+<p>Indexed by block position, not by page. The layout engine pulls a page's
+grid out before its header text, so the banner announcing page 3 is
+recorded while the extractor is still nominally on page 2 -- page numbers
+put it on the wrong side of the table it belongs to.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _semester_candidates(blocks: list[dict]) -&gt; dict[int, str]:
+    """
+    Every semester banner in the document, keyed by block index.
+
+    The exam schedule prints "ΕΞΑΜΗΝΟ 1ο" in the page header rather than as a
+    row inside the grid, so `captions` never sees it. It then reaches blocks by
+    one of two routes depending on what surrounds it, and both are collected:
+
+      * as a heading -- "ΕΞΑΜΗΝΟ 1ο" passes _is_heading_line (two words, one
+        lowercase omicron), so it goes onto the section stack and appears in no
+        block's text at all;
+      * as prose, when a neighbouring line stopped the heading test firing.
+
+    Indexed by block position, not by page. The layout engine pulls a page's
+    grid out before its header text, so the banner announcing page 3 is
+    recorded while the extractor is still nominally on page 2 -- page numbers
+    put it on the wrong side of the table it belongs to.
+    """
+    out: dict[int, str] = {}
+    for i, b in enumerate(blocks):
+        for heading in reversed(b.get('section') or ()):
+            if (len(heading) &lt;= _BANNER_MAX_CHARS
+                    and table_fields.semester_in(heading) is not None):
+                out[i] = heading
+                break
+        if i in out or b['kind'] != 'prose':
+            continue
+        banner = _banner_semester(b['text'])
+        if banner:
+            out[i] = banner
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._banner_for" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_banner_for</span>
+
+
+<a href="#funcs.chunk_creation._banner_for" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_banner_for(index: int, candidates: dict[int, str], window: int = 3) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The banner nearest a table, preferring one that follows it.</p>
+<p>Following wins ties because the grid is emitted before the header text: a
+page's own "ΕΞΑΜΗΝΟ 7ο" lands at a LATER block index than the table it
+announces, while a banner the same distance behind belongs to the page
+before. The window keeps an unrelated banner further down the document
+from reaching a table that simply has none.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _banner_for(index: int, candidates: dict[int, str],
+                window: int = 3) -&gt; str | None:
+    """
+    The banner nearest a table, preferring one that follows it.
+
+    Following wins ties because the grid is emitted before the header text: a
+    page's own "ΕΞΑΜΗΝΟ 7ο" lands at a LATER block index than the table it
+    announces, while a banner the same distance behind belongs to the page
+    before. The window keeps an unrelated banner further down the document
+    from reaching a table that simply has none.
+    """
+    best, best_key = None, None
+    for i, banner in candidates.items():
+        distance = abs(i - index)
+        if distance &gt; window:
+            continue
+        key = (distance, 0 if i &gt; index else 1)
+        if best_key is None or key &lt; best_key:
+            best, best_key = banner, key
+    return best</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._forward_fill" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_forward_fill</span>
+
+
+<a href="#funcs.chunk_creation._forward_fill" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_forward_fill(rows: list[list[str]]) -&gt; list[list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Carry a value down into the blanks a vertical merge left behind.</p>
+<p>Only leading columns: a blank in the middle of a row is genuinely absent
+(no examiner listed), while a blank first column almost always means "same
+as above". Stopping at the first non-blank cell keeps that distinction.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _forward_fill(rows: list[list[str]]) -&gt; list[list[str]]:
+    """
+    Carry a value down into the blanks a vertical merge left behind.
+
+    Only leading columns: a blank in the middle of a row is genuinely absent
+    (no examiner listed), while a blank first column almost always means "same
+    as above". Stopping at the first non-blank cell keeps that distinction.
+    """
+    out: list[list[str]] = []
+    previous: list[str] = []
+    for row in rows:
+        filled = list(row)
+        for i, value in enumerate(filled):
+            if value.strip() not in _FILLABLE_BLANK:
+                break
+            if previous and previous[i].strip():
+                filled[i] = previous[i]
+        out.append(filled)
+        previous = filled
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._cell_lines" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_cell_lines</span>
+
+
+<a href="#funcs.chunk_creation._cell_lines" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_cell_lines(cell: str) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The lines inside a table cell, split at CELL_BREAK, empty ones dropped.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _cell_lines(cell: str) -&gt; list[str]:
+    """The lines inside a table cell, split at CELL_BREAK, empty ones dropped."""
+    return [p.strip() for p in cell.split(CELL_BREAK) if p.strip()]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._is_continuation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_is_continuation</span>
+
+
+<a href="#funcs.chunk_creation._is_continuation" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_is_continuation(line: str, previous: str) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>True if <code>line</code> continues <code>previous</code> (hyphenated break, starts lower-case or with punctuation, or with a connector word).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _is_continuation(line: str, previous: str) -&gt; bool:
+    """
+    True if ``line`` continues ``previous`` (hyphenated break, starts lower-case or with punctuation, or with a connector word).
+    """
+    if previous.endswith(("-", "‑", "–")):
+        return True
+    if _OPENS_LOWER_RE.match(line) or _OPENS_PUNCT_RE.match(line):
+        return True
+    return bool(_CONNECTOR_RE.match(line))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._fold_continuations" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_fold_continuations</span>
+
+
+<a href="#funcs.chunk_creation._fold_continuations" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_fold_continuations(lines: list[str], target: int) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Merge wrapped lines back into their predecessor until <code>target</code> remain.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _fold_continuations(lines: list[str], target: int) -&gt; list[str]:
+    """Merge wrapped lines back into their predecessor until `target` remain."""
+    out = list(lines)
+    while len(out) &gt; target:
+        idx = next((i for i in range(1, len(out))
+                    if _is_continuation(out[i], out[i - 1])), None)
+        if idx is None:
+            break
+        out[idx - 1] = f"{out[idx - 1]} {out[idx]}"
+        out.pop(idx)
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._anchor_groups" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_anchor_groups</span>
+
+
+<a href="#funcs.chunk_creation._anchor_groups" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_anchor_groups(lines: list[str], slots: int) -&gt; list[str] | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Group <code>lines</code> into <code>slots</code> records by the anchor pattern matching exactly
+<code>slots</code> of them. Lines between two anchors belong to the earlier one, which
+is how a wrapped course title stays attached to its own record instead of
+shifting every record below it by one.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _anchor_groups(lines: list[str], slots: int) -&gt; list[str] | None:
+    """
+    Group `lines` into `slots` records by the anchor pattern matching exactly
+    `slots` of them. Lines between two anchors belong to the earlier one, which
+    is how a wrapped course title stays attached to its own record instead of
+    shifting every record below it by one.
+    """
+    for pattern in _ANCHOR_RES:
+        starts = [i for i, l in enumerate(lines) if pattern.match(l)]
+        if len(starts) != slots or starts[0] != 0:
+            continue
+        bounds = starts + [len(lines)]
+        return [" ".join(lines[a:b]).strip()
+                for a, b in zip(bounds, bounds[1:])]
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._align_cell" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_align_cell</span>
+
+
+<a href="#funcs.chunk_creation._align_cell" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_align_cell(cell: str, slots: int) -&gt; list[str] | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Return exactly <code>slots</code> values for one cell, or None if undecidable.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _align_cell(cell: str, slots: int) -&gt; list[str] | None:
+    """Return exactly `slots` values for one cell, or None if undecidable."""
+    lines = _cell_lines(cell)
+    if not lines:
+        return [""] * slots
+    if len(lines) == slots:
+        return lines
+    if len(lines) == 1:
+        # One value governing every record: a date the source merged
+        # vertically, a course examined three times in one sitting.
+        return [lines[0]] * slots
+    if len(lines) &gt; slots:
+        folded = _fold_continuations(lines, slots)
+        if len(folded) == slots:
+            return folded
+        return _anchor_groups(lines, slots)
+    # Fewer lines than records: a cell whose separator the extractor ate.
+    # Anchors can still cut it if two records share a line ("10:00 12:00").
+    return _anchor_groups(lines, slots)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._split_stacked" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_split_stacked</span>
+
+
+<a href="#funcs.chunk_creation._split_stacked" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_split_stacked(row: list[str]) -&gt; tuple[list[list[str]], bool]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One printed row can hold several records stacked inside its cells.</p>
+<p>Three times, three rooms and three examiners on three lines each are three
+exams, not one. The modal line count decides how many, and each cell is
+then aligned to that count on its own terms: a single line broadcasts to
+every record, a wrapped line folds back into its predecessor, and a cell
+that agrees with neither is cut at its anchor pattern.</p>
+<p>Returns (records, unresolved). <code>unresolved</code> is True only when a cell could
+not be aligned at all and was broadcast whole -- a much narrower flag than
+the earlier <code>ragged</code>, which fired whenever any two cells disagreed on line
+count even where alignment then succeeded. It is what sets needs_review,
+so it should mean "look at this", not "line counts differed".</p>
+<p>NOTE: this only fires when the extractor emits CELL_BREAK. If _render_table
+in extract_file_contents collapses intra-cell newlines to spaces, the line
+structure is gone before this sees the row and nothing downstream can
+recover it -- preserving those newlines is the precondition for the whole
+function. Better still, split by word y-coordinates inside the extractor,
+where the page geometry says outright which lines belong together.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _split_stacked(row: list[str]) -&gt; tuple[list[list[str]], bool]:
+    """
+    One printed row can hold several records stacked inside its cells.
+
+    Three times, three rooms and three examiners on three lines each are three
+    exams, not one. The modal line count decides how many, and each cell is
+    then aligned to that count on its own terms: a single line broadcasts to
+    every record, a wrapped line folds back into its predecessor, and a cell
+    that agrees with neither is cut at its anchor pattern.
+
+    Returns (records, unresolved). `unresolved` is True only when a cell could
+    not be aligned at all and was broadcast whole -- a much narrower flag than
+    the earlier `ragged`, which fired whenever any two cells disagreed on line
+    count even where alignment then succeeded. It is what sets needs_review,
+    so it should mean "look at this", not "line counts differed".
+
+    NOTE: this only fires when the extractor emits CELL_BREAK. If _render_table
+    in extract_file_contents collapses intra-cell newlines to spaces, the line
+    structure is gone before this sees the row and nothing downstream can
+    recover it -- preserving those newlines is the precondition for the whole
+    function. Better still, split by word y-coordinates inside the extractor,
+    where the page geometry says outright which lines belong together.
+    """
+    counts = [len(_cell_lines(c)) or 1 for c in row]
+    multi = [n for n in counts if n &gt; 1]
+    if not multi:
+        return [row], False
+
+    slots = max(set(multi), key=multi.count)
+    if slots &lt; 2:
+        return [row], False
+
+    columns: list[list[str]] = []
+    unresolved = False
+    for cell in row:
+        aligned = _align_cell(cell, slots)
+        if aligned is None:
+            unresolved = True
+            aligned = [" ".join(_cell_lines(cell))] * slots
+        columns.append(aligned)
+
+    records = [[col[s] for col in columns] for s in range(slots)]
+    return records, unresolved</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation.rows_from_table" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">rows_from_table</span>
+
+
+<a href="#funcs.chunk_creation.rows_from_table" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">rows_from_table(block: str, fallback_header: list[str] | None = None) -&gt; tuple[list[Row], list[str], list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Return (rows, header, captions).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def rows_from_table(
+    block: str,
+    fallback_header: list[str] | None = None,
+) -&gt; tuple[list[Row], list[str], list[str]]:
+    """Return (rows, header, captions)."""
+    header, body, captions = parse_markdown_table(block, fallback_header)
+    if not header or not body:
+        return [], [], captions
+
+    recovered = bool(fallback_header) and header == list(fallback_header)
+    body = _forward_fill(body)
+    names = [h or f"col{i + 1}" for i, h in enumerate(header)]
+
+    out: list[Row] = []
+    for row in body:
+        records, unresolved = _split_stacked(row)
+        for record in records:
+            values = {n: v.replace(CELL_BREAK, " ").strip()
+                      for n, v in zip(names, record)}
+            if not any(values.values()):
+                continue
+            r = Row(values, len(out), needs_review=unresolved)
+            r.header_recovered = recovered
+            out.append(r)
+    return out, header, captions</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._make_counter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_make_counter</span>
+
+
+<a href="#funcs.chunk_creation._make_counter" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_make_counter(token_counter=None)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Return a callable str -&gt; int.</p>
+<p>Uses tiktoken when available. The fallback is a chars/4 estimate, which
+is close enough for English prose but runs ~25% low on code and tables,
+so pass your own tokenizer if you are near a hard embedding limit.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _make_counter(token_counter=None):
+    """
+    Return a callable str -&gt; int.
+
+    Uses tiktoken when available. The fallback is a chars/4 estimate, which
+    is close enough for English prose but runs ~25% low on code and tables,
+    so pass your own tokenizer if you are near a hard embedding limit.
+    """
+    if token_counter is not None:
+        return token_counter
+    try:
+        import tiktoken
+        enc = tiktoken.get_encoding('cl100k_base')
+        return lambda s: len(enc.encode(s, disallowed_special=()))
+    except Exception:
+        return lambda s: max(1, round(len(s) / 4))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._is_heading_line" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_is_heading_line</span>
+
+
+<a href="#funcs.chunk_creation._is_heading_line" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_is_heading_line(line: str) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>True if a line looks like a heading (numbered, short title-like, upper case, ...) rather than body text or a table row.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _is_heading_line(line: str) -&gt; bool:
+    """
+    True if a line looks like a heading (numbered, short title-like, upper case, ...) rather than body text or a table row.
+    """
+    s = line.strip()
+    if not s: return False
+    # Checked before the numbered-heading rule, which would otherwise claim it.
+    if _DATE_ROW_RE.match(s): return False
+    # A row of a value table, not a heading. `s.endswith(":")` below already
+    # rejects a trailing colon; this catches an assignment mid-line.
+    if _ASSIGNMENT_RE.search(s): return False
+    if _NUMERIC_ROW_RE.match(s): return False
+    if _NUM_HEAD_RE.match(s): return True
+    if len(s) &gt; 80 or s.endswith((".", ",", ";", ":")): return False
+    words = s.split()
+    # `s == s.upper()` rejected "ΕΞΑΜΗΝΟ 7ο": the Greek ordinal marker is a
+    # lowercase omicron, so an otherwise all-caps heading failed the test and
+    # the section stack lost the one field that tells two identical course
+    # rows apart. Allow a couple of lowercase characters instead.
+    #
+    # KNOWN ISSUE: this accepts only ALL-CAPS lines, so the guide's title-case
+    # headings ("Μερική Φοίτηση", "Εξετάσεις") are rejected and never pushed.
+    # Nothing pops the stack either, so every chunk on pages 17-29 is filed
+    # under the last all-caps line seen -- "ΤΟΜΕΑΣ ΣΥΣΤΗΜΑΤΩΝ ΚΑΙ ΑΥΤΟΜΑΤΟΥ
+    # ΕΛΕΓΧΟΥ (Σ&amp;ΑΕ)" -- which is wrong for all of them. Table records route
+    # around it via captions and _banner_semester; `section` itself is not
+    # trustworthy enough to show the model until this is fixed.
+    lowercase = sum(1 for c in s if c.islower())
+    if (1 &lt;= len(words) &lt;= 8 and lowercase &lt;= 2
+            and any(c.isupper() for c in s)): return True
+    return False</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._parse_blocks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_parse_blocks</span>
+
+
+<a href="#funcs.chunk_creation._parse_blocks" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_parse_blocks(text: str, detect_headings: bool = True) -&gt; list[dict]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Turn extracted text into typed blocks carrying positional context.</p>
+<p>Block kinds: 'prose', 'table', 'code'. Each records the page / slide /
+sheet it appeared under and the heading stack above it, so a chunk built
+from these blocks can say exactly where it came from.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _parse_blocks(text: str, detect_headings: bool = True) -&gt; list[dict]:
+    """
+    Turn extracted text into typed blocks carrying positional context.
+
+    Block kinds: 'prose', 'table', 'code'. Each records the page / slide /
+    sheet it appeared under and the heading stack above it, so a chunk built
+    from these blocks can say exactly where it came from.
+    """
+
+    blocks: list[dict] = []
+    page = slide = sheet = None
+    headings: list[tuple[int, str]] = []
+
+    def section_path() -&gt; list[str]:
+        """Titles of the headings currently open, outermost first."""
+        return [h[1] for h in headings]
+
+    def push_heading(level: int, title: str) -&gt; None:
+        """
+        Open a heading at ``level``, closing any open heading at the same or a deeper level.
+        """
+        while headings and headings[-1][0] &gt;= level:
+            headings.pop()
+        headings.append((level, title))
+
+    def new_block(kind: str) -&gt; dict:
+        """Start a block of ``kind`` at the current page/slide/sheet and section."""
+        return {'kind': kind, 'lines': [], 'page': page, 'slide': slide,
+                'sheet': sheet, 'section': section_path()}
+
+    current: dict | None = None
+    in_fence = False
+
+    def flush() -&gt; None:
+        """Finish the current block and keep it if it has any text."""
+        nonlocal current
+        if current and any(l.strip() for l in current['lines']):
+            current['text'] = '\n'.join(current['lines']).strip()
+            del current['lines']
+            blocks.append(current)
+        current = None
+
+    for raw in text.split('\n'):
+        line = raw.rstrip()
+
+        if _FENCE_RE.match(line):
+            if in_fence:
+                if current is None: current = new_block('code')
+                current['lines'].append(line)
+                flush()
+                in_fence = False
+            else:
+                flush()
+                in_fence = True
+                current = new_block('code')
+                current['lines'].append(line)
+            continue
+
+        if in_fence:
+            if current is None:
+                current = new_block('code')
+            current['lines'].append(line)
+            continue
+
+        m = _PAGE_RE.match(line.strip())
+        if m:
+            flush()
+            page = int(m.group(1))
+            continue
+        m = _SLIDE_RE.match(line.strip())
+        if m:
+            flush()
+            slide = int(m.group(1))
+            headings = []
+            continue
+        m = _SHEET_RE.match(line.strip())
+        if m:
+            flush()
+            sheet = m.group(1).strip()
+            headings = []
+            continue
+        m = _MD_HEAD_RE.match(line)
+        if m:
+            flush()
+            push_heading(len(m.group(1)), m.group(2).strip())
+            continue
+
+        if not line.strip():
+            flush()
+            continue
+
+        if _TABLE_RE.match(line):
+            if current is None or current['kind'] != 'table':
+                flush()
+                current = new_block('table')
+            current['lines'].append(line)
+            continue
+
+        if detect_headings and _is_heading_line(line) and (
+                current is None or current['kind'] != 'prose'):
+            flush()
+            push_heading(3, line.strip())
+            continue
+
+        if current is None or current['kind'] != 'prose':
+            flush()
+            current = new_block('prose')
+        current['lines'].append(line)
+
+    flush()
+    return blocks</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._split_table" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_split_table</span>
+
+
+<a href="#funcs.chunk_creation._split_table" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_split_table(text: str, max_tokens: int, count) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Split a markdown table by rows, repeating the header in every part.</p>
+<p>Without the repeat, part two is a grid of bare values whose columns mean
+nothing - the exact failure that makes table retrieval useless.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _split_table(text: str, max_tokens: int, count) -&gt; list[str]:
+    """
+    Split a markdown table by rows, repeating the header in every part.
+
+    Without the repeat, part two is a grid of bare values whose columns mean
+    nothing - the exact failure that makes table retrieval useless.
+    """
+
+    lines = [l for l in text.split('\n') if l.strip()]
+    if not lines:
+        return []
+    header = [lines[0]]
+    body_start = 1
+    if len(lines) &gt; 1 and _TABLE_SEP_RE.match(lines[1]):
+        header.append(lines[1])
+        body_start = 2
+    rows = lines[body_start:]
+    if not rows:
+        return ['\n'.join(header)]
+
+    head_txt = '\n'.join(header)
+    head_cost = count(head_txt)
+    if head_cost &gt;= max_tokens:
+        return ["\n".join(lines)]
+
+    def greedy(rs):
+        """
+        Pack table rows into parts that fit ``max_tokens``, repeating the header in each part.
+        """
+        parts, buf = [], []
+        for row in rs:
+            trial = head_txt + "\n" + '\n'.join(buf + [row])
+            if buf and count(trial) &gt; max_tokens:
+                parts.append(head_txt + '\n' + '\n'.join(buf))
+                buf = [row]
+            else:
+                buf.append(row)
+        if buf:
+            parts.append(head_txt + '\n' + '\n'.join(buf))
+        return parts
+
+    parts = greedy(rows)
+    if len(parts) &lt; 2:
+        return parts
+
+    # Greedy packing leaves a stub last part (14 rows, 14 rows, 1 row). Spread
+    # the rows evenly instead, so no chunk is a lone orphan row.
+    n = len(parts)
+    per = -(-len(rows) // n)
+    even = [head_txt + '\n' + '\n'.join(rows[i: i + per])
+            for i in range(0, len(rows), per)]
+    if len(even) &lt;= n and all(count(part) &lt;= max_tokens for part in even):
+        return even
+    return parts</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._split_code" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_split_code</span>
+
+
+<a href="#funcs.chunk_creation._split_code" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_split_code(text: str, max_tokens: int, count) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Split code into parts of at most <code>max_tokens</code>, only at line boundaries.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _split_code(text: str, max_tokens: int, count) -&gt; list[str]:
+    """Split code into parts of at most ``max_tokens``, only at line boundaries."""
+    lines = text.split('\n')
+    parts, buf = [], []
+    for line in lines:
+        if buf and count("\n".join(buf + [line])) &gt; max_tokens:
+            parts.append('\n'.join(buf))
+            buf = [line]
+        else:
+            buf.append(line)
+    if buf:
+        parts.append('\n'.join(buf))
+    return parts</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._sentences" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_sentences</span>
+
+
+<a href="#funcs.chunk_creation._sentences" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_sentences(text: str) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Split text into sentences, re-joining splits after abbreviations.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _sentences(text: str) -&gt; list[str]:
+    """Split text into sentences, re-joining splits after abbreviations."""
+    parts = _SENT_RE.split(text)
+    out: list[str] = []
+    for part in parts:
+        if out:
+            tail = out[-1].rstrip()
+            last = tail.split()[-1].rstrip(".").lower() if tail.split() else ""
+            if last in _ABBREV or (len(last) == 1 and last.isalpha()):
+                out[-1] = out[-1] + " " + part
+                continue
+        out.append(part)
+    return [s for s in out if s.strip()]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._split_prose" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_split_prose</span>
+
+
+<a href="#funcs.chunk_creation._split_prose" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_split_prose(text: str, max_tokens: int, count) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Split prose into parts of at most <code>max_tokens</code>, at sentence boundaries.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _split_prose(text: str, max_tokens: int, count) -&gt; list[str]:
+    """Split prose into parts of at most ``max_tokens``, at sentence boundaries."""
+    pieces, buf = [], ""
+    for sent in _sentences(text):
+        candidate = f"{buf} {sent}".strip()
+        if buf and count(candidate) &gt; max_tokens:
+            pieces.append(buf)
+            buf = sent
+        else:
+            buf = candidate
+        while count(buf) &gt; max_tokens:
+            words, take = buf.split(), []
+            if not words:
+                buf = ''
+                break
+            while words and count(" ".join(take + [words[0]])) &lt;= max_tokens:
+                take.append(words.pop(0))
+            if not take:
+                take = [words.pop(0)]
+            pieces.append(" ".join(take))
+            buf = " ".join(words)
+    if buf.strip():
+        pieces.append(buf)
+    return pieces</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._tail" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_tail</span>
+
+
+<a href="#funcs.chunk_creation._tail" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_tail(text: str, budget: int, count) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The last whole sentences of <code>text</code> that fit in <code>budget</code> tokens (used as overlap).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _tail(text: str, budget: int, count) -&gt; str:
+    """
+    The last whole sentences of ``text`` that fit in ``budget`` tokens (used as overlap).
+    """
+    out: list[str] = []
+    for sent in reversed(_sentences(text)):
+        if count(" ".join([sent] + out)) &gt; budget:
+            break
+        out.insert(0, sent)
+    return " ".join(out).strip()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._absorb_runts" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_absorb_runts</span>
+
+
+<a href="#funcs.chunk_creation._absorb_runts" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_absorb_runts(chunks: list[Chunk], min_tokens: int, max_tokens: int, count) -&gt; list[Chunk]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Fold undersized chunks into a neighbour when the types agree.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _absorb_runts(chunks: list[Chunk], min_tokens: int, max_tokens: int,
+                  count) -&gt; list[Chunk]:
+    """Fold undersized chunks into a neighbour when the types agree."""
+    out: list[Chunk] = []
+    for c in chunks:
+        if (out and c.metadata["n_tokens"] &lt; min_tokens
+                and out[-1].metadata.get("kind") == c.metadata.get("kind")
+                and out[-1].metadata.get("pages") == c.metadata.get("pages")
+                and count(out[-1].text + "\n\n" + c.text) &lt;= max_tokens):
+            prev = out[-1]
+            prev.text = prev.text + "\n\n" + c.text
+            prev.metadata["n_chars"] = len(prev.text)
+            prev.metadata["n_tokens"] = count(prev.text)
+            continue
+        out.append(c)
+    return [c for c in out if c.text.strip()]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._record_chunks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_record_chunks</span>
+
+
+<a href="#funcs.chunk_creation._record_chunks" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_record_chunks(block: dict, base: dict, source, count, fallback_header: list[str] | None = None, banner: str | None = None) -&gt; tuple[list[Chunk], list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One chunk per table row, with the columns promoted to metadata.</p>
+<p>A row sliced out of a markdown grid loses its header and, where the source
+merged cells vertically, its date. Rendering each row with its own field
+names makes it answerable on its own, and the section heading still lets
+parent expansion put the whole table back together when a question needs
+neighbouring rows.</p>
+<p><code>banner</code> is the semester line nearest this table -- see _banner_for. It is
+treated as a caption, because that is what it is; the schedule simply
+prints it in the page header rather than inside the grid.</p>
+<p>Returns (chunks, header) so the caller can offer this table's header to the
+next one, which is how a table continuing onto the following page gets its
+columns back.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _record_chunks(
+    block: dict,
+    base: dict,
+    source,
+    count,
+    fallback_header: list[str] | None = None,
+    banner: str | None = None,
+) -&gt; tuple[list[Chunk], list[str]]:
+    """
+    One chunk per table row, with the columns promoted to metadata.
+
+    A row sliced out of a markdown grid loses its header and, where the source
+    merged cells vertically, its date. Rendering each row with its own field
+    names makes it answerable on its own, and the section heading still lets
+    parent expansion put the whole table back together when a question needs
+    neighbouring rows.
+
+    `banner` is the semester line nearest this table -- see _banner_for. It is
+    treated as a caption, because that is what it is; the schedule simply
+    prints it in the page header rather than inside the grid.
+
+    Returns (chunks, header) so the caller can offer this table's header to the
+    next one, which is how a table continuing onto the following page gets its
+    columns back.
+    """
+    rows, header, captions = rows_from_table(block['text'], fallback_header)
+    if not rows:
+        return [], header
+
+    # Prepended, so a banner printed inside the table still wins if both exist.
+    if banner:
+        captions = [banner] + list(captions)
+
+    out: list[Chunk] = []
+    seen: set[str] = set()
+
+    for row in rows:
+        body = row.render().strip()
+        if not body:
+            continue
+        # Two identical records are the same exam printed twice; keep one.
+        key = hashlib.sha1(" ".join(body.split()).lower().encode()).hexdigest()
+        if key in seen:
+            continue
+        seen.add(key)
+
+        meta: dict = {
+            **base,
+            'kind': 'table_record',
+            'n_chars': len(body),
+            'n_tokens': count(body),
+            'hash': key[:16],
+        }
+        if source:
+            meta['source'] = str(source)
+        if block['page'] is not None:
+            meta['pages'] = [block['page']]
+        if block['section']:
+            meta['section'] = block['section']
+        if captions:
+            meta['table_caption'] = list(captions)
+        for key_name in ('slide', 'sheet'):
+            if block[key_name] is not None:
+                meta[key_name] = block[key_name]
+        if row.needs_review:
+            meta['needs_review'] = True
+        if row.header_recovered:
+            meta['header_recovered'] = True
+
+        # Column names become filterable metadata, so where={"ΜΑΘΗΜΑ": ...}
+        # reaches chunk_metadata -&gt;&gt; 'ΜΑΘΗΜΑ' without any extra mapping.
+        for name, value in row.fields.items():
+            if value and name not in _RESERVED_META and name not in base:
+                meta[name] = value
+
+        canonical = table_fields.canonical_fields(row.fields, captions=captions)
+        for name, value in canonical.items():
+            if name not in _RESERVED_META and name not in base:
+                meta[name] = value
+        ids = table_fields.row_identifiers(canonical)
+        if ids:
+            meta['identifiers'] = ids
+
+        out.append(Chunk(text=body, metadata=meta))
+
+    return out, header</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation.chunk_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">chunk_text</span>
+
+
+<a href="#funcs.chunk_creation.chunk_text" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">chunk_text(text: str, *, source: str | None = None, max_tokens: int = 512, overlap_tokens: int = 64, min_tokens: int = 32, token_counter=None, detect_headings: bool = True, respect_pages: bool = False, isolate_tables: bool = True, drop_duplicates: bool = True, record_chunking: bool = True, extra_metadata: dict | None = None) -&gt; list[Chunk]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Split extracted text into chunks.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>text</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The document text.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>source</code></b>
+                  (<code><span title="str">str</span> | None</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Source name stored in each chunk's metadata.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>max_tokens</code></b>
+                  (<code><span title="int">int</span></code>, default:
+                      <code>512</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Size limit of a chunk.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>overlap_tokens</code></b>
+                  (<code><span title="int">int</span></code>, default:
+                      <code>64</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Text of the previous chunk repeated at the start of the
+             next (capped at half of <code>max_tokens</code>).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>min_tokens</code></b>
+                  (<code><span title="int">int</span></code>, default:
+                      <code>32</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Smaller chunks are merged with a neighbour.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>token_counter</code></b>
+              –
+              <div class="doc-md-description">
+                <p>Function counting tokens (default: tiktoken if
+             installed, else a chars/4 estimate).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>detect_headings</code></b>
+                  (<code><span title="bool">bool</span></code>, default:
+                      <code>True</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Track headings to build section paths.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>respect_pages</code></b>
+                  (<code><span title="bool">bool</span></code>, default:
+                      <code>False</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Never let a chunk cross a page boundary.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>isolate_tables</code></b>
+                  (<code><span title="bool">bool</span></code>, default:
+                      <code>True</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Keep tables in chunks of their own.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>drop_duplicates</code></b>
+                  (<code><span title="bool">bool</span></code>, default:
+                      <code>True</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Drop short chunks (up to a quarter of <code>max_tokens</code>)
+             whose text already appeared, e.g. repeated headers
+             and footers.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>record_chunking</code></b>
+                  (<code><span title="bool">bool</span></code>, default:
+                      <code>True</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Emit one chunk per row for record-like tables.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>extra_metadata</code></b>
+                  (<code><span title="dict">dict</span> | None</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Added to every chunk's metadata.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Chunk
+
+
+  
+      dataclass
+   (funcs.chunk_creation.Chunk)" href="#funcs.chunk_creation.Chunk">Chunk</a>]</code>
+              –
+              <div class="doc-md-description">
+                <p>The chunks, in document order.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def chunk_text(
+    text: str,
+    *,
+    source: str | None = None,
+    max_tokens: int = 512,
+    overlap_tokens: int = 64,
+    min_tokens: int = 32,
+    token_counter=None,
+    detect_headings: bool = True,
+    respect_pages: bool = False,
+    isolate_tables: bool = True,
+    drop_duplicates: bool = True,
+    record_chunking: bool = True,
+    extra_metadata: dict | None = None
+) -&gt; list[Chunk]:
+    """
+    Split extracted text into chunks.
+
+    Args:
+        text:            The document text.
+        source:          Source name stored in each chunk's metadata.
+        max_tokens:      Size limit of a chunk.
+        overlap_tokens:  Text of the previous chunk repeated at the start of the
+                         next (capped at half of ``max_tokens``).
+        min_tokens:      Smaller chunks are merged with a neighbour.
+        token_counter:   Function counting tokens (default: tiktoken if
+                         installed, else a chars/4 estimate).
+        detect_headings: Track headings to build section paths.
+        respect_pages:   Never let a chunk cross a page boundary.
+        isolate_tables:  Keep tables in chunks of their own.
+        drop_duplicates: Drop short chunks (up to a quarter of ``max_tokens``)
+                         whose text already appeared, e.g. repeated headers
+                         and footers.
+        record_chunking: Emit one chunk per row for record-like tables.
+        extra_metadata:  Added to every chunk's metadata.
+
+    Returns:
+        The chunks, in document order.
+    """
+
+    count = _make_counter(token_counter)
+    blocks = _parse_blocks(text, detect_headings=detect_headings)
+    base = dict(extra_metadata or {})
+
+    # An overlap wider than half the budget would echo most of the previous
+    # chunk into this one, inflating the index with duplicate text.
+    overlap_tokens = max(0, min(overlap_tokens, max_tokens // 2))
+    # max_tokens is a hard ceiling *including* any overlap that gets prepended,
+    # so prose is packed to a smaller budget to leave room for it. Otherwise a
+    # chunk sized to an embedding model's exact limit overflows once the tail
+    # is added, and the model silently truncates it.
+    prose_budget = max(min_tokens, max_tokens - overlap_tokens)
+
+    # 1. break oversized blocks down
+    units: list[dict] = []
+    records: list[tuple[int, Chunk]] = []
+    # Header of the last table seen, by column count, with the page it was on.
+    # Offered to the next table only if that table is on the same page or the
+    # next one -- a same-width table five pages later is a different table.
+    #
+    # NOTE: on a source without page markers (HTML) `page` is None throughout,
+    # the proximity test always passes, and any same-width table can donate its
+    # header. Tighten this before trusting it on the web schedule.
+    carry: dict[int, tuple[int | None, list[str]]] = {}
+    # Semester banners, collected once up front. Matched to tables by block
+    # distance rather than by page -- see _semester_candidates.
+    banners = _semester_candidates(blocks)
+
+    for order, b in enumerate(blocks):
+        body = b['text']
+
+        # Tables are chunked by row rather than by budget, whatever their
+        # size. These bypass packing and runt-absorption below: both exist to
+        # build chunks of a useful size out of prose, and both would glue the
+        # records straight back into the grid they came from.
+        if record_chunking and b['kind'] == 'table':
+            fallback = None
+            for width, (page, head) in carry.items():
+                near = (page is None or b['page'] is None
+                        or abs((b['page'] or 0) - (page or 0)) &lt;= 1)
+                if near and _table_width(b['text']) == width:
+                    fallback = head
+                    break
+
+            produced, header = _record_chunks(
+                b, base, source, count, fallback,
+                _banner_for(order, banners),
+            )
+            if header and _looks_like_header(header):
+                carry[len(header)] = (b['page'], header)
+            if produced:
+                records.extend((order, c) for c in produced)
+                continue
+
+        budget = max_tokens if b['kind'] in ('table', 'code') else prose_budget
+        if count(body) &lt;= budget:
+            units.append({**b, '_order': order, 'text': body,
+                          'part': None, 'parts': None})
+            continue
+        if b['kind'] == 'table':
+            pieces = _split_table(body, budget, count)
+        elif b['kind'] == 'code':
+            pieces = _split_code(body, budget, count)
+        else:
+            pieces = _split_prose(body, budget, count)
+        for i, piece in enumerate(pieces, 1):
+            units.append({**b, '_order': order, 'text': piece,
+                          'part': i, 'parts': len(pieces)})
+
+    # 2. pack units into chunks, recording why each break happened
+    packed: list[dict] = []
+    cur: list[dict] = []
+    cur_reason = 'start'
+
+    def cur_tokens() -&gt; int:
+        """Token count of the chunk being built."""
+        return count('\n\n'.join(u['text'] for u in cur)) if cur else 0
+
+    for u in units:
+        if not cur:
+            cur = [u]
+            continue
+        prev = cur[-1]
+        structural = (
+            (isolate_tables and (u['kind'] == 'table') != (prev['kind'] == 'table'))
+            or (respect_pages and u['page'] != prev['page'])
+            or u['slide'] != prev['slide']
+            or u['sheet'] != prev['sheet']
+            or (u['section'] != prev['section'] and cur_tokens() &gt;= min_tokens)
+        )
+        # Tables and code were split against max_tokens, so measure the pack
+        # limit the same way; otherwise a lone table sized between prose_budget
+        # and max_tokens trips a needless break.
+        limit = max_tokens if any(
+            x['kind'] in ('table', 'code') for x in cur + [u]) else prose_budget
+        oversize = count(
+            "\n\n".join([x['text'] for x in cur] + [u['text']])) &gt; limit
+        if structural or oversize:
+            packed.append({'units': cur, 'reason': cur_reason})
+            cur = [u]
+            # Overlap exists to rescue context lost at an arbitrary cut. A cut
+            # at a section or page boundary is not arbitrary, so overlap is
+            # reserved for size-driven splits.
+            cur_reason = 'structure' if structural else 'size'
+        else:
+            cur.append(u)
+
+    if cur:
+        packed.append({"units": cur, "reason": cur_reason})
+
+    ordered: list[tuple[int, Chunk]] = []
+    seen: set[str] = set()
+    prev_prose = ""
+
+    for entry in packed:
+        group, reason = entry['units'], entry['reason']
+        body = '\n\n'.join(u['text'] for u in group).strip()
+        if not body:
+            continue
+        kinds = {u['kind'] for u in group}
+        kind = kinds.pop() if len(kinds) == 1 else 'mixed'
+
+        overlapped = False
+        if overlap_tokens and kind == 'prose' and prev_prose and reason == 'size':
+            room = min(overlap_tokens, max_tokens - count(body))
+            tail = _tail(prev_prose, room, count) if room &gt; 0 else ''
+            if tail and count(tail + "\n" + body) &lt;= max_tokens:
+                body = tail + "\n" + body
+                overlapped = True
+        prev_prose = body if kind == 'prose' else ""
+
+        # Dedup is aimed at repeated headers and footers, which are short. A
+        # long passage that repeats verbatim is more likely to be real content
+        # - a restated clause, a recurring table - and dropping it would lose
+        # its page metadata, so only boilerplate-sized chunks are collapsed.
+        if drop_duplicates and count(body) &lt;= max(1, max_tokens // 4):
+            key = hashlib.sha1(" ".join(body.split()).lower().encode()).hexdigest()
+            if key in seen:
+                continue
+            seen.add(key)
+
+        pages = sorted({u['page'] for u in group if u['page'] is not None})
+        meta = {
+            **base,
+            'kind': kind,
+            'n_chars': len(body),
+            'n_tokens': count(body),
+            'hash': hashlib.sha1(body.encode()).hexdigest()[:16]
+        }
+
+        if overlapped:
+            meta['has_overlap'] = True
+        if source:
+            meta['source'] = str(source)
+        if pages:
+            meta['pages'] = pages
+        section = group[0]['section']
+        if section:
+            meta['section'] = section
+        for key in ('slide', 'sheet'):
+            val = group[0][key]
+            if val is not None:
+                meta[key] = val
+        parts = [u for u in group if u['parts']]
+        if parts:
+            meta['part'] = f"{parts[0]['part']}/{parts[0]['parts']}"
+        ordered.append((group[0]['_order'], Chunk(text=body, metadata=meta)))
+
+    # 4. merge or drop runt chunks, then restore document order
+    merged = _absorb_runts([c for _, c in ordered], min_tokens, max_tokens, count)
+    keep = {id(c) for c in merged}
+    chunks = [pair for pair in ordered if id(pair[1]) in keep] + records
+    chunks.sort(key=lambda pair: pair[0])
+    chunks = [c for _, c in chunks]
+
+    for i, c in enumerate(chunks):
+        c.metadata['index'] = i
+        c.metadata['total'] = len(chunks)
+        c.metadata['id'] = f"{Path(source).stem if source else 'doc'}-{i:04d}"
+
+    return chunks</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation.table_extraction_report" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">table_extraction_report</span>
+
+
+<a href="#funcs.chunk_creation.table_extraction_report" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">table_extraction_report(chunks: list[Chunk]) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Rows whose date the pipeline could see but did not capture.</p>
+<p>Not "how many rows lack a date" -- most corpora have tables that legitimately
+have no date column, and a curriculum listing scoring 0% is correct. The
+signal is a date sitting in the row's own text with nothing in date_iso,
+date_md or date_note to match it: the value was there and the header
+mapping dropped it.</p>
+<p><code>needs_review</code> now counts rows where a stacked cell could not be aligned at
+all, not rows whose cells merely disagreed on line count, so it should be a
+short list worth reading rather than a background rate.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def table_extraction_report(chunks: list[Chunk]) -&gt; dict:
+    """
+    Rows whose date the pipeline could see but did not capture.
+
+    Not "how many rows lack a date" -- most corpora have tables that legitimately
+    have no date column, and a curriculum listing scoring 0% is correct. The
+    signal is a date sitting in the row's own text with nothing in date_iso,
+    date_md or date_note to match it: the value was there and the header
+    mapping dropped it.
+
+    `needs_review` now counts rows where a stacked cell could not be aligned at
+    all, not rows whose cells merely disagreed on line count, so it should be a
+    short list worth reading rather than a background rate.
+    """
+    records = [c for c in chunks if c.metadata.get('kind') == 'table_record']
+
+    orphans = []
+    for c in records:
+        if any(c.metadata.get(k) for k in ('date_iso', 'date_md', 'date_note')):
+            continue
+        if table_fields.date_shaped(c.text):
+            orphans.append(c)
+
+    dated = [c for c in records
+             if c.metadata.get('date_iso') or c.metadata.get('date_md')]
+
+    return {
+        'chunks': len(chunks),
+        'records': len(records),
+        'dated': len(dated),
+        'orphan_dates': len(orphans),
+        'with_semester': sum(1 for c in records if c.metadata.get('semester')),
+        'needs_review': sum(1 for c in records if c.metadata.get('needs_review')),
+        'headerless': sum(1 for c in records if c.metadata.get('header_recovered')),
+        'no_course': sum(1 for c in records if not c.metadata.get('course')),
+    }</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._clean_property" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_clean_property</span>
+
+
+<a href="#funcs.chunk_creation._clean_property" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_clean_property(value)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Clean a document property (e.g. title): collapse whitespace; None for placeholders, tool names or file names.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _clean_property(value):
+    """
+    Clean a document property (e.g. title): collapse whitespace; None for placeholders, tool names or file names.
+    """
+    if value is None:
+        return None
+    s = " ".join(str(value).split())
+    if not s or s.lower() in _PLACEHOLDERS:
+        return None
+    if _TOOL_TITLE_RE.match(s) or _FILENAME_TITLE_RE.match(s):
+        return None
+    return s</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._pdf_date" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_pdf_date</span>
+
+
+<a href="#funcs.chunk_creation._pdf_date" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_pdf_date(value)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Convert a PDF date ('D:YYYYMMDDHHMMSS...') to ISO format; other values are cleaned as is.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _pdf_date(value):
+    """
+    Convert a PDF date ('D:YYYYMMDDHHMMSS...') to ISO format; other values are cleaned as is.
+    """
+    if not value:
+        return None
+    m = _PDF_DATE_RE.match(str(value).strip())
+    if not m:
+        return _clean_property(value)
+    y, mo, d, h, mi, s = (m.group(i) or '00' for i in range(1, 7))
+    return f"{y}-{mo}-{d}T{h}:{mi}:{s}"</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._pdf_metadata" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_pdf_metadata</span>
+
+
+<a href="#funcs.chunk_creation._pdf_metadata" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_pdf_metadata(p: Path) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Title, author, subject, dates and page count from a PDF's info dictionary.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _pdf_metadata(p: Path) -&gt; dict:
+    """Title, author, subject, dates and page count from a PDF's info dictionary."""
+    with open(p, 'rb') as fh:
+        reader = PdfReader(fh)
+        info = reader.metadata or {}
+        n_pages = len(reader.pages)
+    return {
+        'title': _clean_property(info.get('/Title')),
+        'author': _clean_property(info.get('/Author')),
+        'subject': _clean_property(info.get('/Subject')),
+        'creator': _clean_property(info.get('/Creator')),
+        'producer': _clean_property(info.get("/Producer")),
+        'created': _pdf_date(info.get('/CreationDate')),
+        'modified': _pdf_date(info.get('/ModDate')),
+        'n_pages': n_pages
+    }</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._ooxml_metadata" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_ooxml_metadata</span>
+
+
+<a href="#funcs.chunk_creation._ooxml_metadata" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ooxml_metadata(p: Path) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Title, author and dates from an Office file's docProps/core.xml.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _ooxml_metadata(p: Path) -&gt; dict:
+    """Title, author and dates from an Office file's docProps/core.xml."""
+    out: dict = {}
+    with zipfile.ZipFile(p) as z:
+        if 'docProps/core.xml' not in z.namelist():
+            return out
+        root = ET.fromstring(z.read('docProps/core.xml'))
+        for el in root.iter():
+            name = el.tag.rpartition("}")[2]
+            key = _OOXML_PROPS.get(name)
+            if key:
+                cleaned = _clean_property(el.text)
+                if cleaned:
+                    out[key] = cleaned
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._epub_metadata" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_epub_metadata</span>
+
+
+<a href="#funcs.chunk_creation._epub_metadata" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_epub_metadata(p: Path) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Title, author, language and date from an EPUB's package file.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _epub_metadata(p: Path) -&gt; dict:
+    """Title, author, language and date from an EPUB's package file."""
+    out: dict = {}
+    with zipfile.ZipFile(p) as z:
+        names = z.namelist()
+        if "META-INF/container.xml" not in names:
+            return out
+        root = ET.fromstring(z.read('META-INF/container.xml'))
+        opf = next((el.get('full-path') for el in root.iter()
+                    if el.tag.rpartition("}")[2] == 'rootfile'), None)
+        if not opf or opf not in names:
+            return out
+        pkg = ET.fromstring(z.read(opf))
+        wanted = {'title': "title", 'creator': 'author', 'language': 'language',
+                  'publisher': 'publisher', 'date': 'created'}
+        for el in pkg.iter():
+            key = wanted.get(el.tag.rpartition("}")[2])
+            if key and key not in out:
+                cleaned = _clean_property(el.text)
+                if cleaned:
+                    out[key] = cleaned
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation.document_metadata" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">document_metadata</span>
+
+
+<a href="#funcs.chunk_creation.document_metadata" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">document_metadata(path) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Pull embedded properties (title, author, dates) out of a file.</p>
+<p>These are real fields stored by the authoring tool, not guesses from the
+text, so they cost nothing and don't hallucinate. Often empty - plenty of
+documents ship with blank properties - so treat everything as optional.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def document_metadata(path) -&gt; dict:
+    """
+    Pull embedded properties (title, author, dates) out of a file.
+
+    These are real fields stored by the authoring tool, not guesses from the
+    text, so they cost nothing and don't hallucinate. Often empty - plenty of
+    documents ship with blank properties - so treat everything as optional.
+    """
+    p = Path(path)
+    meta: dict = {'filename': p.name, 'ext': p.suffix.lower()}
+    try:
+        meta['size_bytes'] = p.stat().st_size
+    except OSError:
+        pass
+
+    suffix = p.suffix.lower()
+    try:
+        if suffix == '.pdf':
+            meta.update(_pdf_metadata(p))
+        elif suffix in ('.docx', '.pptx', '.xlsx', '.xlsm'):
+            meta.update(_ooxml_metadata(p))
+        elif suffix == '.epub':
+            meta.update(_epub_metadata(p))
+    except Exception:
+        pass
+    return {k: v for k, v in meta.items() if v not in (None, "", [])}</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation.chunk_document" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">chunk_document</span>
+
+
+<a href="#funcs.chunk_creation.chunk_document" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">chunk_document(path, *, include_document_metadata: bool = True, **kwargs) -&gt; list[Chunk]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Extract a file and chunk it by tokens; file and document properties are added to every chunk's metadata.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def chunk_document(path, *, include_document_metadata: bool = True, **kwargs) -&gt; list[Chunk]:
+    """
+    Extract a file and chunk it by tokens; file and document properties are added to every chunk's metadata.
+    """
+    p = Path(path)
+    text = extract(p)
+    extra = dict(kwargs.pop('extra_metadata', None) or {})
+    if include_document_metadata:
+        doc = document_metadata(p)
+        extra['filename'] = doc.get('filename', p.name)
+        if doc.get('title'):
+            extra['document_title'] = doc['title']
+        if doc.get('author'):
+            extra['document_author'] = doc['author']
+        if doc.get('created'):
+            extra['document_created'] = doc['created']
+    return chunk_text(text, source=str(p), extra_metadata=extra, **kwargs)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation.to_jsonl" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">to_jsonl</span>
+
+
+<a href="#funcs.chunk_creation.to_jsonl" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">to_jsonl(chunks: list[Chunk], path) -&gt; Path</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Write chunks to a JSON Lines file, one chunk per line; returns the path.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def to_jsonl(chunks: list[Chunk], path) -&gt; Path:
+    """Write chunks to a JSON Lines file, one chunk per line; returns the path."""
+    out = Path(path)
+    with out.open('w', encoding='utf-8') as fh:
+        for c in chunks:
+            fh.write(json.dumps(c.to_dict(), ensure_ascii=False) + '\n')
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation.chunk_by_chars" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">chunk_by_chars</span>
+
+
+<a href="#funcs.chunk_creation.chunk_by_chars" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">chunk_by_chars(text: str, *, max_chars: int = 2000, overlap_chars: int = 200, min_chars: int = 128, **kwargs) -&gt; list[Chunk]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Structure-aware chunking sized in characters.</p>
+<p>Everything chunk_text() does - table integrity, page and section
+metadata, overlap policy - measured with len() rather than a tokenizer.
+Fully deterministic and dependency-free, which is the main reason to
+prefer it: no tiktoken, no estimate drift on code and tables.</p>
+<p>Rough conversion for English prose: 1 token is about 4 characters, so
+max_chars=2000 lands near a 512-token budget. Non-Latin scripts and
+dense markup break that ratio badly in both directions, so if you are
+feeding a model with a hard token limit, size in tokens instead.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def chunk_by_chars(text: str, *, max_chars: int = 2000, overlap_chars: int = 200,
+                   min_chars: int = 128, **kwargs) -&gt; list[Chunk]:
+    """
+    Structure-aware chunking sized in characters.
+
+    Everything chunk_text() does - table integrity, page and section
+    metadata, overlap policy - measured with len() rather than a tokenizer.
+    Fully deterministic and dependency-free, which is the main reason to
+    prefer it: no tiktoken, no estimate drift on code and tables.
+
+    Rough conversion for English prose: 1 token is about 4 characters, so
+    max_chars=2000 lands near a 512-token budget. Non-Latin scripts and
+    dense markup break that ratio badly in both directions, so if you are
+    feeding a model with a hard token limit, size in tokens instead.
+    """
+    kwargs.pop("token_counter", None)
+    chunks = chunk_text(text, max_tokens=max_chars, overlap_tokens=overlap_chars,
+                        min_tokens=min_chars, token_counter=len, **kwargs)
+
+    for c in chunks:
+        c.metadata.pop('n_tokens', None)
+        c.metadata['size_unit'] = "chars"
+    return chunks</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation.chunk_document_by_chars" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">chunk_document_by_chars</span>
+
+
+<a href="#funcs.chunk_creation.chunk_document_by_chars" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">chunk_document_by_chars(path, *, max_chars: int = 2000, overlap_chars: int = 200, min_chars: int = 128, include_document_metadata: bool = True, **kwargs) -&gt; list[Chunk]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Extract a file and chunk it by characters (the 'char' strategy).</p>
+<p>Same as <code>chunk_document</code> but sizes are measured in characters, via
+<code>chunk_by_chars</code>: <code>max_chars</code> per chunk, <code>overlap_chars</code> of overlap,
+<code>min_chars</code> minimum.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def chunk_document_by_chars(path, *, max_chars: int = 2000, overlap_chars: int = 200,
+                            min_chars: int = 128, include_document_metadata: bool = True,
+                            **kwargs) -&gt; list[Chunk]:
+    """
+    Extract a file and chunk it by characters (the 'char' strategy).
+
+    Same as ``chunk_document`` but sizes are measured in characters, via
+    ``chunk_by_chars``: ``max_chars`` per chunk, ``overlap_chars`` of overlap,
+    ``min_chars`` minimum.
+    """
+    p = Path(path)
+    text = extract(p)
+    extra = dict(kwargs.pop('extra_metadata', None) or {})
+    if include_document_metadata:
+        doc = document_metadata(p)
+        extra['filename'] = doc.get('filename', p.name)
+        for src, dst in (('title', 'document_title'), ('author', 'document_author'),
+                         ('created', 'document_created')):
+            if doc.get(src):
+                extra[dst] = doc[src]
+    return chunk_by_chars(text, max_chars=max_chars, overlap_chars=overlap_chars,
+                          min_chars=min_chars, source=str(p), extra_metadata=extra, **kwargs)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation._recursive_split" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_recursive_split</span>
+
+
+<a href="#funcs.chunk_creation._recursive_split" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_recursive_split(text: str, size: int, seps: list[str]) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Split text into pieces of at most <code>size</code> characters, trying each separator in <code>seps</code> in turn.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _recursive_split(text: str, size: int, seps: list[str]) -&gt; list[str]:
+    """
+    Split text into pieces of at most ``size`` characters, trying each separator in ``seps`` in turn.
+    """
+    if len(text) &lt;= size:
+        return [text] if text else []
+    sep = seps[0] if seps else ""
+    rest = seps[1:] if len(seps) &gt; 1 else [""]
+    if sep == "":
+        return [text[i: i + size] for i in range(0, len(text), size)]
+
+    pieces: list[str] = []
+    parts = text.split(sep)
+    for i, part in enumerate(parts):
+        piece = part + (sep if i &lt; len(parts) - 1 else "")
+        if not piece:
+            continue
+        if len(piece) &lt;= size:
+            pieces.append(piece)
+        else:
+            pieces.extend(_recursive_split(piece, size, rest))
+    return pieces</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.chunk_creation.split_chars" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">split_chars</span>
+
+
+<a href="#funcs.chunk_creation.split_chars" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">split_chars(text: str, size: int = 2000, overlap: int = 200, separators: list[str] | None = None, strip: bool = True) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Split a raw string into overlapping windows of at most <code>size</code> characters.</p>
+<p>Prefers to break at a paragraph, then a line, then a sentence, then a
+word, only cutting mid-word when a single unbroken run exceeds <code>size</code>.
+Returns plain strings - no metadata, no structural awareness. If your
+text came from textextract, chunk_by_chars() is the better choice; it
+costs nothing extra and keeps tables and page numbers intact.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/chunk_creation.py</code></summary>
+              <pre class="highlight"><code class="language-python">def split_chars(text: str, size: int = 2000, overlap: int = 200,
+                separators: list[str] | None = None, strip: bool = True) -&gt; list[str]:
+    """
+    Split a raw string into overlapping windows of at most `size` characters.
+
+    Prefers to break at a paragraph, then a line, then a sentence, then a
+    word, only cutting mid-word when a single unbroken run exceeds `size`.
+    Returns plain strings - no metadata, no structural awareness. If your
+    text came from textextract, chunk_by_chars() is the better choice; it
+    costs nothing extra and keeps tables and page numbers intact.
+    """
+    if not text or not text.strip():
+        return []
+    if size &lt;= 0:
+        raise ValueError("size must be positive")
+    overlap = max(0, min(overlap, size // 2))
+
+    pieces = _recursive_split(text, size, list(separators or DEFAULT_SEPARATORS))
+
+    chunks: list[str] = []
+    buf = ''
+    for piece in pieces:
+        if buf and len(buf) + len(piece) &gt; size:
+            chunks.append(buf)
+            tail = buf[-overlap:] if overlap else ""
+            if tail and not tail[0].isspace():
+                space = tail.find(" ")
+                tail = tail[space + 1:] if space != -1 else ""
+            buf = tail + piece
+            while len(buf) &gt; size:
+                chunks.append(buf[:size])
+                buf = buf[size:]
+        else:
+            buf += piece
+    if buf:
+        chunks.append(buf)
+
+    out = [c.strip() if strip else c for c in chunks]
+    return [c for c in out if c]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../aggregation/" class="btn btn-neutral float-left" title="aggregation"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../conflicts/" class="btn btn-neutral float-right" title="conflicts">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../aggregation/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../conflicts/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

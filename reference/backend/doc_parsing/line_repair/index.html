@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/doc_parsing/line_repair/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>line_repair - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "line_repair";
+        var mkdocs_page_input_path = "reference/backend/doc_parsing/line_repair.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/doc_parsing/line_repair/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >doc_parsing</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../grids/">grids</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">line_repair</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair--the-bug-this-exists-for">THE BUG THIS EXISTS FOR</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair--why-pdfplumber">WHY pdfplumber</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair--why-geometry-and-not-just-newlines">WHY GEOMETRY AND NOT JUST NEWLINES</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair.log">log</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair.LINE_TOLERANCE">LINE_TOLERANCE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair.BAND_TOLERANCE">BAND_TOLERANCE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair._cache">_cache</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair._table_cache">_table_cache</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair._build_table_grids">_build_table_grids</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair.table_grids_for">table_grids_for</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair._cell_lines">_cell_lines</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair._key">_key</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair._flat">_flat</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair._build">_build</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair.lookup_for">lookup_for</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair.expand_row">expand_row</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair.restore">restore</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.line_repair.clear">clear</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">doc_parsing</li>
+      <li class="breadcrumb-item active">line_repair</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/doc_parsing/line_repair.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="doc_parsingline_repair"><code>doc_parsing.line_repair</code><a class="headerlink" href="#doc_parsingline_repair" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Recovering the line structure inside a table cell.</p>
+<h3 id="doc_parsing.line_repair--the-bug-this-exists-for">THE BUG THIS EXISTS FOR<a class="headerlink" href="#doc_parsing.line_repair--the-bug-this-exists-for" title="Permanent link">&para;</a></h3>
+<p><code>grids.split_stacked</code> expands one grid row into the several exams it actually
+holds, and it does that by reading the newlines inside each cell. On real
+docling output there are none. Docling assembles a cell from the text lines
+that overlap its bounding box like this
+(<code>models/stages/table_structure/table_structure_model_v2.py</code>):</p>
+<pre class="highlight"><code>matched_texts.append(" ".join(overlapping))</code></pre>
+<p>Spaces, never newlines. So a row holding three exams arrives as</p>
+<pre class="highlight"><code>3/9/2026 | ΠΕΜΠΤΗ | 9-12 15-18 18-21 | ΗΛ4 ΗΛ5 ΗΛ5 | &lt;three titles&gt; | ...</code></pre>
+<p><code>split_stacked</code> sees no multi-line cell, splits nothing, and one record claims
+three courses at three times in three rooms. That is the confidently-wrong
+answer the whole package was written to prevent, and it shipped because the
+tests faked the newlines instead of taking them from a real conversion.</p>
+<h3 id="doc_parsing.line_repair--why-pdfplumber">WHY pdfplumber<a class="headerlink" href="#doc_parsing.line_repair--why-pdfplumber" title="Permanent link">&para;</a></h3>
+<p>The information is not lost, only discarded: it is in the PDF's text layer,
+which pdfplumber reads directly. It is already a dependency here --
+<code>funcs/extract_file_contents.py</code> uses it and <code>storage.verify_extractable</code>
+depends on it at upload time.</p>
+<p>Docling stays the router and the engine for prose, headings and reading order,
+which is what it is good at and what the study guide needs. This module adds
+back the one thing it drops.</p>
+<h3 id="doc_parsing.line_repair--why-geometry-and-not-just-newlines">WHY GEOMETRY AND NOT JUST NEWLINES<a class="headerlink" href="#doc_parsing.line_repair--why-geometry-and-not-just-newlines" title="Permanent link">&para;</a></h3>
+<p>Newlines alone are not enough, because a course title wraps. The 9th-semester
+September table has a row whose cells hold 3, 3, 4 and 3 lines: three exams,
+and one title that took two lines. Splitting by line index pairs the second
+half of the first title with the second exam.</p>
+<p>So sub-rows are found by vertical position:</p>
+<ul>
+<li>the ANCHOR is the column with the FEWEST lines among those with more than
+    one. A wrapped cell has more lines than there are sub-rows, never fewer,
+    so the minimum is the true count. In this corpus the anchor is the time
+    column, which never wraps.</li>
+<li>each sub-row starts at its anchor line and runs until just before the next
+    one. Boundaries at the anchor lines rather than at the midpoints between
+    them: a wrapped title's second line sits below the midpoint, and midpoints
+    put it in the following sub-row.</li>
+<li>every other column's lines are assigned to the band they fall in and
+    joined, which reunites the wrapped title inside its own sub-row.</li>
+</ul>
+<p>Measured over the three exam schedules: 189 grid rows expand to 245 exams, and
+the seven ragged rows resolve correctly.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.line_repair.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.line_repair.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.line_repair.LINE_TOLERANCE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LINE_TOLERANCE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.line_repair.LINE_TOLERANCE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">LINE_TOLERANCE = 2.0</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.line_repair.BAND_TOLERANCE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">BAND_TOLERANCE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.line_repair.BAND_TOLERANCE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">BAND_TOLERANCE = 2.0</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.line_repair._cache" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_cache</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.line_repair._cache" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_cache: dict[str, dict[int, dict[str, list]]] = {}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.line_repair._table_cache" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_table_cache</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.line_repair._table_cache" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_table_cache: dict[str, dict[int, list[list[list[str]]]]] = {}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.line_repair._build_table_grids" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_build_table_grids</span>
+
+
+<a href="#doc_parsing.line_repair._build_table_grids" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_build_table_grids(path: Path) -&gt; dict[int, list[list[list[str]]]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Extract complete PDF table matrices, preserving cell line breaks.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/line_repair.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _build_table_grids(path: Path) -&gt; dict[int, list[list[list[str]]]]:
+    """Extract complete PDF table matrices, preserving cell line breaks."""
+    try:
+        import pdfplumber
+    except ImportError:
+        log.warning("pdfplumber is not installed; native PDF table grids are "
+                    "unavailable. pip install pdfplumber")
+        return {}
+
+    pages: dict[int, list[list[list[str]]]] = {}
+    try:
+        with pdfplumber.open(str(path)) as pdf:
+            for page_no, page in enumerate(pdf.pages, start=1):
+                page_tables: list[list[list[str]]] = []
+                for raw in page.extract_tables() or []:
+                    width = max((len(row or []) for row in raw), default=0)
+                    if not width:
+                        continue
+                    matrix: list[list[str]] = []
+                    for raw_row in raw:
+                        raw_row = list(raw_row or [])
+                        row = [str(value or "").strip() for value in raw_row]
+                        row.extend([""] * (width - len(row)))
+                        if any(cell for cell in row):
+                            matrix.append(row)
+                    if matrix:
+                        page_tables.append(matrix)
+                pages[page_no] = page_tables
+    except Exception:
+        log.warning("Could not extract complete table grids from %s",
+                    path.name, exc_info=True)
+        return {}
+    return pages</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.line_repair.table_grids_for" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">table_grids_for</span>
+
+
+<a href="#doc_parsing.line_repair.table_grids_for" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">table_grids_for(path: str | Path, page_no: int | None) -&gt; list[list[list[str]]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Complete table matrices for one PDF page.</p>
+<p>The result comes wholly from pdfplumber.  Callers should use the entire
+matrix or not use it at all; mixing these cells with Docling column
+indices recreates the weekday-shift bug this function exists to prevent.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/line_repair.py</code></summary>
+              <pre class="highlight"><code class="language-python">def table_grids_for(path: str | Path, page_no: int | None
+                    ) -&gt; list[list[list[str]]]:
+    """
+    Complete table matrices for one PDF page.
+
+    The result comes wholly from pdfplumber.  Callers should use the entire
+    matrix or not use it at all; mixing these cells with Docling column
+    indices recreates the weekday-shift bug this function exists to prevent.
+    """
+    path = Path(path)
+    if path.suffix.lower() != ".pdf" or page_no is None:
+        return []
+    from doc_parsing import loader
+    try:
+        key = loader.digest(path)
+    except OSError:
+        return []
+    if key not in _table_cache:
+        _table_cache[key] = _build_table_grids(path)
+    return _table_cache[key].get(page_no, [])</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.line_repair._cell_lines" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_cell_lines</span>
+
+
+<a href="#doc_parsing.line_repair._cell_lines" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_cell_lines(page, bbox) -&gt; list[tuple[float, str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Words inside <code>bbox</code>, grouped into lines, each with its vertical centre.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/line_repair.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _cell_lines(page, bbox) -&gt; list[tuple[float, str]]:
+    """Words inside `bbox`, grouped into lines, each with its vertical centre."""
+    x0, top, x1, bottom = bbox
+    try:
+        crop = page.crop((x0, top, x1, bottom), strict=False)
+        words = crop.extract_words(use_text_flow=False)
+    except Exception:
+        return []
+
+    grouped: dict[float, list] = defaultdict(list)
+    for word in words:
+        key = None
+        for existing in grouped:
+            if abs(existing - word["top"]) &lt;= LINE_TOLERANCE:
+                key = existing
+                break
+        grouped[key if key is not None else word["top"]].append(word)
+
+    out: list[tuple[float, str]] = []
+    for _, words_on_line in sorted(grouped.items()):
+        words_on_line.sort(key=lambda w: w["x0"])
+        text = " ".join(w["text"] for w in words_on_line).strip()
+        if text:
+            centre = sum(w["top"] + w["bottom"] for w in words_on_line) / (
+                2 * len(words_on_line))
+            out.append((centre, text))
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.line_repair._key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_key</span>
+
+
+<a href="#doc_parsing.line_repair._key" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_key(text: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Lookup key for a cell: its text with ALL whitespace removed.</p>
+<p>Docling and pdfplumber tokenise the same glyphs differently. A room label
+printed with a kerning gap comes back from docling as two text cells and
+is space-joined into "HL 7", while pdfplumber reads one word, "HL7". Any
+key that preserves spacing therefore misses on exactly the cells this
+module exists to repair -- and it misses SILENTLY, leaving a stacked row
+unsplit, which is the original bug wearing a different hat.</p>
+<p>Removing whitespace entirely makes the two agree. It also merges cells
+that differ only in spacing; those are handled by the ambiguity check in
+<code>_build</code>, which drops a key whose line structure is not unique.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/line_repair.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _key(text: str) -&gt; str:
+    """
+    Lookup key for a cell: its text with ALL whitespace removed.
+
+    Docling and pdfplumber tokenise the same glyphs differently. A room label
+    printed with a kerning gap comes back from docling as two text cells and
+    is space-joined into "HL 7", while pdfplumber reads one word, "HL7". Any
+    key that preserves spacing therefore misses on exactly the cells this
+    module exists to repair -- and it misses SILENTLY, leaving a stacked row
+    unsplit, which is the original bug wearing a different hat.
+
+    Removing whitespace entirely makes the two agree. It also merges cells
+    that differ only in spacing; those are handled by the ambiguity check in
+    `_build`, which drops a key whose line structure is not unique.
+    """
+    return "".join(str(text or "").split())</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.line_repair._flat" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_flat</span>
+
+
+<a href="#doc_parsing.line_repair._flat" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_flat(lines: Sequence[tuple[float, str]]) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Join the texts of a group of lines and return their comparison key.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/line_repair.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _flat(lines: Sequence[tuple[float, str]]) -&gt; str:
+    """Join the texts of a group of lines and return their comparison key."""
+    return _key(" ".join(t for _, t in lines))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.line_repair._build" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_build</span>
+
+
+<a href="#doc_parsing.line_repair._build" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_build(path: Path) -&gt; dict[int, dict[str, list]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>page number -&gt; {row text: [(cell text, its lines), ...]}.</p>
+<p>KEYED BY ROW, NOT BY CELL. The first version keyed each cell on its own
+text and dropped any key whose line structure was not unique -- which
+turned out to discard almost everything that mattered. A room cell reading
+two lines of the same room, or a time cell reading two slots, occurs on
+nearly every row of an exam table; the texts are identical and the
+vertical positions are not, so every one of them was treated as ambiguous
+and thrown away. The rows with the most sub-rows were the least likely to
+be repaired.</p>
+<p>A row's full text is effectively unique, and the y-coordinates within one
+row are the ones the band alignment needs anyway.</p>
+<p>Cells are matched back to docling's grid by text rather than by index,
+because docling's column boundaries need not agree with pdfplumber's.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/line_repair.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _build(path: Path) -&gt; dict[int, dict[str, list]]:
+    """
+    page number -&gt; {row text: [(cell text, its lines), ...]}.
+
+    KEYED BY ROW, NOT BY CELL. The first version keyed each cell on its own
+    text and dropped any key whose line structure was not unique -- which
+    turned out to discard almost everything that mattered. A room cell reading
+    two lines of the same room, or a time cell reading two slots, occurs on
+    nearly every row of an exam table; the texts are identical and the
+    vertical positions are not, so every one of them was treated as ambiguous
+    and thrown away. The rows with the most sub-rows were the least likely to
+    be repaired.
+
+    A row's full text is effectively unique, and the y-coordinates within one
+    row are the ones the band alignment needs anyway.
+
+    Cells are matched back to docling's grid by text rather than by index,
+    because docling's column boundaries need not agree with pdfplumber's.
+    """
+    try:
+        import pdfplumber
+    except ImportError:
+        log.warning("pdfplumber is not installed; stacked table rows will not "
+                    "be split. pip install pdfplumber")
+        return {}
+
+    pages: dict[int, dict[str, list]] = {}
+    try:
+        with pdfplumber.open(str(path)) as pdf:
+            for index, page in enumerate(pdf.pages, start=1):
+                lookup: dict[str, list] = {}
+                for table in page.find_tables():
+                    for row in table.rows:
+                        cells = []
+                        for bbox in row.cells:
+                            lines = _cell_lines(page, bbox) if bbox else []
+                            cells.append((_key(" ".join(t for _, t in lines)),
+                                          lines))
+                        row_key = _key("".join(k for k, _ in cells))
+                        if not row_key:
+                            continue
+                        # A row repeated verbatim on one page is genuinely
+                        # ambiguous; there is nothing to choose between them.
+                        if row_key in lookup and lookup[row_key] != cells:
+                            lookup[row_key] = None
+                        else:
+                            lookup.setdefault(row_key, cells)
+                pages[index] = {k: v for k, v in lookup.items() if v}
+    except Exception:
+        log.warning("Could not read %s with pdfplumber; stacked rows will not "
+                    "be split", path.name, exc_info=True)
+        return {}
+
+    return pages</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.line_repair.lookup_for" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">lookup_for</span>
+
+
+<a href="#doc_parsing.line_repair.lookup_for" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">lookup_for(path: str | Path, page_no: int | None) -&gt; dict[str, list]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The line map for one page. Empty dict when unavailable.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/line_repair.py</code></summary>
+              <pre class="highlight"><code class="language-python">def lookup_for(path: str | Path, page_no: int | None) -&gt; dict[str, list]:
+    """The line map for one page. Empty dict when unavailable."""
+    path = Path(path)
+    if path.suffix.lower() != ".pdf" or page_no is None:
+        return {}
+
+    from doc_parsing import loader
+    try:
+        key = loader.digest(path)
+    except OSError:
+        return {}
+
+    if key not in _cache:
+        _cache[key] = _build(path)
+    return _cache[key].get(page_no, {})</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.line_repair.expand_row" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">expand_row</span>
+
+
+<a href="#doc_parsing.line_repair.expand_row" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">expand_row(raw: Sequence[str], lookup: dict[str, list]) -&gt; list[list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One grid row -&gt; the sub-rows it holds. See the module docstring.</p>
+<p>Falls back to returning the row unchanged when no cell has recoverable
+line structure, which is the correct answer for an ordinary single row and
+the safe answer for a row this could not resolve.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/line_repair.py</code></summary>
+              <pre class="highlight"><code class="language-python">def expand_row(raw: Sequence[str], lookup: dict[str, list]) -&gt; list[list[str]]:
+    """
+    One grid row -&gt; the sub-rows it holds. See the module docstring.
+
+    Falls back to returning the row unchanged when no cell has recoverable
+    line structure, which is the correct answer for an ordinary single row and
+    the safe answer for a row this could not resolve.
+    """
+    row_key = _key("".join(str(c or "") for c in raw))
+    entry = lookup.get(row_key)
+
+    cells: list[list[tuple[float, str]]] = []
+    if entry:
+        # Match each docling cell to a pdfplumber cell by text, consuming
+        # matches left to right so two columns holding the same string do not
+        # both take the first one.
+        remaining = list(entry)
+        for value in raw:
+            key = _key(value)
+            picked = None
+            for position, (cell_key, lines) in enumerate(remaining):
+                if cell_key == key:
+                    picked = lines
+                    remaining.pop(position)
+                    break
+            flat = " ".join(str(value or "").split())
+            cells.append(list(picked) if picked
+                         else ([(0.0, flat)] if flat else []))
+    else:
+        for value in raw:
+            flat = " ".join(str(value or "").split())
+            cells.append([(0.0, flat)] if flat else [])
+
+    counts = [len(c) for c in cells]
+
+    # AT LEAST TWO COLUMNS MUST AGREE on a line count before anything is
+    # split. One multi-line column among single-line neighbours is a wrapped
+    # value, not a stacked row.
+    #
+    # Without this the parser split a wrapping title into separate exams:
+    # "ΕΞΕΤΑΣΗ ΕΡΓΑΣΙΩΝ / ΨΗΦΙΑΚΑ ΚΥΚΛΩΜΑΤΑ &amp; ΣΥΣΤΗΜΑΤΑ" is one exam printed
+    # on two lines and became two records, the second of which had a course
+    # title that is not a course. A two-line examiner cell
+    # ("ΑΝΤΩΝΑΚΟΠΟΥΛΟΣ/ / ΦΑΚΩΤΑΚΗΣ") duplicated its exam the same way.
+    #
+    # It is the same rule the newline-based `grids.split_stacked` already
+    # applied and that this function dropped when it moved to geometry: when
+    # in doubt, join. A joined record is readable; a wrongly split one invents
+    # an exam.
+    tally: dict[int, int] = {}
+    for n in counts:
+        if n &gt; 1:
+            tally[n] = tally.get(n, 0) + 1
+    agreed = [n for n, seen in tally.items() if seen &gt;= 2]
+    if not agreed:
+        return [[" ".join(t for _, t in c) for c in cells]]
+
+    # The smallest agreed count is the true number of sub-rows: a wrapped cell
+    # has MORE lines than there are sub-rows, never fewer.
+    height = min(agreed)
+    anchor = next(i for i, n in enumerate(counts) if n == height)
+    anchor_ys = [y for y, _ in cells[anchor]]
+    bounds = [y - BAND_TOLERANCE for y in anchor_ys[1:]]
+
+    def band_of(y: float) -&gt; int:
+        """
+        Index of the band (between consecutive ``bounds``) that a y coordinate falls into.
+        """
+        for index, bound in enumerate(bounds):
+            if y &lt; bound:
+                return index
+        return len(bounds)
+
+    out: list[list[str]] = []
+    for index in range(height):
+        piece: list[str] = []
+        for cell in cells:
+            if not cell:
+                piece.append("")
+            elif len(cell) == 1:
+                # Not stacked: a merged date or weekday belongs to every
+                # sub-row, so it repeats rather than landing in one of them.
+                piece.append(cell[0][1])
+            else:
+                piece.append(" ".join(t for y, t in cell if band_of(y) == index))
+        out.append(piece)
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.line_repair.restore" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">restore</span>
+
+
+<a href="#doc_parsing.line_repair.restore" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">restore(raw: Sequence[str], lookup: dict[str, list]) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The same row with each cell's line breaks put back, nothing split.</p>
+<p><code>expand_row</code> is for record tables, where the lines of a row are separate
+records. A weekly timetable is a matrix: the lines inside one cell are the
+course, its lecturer and its room, and they belong together. What that
+parser needs is not the split but the newlines docling discarded, so the
+"last line is the lecturer" rule has a last line to look at.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/line_repair.py</code></summary>
+              <pre class="highlight"><code class="language-python">def restore(raw: Sequence[str], lookup: dict[str, list]) -&gt; list[str]:
+    """
+    The same row with each cell's line breaks put back, nothing split.
+
+    `expand_row` is for record tables, where the lines of a row are separate
+    records. A weekly timetable is a matrix: the lines inside one cell are the
+    course, its lecturer and its room, and they belong together. What that
+    parser needs is not the split but the newlines docling discarded, so the
+    "last line is the lecturer" rule has a last line to look at.
+    """
+    row_key = _key("".join(str(c or "") for c in raw))
+    entry = lookup.get(row_key)
+    if not entry:
+        return [" ".join(str(c or "").split()) for c in raw]
+
+    remaining = list(entry)
+    out: list[str] = []
+    for value in raw:
+        key = _key(value)
+        picked = None
+        for position, (cell_key, lines) in enumerate(remaining):
+            if cell_key == key:
+                picked = lines
+                remaining.pop(position)
+                break
+        if picked:
+            out.append("\n".join(text for _, text in picked))
+        else:
+            out.append(" ".join(str(value or "").split()))
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.line_repair.clear" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">clear</span>
+
+
+<a href="#doc_parsing.line_repair.clear" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">clear() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Drop the cache. Used by tests.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/line_repair.py</code></summary>
+              <pre class="highlight"><code class="language-python">def clear() -&gt; None:
+    """Drop the cache. Used by tests."""
+    _cache.clear()
+    _table_cache.clear()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../grids/" class="btn btn-neutral float-left" title="grids"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../loader/" class="btn btn-neutral float-right" title="loader">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../grids/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../loader/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

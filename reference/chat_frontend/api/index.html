@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/chat_frontend/api/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>api - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "api";
+        var mkdocs_page_input_path = "reference/chat_frontend/api.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/chat_frontend/api/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../backend/">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../backend/core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../backend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference: chat widget</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../">Chat widget</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">api</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#classes">Classes</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#chaterror">ChatError</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#extends">Extends</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#constructors">Constructors</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#constructor">Constructor</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#properties">Properties</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#kind_1">kind</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#interfaces">Interfaces</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#sseframe">SseFrame</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#properties_1">Properties</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#data">data</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#event">event</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#variables">Variables</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#api_configured">API_CONFIGURED</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#config">CONFIG</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#functions">Functions</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#postchat">postChat()</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#parameters_1">Parameters</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#body">body</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#signal">signal</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#returns_1">Returns</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#throws">Throws</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#streamchat">streamChat()</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#parameters_2">Parameters</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#body_1">body</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#signal_1">signal</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#onfirstbyte">onFirstByte?</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#returns_2">Returns</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#throws_1">Throws</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Frontend TypeScript Documentation</li>
+          <li class="breadcrumb-item">API Reference: chat widget</li>
+      <li class="breadcrumb-item active">api</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/reference/chat_frontend/api.md">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="api">api<a class="headerlink" href="#api" title="Permanent link">&para;</a></h1>
+<h2 id="classes">Classes<a class="headerlink" href="#classes" title="Permanent link">&para;</a></h2>
+<p><a id="chaterror"></a></p>
+<h3 id="chaterror">ChatError<a class="headerlink" href="#chaterror" title="Permanent link">&para;</a></h3>
+<p>Error thrown by <a href="#streamchat">streamChat</a> and <a href="#postchat">postChat</a> for a failed HTTP response.
+<code>message</code> is Greek and meant to be shown to the visitor as is.</p>
+<p>Network failures and aborts are not wrapped: they surface as the browser's own
+<code>TypeError</code> / <code>AbortError</code>, which useChat.ts tells apart from this class.</p>
+<h4 id="extends">Extends<a class="headerlink" href="#extends" title="Permanent link">&para;</a></h4>
+<ul>
+<li><code>Error</code></li>
+</ul>
+<h4 id="constructors">Constructors<a class="headerlink" href="#constructors" title="Permanent link">&para;</a></h4>
+<p><a id="constructor"></a></p>
+<h5 id="constructor">Constructor<a class="headerlink" href="#constructor" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>new ChatError</strong>(<code>kind</code>, <code>message</code>): <a href="#chaterror"><code>ChatError</code></a></p>
+</blockquote>
+<h6 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h6>
+<h6 id="kind">kind<a class="headerlink" href="#kind" title="Permanent link">&para;</a></h6>
+<p><code>"rate"</code> | <code>"busy"</code> | <code>"network"</code> | <code>"server"</code></p>
+<p>Category of the failure (429 → <code>rate</code>, 503 → <code>busy</code>, other → <code>server</code>).</p>
+<h6 id="message">message<a class="headerlink" href="#message" title="Permanent link">&para;</a></h6>
+<p><code>string</code></p>
+<p>Visitor-facing message in Greek.</p>
+<h6 id="returns">Returns<a class="headerlink" href="#returns" title="Permanent link">&para;</a></h6>
+<p><a href="#chaterror"><code>ChatError</code></a></p>
+<h6 id="overrides">Overrides<a class="headerlink" href="#overrides" title="Permanent link">&para;</a></h6>
+<p><code>Error.constructor</code></p>
+<h4 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">&para;</a></h4>
+<p><a id="kind"></a></p>
+<h5 id="kind_1">kind<a class="headerlink" href="#kind_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>kind</strong>: <code>"rate"</code> | <code>"busy"</code> | <code>"network"</code> | <code>"server"</code></p>
+</blockquote>
+<p>'rate' and 'busy' get their own copy; the rest share a generic message.</p>
+<h2 id="interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Permanent link">&para;</a></h2>
+<p><a id="sseframe"></a></p>
+<h3 id="sseframe">SseFrame<a class="headerlink" href="#sseframe" title="Permanent link">&para;</a></h3>
+<p>One parsed Server-Sent Event.</p>
+<p>The public stream sends <code>status</code>, <code>sources</code>, <code>token</code>, then <code>done</code>, or <code>error</code> in
+place of <code>done</code> on failure. <code>data</code> is the JSON-decoded <code>data:</code> field; the caller
+casts it to the matching frame type from Types.ts.</p>
+<h4 id="properties_1">Properties<a class="headerlink" href="#properties_1" title="Permanent link">&para;</a></h4>
+<p><a id="data"></a></p>
+<h5 id="data">data<a class="headerlink" href="#data" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>data</strong>: <code>unknown</code></p>
+</blockquote>
+<p>JSON-decoded payload.</p>
+<p><a id="event"></a></p>
+<h5 id="event">event<a class="headerlink" href="#event" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>event</strong>: <code>string</code></p>
+</blockquote>
+<p>Value of the <code>event:</code> line; <code>'message'</code> when the frame has none (SSE default).</p>
+<h2 id="variables">Variables<a class="headerlink" href="#variables" title="Permanent link">&para;</a></h2>
+<p><a id="api_configured"></a></p>
+<h3 id="api_configured">API_CONFIGURED<a class="headerlink" href="#api_configured" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><code>const</code> <strong>API_CONFIGURED</strong>: <code>boolean</code></p>
+</blockquote>
+<p>Whether the host page set <code>window.ECE_CHAT_API</code> before the bundle loaded.</p>
+<p>Kept apart from <code>CONFIG.api</code> because <code>'/'</code> (API at the site root) is a valid
+setting that becomes <code>''</code> once the trailing slash is stripped, so an empty
+<code>CONFIG.api</code> does not mean "not configured". Read at the same moment as
+<code>CONFIG.api</code>, so a variable set too late is still reported as missing.</p>
+<hr />
+<p><a id="config"></a></p>
+<h3 id="config">CONFIG<a class="headerlink" href="#config" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><code>const</code> <strong>CONFIG</strong>: <a href="../Types/#widgetconfig"><code>WidgetConfig</code></a></p>
+</blockquote>
+<p>The widget's configuration. Evaluated once, when the bundle loads, so
+<code>window.ECE_CHAT_API</code> must already be set by then.</p>
+<h2 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h2>
+<p><a id="postchat"></a></p>
+<h3 id="postchat">postChat()<a class="headerlink" href="#postchat" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>postChat</strong>(<code>body</code>, <code>signal</code>): <code>Promise</code>\&lt;{ <code>answer</code>: <code>string</code>; <code>sources</code>: <code>unknown</code>[]; }&gt;</p>
+</blockquote>
+<p>Non-streaming fallback.</p>
+<p>Some corporate proxies buffer text/event-stream into a single delivery,
+which makes the streaming endpoint look broken rather than slow. Retrying
+without it is the difference between a working widget and a dead one on
+those networks.</p>
+<h4 id="parameters_1">Parameters<a class="headerlink" href="#parameters_1" title="Permanent link">&para;</a></h4>
+<h5 id="body">body<a class="headerlink" href="#body" title="Permanent link">&para;</a></h5>
+<p><code>unknown</code></p>
+<p>Same body as <a href="#streamchat">streamChat</a>: <code>{ question, history }</code>.</p>
+<h5 id="signal">signal<a class="headerlink" href="#signal" title="Permanent link">&para;</a></h5>
+<p><code>AbortSignal</code></p>
+<p>Aborts the request (the stop button reaches this too).</p>
+<h4 id="returns_1">Returns<a class="headerlink" href="#returns_1" title="Permanent link">&para;</a></h4>
+<p><code>Promise</code>\&lt;{ <code>answer</code>: <code>string</code>; <code>sources</code>: <code>unknown</code>[]; }&gt;</p>
+<p>The backend's <code>PublicAnswer</code>: the full answer text and its sources. The
+  type is loose (<code>unknown[]</code>); the caller casts the sources to <code>PublicSource[]</code>.</p>
+<h4 id="throws">Throws<a class="headerlink" href="#throws" title="Permanent link">&para;</a></h4>
+<p><a href="#chaterror">ChatError</a> for 429, 503 or any other non-OK status.</p>
+<hr />
+<p><a id="streamchat"></a></p>
+<h3 id="streamchat">streamChat()<a class="headerlink" href="#streamchat" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>streamChat</strong>(<code>body</code>, <code>signal</code>, <code>onFirstByte?</code>): <code>AsyncGenerator</code>\&lt;<a href="#sseframe"><code>SseFrame</code></a>&gt;</p>
+</blockquote>
+<p>POST a question and yield SSE frames as they arrive.</p>
+<p>EventSource is not usable: it is GET-only and cannot carry a JSON body.
+Reading the ReadableStream directly costs about twenty lines and avoids
+reshaping the endpoint around a transport limitation.</p>
+<h4 id="parameters_2">Parameters<a class="headerlink" href="#parameters_2" title="Permanent link">&para;</a></h4>
+<h5 id="body_1">body<a class="headerlink" href="#body_1" title="Permanent link">&para;</a></h5>
+<p><code>unknown</code></p>
+<p>Request body, <code>{ question, history }</code> (the backend's <code>PublicQuery</code>).</p>
+<h5 id="signal_1">signal<a class="headerlink" href="#signal_1" title="Permanent link">&para;</a></h5>
+<p><code>AbortSignal</code></p>
+<p>Aborts the request and ends the generator; used by the stop button
+  and by the timeouts in useChat.ts.</p>
+<h5 id="onfirstbyte">onFirstByte?<a class="headerlink" href="#onfirstbyte" title="Permanent link">&para;</a></h5>
+<p>() =&gt; <code>void</code></p>
+<p>Called once, when the first chunk of the body arrives.</p>
+<h4 id="returns_2">Returns<a class="headerlink" href="#returns_2" title="Permanent link">&para;</a></h4>
+<p><code>AsyncGenerator</code>\&lt;<a href="#sseframe"><code>SseFrame</code></a>&gt;</p>
+<p>An async generator of parsed frames. It finishes when the server closes the
+  stream, and the underlying reader is always cancelled, also on early <code>break</code>.</p>
+<h4 id="throws_1">Throws<a class="headerlink" href="#throws_1" title="Permanent link">&para;</a></h4>
+<p><a href="#chaterror">ChatError</a> for 429, 503 or any other non-OK response (or a response
+  without a body), before any frame is yielded.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="Chat widget"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../ChatWidget/" class="btn btn-neutral float-right" title="ChatWidget">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../ChatWidget/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../js/mermaid-init.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

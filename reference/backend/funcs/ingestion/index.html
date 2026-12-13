@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/funcs/ingestion/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>ingestion - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "ingestion";
+        var mkdocs_page_input_path = "reference/backend/funcs/ingestion.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/funcs/ingestion/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >funcs</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">ingestion</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.ingestion.log">log</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.ingestion._chunk_kwargs">_chunk_kwargs</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.ingestion.generic_chunks">generic_chunks</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.ingestion._record_to_chunks">_record_to_chunks</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.ingestion._health">_health</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.ingestion.build_chunks">build_chunks</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">funcs</li>
+      <li class="breadcrumb-item active">ingestion</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/funcs/ingestion.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="funcsingestion"><code>funcs.ingestion</code><a class="headerlink" href="#funcsingestion" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Ingestion routing: one uploaded file -&gt; a list of Chunks.</p>
+<p>This is the join between the two halves of the system that were built
+separately. <code>doc_parsing/</code> holds parsers that understand specific documents --
+an exam timetable, the study guide, the staff JSON -- and emit <code>Record</code>s
+carrying the metadata retrieval actually filters on (<code>kind</code>, <code>semester</code>,
+<code>date</code>, <code>course_code</code>). <code>chunk_creation.py</code> holds a general-purpose chunker
+that understands no document in particular but handles anything.</p>
+<p>Before this module existed, ingestion went straight to the general chunker, so
+nothing ever set <code>semester</code> or <code>kind</code> -- and <code>QueryHints</code>, <code>_KIND_HINTS</code>,
+<code>apply_semester_filter</code> and <code>DateAwarePostProcessor</code> in the retrieval layer
+were all live code operating on metadata that was never populated. They ran,
+found nothing to filter on, and passed everything through.</p>
+<p>Routing, in order:</p>
+<p>tier 1, atomic kind    -&gt; one Chunk per Record, never split
+  tier 1, prose kind     -&gt; Record text split by the configured chunker,
+                            with the Record's metadata carried onto each piece
+  tier 2 (catch-all)     -&gt; straight to the configured chunker</p>
+<p>The atomic set comes from settings.atomic_kinds. An exam slot or a curriculum
+row is already the smallest unit that answers anything; splitting one produces
+two fragments that each answer nothing.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.ingestion.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.ingestion.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.ingestion._chunk_kwargs" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_chunk_kwargs</span>
+
+
+<a href="#funcs.ingestion._chunk_kwargs" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_chunk_kwargs(config: ChunkingConfig) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Map the stored config onto the chunker's keyword names.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/ingestion.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _chunk_kwargs(config: ChunkingConfig) -&gt; dict:
+    """Map the stored config onto the chunker's keyword names."""
+    overlap = config.overlap or 0
+    if config.strategy == ChunkStrategy.CHAR.value:
+        return {
+            "max_chars": config.max_num,
+            "min_chars": config.min_num,
+            "overlap_chars": overlap,
+        }
+    if config.strategy == ChunkStrategy.TOKEN.value:
+        return {
+            "max_tokens": config.max_num,
+            "min_tokens": config.min_num,
+            "overlap_tokens": overlap,
+        }
+    raise ValueError(f"Unknown chunking strategy: {config.strategy!r}")</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.ingestion.generic_chunks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">generic_chunks</span>
+
+
+<a href="#funcs.ingestion.generic_chunks" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">generic_chunks(path: Path, config: ChunkingConfig) -&gt; list[Chunk]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The general chunker, honouring the admin's settings.</p>
+<p>char and token take different keyword names and passing the wrong pair
+raises TypeError inside chunk_text rather than here, which is why the
+mapping is centralised.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/ingestion.py</code></summary>
+              <pre class="highlight"><code class="language-python">def generic_chunks(path: Path, config: ChunkingConfig) -&gt; list[Chunk]:
+    """
+    The general chunker, honouring the admin's settings.
+
+    char and token take different keyword names and passing the wrong pair
+    raises TypeError inside chunk_text rather than here, which is why the
+    mapping is centralised.
+    """
+    kwargs = _chunk_kwargs(config)
+    chunks = (
+        chunk_document_by_chars(path, **kwargs)
+        if config.strategy == ChunkStrategy.CHAR.value
+        else chunk_document(path, **kwargs)
+    )
+    # No Record here, so no kind to restore -- but the absolute paths the
+    # chunker writes into `source` and `source_file` must not reach the index
+    # either. They end up in the prompt and in the public API otherwise.
+    for chunk in chunks:
+        chunk.metadata = normalize_metadata(chunk.metadata)
+    return chunks</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.ingestion._record_to_chunks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_record_to_chunks</span>
+
+
+<a href="#funcs.ingestion._record_to_chunks" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_record_to_chunks(record, config: ChunkingConfig, source: str) -&gt; list[Chunk]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One parsed Record becomes one Chunk, or several if it is long prose.</p>
+<p>clean_metadata() drops empties and flattens lists to strings, which is
+what both the vector store and DocumentChunk.chunk_metadata need. Doing it
+here means the same dict reaches the index and the database.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/ingestion.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _record_to_chunks(record, config: ChunkingConfig, source: str) -&gt; list[Chunk]:
+    """
+    One parsed Record becomes one Chunk, or several if it is long prose.
+
+    clean_metadata() drops empties and flattens lists to strings, which is
+    what both the vector store and DocumentChunk.chunk_metadata need. Doing it
+    here means the same dict reaches the index and the database.
+    """
+    metadata = record.clean_metadata()
+    metadata.setdefault("kind", record.kind)
+    if record.source_url:
+        metadata.setdefault("url", record.source_url)
+    if record.page is not None:
+        metadata.setdefault("pages", [record.page])
+
+    if record.kind in settings.atomic_kinds:
+        return [Chunk(text=record.text, metadata=normalize_metadata(metadata, kind=record.kind))]
+
+    # Prose: split, but every piece keeps the Record's metadata so a fragment
+    # of a study-guide section is still tagged with its section and year.
+    kwargs = _chunk_kwargs(config)
+    if config.strategy == ChunkStrategy.CHAR.value:
+        # chunk_text is token-based; approximate characters at ~4 per token so
+        # a char-configured install still gets roughly the size it asked for.
+        kwargs = {
+            "max_tokens": max(1, kwargs["max_chars"] // 4),
+            "min_tokens": max(1, kwargs["min_chars"] // 4),
+            "overlap_tokens": max(0, kwargs["overlap_chars"] // 4),
+        }
+
+    pieces = chunk_text(
+        record.text,
+        source=source,
+        extra_metadata=metadata,
+        **kwargs,
+    )
+    if not pieces:
+        # A section shorter than min_tokens comes back empty. Dropping it
+        # loses the record entirely, which is worse than an undersized chunk.
+        return [Chunk(text=record.text, metadata=normalize_metadata(metadata, kind=record.kind))]
+
+    # record.kind is passed explicitly because chunk_text stamps its own
+    # `kind: "prose"` over whatever the parser set. Without this a
+    # guide_section and a webpage both reach the index as "prose", and every
+    # kind-aware path -- _KIND_HINTS routing, atomic_kinds, the `where`
+    # filter -- stops seeing anything it recognises.
+    for piece in pieces:
+        piece.metadata = normalize_metadata(piece.metadata, kind=record.kind)
+    return pieces</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.ingestion._health" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_health</span>
+
+
+<a href="#funcs.ingestion._health" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_health(route, records: list) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Does a tier-1 parser's output look like the document it was written for?</p>
+<p>Each tier-1 parser declares <code>EXPECTED = {kind: (low, high)}</code>. The parser
+already logs when it falls outside its band -- this reads the same contract
+so the pipeline can act on it.</p>
+<p>The failure this exists for is the quiet one. A parser that raises, or
+returns nothing, is already handled below. A parser whose document was
+re-laid-out next year keeps running, keeps producing records, and the counts
+collapse: 12 curriculum rows instead of 328, or 3 exams instead of 133.
+Nothing errors. The corpus is simply missing most of itself, and the only
+symptom is the assistant saying it cannot find things.</p>
+<p>Returns a list of complaints; empty means healthy.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/ingestion.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _health(route, records: list) -&gt; list[str]:
+    """
+    Does a tier-1 parser's output look like the document it was written for?
+
+    Each tier-1 parser declares `EXPECTED = {kind: (low, high)}`. The parser
+    already logs when it falls outside its band -- this reads the same contract
+    so the pipeline can act on it.
+
+    The failure this exists for is the quiet one. A parser that raises, or
+    returns nothing, is already handled below. A parser whose document was
+    re-laid-out next year keeps running, keeps producing records, and the counts
+    collapse: 12 curriculum rows instead of 328, or 3 exams instead of 133.
+    Nothing errors. The corpus is simply missing most of itself, and the only
+    symptom is the assistant saying it cannot find things.
+
+    Returns a list of complaints; empty means healthy.
+    """
+    module = sys.modules.get(getattr(route.parser, "__module__", ""), None)
+    expected: dict[str, tuple[int, int]] = getattr(module, "EXPECTED", {}) or {}
+    if not expected:
+        return []
+
+    counts: dict[str, int] = {}
+    for record in records:
+        kind = getattr(record, "kind", None) or "?"
+        counts[kind] = counts.get(kind, 0) + 1
+
+    problems: list[str] = []
+    for kind, (low, high) in expected.items():
+        got = counts.get(kind, 0)
+        if not low &lt;= got &lt;= high:
+            problems.append(f"{kind}: {got} (expected {low}-{high})")
+    return problems</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.ingestion.build_chunks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">build_chunks</span>
+
+
+<a href="#funcs.ingestion.build_chunks" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">build_chunks(document_path: str, config: ChunkingConfig) -&gt; list[Chunk]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Parse and chunk one uploaded file.</p>
+<p>Falls back to the general chunker on any parser failure. A specific parser
+breaking on an unexpected layout should degrade the metadata, not lose the
+document -- an unindexed document is indistinguishable to a user from an
+answer that does not exist.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/ingestion.py</code></summary>
+              <pre class="highlight"><code class="language-python">def build_chunks(document_path: str, config: ChunkingConfig) -&gt; list[Chunk]:
+    """
+    Parse and chunk one uploaded file.
+
+    Falls back to the general chunker on any parser failure. A specific parser
+    breaking on an unexpected layout should degrade the metadata, not lose the
+    document -- an unindexed document is indistinguishable to a user from an
+    answer that does not exist.
+    """
+    path = Path(document_path)
+
+    try:
+        from doc_parsing.registry import pick_route
+    except Exception:
+        # Exception, not ImportError. A module that fails while EXECUTING --
+        # `settings.DOC_BACKEND` missing at import time in loader.py, say --
+        # raises AttributeError from this `from ... import`, which ImportError
+        # does not catch, so the whole ingest died where it was meant to
+        # degrade. exc_info because "doc_parsing is unavailable" without the
+        # reason is a dead end.
+        log.warning("doc_parsing is unavailable; using the general chunker",
+                    exc_info=True)
+        return generic_chunks(path, config)
+
+    route = pick_route(path)
+
+    # New registries return the Docling generic parser for tier 2. Keep this
+    # guard for old registries and partially deployed workers.
+    if route.parser is None:
+        log.warning("%s -&gt; legacy general chunker (%s has no parser)",
+                    path.name, route.name)
+        return generic_chunks(path, config)
+
+    try:
+        records = list(route.parser(str(path)))
+    except Exception:
+        log.exception(
+            "Parser %s failed on %s; falling back to the general chunker",
+            route.name, path.name,
+        )
+        return generic_chunks(path, config)
+
+    if not records:
+        log.warning(
+            "Parser %s produced no records for %s; falling back",
+            route.name, path.name,
+        )
+        return generic_chunks(path, config)
+
+    # The parser ran and produced something. Is that something plausible?
+    # Health bands apply only to specialised parsers, not the catch-all.
+    problems = _health(route, records) if route.tier == 1 else []
+    if problems:
+        mode = str(getattr(settings, "TIER1_FALLBACK", "auto") or "auto").lower()
+        log.error(
+            "Parser %s produced implausible output for %s -- %s. "
+            "The document layout has probably changed.",
+            route.name, path.name, "; ".join(problems),
+        )
+        if mode == "never":
+            log.error("TIER1_FALLBACK=never, so indexing it anyway.")
+        else:
+            log.error(
+                "Falling back to the general chunker. The document stays "
+                "searchable, but its structured metadata (semester, date, "
+                "course code) is gone, so aggregate questions over it will "
+                "stop working until the parser is updated."
+            )
+            chunks = generic_chunks(path, config)
+            # Stamped so this is visible in the index rather than only in a log
+            # line nobody reads. inspect_index.py --key fell_back_from finds it.
+            for chunk in chunks:
+                chunk.metadata["fell_back_from"] = route.name
+                chunk.metadata["fallback_reason"] = "; ".join(problems)[:200]
+            return chunks
+
+    chunks: list[Chunk] = []
+    for record in records:
+        chunks.extend(_record_to_chunks(record, config, str(path)))
+
+    kinds = sorted({c.metadata.get("kind", "?") for c in chunks})
+    log.info(
+        "%s -&gt; %s: %d records, %d chunks, kinds=%s",
+        path.name, route.name, len(records), len(chunks), ", ".join(kinds),
+    )
+    return chunks</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../indexing/" class="btn btn-neutral float-left" title="indexing"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../metadata_schema/" class="btn btn-neutral float-right" title="metadata_schema">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../indexing/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../metadata_schema/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

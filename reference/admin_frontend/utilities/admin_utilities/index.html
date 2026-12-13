@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/admin_frontend/utilities/admin_utilities/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>admin_utilities - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "admin_utilities";
+        var mkdocs_page_input_path = "reference/admin_frontend/utilities/admin_utilities.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/admin_frontend/utilities/admin_utilities/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../backend/">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../backend/core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../backend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference: admin dashboard</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >utilities</a>
+    <ul class="current">
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">admin_utilities</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#variables">Variables</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#min_password">MIN_PASSWORD</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#default">default()</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#returns">Returns</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#passwordproblem">passwordProblem()</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#parameters_2">Parameters</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#returns_5">Returns</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#usernameproblem">usernameProblem()</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#parameters_3">Parameters</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#returns_6">Returns</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Frontend TypeScript Documentation</li>
+          <li class="breadcrumb-item">API Reference: admin dashboard</li>
+          <li class="breadcrumb-item">utilities</li>
+      <li class="breadcrumb-item active">admin_utilities</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/reference/admin_frontend/utilities/admin_utilities.md">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="utilitiesadmin_utilities">utilities/admin_utilities<a class="headerlink" href="#utilitiesadmin_utilities" title="Permanent link">&para;</a></h1>
+<h2 id="variables">Variables<a class="headerlink" href="#variables" title="Permanent link">&para;</a></h2>
+<p><a id="min_password"></a></p>
+<h3 id="min_password">MIN_PASSWORD<a class="headerlink" href="#min_password" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><code>const</code> <strong>MIN_PASSWORD</strong>: <code>12</code> = <code>12</code></p>
+</blockquote>
+<p>Minimum password length for new accounts.</p>
+<h2 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h2>
+<p><a id="default"></a></p>
+<h3 id="default">default()<a class="headerlink" href="#default" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>default</strong>(): <code>object</code></p>
+</blockquote>
+<p>Logic of the Admins page: loads the account list, drives the "create account" form
+and the two-step delete confirmation.</p>
+<p>State overview:
+- <code>accounts</code>      current list, kept sorted by username after a create.
+- form fields     <code>username</code>, <code>email</code>, <code>password</code>, <code>confirm</code>, <code>role</code>.
+- <code>isLoading</code>     list is loading; <code>isSaving</code> create request in flight.
+- <code>busy</code>          username of the account currently being deleted (or null).
+- <code>pendingDelete</code> account whose row shows the "Delete? Yes / Cancel" prompt.
+- <code>errorMsg</code> / <code>notice</code>  error and success messages shown above the buttons.</p>
+<h4 id="returns">Returns<a class="headerlink" href="#returns" title="Permanent link">&para;</a></h4>
+<p>The state above with setters, <code>validationError</code> (first problem of the
+         form, or ''), the <code>create</code> / <code>remove</code> / <code>reset</code> actions, <code>reload</code>, and
+         <code>userRef</code> (the username input, focused on mount and after a create).</p>
+<h5 id="accounts">accounts<a class="headerlink" href="#accounts" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>accounts</strong>: <a href="../../models/Type/#userdetails"><code>UserDetails</code></a>[]</p>
+</blockquote>
+<p>Administrator accounts, as listed by the server.</p>
+<h5 id="busy">busy<a class="headerlink" href="#busy" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>busy</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Username of the account being deleted, or null.</p>
+<h5 id="confirm">confirm<a class="headerlink" href="#confirm" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>confirm</strong>: <code>string</code></p>
+</blockquote>
+<p>Password confirmation field.</p>
+<h5 id="create">create<a class="headerlink" href="#create" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>create</strong>: (<code>event?</code>) =&gt; <code>Promise</code>\&lt;<code>void</code>&gt;</p>
+</blockquote>
+<p>Creates an account from the form. Validates first, then posts; on success the
+returned account is added to the list and the form is reset.</p>
+<h6 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h6>
+<h6 id="event">event?<a class="headerlink" href="#event" title="Permanent link">&para;</a></h6>
+<p><code>FormEvent</code>\&lt;<code>Element</code>&gt;</p>
+<h6 id="returns_1">Returns<a class="headerlink" href="#returns_1" title="Permanent link">&para;</a></h6>
+<p><code>Promise</code>\&lt;<code>void</code>&gt;</p>
+<h5 id="email">email<a class="headerlink" href="#email" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>email</strong>: <code>string</code></p>
+</blockquote>
+<p>Email field of the create form.</p>
+<h5 id="errormsg">errorMsg<a class="headerlink" href="#errormsg" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>errorMsg</strong>: <code>string</code></p>
+</blockquote>
+<p>Error message shown on the page; empty when there is none.</p>
+<h5 id="isloading">isLoading<a class="headerlink" href="#isloading" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>isLoading</strong>: <code>boolean</code></p>
+</blockquote>
+<p>True while the account list loads.</p>
+<h5 id="issaving">isSaving<a class="headerlink" href="#issaving" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>isSaving</strong>: <code>boolean</code></p>
+</blockquote>
+<p>True while a new account is being created.</p>
+<h5 id="notice">notice<a class="headerlink" href="#notice" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>notice</strong>: <code>string</code></p>
+</blockquote>
+<p>Success message shown on the page; empty when there is none.</p>
+<h5 id="password">password<a class="headerlink" href="#password" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>password</strong>: <code>string</code></p>
+</blockquote>
+<p>Password field of the create form.</p>
+<h5 id="pendingdelete">pendingDelete<a class="headerlink" href="#pendingdelete" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>pendingDelete</strong>: <a href="../../models/Type/#userdetails"><code>UserDetails</code></a> | <code>null</code></p>
+</blockquote>
+<p>Account whose delete confirmation is showing, or null.</p>
+<h5 id="reload">reload<a class="headerlink" href="#reload" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>reload</strong>: () =&gt; <code>Promise</code>\&lt;<code>void</code>&gt; = <code>load</code></p>
+</blockquote>
+<p>Reloads the account list.</p>
+<h6 id="returns_2">Returns<a class="headerlink" href="#returns_2" title="Permanent link">&para;</a></h6>
+<p><code>Promise</code>\&lt;<code>void</code>&gt;</p>
+<h5 id="remove">remove<a class="headerlink" href="#remove" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>remove</strong>: (<code>account</code>) =&gt; <code>Promise</code>\&lt;<code>void</code>&gt;</p>
+</blockquote>
+<p>Deletes an account (called from the confirmation prompt) and drops it from the list.</p>
+<h6 id="parameters_1">Parameters<a class="headerlink" href="#parameters_1" title="Permanent link">&para;</a></h6>
+<h6 id="account">account<a class="headerlink" href="#account" title="Permanent link">&para;</a></h6>
+<p><a href="../../models/Type/#userdetails"><code>UserDetails</code></a></p>
+<h6 id="returns_3">Returns<a class="headerlink" href="#returns_3" title="Permanent link">&para;</a></h6>
+<p><code>Promise</code>\&lt;<code>void</code>&gt;</p>
+<h5 id="reset">reset<a class="headerlink" href="#reset" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>reset</strong>: () =&gt; <code>void</code></p>
+</blockquote>
+<p>Clears the form back to its initial state, including messages.</p>
+<h6 id="returns_4">Returns<a class="headerlink" href="#returns_4" title="Permanent link">&para;</a></h6>
+<p><code>void</code></p>
+<h5 id="role">role<a class="headerlink" href="#role" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>role</strong>: <code>"admin"</code> | <code>"editor"</code></p>
+</blockquote>
+<p>Role picked for the new account (default <code>editor</code>).</p>
+<h5 id="setconfirm">setConfirm<a class="headerlink" href="#setconfirm" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>setConfirm</strong>: <code>Dispatch</code>\&lt;<code>SetStateAction</code>\&lt;<code>string</code>&gt;&gt;</p>
+</blockquote>
+<p>Setter of <code>confirm</code>.</p>
+<h5 id="setemail">setEmail<a class="headerlink" href="#setemail" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>setEmail</strong>: <code>Dispatch</code>\&lt;<code>SetStateAction</code>\&lt;<code>string</code>&gt;&gt;</p>
+</blockquote>
+<p>Setter of <code>email</code>.</p>
+<h5 id="seterrormsg">setErrorMsg<a class="headerlink" href="#seterrormsg" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>setErrorMsg</strong>: <code>Dispatch</code>\&lt;<code>SetStateAction</code>\&lt;<code>string</code>&gt;&gt;</p>
+</blockquote>
+<p>Setter of <code>errorMsg</code>.</p>
+<h5 id="setpassword">setPassword<a class="headerlink" href="#setpassword" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>setPassword</strong>: <code>Dispatch</code>\&lt;<code>SetStateAction</code>\&lt;<code>string</code>&gt;&gt;</p>
+</blockquote>
+<p>Setter of <code>password</code>.</p>
+<h5 id="setpendingdelete">setPendingDelete<a class="headerlink" href="#setpendingdelete" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>setPendingDelete</strong>: <code>Dispatch</code>\&lt;<code>SetStateAction</code>\&lt;<a href="../../models/Type/#userdetails"><code>UserDetails</code></a> | <code>null</code>&gt;&gt;</p>
+</blockquote>
+<p>Setter of <code>pendingDelete</code>.</p>
+<h5 id="setrole">setRole<a class="headerlink" href="#setrole" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>setRole</strong>: <code>Dispatch</code>\&lt;<code>SetStateAction</code>\&lt;<code>"admin"</code> | <code>"editor"</code>&gt;&gt;</p>
+</blockquote>
+<p>Setter of <code>role</code>.</p>
+<h5 id="setusername">setUsername<a class="headerlink" href="#setusername" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>setUsername</strong>: <code>Dispatch</code>\&lt;<code>SetStateAction</code>\&lt;<code>string</code>&gt;&gt;</p>
+</blockquote>
+<p>Setter of <code>username</code>.</p>
+<h5 id="username">username<a class="headerlink" href="#username" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>username</strong>: <code>string</code></p>
+</blockquote>
+<p>Username field of the create form.</p>
+<h5 id="userref">userRef<a class="headerlink" href="#userref" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>userRef</strong>: <code>RefObject</code>\&lt;<code>HTMLInputElement</code> | <code>null</code>&gt;</p>
+</blockquote>
+<p>Username input; focused on mount and after a create.</p>
+<h5 id="validationerror">validationError<a class="headerlink" href="#validationerror" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>validationError</strong>: <code>string</code></p>
+</blockquote>
+<p>First problem with the form, or an empty string when it can be submitted.</p>
+<hr />
+<p><a id="passwordproblem"></a></p>
+<h3 id="passwordproblem">passwordProblem()<a class="headerlink" href="#passwordproblem" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>passwordProblem</strong>(<code>value</code>): <code>string</code></p>
+</blockquote>
+<p>Validates a new password: at least <a href="#min_password">MIN_PASSWORD</a> characters and at least three
+of the four classes lowercase, uppercase, digit, symbol (Latin or Greek letters).</p>
+<h4 id="parameters_2">Parameters<a class="headerlink" href="#parameters_2" title="Permanent link">&para;</a></h4>
+<h5 id="value">value<a class="headerlink" href="#value" title="Permanent link">&para;</a></h5>
+<p><code>string</code></p>
+<h4 id="returns_5">Returns<a class="headerlink" href="#returns_5" title="Permanent link">&para;</a></h4>
+<p><code>string</code></p>
+<p>A Greek error message, or <code>''</code> when the password is acceptable.</p>
+<hr />
+<p><a id="usernameproblem"></a></p>
+<h3 id="usernameproblem">usernameProblem()<a class="headerlink" href="#usernameproblem" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>usernameProblem</strong>(<code>value</code>): <code>string</code></p>
+</blockquote>
+<p>Validates a username: at least 3 characters after trimming, Latin letters, digits and <code>. _ -</code> only.</p>
+<h4 id="parameters_3">Parameters<a class="headerlink" href="#parameters_3" title="Permanent link">&para;</a></h4>
+<h5 id="value_1">value<a class="headerlink" href="#value_1" title="Permanent link">&para;</a></h5>
+<p><code>string</code></p>
+<h4 id="returns_6">Returns<a class="headerlink" href="#returns_6" title="Permanent link">&para;</a></h4>
+<p><code>string</code></p>
+<p>A Greek error message, or <code>''</code> when the username is acceptable.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../pages/retrieval/" class="btn btn-neutral float-left" title="retrieval"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../config_utilities/" class="btn btn-neutral float-right" title="config_utilities">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../../pages/retrieval/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../config_utilities/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

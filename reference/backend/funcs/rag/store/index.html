@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/funcs/rag/store/" />
+      <link rel="shortcut icon" href="../../../../../img/favicon.ico" />
+    <title>store - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "store";
+        var mkdocs_page_input_path = "reference/backend/funcs/rag/store.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/funcs/rag/store/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >funcs</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../../aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" >rag</a>
+    <ul class="current">
+                <li class="toctree-l4"><a class="reference internal" href="../load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4 current"><a class="reference internal current" href="#">store</a>
+    <ul class="current">
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store.log">log</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store._lock">_lock</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store._index">_index</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store._retriever">_retriever</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store._retriever_key">_retriever_key</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store._persist_dir">_persist_dir</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store._has_persisted_index">_has_persisted_index</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store.vector_index">vector_index</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store._persist">_persist</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store.add_nodes">add_nodes</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store.delete_nodes">delete_nodes</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store.node_ids_for_document">node_ids_for_document</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store.delete_by_document">delete_by_document</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store.prune_to">prune_to</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store.all_nodes">all_nodes</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store.invalidate">invalidate</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store.reset">reset</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store.purge">purge</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store.get_retriever">get_retriever</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.store.stats">stats</a>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">funcs</li>
+          <li class="breadcrumb-item">rag</li>
+      <li class="breadcrumb-item active">store</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/funcs/rag/store.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="funcsragstore"><code>funcs.rag.store</code><a class="headerlink" href="#funcsragstore" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Persistence for the corpus index, and the cached retriever built over it.</p>
+<p>One index for the whole corpus, not one per document. The retrieval layer
+(<code>core.rag_architecture.HybridRetriever</code>) builds a BM25 index over the full
+node list in memory, so per-document directories would have to be loaded and
+merged on every query -- all the cost of a single index plus the bookkeeping.
+<code>document_id</code> lives in node metadata instead, and deletion goes by node id,
+which is what DocumentChunk.node_id already stores.</p>
+<p>Everything here is process-local and rebuilt from disk on restart. Nothing in
+this module touches the database.</p>
+<p>A note on what "on disk" means here. The index is an in-memory object that
+persists by rewriting its ENTIRE contents to disk on every write. Deleting the
+persist files while the process is running therefore does nothing: the next
+ingest calls persist() and recreates every node from memory, plus the new ones.
+Removing a document means removing it from memory first -- which is what
+delete_by_document and purge below do.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.store.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.store.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.store._lock" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_lock</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.store._lock" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_lock = threading.RLock()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.store._index" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_index</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.store._index" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_index: VectorStoreIndex | None = None</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.store._retriever" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_retriever</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.store._retriever" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_retriever = None</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.store._retriever_key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_retriever_key</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.store._retriever_key" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_retriever_key: str | None = None</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store._persist_dir" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_persist_dir</span>
+
+
+<a href="#funcs.rag.store._persist_dir" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_persist_dir() -&gt; Path</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Directory where the vector index is persisted (<code>settings.INDEX_DIR</code>), created if missing.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _persist_dir() -&gt; Path:
+    """
+    Directory where the vector index is persisted (``settings.INDEX_DIR``), created if missing.
+    """
+    path = Path(settings.INDEX_DIR)
+    path.mkdir(parents=True, exist_ok=True)
+    return path</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store._has_persisted_index" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_has_persisted_index</span>
+
+
+<a href="#funcs.rag.store._has_persisted_index" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_has_persisted_index() -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>True if a persisted index exists (its docstore.json is present).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _has_persisted_index() -&gt; bool:
+    """True if a persisted index exists (its docstore.json is present)."""
+    # load_index_from_storage raises on an empty directory rather than
+    # returning None, so check for the docstore it writes.
+    return (_persist_dir() / "docstore.json").exists()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store.vector_index" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">vector_index</span>
+
+
+<a href="#funcs.rag.store.vector_index" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">vector_index() -&gt; VectorStoreIndex</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The corpus index, loaded from disk on first use.</p>
+<p>An empty corpus produces an empty index rather than an error: a fresh
+install has no documents, and that is a normal state, not a failure.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def vector_index() -&gt; VectorStoreIndex:
+    """
+    The corpus index, loaded from disk on first use.
+
+    An empty corpus produces an empty index rather than an error: a fresh
+    install has no documents, and that is a normal state, not a failure.
+    """
+    global _index
+    with _lock:
+        if _index is not None:
+            return _index
+
+        models.configure()
+
+        if _has_persisted_index():
+            try:
+                _index = load_index_from_storage(
+                    StorageContext.from_defaults(persist_dir=str(_persist_dir())),
+                    embed_model=models.embed_model(),
+                )
+                log.info(
+                    "Loaded corpus index (%d nodes) from %s",
+                    len(_index.docstore.docs),
+                    _persist_dir(),
+                )
+                return _index
+            except Exception:
+                # A half-written index from an interrupted ingest is worse than
+                # no index: every query fails and nothing repairs it. Start
+                # clean and let reindexing refill it.
+                log.exception(
+                    "Corpus index at %s could not be loaded; starting empty. "
+                    "Reindex documents to rebuild it.",
+                    _persist_dir(),
+                )
+
+        _index = VectorStoreIndex([], embed_model=models.embed_model())
+        return _index</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store._persist" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_persist</span>
+
+
+<a href="#funcs.rag.store._persist" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_persist() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Write the current vector index to the persist directory.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _persist() -&gt; None:
+    """Write the current vector index to the persist directory."""
+    vector_index().storage_context.persist(persist_dir=str(_persist_dir()))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store.add_nodes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">add_nodes</span>
+
+
+<a href="#funcs.rag.store.add_nodes" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">add_nodes(nodes: list[TextNode]) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Embed and insert nodes, then persist. Returns the node ids written.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def add_nodes(nodes: list[TextNode]) -&gt; list[str]:
+    """Embed and insert nodes, then persist. Returns the node ids written."""
+    if not nodes:
+        return []
+
+    with _lock:
+        index = vector_index()
+        index.insert_nodes(nodes)
+        _persist()
+        invalidate()
+
+    log.info("Indexed %d nodes", len(nodes))
+    return [node.node_id for node in nodes]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store.delete_nodes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">delete_nodes</span>
+
+
+<a href="#funcs.rag.store.delete_nodes" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">delete_nodes(node_ids: list[str]) -&gt; int</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Remove nodes by id and persist.</p>
+<p>Tolerant of ids that are not present: reindexing after a crash can leave
+the database claiming nodes the index never received, and failing here
+would make the document permanently undeletable.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def delete_nodes(node_ids: list[str]) -&gt; int:
+    """
+    Remove nodes by id and persist.
+
+    Tolerant of ids that are not present: reindexing after a crash can leave
+    the database claiming nodes the index never received, and failing here
+    would make the document permanently undeletable.
+    """
+    if not node_ids:
+        return 0
+
+    with _lock:
+        index = vector_index()
+        try:
+            index.delete_nodes(node_ids)
+        except Exception:
+            log.exception("Bulk node delete failed; falling back to per-node")
+            for node_id in node_ids:
+                try:
+                    index.delete_nodes([node_id])
+                except Exception:
+                    log.warning("Could not delete node %s", node_id)
+        _persist()
+        invalidate()
+
+    return len(node_ids)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store.node_ids_for_document" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">node_ids_for_document</span>
+
+
+<a href="#funcs.rag.store.node_ids_for_document" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">node_ids_for_document(document_id: UUID | str) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Every node id in the docstore carrying this document_id.</p>
+<p>Read from the DOCSTORE, not from the vector store's metadata copy. The
+copy overwrites the reserved keys document_id / doc_id / ref_doc_id with
+node.ref_doc_id, so a filter against it matched the string "None" on every
+vector indexed before build_nodes set a SOURCE relationship. The docstore
+keeps the metadata exactly as build_nodes wrote it.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def node_ids_for_document(document_id: UUID | str) -&gt; list[str]:
+    """
+    Every node id in the docstore carrying this document_id.
+
+    Read from the DOCSTORE, not from the vector store's metadata copy. The
+    copy overwrites the reserved keys document_id / doc_id / ref_doc_id with
+    node.ref_doc_id, so a filter against it matched the string "None" on every
+    vector indexed before build_nodes set a SOURCE relationship. The docstore
+    keeps the metadata exactly as build_nodes wrote it.
+    """
+    target = str(document_id)
+    return [
+        node_id
+        for node_id, node in vector_index().docstore.docs.items()
+        if str((node.metadata or {}).get("document_id")) == target
+    ]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store.delete_by_document" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">delete_by_document</span>
+
+
+<a href="#funcs.rag.store.delete_by_document" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">delete_by_document(document_id: UUID | str) -&gt; int</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Remove every node belonging to one document, from memory and from disk.</p>
+<p>Two passes, because the corpus can hold two generations of node at once:</p>
+<ul>
+<li>The metadata sweep works on anything build_nodes ever produced, including
+  nodes indexed before SOURCE relationships existed.</li>
+<li>delete_ref_doc is the library's own path and also clears the ref-doc
+  bookkeeping the metadata sweep leaves behind. It only reaches nodes with
+  a ref_doc_id, so on its own it silently misses the older generation.</li>
+</ul>
+<p>FIX: this called <code>_get_index()</code> and <code>settings.PERSIST_DIR</code>, neither of
+which exists in this module. The NameError was raised outside the try, so
+every call failed -- taking out the pre-insert delete in
+build_document_index and the orphan sweep in delete_document_nodes at the
+same time. That is why reingesting a document added a second generation
+instead of replacing the first, and why the corpus only ever grew.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def delete_by_document(document_id: UUID | str) -&gt; int:
+    """
+    Remove every node belonging to one document, from memory and from disk.
+
+    Two passes, because the corpus can hold two generations of node at once:
+
+    * The metadata sweep works on anything build_nodes ever produced, including
+      nodes indexed before SOURCE relationships existed.
+    * delete_ref_doc is the library's own path and also clears the ref-doc
+      bookkeeping the metadata sweep leaves behind. It only reaches nodes with
+      a ref_doc_id, so on its own it silently misses the older generation.
+
+    FIX: this called `_get_index()` and `settings.PERSIST_DIR`, neither of
+    which exists in this module. The NameError was raised outside the try, so
+    every call failed -- taking out the pre-insert delete in
+    build_document_index and the orphan sweep in delete_document_nodes at the
+    same time. That is why reingesting a document added a second generation
+    instead of replacing the first, and why the corpus only ever grew.
+    """
+    target = str(document_id)
+
+    with _lock:
+        index = vector_index()
+        before = len(index.docstore.docs)
+
+        stale = node_ids_for_document(target)
+        if stale:
+            try:
+                index.delete_nodes(stale)
+            except Exception:
+                log.exception("Metadata sweep failed for %s; trying per-node",
+                              target)
+                for node_id in stale:
+                    try:
+                        index.delete_nodes([node_id])
+                    except Exception:
+                        log.warning("Could not delete node %s", node_id)
+
+        try:
+            index.delete_ref_doc(target, delete_from_docstore=True)
+        except Exception:
+            # Expected for documents indexed before build_nodes set a SOURCE
+            # relationship: there is no ref doc to delete. The sweep above
+            # already removed their nodes.
+            log.debug("No ref doc for %s (pre-SOURCE generation)", target)
+
+        removed = before - len(index.docstore.docs)
+        _persist()
+        invalidate()
+
+    log.info("Deleted %d nodes for document %s", removed, target)
+    return removed</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store.prune_to" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">prune_to</span>
+
+
+<a href="#funcs.rag.store.prune_to" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">prune_to(known_ids) -&gt; int</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Drop every node whose document_id is not in <code>known_ids</code>.</p>
+<p>The repair for a corpus that has drifted from the database -- a Document
+row deleted without its nodes, or a reingest that minted a new id while the
+old generation stayed. Both happened while delete_by_document was raising
+NameError on every call.</p>
+<p>Call with the ids of the documents that should exist, e.g.
+indexing._allowed_documents(session) or every Document row.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def prune_to(known_ids) -&gt; int:
+    """
+    Drop every node whose document_id is not in `known_ids`.
+
+    The repair for a corpus that has drifted from the database -- a Document
+    row deleted without its nodes, or a reingest that minted a new id while the
+    old generation stayed. Both happened while delete_by_document was raising
+    NameError on every call.
+
+    Call with the ids of the documents that should exist, e.g.
+    indexing._allowed_documents(session) or every Document row.
+    """
+    keep = {str(d) for d in known_ids}
+
+    with _lock:
+        index = vector_index()
+        orphans = [
+            node_id
+            for node_id, node in index.docstore.docs.items()
+            if str((node.metadata or {}).get("document_id")) not in keep
+        ]
+        if not orphans:
+            log.info("No orphaned nodes")
+            return 0
+
+        by_doc: dict[str, int] = {}
+        for node_id in orphans:
+            doc = str((index.docstore.docs[node_id].metadata or {})
+                      .get("document_id"))
+            by_doc[doc] = by_doc.get(doc, 0) + 1
+        for doc, count in sorted(by_doc.items(), key=lambda kv: -kv[1]):
+            log.warning("Orphaned: %s (%d nodes)", doc, count)
+
+        removed = delete_nodes(orphans)
+
+    log.info("Pruned %d orphaned nodes across %d documents",
+             removed, len(by_doc))
+    return removed</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store.all_nodes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">all_nodes</span>
+
+
+<a href="#funcs.rag.store.all_nodes" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">all_nodes() -&gt; list[TextNode]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Every node in the corpus. BM25 needs the full list, not a retriever.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def all_nodes() -&gt; list[TextNode]:
+    """Every node in the corpus. BM25 needs the full list, not a retriever."""
+    return list(vector_index().docstore.docs.values())</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store.invalidate" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">invalidate</span>
+
+
+<a href="#funcs.rag.store.invalidate" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">invalidate() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Drop the cached retriever.</p>
+<p>Called after any write, and by funcs.update_retrieval_config when the
+rules change. The index itself is kept -- only the thing built on top of
+it is stale.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def invalidate() -&gt; None:
+    """
+    Drop the cached retriever.
+
+    Called after any write, and by funcs.update_retrieval_config when the
+    rules change. The index itself is kept -- only the thing built on top of
+    it is stale.
+    """
+    global _retriever, _retriever_key
+    with _lock:
+        _retriever = None
+        _retriever_key = None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store.reset" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">reset</span>
+
+
+<a href="#funcs.rag.store.reset" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">reset() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Forget the loaded index entirely. Used by tests and by a full purge.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def reset() -&gt; None:
+    """Forget the loaded index entirely. Used by tests and by a full purge."""
+    global _index
+    with _lock:
+        _index = None
+        invalidate()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store.purge" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">purge</span>
+
+
+<a href="#funcs.rag.store.purge" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">purge() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Drop the entire corpus. Irreversible.</p>
+<p>Memory first, then disk, and the whole directory rather than a list of
+filenames. Removing the files alone accomplishes nothing while the process
+is running -- the index is in memory and the next persist() rewrites every
+one of them. Naming the files individually also misses whatever else
+llama-index wrote there (image__vector_store.json, graph_store.json, a
+default__vector_store.json under a different key).</p>
+<p>FIX: this used to leave _retriever_key set. A rebuild that happened to
+produce the same cache key would then hand back a retriever built over the
+corpus that was just deleted.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def purge() -&gt; None:
+    """
+    Drop the entire corpus. Irreversible.
+
+    Memory first, then disk, and the whole directory rather than a list of
+    filenames. Removing the files alone accomplishes nothing while the process
+    is running -- the index is in memory and the next persist() rewrites every
+    one of them. Naming the files individually also misses whatever else
+    llama-index wrote there (image__vector_store.json, graph_store.json, a
+    default__vector_store.json under a different key).
+
+    FIX: this used to leave _retriever_key set. A rebuild that happened to
+    produce the same cache key would then hand back a retriever built over the
+    corpus that was just deleted.
+    """
+    global _index, _retriever, _retriever_key
+    with _lock:
+        _index = None
+        _retriever = None
+        _retriever_key = None
+        directory = _persist_dir()
+        if directory.exists():
+            shutil.rmtree(directory)
+        directory.mkdir(parents=True, exist_ok=True)
+    log.info("Corpus purged")</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store.get_retriever" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_retriever</span>
+
+
+<a href="#funcs.rag.store.get_retriever" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">get_retriever(cache_key: str, rules=None)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The hybrid retriever over the current corpus, rebuilt when <code>cache_key</code>
+changes.</p>
+<p>The key is supplied by the caller and should fold in anything that changes
+retrieval behaviour -- the stored RetrievalConfig's updated_on, and the
+node count, which moves on every ingest. Building BM25 over the whole
+corpus is the expensive part, so this must not be rebuilt per query.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def get_retriever(cache_key: str, rules=None):
+    """
+    The hybrid retriever over the current corpus, rebuilt when `cache_key`
+    changes.
+
+    The key is supplied by the caller and should fold in anything that changes
+    retrieval behaviour -- the stored RetrievalConfig's updated_on, and the
+    node count, which moves on every ingest. Building BM25 over the whole
+    corpus is the expensive part, so this must not be rebuilt per query.
+    """
+    global _retriever, _retriever_key
+
+    # Imported here rather than at module scope: rag_architecture imports
+    # settings and llama-index retrievers, and this module is imported by
+    # warmup before those are guaranteed to be configured.
+    from core.rag_architecture import HybridRetriever
+
+    with _lock:
+        if _retriever is not None and _retriever_key == cache_key:
+            return _retriever
+
+        nodes = all_nodes()
+        _retriever = HybridRetriever(vector_index(), nodes, rules=rules)
+        _retriever_key = cache_key
+        log.info("Built hybrid retriever over %d nodes (rules=%s)",
+                 len(nodes), "none" if rules is None or rules.is_empty else "active")
+        return _retriever</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.store.stats" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">stats</span>
+
+
+<a href="#funcs.rag.store.stats" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">stats() -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Small summary for diagnostics and the readiness endpoint.</p>
+<p>Counts by document_id as well as by source: <code>source</code> is the index name and
+several documents share one, so it could not show a duplicated generation
+of a single document -- which is the failure this module actually had.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/store.py</code></summary>
+              <pre class="highlight"><code class="language-python">def stats() -&gt; dict:
+    """
+    Small summary for diagnostics and the readiness endpoint.
+
+    Counts by document_id as well as by source: `source` is the index name and
+    several documents share one, so it could not show a duplicated generation
+    of a single document -- which is the failure this module actually had.
+    """
+    index = vector_index()
+    docs: dict[str, int] = {}
+    by_document: dict[str, int] = {}
+    for node in index.docstore.docs.values():
+        metadata = node.metadata or {}
+        name = metadata.get("source") or "unknown"
+        docs[name] = docs.get(name, 0) + 1
+        doc_id = str(metadata.get("document_id"))
+        by_document[doc_id] = by_document.get(doc_id, 0) + 1
+
+    embeddings = None
+    data = getattr(index.vector_store, "data", None)
+    if data is not None and hasattr(data, "embedding_dict"):
+        embeddings = len(data.embedding_dict)
+
+    return {
+        "nodes": len(index.docstore.docs),
+        "embeddings": embeddings,
+        "documents": len(by_document),
+        "sources": docs,
+        "by_document": by_document,
+    }</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../rule_engine/" class="btn btn-neutral float-left" title="rule_engine"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../rules/" class="btn btn-neutral float-right" title="rules">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../rule_engine/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../rules/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../../..";</script>
+    <script src="../../../../../js/theme_extra.js"></script>
+    <script src="../../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../../js/mermaid-init.js"></script>
+      <script src="../../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* Let long section captions in the sidebar wrap instead of being cut off. */
+.wy-menu-vertical p.caption { white-space: normal; height: auto; line-height: 1.4; padding-top: .6em; padding-bottom: .6em; }
+
+/* Let table cells wrap; the theme's nowrap pushes long descriptions off the page. */
+.wy-table-responsive table td,
+.wy-table-responsive table th { white-space: normal; }

@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/database/config/config/" />
+      <link rel="shortcut icon" href="../../../../../img/favicon.ico" />
+    <title>config - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "config";
+        var mkdocs_page_input_path = "reference/backend/database/config/config.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/database/config/config/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >database</a>
+    <ul class="current">
+                <li class="toctree-l3 current"><a class="reference internal current" href="../">config</a>
+    <ul class="current">
+                <li class="toctree-l4 current"><a class="reference internal current" href="#">config</a>
+    <ul class="current">
+    <li class="toctree-l5"><a class="reference internal" href="#database.config.config.settings">settings</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#database.config.config.Settings">Settings</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.model_config">model_config</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.DB_USERNAME">DB_USERNAME</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.DB_PASSWORD">DB_PASSWORD</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.DB_HOST">DB_HOST</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.DB_DATABASE_NAME">DB_DATABASE_NAME</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.DB_DRIVER_NAME">DB_DRIVER_NAME</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.DB_PORT">DB_PORT</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.VECTOR_TABLE">VECTOR_TABLE</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.ROUND_ENCRYPTION">ROUND_ENCRYPTION</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.ACCESS_TOKEN_EXPIRE_MINUTES">ACCESS_TOKEN_EXPIRE_MINUTES</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.ALGORITHM">ALGORITHM</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.COOKIE_SECURE">COOKIE_SECURE</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.COOKIE_SAMESITE">COOKIE_SAMESITE</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.SECRET_KEY">SECRET_KEY</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.UPLOAD_DIR">UPLOAD_DIR</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.MAX_UPLOADED_BYTES">MAX_UPLOADED_BYTES</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.LLM_PROVIDER">LLM_PROVIDER</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.LLM_MODEL">LLM_MODEL</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.OPENAI_KEY">OPENAI_KEY</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.OLLAMA_BASE_URL">OLLAMA_BASE_URL</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.OLLAMA_TIMEOUT">OLLAMA_TIMEOUT</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.OLLAMA_CONTEXT_WINDOW">OLLAMA_CONTEXT_WINDOW</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.OLLAMA_KEEP_ALIVE">OLLAMA_KEEP_ALIVE</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.OLLAMA_THINKING">OLLAMA_THINKING</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.VLLM_BASE_URL">VLLM_BASE_URL</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.VLLM_API_KEY">VLLM_API_KEY</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.VLLM_CONTEXT_WINDOW">VLLM_CONTEXT_WINDOW</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.VLLM_MAX_TOKENS">VLLM_MAX_TOKENS</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.VLLM_TIMEOUT">VLLM_TIMEOUT</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.VLLM_MAX_RETRIES">VLLM_MAX_RETRIES</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.VLLM_THINKING">VLLM_THINKING</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.RERANK_MODEL">RERANK_MODEL</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.EMBED_PROVIDER">EMBED_PROVIDER</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.EMBED_MODEL">EMBED_MODEL</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.EMBED_DIM">EMBED_DIM</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.HF_TOKEN">HF_TOKEN</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.RETRIEVAL_MODE">RETRIEVAL_MODE</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.RERANK_ENABLED">RERANK_ENABLED</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.QUERY_VARIANTS">QUERY_VARIANTS</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.TOP_K_VECTOR">TOP_K_VECTOR</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.TOP_K_BM25">TOP_K_BM25</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.POOL_SIZE">POOL_SIZE</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.PER_SOURCE_K">PER_SOURCE_K</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.TOP_K">TOP_K</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.DEPARTMENT_URL">DEPARTMENT_URL</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.PUBLIC_MAX_CONCURRENT">PUBLIC_MAX_CONCURRENT</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.PUBLIC_RATE_WINDOW_SECONDS">PUBLIC_RATE_WINDOW_SECONDS</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.PUBLIC_RATE_LIMIT">PUBLIC_RATE_LIMIT</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.PUBLIC_TOP_K">PUBLIC_TOP_K</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.CORS_ORIGIN">CORS_ORIGIN</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.WARMUP_BLOCKING">WARMUP_BLOCKING</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.VERIFICATION_TOKEN_EXPIRE_MINUTES">VERIFICATION_TOKEN_EXPIRE_MINUTES</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.INDEX_DIR">INDEX_DIR</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.CHUNK_SIZE">CHUNK_SIZE</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.CHUNK_OVERLAP">CHUNK_OVERLAP</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.ROUTE_BY_DESCRIPTION">ROUTE_BY_DESCRIPTION</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.DOC_BACKEND">DOC_BACKEND</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.DOC_CACHE_DIR">DOC_CACHE_DIR</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.DB_POOL_SIZE">DB_POOL_SIZE</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.DB_MAX_OVERFLOW">DB_MAX_OVERFLOW</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.SOURCE_REFRESH_ENABLED">SOURCE_REFRESH_ENABLED</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.SOURCE_REFRESH_TIME">SOURCE_REFRESH_TIME</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.SOURCE_REFRESH_TIMEZONE">SOURCE_REFRESH_TIMEZONE</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.SOURCE_REFRESH_ON_START">SOURCE_REFRESH_ON_START</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.SOURCE_REFRESH_MIN_RATIO">SOURCE_REFRESH_MIN_RATIO</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.SOURCE_REFRESH_INDEX_NAME">SOURCE_REFRESH_INDEX_NAME</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.SOURCE_REFRESH_STAFF_DOCUMENT">SOURCE_REFRESH_STAFF_DOCUMENT</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.SOURCE_REFRESH_PAGES_DOCUMENT">SOURCE_REFRESH_PAGES_DOCUMENT</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.SCRAPE_DIR">SCRAPE_DIR</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.atomic_kinds">atomic_kinds</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.excluded_llm_metadata">excluded_llm_metadata</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.academic_calendar_note">academic_calendar_note</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.extra">extra</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings.cors_origins">cors_origins</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings._resolve_paths">_resolve_paths</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings._check_source_refresh">_check_source_refresh</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#database.config.config.Settings._check_retrieval">_check_retrieval</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">database</li>
+          <li class="breadcrumb-item"><a href="../">config</a></li>
+      <li class="breadcrumb-item active">config</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/database/config/config.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="databaseconfigconfig"><code>database.config.config</code><a class="headerlink" href="#databaseconfigconfig" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Application settings.</p>
+<p>Every tunable value of the backend lives on the <code>Settings</code> class below. Values
+are read, in order of precedence, from:</p>
+<ol>
+<li>process environment variables, then</li>
+<li>a <code>.env</code> file in the current working directory (UTF-8).</li>
+</ol>
+<p>Unknown variables are ignored (<code>extra='ignore'</code>). Fields declared with
+<code>Field(...)</code> have no default and are REQUIRED: if one is missing, importing
+this module raises a <code>ValidationError</code> and the app does not start.</p>
+<p>A single instance, <code>settings</code>, is created at import time and shared by the
+whole application::</p>
+<pre class="highlight"><code>from database.config.config import settings
+settings.TOP_K</code></pre>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="database.config.config.settings" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">settings</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.settings" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">settings = Settings()</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Defines a Settings object that contains the contents of the .env file</p>
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="database.config.config.Settings" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Settings</span>
+
+
+<a href="#database.config.config.Settings" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pydantic_settings.BaseSettings">BaseSettings</span></code></p>
+
+
+
+        <p>Typed configuration for the API, the database, the LLM/embedding models and
+the retrieval pipeline.</p>
+
+
+<details class="sections" open>
+  <summary>Sections</summary>
+  <ul>
+<li>Database            -- connection parameters and the vector table.</li>
+<li>AUTH                -- password hashing, JWT and cookie settings.</li>
+<li>Storage             -- upload directory and size limit.</li>
+<li>Models              -- LLM provider (OpenAI / Ollama / vLLM),
+                         reranker and embedding model.</li>
+<li>Retrieval pipeline  -- pipeline mode and candidate counts.</li>
+<li>Public chat         -- rate limiting and concurrency for /chat.</li>
+<li>Indexing            -- fallback chunk sizes, document backend.</li>
+<li>Source refresh      -- schedule and safety limits of the daily
+                         website/staff scrape.</li>
+</ul>
+</details>        <p>Three validators run after loading: <code>_resolve_paths</code> makes directories
+absolute and creates them, <code>_check_source_refresh</code> rejects a malformed
+refresh time or time zone, and <code>_check_retrieval</code> rejects inconsistent
+retrieval numbers, so errors show at startup, not at the first query.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.model_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">model_config</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.model_config" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">model_config = SettingsConfigDict(env_file='.env', env_file_encoding='utf-8', extra='ignore')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.DB_USERNAME" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DB_USERNAME</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.DB_USERNAME" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">DB_USERNAME: str = Field(..., description='Database username credential')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.DB_PASSWORD" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DB_PASSWORD</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.DB_PASSWORD" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">DB_PASSWORD: str = Field(..., description='Database password credential')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.DB_HOST" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DB_HOST</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.DB_HOST" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">DB_HOST: str = Field(..., description='Hostname or IP address of the database server')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.DB_DATABASE_NAME" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DB_DATABASE_NAME</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.DB_DATABASE_NAME" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">DB_DATABASE_NAME: str = Field(..., description="Name of the application's database")</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.DB_DRIVER_NAME" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DB_DRIVER_NAME</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.DB_DRIVER_NAME" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">DB_DRIVER_NAME: str = Field(..., description='Database driver (e.g. `postgresql`, `mysql`, `sqlite`)')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.DB_PORT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DB_PORT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.DB_PORT" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">DB_PORT: int = Field(..., description='Database port')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.VECTOR_TABLE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">VECTOR_TABLE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.VECTOR_TABLE" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">VECTOR_TABLE: str = Field('', description='Reserved for a Postgres (pgvector) vector table; currently unused')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.ROUND_ENCRYPTION" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ROUND_ENCRYPTION</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.ROUND_ENCRYPTION" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">ROUND_ENCRYPTION: int = Field(..., description='Rounds for encryption')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.ACCESS_TOKEN_EXPIRE_MINUTES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ACCESS_TOKEN_EXPIRE_MINUTES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.ACCESS_TOKEN_EXPIRE_MINUTES" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(..., description='Time for cookie to expire')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.ALGORITHM" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ALGORITHM</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.ALGORITHM" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">ALGORITHM: str = Field(..., description='Algorith which is used for the token')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.COOKIE_SECURE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">COOKIE_SECURE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.COOKIE_SECURE" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">COOKIE_SECURE: bool = Field(..., description='Type of security for cookie')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.COOKIE_SAMESITE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">COOKIE_SAMESITE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.COOKIE_SAMESITE" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">COOKIE_SAMESITE: Literal['lax', 'strict', 'none'] = Field(..., description='SameSite policy for the auth cookie')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.SECRET_KEY" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">SECRET_KEY</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.SECRET_KEY" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">SECRET_KEY: str = Field(..., description='Cookie secret key')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.UPLOAD_DIR" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">UPLOAD_DIR</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.UPLOAD_DIR" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">UPLOAD_DIR: Path = Field(..., description='Path in which uploaded files will be stored')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.MAX_UPLOADED_BYTES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">MAX_UPLOADED_BYTES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.MAX_UPLOADED_BYTES" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">MAX_UPLOADED_BYTES: int = Field(..., description='Maximum file size')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.LLM_PROVIDER" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LLM_PROVIDER</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.LLM_PROVIDER" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">LLM_PROVIDER: str = Field('openai', description='openai | ollama | vllm')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.LLM_MODEL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">LLM_MODEL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.LLM_MODEL" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">LLM_MODEL: str = Field(..., description='Model name. For vLLM this must match --served-model-name')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.OPENAI_KEY" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">OPENAI_KEY</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.OPENAI_KEY" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">OPENAI_KEY: str = Field('', description='OpenAI key. Only needed when LLM_PROVIDER=openai')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.OLLAMA_BASE_URL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">OLLAMA_BASE_URL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.OLLAMA_BASE_URL" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">OLLAMA_BASE_URL: str = Field('http://localhost:11434', description='Ollama server')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.OLLAMA_TIMEOUT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">OLLAMA_TIMEOUT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.OLLAMA_TIMEOUT" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">OLLAMA_TIMEOUT: float = Field(300.0, description='Seconds. The library default of 30 is too low')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.OLLAMA_CONTEXT_WINDOW" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">OLLAMA_CONTEXT_WINDOW</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.OLLAMA_CONTEXT_WINDOW" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">OLLAMA_CONTEXT_WINDOW: int = Field(16384, description='num_ctx. Too small and Ollama silently drops the oldest tokens of the prompt')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.OLLAMA_KEEP_ALIVE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">OLLAMA_KEEP_ALIVE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.OLLAMA_KEEP_ALIVE" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">OLLAMA_KEEP_ALIVE: str = Field('30m', description='How long to keep the model resident')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.OLLAMA_THINKING" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">OLLAMA_THINKING</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.OLLAMA_THINKING" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">OLLAMA_THINKING: bool = Field(False, description='Reasoning blocks. Off for RAG answers')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.VLLM_BASE_URL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">VLLM_BASE_URL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.VLLM_BASE_URL" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">VLLM_BASE_URL: str = Field('http://127.0.0.1:8010/v1', description='vLLM OpenAI-compatible base. Normalised to end in /v1')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.VLLM_API_KEY" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">VLLM_API_KEY</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.VLLM_API_KEY" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">VLLM_API_KEY: str = Field('', description='Bearer token, if the server was started with one')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.VLLM_CONTEXT_WINDOW" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">VLLM_CONTEXT_WINDOW</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.VLLM_CONTEXT_WINDOW" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">VLLM_CONTEXT_WINDOW: int = Field(65536, description="Must match the server's --max-model-len. The client trims context to this before sending")</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.VLLM_MAX_TOKENS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">VLLM_MAX_TOKENS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.VLLM_MAX_TOKENS" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">VLLM_MAX_TOKENS: int = Field(2048, description='Max tokens per answer')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.VLLM_TIMEOUT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">VLLM_TIMEOUT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.VLLM_TIMEOUT" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">VLLM_TIMEOUT: float = Field(300.0, description='Seconds')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.VLLM_MAX_RETRIES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">VLLM_MAX_RETRIES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.VLLM_MAX_RETRIES" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">VLLM_MAX_RETRIES: int = Field(2, description='Retries on a failed request')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.VLLM_THINKING" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">VLLM_THINKING</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.VLLM_THINKING" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">VLLM_THINKING: bool = Field(False, description='enable_thinking in the chat template')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.RERANK_MODEL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">RERANK_MODEL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.RERANK_MODEL" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">RERANK_MODEL: str = Field('BAAI/bge-reranker-v2-m3', description='A Qwen3-Reranker name routes to the instructed wrapper instead')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.EMBED_PROVIDER" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">EMBED_PROVIDER</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.EMBED_PROVIDER" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">EMBED_PROVIDER: str = Field(..., description='Provided for embedding models')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.EMBED_MODEL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">EMBED_MODEL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.EMBED_MODEL" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">EMBED_MODEL: str = Field(..., description='Embedding model')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.EMBED_DIM" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">EMBED_DIM</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.EMBED_DIM" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">EMBED_DIM: int = Field(..., description='Embedding dimension of the model')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.HF_TOKEN" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">HF_TOKEN</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.HF_TOKEN" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">HF_TOKEN: str = Field(..., description='HuggingFace token to use for access embedding and reranking models')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.RETRIEVAL_MODE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">RETRIEVAL_MODE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.RETRIEVAL_MODE" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">RETRIEVAL_MODE: Literal['vector', 'hybrid', 'multi_query', 'graph'] = Field(default='multi_query', description='Retrieval pipeline shape')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.RERANK_ENABLED" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">RERANK_ENABLED</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.RERANK_ENABLED" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">RERANK_ENABLED: bool = Field(default=True, description='Run the cross-encoder over the pool before answering')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.QUERY_VARIANTS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">QUERY_VARIANTS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.QUERY_VARIANTS" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">QUERY_VARIANTS: int = Field(default=2, description='Paraphrases generated per question in multi_query/graph mode')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.TOP_K_VECTOR" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">TOP_K_VECTOR</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.TOP_K_VECTOR" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">TOP_K_VECTOR: int = Field(default=12, description='Dense candidates per query')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.TOP_K_BM25" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">TOP_K_BM25</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.TOP_K_BM25" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">TOP_K_BM25: int = Field(default=12, description='Lexical candidates per query')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.POOL_SIZE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">POOL_SIZE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.POOL_SIZE" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">POOL_SIZE: int = Field(default=20, description='Nodes entering the reranker')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.PER_SOURCE_K" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">PER_SOURCE_K</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.PER_SOURCE_K" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">PER_SOURCE_K: int = Field(default=20, description='Cap per source inside the pool')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.TOP_K" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">TOP_K</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.TOP_K" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">TOP_K: int = Field(default=10, description='Passages handed to the LLM')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.DEPARTMENT_URL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DEPARTMENT_URL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.DEPARTMENT_URL" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">DEPARTMENT_URL: str = Field(..., description='URL of the Department website, linked from the refusal message')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.PUBLIC_MAX_CONCURRENT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">PUBLIC_MAX_CONCURRENT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.PUBLIC_MAX_CONCURRENT" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">PUBLIC_MAX_CONCURRENT: int = Field(..., description='Public answers generated at the same time, per process; extra requests get 503')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.PUBLIC_RATE_WINDOW_SECONDS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">PUBLIC_RATE_WINDOW_SECONDS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.PUBLIC_RATE_WINDOW_SECONDS" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">PUBLIC_RATE_WINDOW_SECONDS: int = Field(..., description='Length of the sliding rate-limit window, in seconds')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.PUBLIC_RATE_LIMIT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">PUBLIC_RATE_LIMIT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.PUBLIC_RATE_LIMIT" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">PUBLIC_RATE_LIMIT: int = Field(..., description='Requests allowed per client IP per window; extra requests get 429')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.PUBLIC_TOP_K" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">PUBLIC_TOP_K</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.PUBLIC_TOP_K" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">PUBLIC_TOP_K: int = Field(..., description='Passages handed to the LLM for a public answer')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.CORS_ORIGIN" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">CORS_ORIGIN</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.CORS_ORIGIN" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">CORS_ORIGIN: str = Field(..., description='Allowed origins, JSON list or comma-separated')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.WARMUP_BLOCKING" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">WARMUP_BLOCKING</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.WARMUP_BLOCKING" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">WARMUP_BLOCKING: bool = Field(default=False, description='Hold the port until models are loaded, instead of warming in a thread')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.VERIFICATION_TOKEN_EXPIRE_MINUTES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">VERIFICATION_TOKEN_EXPIRE_MINUTES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.VERIFICATION_TOKEN_EXPIRE_MINUTES" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">VERIFICATION_TOKEN_EXPIRE_MINUTES: int = Field(default=60, description='Lifetime of a verification token')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.INDEX_DIR" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">INDEX_DIR</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.INDEX_DIR" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">INDEX_DIR: Path = Field(default=Path('./vector_indexes'), description='Directory holding the persisted corpus vector index')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.CHUNK_SIZE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">CHUNK_SIZE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.CHUNK_SIZE" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">CHUNK_SIZE: int = Field(default=900, description='Fallback chunk size')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.CHUNK_OVERLAP" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">CHUNK_OVERLAP</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.CHUNK_OVERLAP" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">CHUNK_OVERLAP: int = Field(default=150, description='Fallback chunk overlap')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.ROUTE_BY_DESCRIPTION" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ROUTE_BY_DESCRIPTION</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.ROUTE_BY_DESCRIPTION" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">ROUTE_BY_DESCRIPTION: bool = Field(default=True, description='Narrow retrieval per question to the documents whose uploaded description fits it (funcs/doc_router.py)')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.DOC_BACKEND" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DOC_BACKEND</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.DOC_BACKEND" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">DOC_BACKEND: str = Field(default='docling', description='Document conversion backend, e.g. docling')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.DOC_CACHE_DIR" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DOC_CACHE_DIR</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.DOC_CACHE_DIR" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">DOC_CACHE_DIR: str = Field(default='./doc_conversions', description='Directory where converted documents are cached')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.DB_POOL_SIZE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DB_POOL_SIZE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.DB_POOL_SIZE" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">DB_POOL_SIZE: int = Field(default=50, description='Connections kept open per process')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.DB_MAX_OVERFLOW" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DB_MAX_OVERFLOW</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.DB_MAX_OVERFLOW" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">DB_MAX_OVERFLOW: int = Field(default=100, description='Extra connections allowed under load, per process')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.SOURCE_REFRESH_ENABLED" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">SOURCE_REFRESH_ENABLED</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.SOURCE_REFRESH_ENABLED" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">SOURCE_REFRESH_ENABLED: bool = Field(default=True, description='Run the daily website/staff refresh inside the API process')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.SOURCE_REFRESH_TIME" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">SOURCE_REFRESH_TIME</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.SOURCE_REFRESH_TIME" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">SOURCE_REFRESH_TIME: str = Field(default='03:00', description='Wall-clock time of the daily refresh, HH:MM (24h)')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.SOURCE_REFRESH_TIMEZONE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">SOURCE_REFRESH_TIMEZONE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.SOURCE_REFRESH_TIMEZONE" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">SOURCE_REFRESH_TIMEZONE: str = Field(default='Europe/Athens', description='IANA time zone SOURCE_REFRESH_TIME is in')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.SOURCE_REFRESH_ON_START" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">SOURCE_REFRESH_ON_START</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.SOURCE_REFRESH_ON_START" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">SOURCE_REFRESH_ON_START: bool = Field(default=False, description='Also run one refresh right after startup (after warm-up)')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.SOURCE_REFRESH_MIN_RATIO" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">SOURCE_REFRESH_MIN_RATIO</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.SOURCE_REFRESH_MIN_RATIO" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">SOURCE_REFRESH_MIN_RATIO: float = Field(default=0.5, gt=0, le=1, description='Refuse an update that would leave fewer than this share of the previous record count (a broken scrape)')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.SOURCE_REFRESH_INDEX_NAME" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">SOURCE_REFRESH_INDEX_NAME</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.SOURCE_REFRESH_INDEX_NAME" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">SOURCE_REFRESH_INDEX_NAME: str = Field(default='default', description='index_name given to a source document the refresh creates')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.SOURCE_REFRESH_STAFF_DOCUMENT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">SOURCE_REFRESH_STAFF_DOCUMENT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.SOURCE_REFRESH_STAFF_DOCUMENT" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">SOURCE_REFRESH_STAFF_DOCUMENT: str = Field(default='staff_new.json', description='Name(s) of the existing staff document, comma-separated; the first is used when creating it')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.SOURCE_REFRESH_PAGES_DOCUMENT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">SOURCE_REFRESH_PAGES_DOCUMENT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.SOURCE_REFRESH_PAGES_DOCUMENT" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">SOURCE_REFRESH_PAGES_DOCUMENT: str = Field(default='navigation_page_info.json,navigation_page_info_clean.json', description='Name(s) of the existing website-pages document, comma-separated; the first is used when creating it')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.SCRAPE_DIR" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">SCRAPE_DIR</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.SCRAPE_DIR" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">SCRAPE_DIR: Path = Field(default=Path('./scrape_data'), description='Where the refresh keeps its CA bundle and a copy of the latest merged files (for inspection only)')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.atomic_kinds" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">atomic_kinds</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.atomic_kinds" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">atomic_kinds: tuple[str, ...] = ('exam', 'curriculum_row', 'staff', 'table_row', 'table_summary', 'data_record')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.excluded_llm_metadata" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">excluded_llm_metadata</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.excluded_llm_metadata" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">excluded_llm_metadata: tuple[str, ...] = ('course_norm', 'courses_norm', 'lastname_norm', 'page_end', 'start_hour', 'end_hour', 'conflicting_source', 'tier', 'parser', 'row_index', 'n_rows')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.academic_calendar_note" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">academic_calendar_note</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.academic_calendar_note" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">academic_calendar_note: str = 'Οι ημερομηνίες εξετάσεων ισχύουν μόνο για την εξεταστική περίοδο που αναφέρεται στο ίδιο απόσπασμα.'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.extra" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">extra</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.extra" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">extra: dict = Field(default_factory=dict)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="database.config.config.Settings.cors_origins" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">cors_origins</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#database.config.config.Settings.cors_origins" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">cors_origins: list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>CORS_ORIGIN parsed into a list of origins.</p>
+<p>Accepts either a JSON list (<code>["https://a.edu", "https://b.edu"]</code>) or
+a comma-separated string (<code>https://a.edu, https://b.edu</code>). An empty
+value yields <code>[]</code>, i.e. no cross-origin access.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="database.config.config.Settings._resolve_paths" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_resolve_paths</span>
+
+
+<a href="#database.config.config.Settings._resolve_paths" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_resolve_paths() -&gt; Settings</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Anchor relative paths to the project root and create them.</p>
+<p>A relative default resolves against the current working directory, so
+<code>python main.py</code>, <code>uvicorn main:app</code> from a parent directory, and a
+container entrypoint each pointed somewhere different -- and the first
+upload failed on a missing directory rather than at startup.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/database/config/config.py</code></summary>
+              <pre class="highlight"><code class="language-python">@model_validator(mode='after')
+def _resolve_paths(self) -&gt; 'Settings':
+    """
+    Anchor relative paths to the project root and create them.
+
+    A relative default resolves against the current working directory, so
+    `python main.py`, `uvicorn main:app` from a parent directory, and a
+    container entrypoint each pointed somewhere different -- and the first
+    upload failed on a missing directory rather than at startup.
+    """
+    root = Path(__file__).resolve().parents[2]
+    for name in ('UPLOAD_DIR', 'INDEX_DIR', 'SCRAPE_DIR'):
+        path = getattr(self, name)
+        if not path.is_absolute():
+            path = (root / path).resolve()
+            object.__setattr__(self, name, path)
+        path.mkdir(parents=True, exist_ok=True)
+    return self</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="database.config.config.Settings._check_source_refresh" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_check_source_refresh</span>
+
+
+<a href="#database.config.config.Settings._check_source_refresh" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_check_source_refresh() -&gt; Settings</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Reject a bad refresh time or time zone at startup, not at 03:00.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/database/config/config.py</code></summary>
+              <pre class="highlight"><code class="language-python">@model_validator(mode='after')
+def _check_source_refresh(self) -&gt; 'Settings':
+    """Reject a bad refresh time or time zone at startup, not at 03:00."""
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    try:
+        hours, minutes = self.SOURCE_REFRESH_TIME.strip().split(':')
+        if not (0 &lt;= int(hours) &lt;= 23 and 0 &lt;= int(minutes) &lt;= 59):
+            raise ValueError
+    except ValueError:
+        raise ValueError(
+            f"SOURCE_REFRESH_TIME must be HH:MM, got {self.SOURCE_REFRESH_TIME!r}"
+        ) from None
+    try:
+        ZoneInfo(self.SOURCE_REFRESH_TIMEZONE)
+    except (ZoneInfoNotFoundError, ValueError):
+        raise ValueError(
+            f"SOURCE_REFRESH_TIMEZONE {self.SOURCE_REFRESH_TIMEZONE!r} is not a "
+            "known IANA time zone (is the tzdata package installed?)"
+        ) from None
+    return self</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="database.config.config.Settings._check_retrieval" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_check_retrieval</span>
+
+
+<a href="#database.config.config.Settings._check_retrieval" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_check_retrieval() -&gt; Settings</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Fail at startup rather than at the first query.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/database/config/config.py</code></summary>
+              <pre class="highlight"><code class="language-python">@model_validator(mode='after')
+def _check_retrieval(self) -&gt; 'Settings':
+    """Fail at startup rather than at the first query."""
+    if self.TOP_K &gt; self.POOL_SIZE:
+        raise ValueError(
+            f"TOP_K ({self.TOP_K}) cannot exceed POOL_SIZE "
+            f"({self.POOL_SIZE}): the reranker cannot return more "
+            "passages than it was given."
+        )
+    if self.RETRIEVAL_MODE in ('multi_query', 'graph') and self.QUERY_VARIANTS &lt; 1:
+        raise ValueError(
+            f"RETRIEVAL_MODE={self.RETRIEVAL_MODE!r} needs QUERY_VARIANTS &gt;= 1"
+        )
+    return self</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="config"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../connection_engine/" class="btn btn-neutral float-right" title="connection_engine">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../connection_engine/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../../..";</script>
+    <script src="../../../../../js/theme_extra.js"></script>
+    <script src="../../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../../js/mermaid-init.js"></script>
+      <script src="../../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

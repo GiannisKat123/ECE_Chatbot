@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/funcs/text_tokenize/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>text_tokenize - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "text_tokenize";
+        var mkdocs_page_input_path = "reference/backend/funcs/text_tokenize.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/funcs/text_tokenize/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >funcs</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">text_tokenize</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.text_tokenize.GREEK_SUFFIXES">GREEK_SUFFIXES</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.text_tokenize._WORD_RE">_WORD_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.text_tokenize._GREEK_WORD_RE">_GREEK_WORD_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.text_tokenize._GREEK_CHARS">_GREEK_CHARS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.text_tokenize.TOKENIZERS">TOKENIZERS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.text_tokenize.deaccent">deaccent</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.text_tokenize._trim">_trim</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.text_tokenize._greek_stem">_greek_stem</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.text_tokenize.greek_tokenize">greek_tokenize</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.text_tokenize.generic_tokenize">generic_tokenize</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.text_tokenize.detect_language">detect_language</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.text_tokenize.get_tokenizer">get_tokenizer</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.text_tokenize._apply_norm">_apply_norm</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">funcs</li>
+      <li class="breadcrumb-item active">text_tokenize</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/funcs/text_tokenize.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="funcstext_tokenize"><code>funcs.text_tokenize</code><a class="headerlink" href="#funcstext_tokenize" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Tokenisers for the BM25 (lexical) index.</p>
+<p><code>greek_tokenize</code> lower-cases, removes accents, folds final sigma, trims and
+lightly stems Greek words. <code>generic_tokenize</code> does the same without
+stemming. <code>get_tokenizer</code> wraps either one so identifiers declared in the
+retrieval rules (e.g. course codes) are normalised first and survive as one
+token.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.text_tokenize.GREEK_SUFFIXES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">GREEK_SUFFIXES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.text_tokenize.GREEK_SUFFIXES" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">GREEK_SUFFIXES = sorted(['ιων', 'εων', 'ουσ', 'εισ', 'ων', 'ου', 'ησ', 'οσ', 'ασ', 'εσ', 'οι', 'αι', 'α', 'η', 'ο', 'ε', 'ι'], key=len, reverse=True)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.text_tokenize._WORD_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_WORD_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.text_tokenize._WORD_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_WORD_RE = re.compile('[^\\W_]{2,}|[\\w][\\w.@+-]*[\\w]', re.UNICODE)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.text_tokenize._GREEK_WORD_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_GREEK_WORD_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.text_tokenize._GREEK_WORD_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_GREEK_WORD_RE = re.compile('[a-zα-ω0-9_@.]{2,}')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.text_tokenize._GREEK_CHARS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_GREEK_CHARS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.text_tokenize._GREEK_CHARS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_GREEK_CHARS = re.compile('[\\u0370-\\u03ff\\u1f00-\\u1fff]')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.text_tokenize.TOKENIZERS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">TOKENIZERS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.text_tokenize.TOKENIZERS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">TOKENIZERS: dict[str, Callable[[str], list[str]]] = {'greek': greek_tokenize, 'generic': generic_tokenize}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.text_tokenize.deaccent" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">deaccent</span>
+
+
+<a href="#funcs.text_tokenize.deaccent" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">deaccent(s: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Lower-case and remove accents.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/text_tokenize.py</code></summary>
+              <pre class="highlight"><code class="language-python">def deaccent(s:str) -&gt; str:
+    """Lower-case and remove accents."""
+    return "".join(
+        c for c in unicodedata.normalize("NFD", s.lower())
+        if unicodedata.category(c) != "Mn"
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.text_tokenize._trim" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_trim</span>
+
+
+<a href="#funcs.text_tokenize._trim" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_trim(token: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Strip leading/trailing dots.</p>
+<p>The Greek word pattern includes <code>.</code> so that emails survive as one token,
+but that also keeps sentence-final punctuation: "Φείδας." tokenised to
+'φειδασ.', which the stemmer then could not reduce to 'φειδ' because the
+suffix was no longer at the end. A query for "Φείδα" therefore missed
+every mention of the name that happened to end a sentence. Interior dots
+are untouched, so fidas@upatras.gr and 8.5.1 survive intact.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/text_tokenize.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _trim(token:str) -&gt; str:
+    """
+    Strip leading/trailing dots.
+
+    The Greek word pattern includes `.` so that emails survive as one token,
+    but that also keeps sentence-final punctuation: "Φείδας." tokenised to
+    'φειδασ.', which the stemmer then could not reduce to 'φειδ' because the
+    suffix was no longer at the end. A query for "Φείδα" therefore missed
+    every mention of the name that happened to end a sentence. Interior dots
+    are untouched, so fidas@upatras.gr and 8.5.1 survive intact.
+    """
+    return token.strip('.')</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.text_tokenize._greek_stem" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_greek_stem</span>
+
+
+<a href="#funcs.text_tokenize._greek_stem" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_greek_stem(token: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Strip one common Greek inflection suffix from words longer than 4 letters, keeping a stem of at least 4.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/text_tokenize.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _greek_stem(token:str) -&gt; str:
+    """
+    Strip one common Greek inflection suffix from words longer than 4 letters, keeping a stem of at least 4.
+    """
+    if len(token) &gt; 4 and re.search(r"[α-ω]", token):
+        for suf in GREEK_SUFFIXES:
+            if token.endswith(suf) and len(token) - len(suf) &gt;= 4: return token[: -len(suf)]
+    return token</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.text_tokenize.greek_tokenize" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">greek_tokenize</span>
+
+
+<a href="#funcs.text_tokenize.greek_tokenize" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">greek_tokenize(text: str) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Tokens of Greek text: deaccented, final sigma folded, trimmed, stemmed; tokens shorter than 2 dropped.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/text_tokenize.py</code></summary>
+              <pre class="highlight"><code class="language-python">def greek_tokenize(text:str) -&gt; list[str]:
+    """
+    Tokens of Greek text: deaccented, final sigma folded, trimmed, stemmed; tokens shorter than 2 dropped.
+    """
+    text = deaccent(text).replace("ς","σ")
+    out = []
+    for raw in _GREEK_WORD_RE.findall(text):
+        token = _trim(raw)
+        if len(token) &gt;= 2: out.append(_greek_stem(token))
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.text_tokenize.generic_tokenize" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">generic_tokenize</span>
+
+
+<a href="#funcs.text_tokenize.generic_tokenize" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">generic_tokenize(text: str) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Tokens of any text: deaccented and trimmed; tokens shorter than 2 dropped.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/text_tokenize.py</code></summary>
+              <pre class="highlight"><code class="language-python">def generic_tokenize(text:str) -&gt; list[str]:
+    """Tokens of any text: deaccented and trimmed; tokens shorter than 2 dropped."""
+    return [t for t in (_trim(m) for m in _WORD_RE.findall(deaccent(text))) if len(t) &gt;= 2]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.text_tokenize.detect_language" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">detect_language</span>
+
+
+<a href="#funcs.text_tokenize.detect_language" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">detect_language(samples: list[str], threshold: float = 0.15) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>'greek' if enough Greek script shows up in the corpus, else 'generic'.</p>
+<p>Sampled rather than exhaustive: a corpus is homogeneous enough that a few
+thousand characters settle it.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/text_tokenize.py</code></summary>
+              <pre class="highlight"><code class="language-python">def detect_language(samples: list[str], threshold: float = 0.15) -&gt; str:
+    """
+    'greek' if enough Greek script shows up in the corpus, else 'generic'.
+
+    Sampled rather than exhaustive: a corpus is homogeneous enough that a few
+    thousand characters settle it.
+    """
+    blob = ' '.join(samples)[:20000]
+    letters = sum(1 for c in blob if c.isalpha())
+    if not letters: return 'generic'
+    greek = len(_GREEK_CHARS.findall(blob))
+    return 'greek' if greek / letters &gt;= threshold else 'generic'</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.text_tokenize.get_tokenizer" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_tokenizer</span>
+
+
+<a href="#funcs.text_tokenize.get_tokenizer" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">get_tokenizer(language: str, samples: list[str] | None = None, identifier_rules: tuple = ()) -&gt; Callable[[str], list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Build the tokeniser used for BOTH documents and queries.</p>
+<p>Identifier rules are folded in here, not just at boost time. A course code
+typed with Greek capitals ("ECE_ΑΚ705") and the same code typed with Latin
+ones must produce the same token, or BM25 never matches them and the whole
+burden falls on the identifier boost. The original pipeline did this with a
+hard-coded CODE_RE substitution; now every configured identifier pattern
+gets the same treatment, whatever the corpus.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/text_tokenize.py</code></summary>
+              <pre class="highlight"><code class="language-python">def get_tokenizer(language:str, samples:list[str] | None = None, identifier_rules: tuple = ()) -&gt; Callable[[str], list[str]]:
+    """
+    Build the tokeniser used for BOTH documents and queries.
+
+    Identifier rules are folded in here, not just at boost time. A course code
+    typed with Greek capitals ("ECE_ΑΚ705") and the same code typed with Latin
+    ones must produce the same token, or BM25 never matches them and the whole
+    burden falls on the identifier boost. The original pipeline did this with a
+    hard-coded CODE_RE substitution; now every configured identifier pattern
+    gets the same treatment, whatever the corpus.
+    """
+
+    if language == 'auto': language = detect_language(samples or [])
+    base = TOKENIZERS.get(language, generic_tokenize)
+
+    if not identifier_rules: return base
+
+    def tokenize(text:str) -&gt; list[str]:
+        """Normalise rule identifiers in the text, then tokenise with the base tokenizer."""
+        for rule in identifier_rules:
+            text = rule.regex.sub(lambda m, r=rule: _apply_norm(m.group(0), r.normalise), text)
+        return base(text)
+
+    return tokenize</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.text_tokenize._apply_norm" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_apply_norm</span>
+
+
+<a href="#funcs.text_tokenize._apply_norm" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_apply_norm(value: str, how: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Apply an identifier normalisation ('greek_upper', 'upper', 'lower', or none).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/text_tokenize.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _apply_norm(value:str, how:str) -&gt; str:
+    """Apply an identifier normalisation ('greek_upper', 'upper', 'lower', or none)."""
+    if how == 'greek_upper': return value.upper().translate(GREEK_TO_LATIN)
+    if how == 'upper': return value.upper()
+    if how == 'lower': return value.lower()
+    return value</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../table_fields/" class="btn btn-neutral float-left" title="table_fields"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../utils/" class="btn btn-neutral float-right" title="utils">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../table_fields/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../utils/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/funcs/source_refresh/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>source_refresh - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "source_refresh";
+        var mkdocs_page_input_path = "reference/backend/funcs/source_refresh.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/funcs/source_refresh/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >funcs</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../rules/">rules</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">source_refresh</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh--why-in-process-not-cron-or-a-separate-container">WHY IN-PROCESS, NOT CRON OR A SEPARATE CONTAINER</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh--what-is-protected-against">WHAT IS PROTECTED AGAINST</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh.log">log</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._run_lock">_run_lock</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._state">_state</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._stop">_stop</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._thread">_thread</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh.RefreshRejected">RefreshRejected</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh.SourceSpec">SourceSpec</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.source_refresh.SourceSpec.key">key</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.source_refresh.SourceSpec.document_names">document_names</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.source_refresh.SourceSpec.link">link</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.source_refresh.SourceSpec.description">description</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.source_refresh.SourceSpec.min_records">min_records</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.source_refresh.SourceSpec.scrape">scrape</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._scrape_pages">_scrape_pages</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._scrape_staff">_scrape_staff</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._names">_names</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh.sources">sources</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._find_document">_find_document</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._read_records">_read_records</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._ingest">_ingest</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._create_document">_create_document</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._replace_document">_replace_document</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._snapshot">_snapshot</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh.refresh_source">refresh_source</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._process_lock">_process_lock</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._wait_for_warmup">_wait_for_warmup</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh.refresh_sources">refresh_sources</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh.trigger_now">trigger_now</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh.parse_time">parse_time</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh.next_run_after">next_run_after</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh._loop">_loop</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh.start_scheduler">start_scheduler</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh.stop_scheduler">stop_scheduler</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.source_refresh.status">status</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">funcs</li>
+      <li class="breadcrumb-item active">source_refresh</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/funcs/source_refresh.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="funcssource_refresh"><code>funcs.source_refresh</code><a class="headerlink" href="#funcssource_refresh" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Daily refresh of the scraped sources (<code>funcs.source_refresh</code>).</p>
+<p>Once a day, at <code>SOURCE_REFRESH_TIME</code> in <code>SOURCE_REFRESH_TIMEZONE</code>
+(default 03:00 Europe/Athens), this module:</p>
+<ol>
+<li>scrapes the department website (<code>scripts.parse_website_data</code>) and the
+   staff pages (<code>scripts.staff_data_scraping_new_website</code> +
+   <code>scripts.process_staff_json_files</code>);</li>
+<li>finds the existing Document for each source by name (<code>staff_new.json</code>,
+   <code>navigation_page_info.json</code> / <code>navigation_page_info_clean.json</code>;
+   configurable), reads its stored file, and upserts the scrape onto it
+   record by record, matched on a stable key (page URL / profile URL);</li>
+<li>if the result differs from what is stored, replaces the stored file and
+   re-ingests the document through the SAME path as the dashboard's
+   upload/reindex (<code>funcs.create_doc_chunks</code>), which swaps the document's
+   vectors in the corpus index and rewrites its chunk rows;</li>
+<li>if no such Document exists yet, creates one (as an upload would) and
+   ingests it.</li>
+</ol>
+<h3 id="funcs.source_refresh--why-in-process-not-cron-or-a-separate-container">WHY IN-PROCESS, NOT CRON OR A SEPARATE CONTAINER<a class="headerlink" href="#funcs.source_refresh--why-in-process-not-cron-or-a-separate-container" title="Permanent link">&para;</a></h3>
+<p>The vector index (<code>funcs.rag.store</code>) is an in-memory LlamaIndex object owned
+by the web process; it is written to <code>INDEX_DIR</code> by rewriting the whole
+directory from memory on every change. A second process that wrote to
+<code>INDEX_DIR</code> would be invisible to the running API and then overwritten by the
+API's next persist. So the refresh has to run inside the process that owns the
+index. Deployment runs gunicorn with exactly one worker (<code>-w 1</code>,
+deploy/Dockerfile), which makes a scheduler thread in that worker the single
+owner. A file lock in <code>INDEX_DIR</code> stops a second worker from running it too,
+should the worker count ever be raised.</p>
+<p>The scheduler is a plain daemon thread using <code>zoneinfo</code> (no new dependency
+beyond <code>tzdata</code>). It sleeps in steps of at most an hour and recomputes the
+next run each time, so clock changes and DST are handled.</p>
+<h3 id="funcs.source_refresh--what-is-protected-against">WHAT IS PROTECTED AGAINST<a class="headerlink" href="#funcs.source_refresh--what-is-protected-against" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Partial scrapes.</strong> A page or profile that failed to load keeps its previous
+  record; a listing that failed keeps its whole group (see
+  <code>scripts.scrape_common.merge_records</code>). Only things the site no longer
+  lists are removed.</li>
+<li><strong>Broken scrapes.</strong> The merged result must have at least the parser's
+  minimum record count (<code>staff_json</code>: 20, <code>navigation_json</code>: 10) and at
+  least <code>SOURCE_REFRESH_MIN_RATIO</code> (default 0.5) of the previous count.
+  Otherwise the source is left as it was and the run reports it.</li>
+<li><strong>No-op runs.</strong> If the merged file is byte-identical to the stored one and
+  the document is <code>ready</code>, nothing is re-embedded.</li>
+<li><strong>Failed re-ingest.</strong> The previous file is restored and ingested again, so a
+  bad night leaves yesterday's data searchable rather than a <code>failed</code>
+  document.</li>
+<li><strong>Overlap.</strong> A manual run while a scheduled one is in progress is refused.</li>
+</ul>
+<p>What the admin set on the document (name, description, link, index, the
+"selected" toggle) is never changed by an update; only the file and its
+chunks are.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.source_refresh.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.source_refresh.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.source_refresh._run_lock" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_run_lock</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.source_refresh._run_lock" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_run_lock = threading.Lock()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.source_refresh._state" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_state</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.source_refresh._state" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_state: dict = {'running': False, 'last_run': None, 'next_run': None}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.source_refresh._stop" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_stop</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.source_refresh._stop" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_stop = threading.Event()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.source_refresh._thread" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_thread</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.source_refresh._thread" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_thread: Thread | None = None</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="funcs.source_refresh.RefreshRejected" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RefreshRejected</span>
+
+
+<a href="#funcs.source_refresh.RefreshRejected" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="RuntimeError">RuntimeError</span></code></p>
+
+
+
+        <p>The scrape looks broken; the stored document was left untouched.</p>
+
+
+
+
+
+
+
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="funcs.source_refresh.SourceSpec" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">SourceSpec</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#funcs.source_refresh.SourceSpec" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">SourceSpec(key: str, document_names: tuple[str, ...], link: str, description: str, min_records: int, scrape: Callable)</code></pre>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One scraped source and the Document it feeds.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>key</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Short name used in logs and the status report.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>document_names</code></b>
+                  (<code><span title="tuple">tuple</span>[<span title="str">str</span>, ...]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Names an existing Document may have (case-insensitive);
+           the first one is used when creating it.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>link</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Public URL stored on a newly created Document.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>description</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Description for a newly created Document (the document
+           router reads it to decide which questions it answers).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>min_records</code></b>
+                  (<code><span title="int">int</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Fewest records a plausible result can have.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>scrape</code></b>
+                  (<code><span title="typing.Callable">Callable</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Function(session) -&gt; ScrapeResult.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.source_refresh.SourceSpec.key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">key</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.source_refresh.SourceSpec.key" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">key: str</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.source_refresh.SourceSpec.document_names" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">document_names</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.source_refresh.SourceSpec.document_names" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">document_names: tuple[str, ...]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.source_refresh.SourceSpec.link" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">link</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.source_refresh.SourceSpec.link" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">link: str</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.source_refresh.SourceSpec.description" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">description</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.source_refresh.SourceSpec.description" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">description: str</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.source_refresh.SourceSpec.min_records" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">min_records</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.source_refresh.SourceSpec.min_records" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">min_records: int</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.source_refresh.SourceSpec.scrape" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">scrape</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.source_refresh.SourceSpec.scrape" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">scrape: Callable</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh._scrape_pages" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_scrape_pages</span>
+
+
+<a href="#funcs.source_refresh._scrape_pages" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_scrape_pages(session)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Website pages and announcements.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _scrape_pages(session):
+    """Website pages and announcements."""
+    from scrape_data.parse_website_data import scrape_site
+    return scrape_site(session=session)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh._scrape_staff" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_scrape_staff</span>
+
+
+<a href="#funcs.source_refresh._scrape_staff" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_scrape_staff(session)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Staff of every scraped category, as envelope records.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _scrape_staff(session):
+    """Staff of every scraped category, as envelope records."""
+    from scrape_data.process_staff_json_files import build_staff_result
+    from scrape_data.staff_data_scraping_new_website import scrape_staff
+    return build_staff_result(scrape_staff(session=session))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh._names" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_names</span>
+
+
+<a href="#funcs.source_refresh._names" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_names(value: str) -&gt; tuple[str, ...]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Comma-separated setting -&gt; tuple of non-empty names.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _names(value: str) -&gt; tuple[str, ...]:
+    """Comma-separated setting -&gt; tuple of non-empty names."""
+    return tuple(n.strip() for n in value.split(",") if n.strip())</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh.sources" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">sources</span>
+
+
+<a href="#funcs.source_refresh.sources" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">sources() -&gt; list[SourceSpec]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The sources refreshed every day, built from the current settings.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def sources() -&gt; list[SourceSpec]:
+    """The sources refreshed every day, built from the current settings."""
+    return [
+        SourceSpec(
+            key="website",
+            document_names=_names(settings.SOURCE_REFRESH_PAGES_DOCUMENT),
+            link="https://www.ece.upatras.gr/",
+            description=(
+                "Σελίδες του ιστότοπου του Τμήματος ΗΜ&amp;ΤΥ και οι πρόσφατες "
+                "ανακοινώσεις: σπουδές, κανονισμοί, γραμματεία, υπηρεσίες, νέα."
+            ),
+            min_records=10,  # navigation_json.EXPECTED lower bound
+            scrape=_scrape_pages,
+        ),
+        SourceSpec(
+            key="staff",
+            document_names=_names(settings.SOURCE_REFRESH_STAFF_DOCUMENT),
+            link="https://www.ece.upatras.gr/didaktiko-prosopiko/",
+            description=(
+                "Προσωπικό του Τμήματος ΗΜ&amp;ΤΥ: μέλη ΔΕΠ, ΕΔΙΠ, ΚΥΠΕΣ, ομότιμοι "
+                "και διοικητικό προσωπικό, με email, τηλέφωνο, ώρες "
+                "συνεργασίας, βαθμίδα και εργαστήριο."
+            ),
+            min_records=20,  # staff_json.EXPECTED lower bound
+            scrape=_scrape_staff,
+        ),
+    ]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh._find_document" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_find_document</span>
+
+
+<a href="#funcs.source_refresh._find_document" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_find_document(spec: SourceSpec) -&gt; Document | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The existing Document for a source, matched by name.</p>
+<p>If several match (the file was uploaded twice), the ready, most recently
+updated one is used and the others are named in a warning.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _find_document(spec: SourceSpec) -&gt; Document | None:
+    """
+    The existing Document for a source, matched by name.
+
+    If several match (the file was uploaded twice), the ready, most recently
+    updated one is used and the others are named in a warning.
+    """
+    wanted = {n.casefold() for n in spec.document_names}
+    matches = [d for d in funcs.get_docs() if (d.name or "").strip().casefold() in wanted]
+    if not matches:
+        return None
+    epoch = datetime.min.replace(tzinfo=timezone.utc)
+    matches.sort(
+        key=lambda d: (d.status == DocumentStatus.READY.value, d.updated_on or epoch),
+        reverse=True,
+    )
+    if len(matches) &gt; 1:
+        log.warning("%s: %d documents named %s; updating %s and leaving %s",
+                    spec.key, len(matches), "/".join(spec.document_names), matches[0].id,
+                    ", ".join(str(d.id) for d in matches[1:]))
+    return matches[0]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh._read_records" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_records</span>
+
+
+<a href="#funcs.source_refresh._read_records" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_records(path: str | None) -&gt; list[dict]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The records of a stored source file; [] if missing or unreadable.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_records(path: str | None) -&gt; list[dict]:
+    """The records of a stored source file; [] if missing or unreadable."""
+    if not path or not Path(path).exists():
+        return []
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except Exception:
+        log.exception("Stored file %s is not valid JSON; treating it as empty", path)
+        return []
+    return data if isinstance(data, list) else []</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh._ingest" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_ingest</span>
+
+
+<a href="#funcs.source_refresh._ingest" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ingest(document_id: UUID) -&gt; int</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Chunk, embed and index one document, as the upload route's background task
+does; marks it 'failed' and re-raises on error.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _ingest(document_id: UUID) -&gt; int:
+    """
+    Chunk, embed and index one document, as the upload route's background task
+    does; marks it 'failed' and re-raises on error.
+    """
+    funcs.set_doc_status(document_id=document_id, status=DocumentStatus.PROCESSING.value)
+    try:
+        n = funcs.create_doc_chunks(document_id=document_id)
+    except Exception as exc:
+        funcs.set_doc_status(document_id=document_id,
+                             status=DocumentStatus.FAILED.value, error_message=str(exc))
+        raise
+    log.info("Indexed document %s (%d chunks)", document_id, n)
+    return n</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh._create_document" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_create_document</span>
+
+
+<a href="#funcs.source_refresh._create_document" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_create_document(spec: SourceSpec, payload: bytes) -&gt; tuple[UUID, int]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Store <code>payload</code> as a new Document and ingest it.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _create_document(spec: SourceSpec, payload: bytes) -&gt; tuple[UUID, int]:
+    """Store ``payload`` as a new Document and ingest it."""
+    name = spec.document_names[0]
+    doc = Document(
+        name=name,
+        type="json",
+        index_name=settings.SOURCE_REFRESH_INDEX_NAME,
+        link=spec.link,
+        description=spec.description,
+    )
+    saved = save_upload(io.BytesIO(payload), name, doc.id)
+    try:
+        verify_extractable(saved["storage_path"])
+        doc.storage_path = saved["storage_path"]
+        doc.checksum = saved["checksum"]
+        doc.size_bytes = saved["size_bytes"]
+        doc.type = saved["type"]
+        funcs.create_doc(document=doc)
+    except Exception:
+        delete_file(saved["storage_path"])
+        raise
+    return doc.id, _ingest(doc.id)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh._replace_document" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_replace_document</span>
+
+
+<a href="#funcs.source_refresh._replace_document" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_replace_document(spec: SourceSpec, doc: Document, payload: bytes) -&gt; int</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Replace an existing Document's file with <code>payload</code> and re-ingest it.</p>
+<p>On failure the previous file is put back and ingested again, so the
+document stays searchable with yesterday's content; the original error is
+re-raised.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _replace_document(spec: SourceSpec, doc: Document, payload: bytes) -&gt; int:
+    """
+    Replace an existing Document's file with ``payload`` and re-ingest it.
+
+    On failure the previous file is put back and ingested again, so the
+    document stays searchable with yesterday's content; the original error is
+    re-raised.
+    """
+    old_path = doc.storage_path
+    backup: Path | None = None
+    if old_path and Path(old_path).exists():
+        backup = Path(f"{old_path}.previous")
+        shutil.copy2(old_path, backup)
+
+    saved = save_upload(io.BytesIO(payload), spec.document_names[0], doc.id)
+    try:
+        verify_extractable(saved["storage_path"])
+        funcs.update_doc(document_id=doc.id, storage_path=saved["storage_path"],
+                         checksum=saved["checksum"], size_bytes=saved["size_bytes"])
+        n = _ingest(doc.id)
+    except Exception:
+        log.exception("%s: re-ingest failed; restoring the previous file", spec.key)
+        if backup is not None:
+            shutil.copy2(backup, old_path)
+            if old_path != saved["storage_path"]:
+                delete_file(saved["storage_path"])
+            funcs.update_doc(document_id=doc.id, storage_path=old_path,
+                             checksum=doc.checksum, size_bytes=doc.size_bytes)
+            try:
+                _ingest(doc.id)
+            except Exception:
+                log.exception("%s: restoring the previous version failed too", spec.key)
+        raise
+    finally:
+        if backup is not None:
+            backup.unlink(missing_ok=True)
+
+    # The upload directory moved since the original upload: drop the old copy.
+    if old_path and old_path != saved["storage_path"]:
+        delete_file(old_path)
+    return n</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh._snapshot" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_snapshot</span>
+
+
+<a href="#funcs.source_refresh._snapshot" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_snapshot(spec: SourceSpec, payload: bytes) -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Keep the latest merged file in SCRAPE_DIR for inspection; never fatal.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _snapshot(spec: SourceSpec, payload: bytes) -&gt; None:
+    """Keep the latest merged file in SCRAPE_DIR for inspection; never fatal."""
+    try:
+        folder = Path(settings.SCRAPE_DIR)
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / spec.document_names[0]).write_bytes(payload)
+    except Exception:
+        log.warning("Could not write the %s snapshot", spec.key, exc_info=True)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh.refresh_source" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">refresh_source</span>
+
+
+<a href="#funcs.source_refresh.refresh_source" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">refresh_source(spec: SourceSpec, session) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Scrape one source and upsert it into its Document.</p>
+<p>Returns a report: <code>status</code> (created / updated / unchanged), the
+document id, chunk count and the per-record counts from the merge.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><a class="autorefs autorefs-internal" title="RefreshRejected (funcs.source_refresh.RefreshRejected)" href="#funcs.source_refresh.RefreshRejected">RefreshRejected</a></code>
+              –
+              <div class="doc-md-description">
+                <p>the result failed the plausibility checks; nothing
+was changed.</p>
+              </div>
+            </li>
+            <li>
+                  <code><span title="Exception">Exception</span></code>
+              –
+              <div class="doc-md-description">
+                <p>scraping or ingestion errors (after restoring the previous
+version, see <code>_replace_document</code>).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def refresh_source(spec: SourceSpec, session) -&gt; dict:
+    """
+    Scrape one source and upsert it into its Document.
+
+    Returns a report: ``status`` (created / updated / unchanged), the
+    document id, chunk count and the per-record counts from the merge.
+
+    Raises:
+        RefreshRejected: the result failed the plausibility checks; nothing
+            was changed.
+        Exception: scraping or ingestion errors (after restoring the previous
+            version, see ``_replace_document``).
+    """
+    from scrape_data.scrape_common import merge_records
+
+    result = spec.scrape(session)
+    doc = _find_document(spec)
+    previous = _read_records(doc.storage_path) if doc else []
+    merged, report = merge_records(previous, result)
+    report["failed_pages"] = len(result.failed_keys)
+    report["failed_groups"] = sorted(result.failed_groups)
+    report["records"] = len(merged)
+
+    floor = max(spec.min_records,
+                int(len(previous) * settings.SOURCE_REFRESH_MIN_RATIO))
+    if len(merged) &lt; floor:
+        raise RefreshRejected(
+            f"{spec.key}: only {len(merged)} records (previous {len(previous)}, "
+            f"minimum {floor}); the site layout has probably changed. "
+            f"The stored document was not touched."
+        )
+
+    payload = json.dumps(merged, ensure_ascii=False, indent=2).encode("utf-8")
+    _snapshot(spec, payload)
+    checksum = hashlib.sha256(payload).hexdigest()
+
+    if doc is None:
+        doc_id, n = _create_document(spec, payload)
+        return {"status": "created", "document_id": str(doc_id), "chunks": n, **report}
+
+    if doc.checksum == checksum and doc.status == DocumentStatus.READY.value:
+        return {"status": "unchanged", "document_id": str(doc.id),
+                "chunks": doc.n_chunks, **report}
+
+    n = _replace_document(spec, doc, payload)
+    return {"status": "updated", "document_id": str(doc.id), "chunks": n, **report}</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh._process_lock" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_process_lock</span>
+
+
+<a href="#funcs.source_refresh._process_lock" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_process_lock() -&gt; Iterator[bool]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Exclusive lock across processes (a file in INDEX_DIR), yielding whether it
+was acquired. Always acquired where <code>fcntl</code> does not exist (Windows dev).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">@contextmanager
+def _process_lock() -&gt; Iterator[bool]:
+    """
+    Exclusive lock across processes (a file in INDEX_DIR), yielding whether it
+    was acquired. Always acquired where ``fcntl`` does not exist (Windows dev).
+    """
+    try:
+        import fcntl
+    except ImportError:
+        yield True
+        return
+    path = Path(settings.INDEX_DIR) / ".source_refresh.lock"
+    with open(path, "w") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            yield False
+            return
+        try:
+            yield True
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh._wait_for_warmup" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_wait_for_warmup</span>
+
+
+<a href="#funcs.source_refresh._wait_for_warmup" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_wait_for_warmup(limit_seconds: int = 1800) -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Block until the models and index are loaded; raise if warm-up failed.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _wait_for_warmup(limit_seconds: int = 1800) -&gt; None:
+    """Block until the models and index are loaded; raise if warm-up failed."""
+    deadline = _time.monotonic() + limit_seconds
+    while True:
+        state = warmup.status()
+        if state.get("ready"):
+            return
+        if state.get("finished"):
+            raise RuntimeError("warm-up failed; not refreshing sources")
+        if _time.monotonic() &gt; deadline:
+            raise RuntimeError("warm-up did not finish in time; not refreshing sources")
+        _time.sleep(10)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh.refresh_sources" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">refresh_sources</span>
+
+
+<a href="#funcs.source_refresh.refresh_sources" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">refresh_sources(trigger: str = 'schedule') -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Run the whole refresh once: every source, each independently.</p>
+<p>A failure in one source is logged and reported and does not stop the
+others. Returns the run report (also kept for <code>status()</code>), or
+<code>{"status": "busy"}</code> if a run is already in progress.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def refresh_sources(trigger: str = "schedule") -&gt; dict:
+    """
+    Run the whole refresh once: every source, each independently.
+
+    A failure in one source is logged and reported and does not stop the
+    others. Returns the run report (also kept for ``status()``), or
+    ``{"status": "busy"}`` if a run is already in progress.
+    """
+    if not _run_lock.acquire(blocking=False):
+        return {"status": "busy"}
+    try:
+        with _process_lock() as acquired:
+            if not acquired:
+                log.info("Source refresh already running in another process")
+                return {"status": "busy"}
+            _state["running"] = True
+            started = datetime.now(timezone.utc)
+            report: dict = {"trigger": trigger, "started_at": started.isoformat(),
+                            "sources": {}}
+            try:
+                _wait_for_warmup()
+                from scrape_data.scrape_common import make_session
+                session = make_session(str(Path(settings.SCRAPE_DIR) / "ca_bundle.pem"))
+                for spec in sources():
+                    try:
+                        report["sources"][spec.key] = refresh_source(spec, session)
+                        log.info("Source refresh %s: %s", spec.key, report["sources"][spec.key])
+                    except Exception as exc:
+                        log.exception("Source refresh %s failed", spec.key)
+                        report["sources"][spec.key] = {"status": "failed", "error": str(exc)}
+            except Exception as exc:
+                log.exception("Source refresh failed before scraping")
+                report["error"] = str(exc)
+            report["finished_at"] = datetime.now(timezone.utc).isoformat()
+            failed = report.get("error") or any(
+                s.get("status") == "failed" for s in report["sources"].values())
+            report["status"] = "failed" if failed else "ok"
+            _state["last_run"] = report
+            return report
+    finally:
+        _state["running"] = False
+        _run_lock.release()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh.trigger_now" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">trigger_now</span>
+
+
+<a href="#funcs.source_refresh.trigger_now" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">trigger_now() -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Start a run in a background thread; False if one is already running.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def trigger_now() -&gt; bool:
+    """Start a run in a background thread; False if one is already running."""
+    if _run_lock.locked():
+        return False
+    threading.Thread(target=refresh_sources, kwargs={"trigger": "manual"},
+                     name="source-refresh-manual", daemon=True).start()
+    return True</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh.parse_time" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">parse_time</span>
+
+
+<a href="#funcs.source_refresh.parse_time" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">parse_time(value: str) -&gt; time</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>'HH:MM' -&gt; datetime.time; raises ValueError otherwise.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def parse_time(value: str) -&gt; time:
+    """'HH:MM' -&gt; datetime.time; raises ValueError otherwise."""
+    hours, minutes = value.strip().split(":")
+    return time(int(hours), int(minutes))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh.next_run_after" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">next_run_after</span>
+
+
+<a href="#funcs.source_refresh.next_run_after" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">next_run_after(now: datetime, at: time, tz: ZoneInfo) -&gt; datetime</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The first <code>at</code> (wall-clock time in <code>tz</code>) strictly after <code>now</code>.</p>
+<p>Compared as instants, not wall-clock values, so DST changes behave: on the
+night the clocks go forward a non-existent 03:00 runs at 04:00, and on the
+night they go back the repeated hour runs once.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def next_run_after(now: datetime, at: time, tz: ZoneInfo) -&gt; datetime:
+    """
+    The first ``at`` (wall-clock time in ``tz``) strictly after ``now``.
+
+    Compared as instants, not wall-clock values, so DST changes behave: on the
+    night the clocks go forward a non-existent 03:00 runs at 04:00, and on the
+    night they go back the repeated hour runs once.
+    """
+    local = now.astimezone(tz)
+    day = local.date()
+    for _ in range(3):
+        candidate = datetime.combine(day, at, tzinfo=tz)
+        if candidate.timestamp() &gt; now.timestamp():
+            return candidate
+        day += timedelta(days=1)
+    raise AssertionError("unreachable")</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh._loop" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_loop</span>
+
+
+<a href="#funcs.source_refresh._loop" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_loop(at: time, tz: ZoneInfo) -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Scheduler thread: sleep until the next run time, run, repeat.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _loop(at: time, tz: ZoneInfo) -&gt; None:
+    """Scheduler thread: sleep until the next run time, run, repeat."""
+    while not _stop.is_set():
+        target = next_run_after(datetime.now(timezone.utc), at, tz)
+        _state["next_run"] = target.isoformat()
+        log.info("Next source refresh at %s", target.isoformat())
+        # Sleep in steps so a changed system clock or a suspended host does
+        # not push the run off by hours.
+        while not _stop.is_set():
+            remaining = target.timestamp() - _time.time()
+            if remaining &lt;= 0:
+                break
+            _stop.wait(min(remaining, 3600))
+        if _stop.is_set():
+            return
+        try:
+            refresh_sources(trigger="schedule")
+        except Exception:  # refresh_sources reports its own errors
+            log.exception("Scheduled source refresh crashed")</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh.start_scheduler" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">start_scheduler</span>
+
+
+<a href="#funcs.source_refresh.start_scheduler" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">start_scheduler() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Start the daily scheduler thread (called from main's lifespan).</p>
+<p>Does nothing when <code>SOURCE_REFRESH_ENABLED</code> is false or it is already
+running. With <code>SOURCE_REFRESH_ON_START</code> a run is also started at once
+(it waits for warm-up first).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def start_scheduler() -&gt; None:
+    """
+    Start the daily scheduler thread (called from main's lifespan).
+
+    Does nothing when ``SOURCE_REFRESH_ENABLED`` is false or it is already
+    running. With ``SOURCE_REFRESH_ON_START`` a run is also started at once
+    (it waits for warm-up first).
+    """
+    global _thread
+    if not settings.SOURCE_REFRESH_ENABLED:
+        log.info("Daily source refresh disabled (SOURCE_REFRESH_ENABLED=false)")
+        return
+    if _thread is not None and _thread.is_alive():
+        return
+    at = parse_time(settings.SOURCE_REFRESH_TIME)
+    tz = ZoneInfo(settings.SOURCE_REFRESH_TIMEZONE)
+    _stop.clear()
+    _thread = threading.Thread(target=_loop, args=(at, tz),
+                               name="source-refresh-scheduler", daemon=True)
+    _thread.start()
+    if settings.SOURCE_REFRESH_ON_START:
+        trigger_now()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh.stop_scheduler" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">stop_scheduler</span>
+
+
+<a href="#funcs.source_refresh.stop_scheduler" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">stop_scheduler() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Stop the scheduler thread (a run in progress finishes in the background).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def stop_scheduler() -&gt; None:
+    """Stop the scheduler thread (a run in progress finishes in the background)."""
+    _stop.set()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.source_refresh.status" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">status</span>
+
+
+<a href="#funcs.source_refresh.status" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">status() -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>What <code>GET /config/source-refresh</code> returns.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/source_refresh.py</code></summary>
+              <pre class="highlight"><code class="language-python">def status() -&gt; dict:
+    """What ``GET /config/source-refresh`` returns."""
+    return {
+        "enabled": settings.SOURCE_REFRESH_ENABLED,
+        "time": settings.SOURCE_REFRESH_TIME,
+        "timezone": settings.SOURCE_REFRESH_TIMEZONE,
+        "next_run": _state["next_run"],
+        "running": _state["running"],
+        "last_run": _state["last_run"],
+    }</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../rules/" class="btn btn-neutral float-left" title="rules"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../storage/" class="btn btn-neutral float-right" title="storage">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../rules/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../storage/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

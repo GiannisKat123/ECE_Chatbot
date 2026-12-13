@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/funcs/rag/load_models/" />
+      <link rel="shortcut icon" href="../../../../../img/favicon.ico" />
+    <title>load_models - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "load_models";
+        var mkdocs_page_input_path = "reference/backend/funcs/rag/load_models.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/funcs/rag/load_models/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >funcs</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../../aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" >rag</a>
+    <ul class="current">
+                <li class="toctree-l4 current"><a class="reference internal current" href="#">load_models</a>
+    <ul class="current">
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models.log">log</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models._FENCE_RE">_FENCE_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models._rerank_lock">_rerank_lock</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models._E5_QUERY_PREFIX">_E5_QUERY_PREFIX</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models._E5_TEXT_PREFIX">_E5_TEXT_PREFIX</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models.rerank_fn">rerank_fn</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models._is_e5">_is_e5</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models.embed_model">embed_model</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models.reranker">reranker</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models.llm">llm</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models._ollama">_ollama</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models._vllm_base_url">_vllm_base_url</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models._vllm">_vllm</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models.configure">configure</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models.rerank">rerank</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models.complete">complete</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models._first_json_object">_first_json_object</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models.json_chat">json_chat</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models.warm">warm</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.load_models.stream_complete">stream_complete</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">funcs</li>
+          <li class="breadcrumb-item">rag</li>
+      <li class="breadcrumb-item active">load_models</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/funcs/rag/load_models.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="funcsragload_models"><code>funcs.rag.load_models</code><a class="headerlink" href="#funcsragload_models" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Process-local model registry.</p>
+<p>Every model in the pipeline is loaded exactly once per process and reused.
+This module is the only place that reads model-related settings, so switching
+provider is a config change rather than a code change.</p>
+<p>The public surface is fixed by its callers and must not drift:</p>
+<pre class="highlight"><code>indexing.py  imports  complete, configure, embed_model, rerank
+warmup.py    calls    configure, embed_model, reranker</code></pre>
+<p><code>configure()</code> must run before anything constructs a llama-index component:
+several of them capture <code>Settings.embed_model</code> in their constructor, so an
+index built before configuration silently embeds with the library default
+(OpenAI ada) rather than the configured model. That is not an error, it is
+just wrong -- and it does not surface until retrieval quality is bad.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.load_models.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.load_models.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.load_models._FENCE_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_FENCE_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.load_models._FENCE_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_FENCE_RE = re.compile('^\\s*```(?:json)?\\s*|\\s*```\\s*$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.load_models._rerank_lock" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_rerank_lock</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.load_models._rerank_lock" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_rerank_lock = threading.Lock()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.load_models._E5_QUERY_PREFIX" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_E5_QUERY_PREFIX</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.load_models._E5_QUERY_PREFIX" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_E5_QUERY_PREFIX = 'query: '</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.load_models._E5_TEXT_PREFIX" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_E5_TEXT_PREFIX</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.load_models._E5_TEXT_PREFIX" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_E5_TEXT_PREFIX = 'passage: '</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.load_models.rerank_fn" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">rerank_fn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.load_models.rerank_fn" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">rerank_fn = rerank</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models._is_e5" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_is_e5</span>
+
+
+<a href="#funcs.rag.load_models._is_e5" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_is_e5(model_name: str) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>True for E5 embedding models, which need 'query: ' / 'passage: ' prefixes.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _is_e5(model_name: str) -&gt; bool:
+    """True for E5 embedding models, which need 'query: ' / 'passage: ' prefixes."""
+    return "e5" in model_name.lower()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models.embed_model" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">embed_model</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-cached"><code>cached</code></small>
+  </span>
+
+<a href="#funcs.rag.load_models.embed_model" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">embed_model()</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The embedding model. One instance, loaded on first use.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">@lru_cache(maxsize=1)
+def embed_model():
+    """The embedding model. One instance, loaded on first use."""
+    provider = settings.EMBED_PROVIDER.lower()
+
+    if provider == "openai":
+        return OpenAIEmbedding(
+            model=settings.EMBED_MODEL,
+            api_key=settings.OPENAI_KEY,
+        )
+
+    if provider == "huggingface":
+        kwargs: dict = {
+            "model_name": settings.EMBED_MODEL,
+            "trust_remote_code": True,
+        }
+        # HuggingFaceEmbedding reads the token from the environment; passing it
+        # explicitly is not supported across all versions, so set it here.
+        if settings.HF_TOKEN:
+            os.environ.setdefault("HF_TOKEN", settings.HF_TOKEN)
+            os.environ.setdefault("HUGGING_FACE_HUB_TOKEN", settings.HF_TOKEN)
+        if _is_e5(settings.EMBED_MODEL):
+            kwargs["query_instruction"] = _E5_QUERY_PREFIX
+            kwargs["text_instruction"] = _E5_TEXT_PREFIX
+            log.info("Applying e5 query/passage prefixes to %s", settings.EMBED_MODEL)
+        return HuggingFaceEmbedding(**kwargs)
+
+    raise ValueError(
+        f"Unknown EMBED_PROVIDER: {settings.EMBED_PROVIDER!r} "
+        "(expected 'openai' or 'huggingface')"
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models.reranker" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">reranker</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-cached"><code>cached</code></small>
+  </span>
+
+<a href="#funcs.rag.load_models.reranker" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">reranker() -&gt; SentenceTransformerRerank</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One cross-encoder for the process.</p>
+<p>Not cached per top_n. top_n arrives in the request body, so caching on it
+means a sequence of distinct values loads a fresh ~2GB model for each --
+there is one model, and top_n is a per-call parameter, not part of its
+identity. It is constructed with the pool size so that a single call can
+never be truncated below what rerank() was asked for.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">@lru_cache(maxsize=1)
+def reranker() -&gt; SentenceTransformerRerank:
+    """
+    One cross-encoder for the process.
+
+    Not cached per top_n. top_n arrives in the request body, so caching on it
+    means a sequence of distinct values loads a fresh ~2GB model for each --
+    there is one model, and top_n is a per-call parameter, not part of its
+    identity. It is constructed with the pool size so that a single call can
+    never be truncated below what rerank() was asked for.
+    """
+    return SentenceTransformerRerank(
+        model=settings.RERANK_MODEL,
+        top_n=max(settings.POOL_SIZE, settings.TOP_K),
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models.llm" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">llm</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-cached"><code>cached</code></small>
+  </span>
+
+<a href="#funcs.rag.load_models.llm" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">llm(temperature: float = 0.0)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The generation model, keyed by temperature.</p>
+<p>Only OpenAI is wired. The previous version had an <code>ollama</code> branch that
+returned the bare <code>ollama</code> module -- which has no .chat([ChatMessage])
+interface, so every call through it raised. An unknown provider now fails
+at startup with a readable message instead of at the first user query with
+an AttributeError.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">@lru_cache(maxsize=8)
+def llm(temperature: float = 0.0):
+    """
+    The generation model, keyed by temperature.
+
+    Only OpenAI is wired. The previous version had an `ollama` branch that
+    returned the bare `ollama` module -- which has no .chat([ChatMessage])
+    interface, so every call through it raised. An unknown provider now fails
+    at startup with a readable message instead of at the first user query with
+    an AttributeError.
+    """
+    provider = settings.LLM_PROVIDER.lower()
+    if provider == "openai":
+        return OpenAI(
+            model=settings.LLM_MODEL,
+            api_key=settings.OPENAI_KEY,
+            temperature=temperature,
+            max_retries=3,
+        )
+    if provider == "ollama":
+        return _ollama(temperature, json_mode= False)
+    if provider == 'vllm':
+        return _vllm(temperature, json_mode = False)
+
+    raise ValueError(
+        f"Unknown LLM_PROVIDER: {settings.LLM_PROVIDER!r} "
+        "(expected 'openai' or 'ollama')"
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models._ollama" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_ollama</span>
+
+
+<a href="#funcs.rag.load_models._ollama" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ollama(temperature: float, json_mode: bool)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Build the Ollama LLM client from settings (model, URL, timeout, context window, keep-alive).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _ollama(temperature: float, json_mode: bool):
+    """
+    Build the Ollama LLM client from settings (model, URL, timeout, context window, keep-alive).
+    """
+    kwargs: dict = {
+        'model': settings.LLM_MODEL,
+        'base_url': settings.OLLAMA_BASE_URL,
+        'temperature': temperature,
+        'request_timeout': settings.OLLAMA_TIMEOUT,
+        'context_window': int(getattr(settings, "OLLAMA_CONTEXT_WINDOW", 8192)),
+        'keep_alive': int(getattr(settings, "OLLAMA_KEEP_ALIVE", '30m')),
+    }
+
+    if json_mode: kwargs['json_mode'] = True
+
+    thinking = getattr(settings, "OLLAMA_THINKING", None)
+    if thinking is not None: kwargs['thinking'] = bool(thinking)
+
+    return Ollama(**kwargs)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models._vllm_base_url" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_vllm_base_url</span>
+
+
+<a href="#funcs.rag.load_models._vllm_base_url" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_vllm_base_url()</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The vLLM base URL from settings, normalised to end in '/v1'.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _vllm_base_url():
+    """The vLLM base URL from settings, normalised to end in '/v1'."""
+    url = str(getattr(settings, "VLLM_BASE_URL", "http://127.0.0.1:8010/v1"))
+    url = url.rstrip('/')
+    return url if url.endswith('/v1') else url + '/v1'</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models._vllm" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_vllm</span>
+
+
+<a href="#funcs.rag.load_models._vllm" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_vllm(temperature: float, json_mode: bool)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Build the client for a vLLM server (OpenAI-compatible API) from settings.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _vllm(temperature: float, json_mode: bool):
+    """Build the client for a vLLM server (OpenAI-compatible API) from settings."""
+    context_window = int(getattr(settings, "VLLM_CONTEXT_WINDOW", 32768))
+    max_tokens = int(getattr(settings, "VLLM_MAX_TOKENS", 2048))
+    additional: dict = {}
+
+    extra_body: dict = {}
+
+    if json_mode:
+        additional["response_format"] = {"type": "json_object"}
+
+    if not bool(getattr(settings, "VLLM_THINKING", False)):
+        extra_body["chat_template_kwargs"] = {"enable_thinking": False}
+
+    if extra_body:
+        additional["extra_body"] = extra_body
+
+    return OpenAILike(
+        model=settings.LLM_MODEL,
+        api_base=_vllm_base_url(),
+        # vLLM requires a bearer token only when it was started with one. The
+        # OpenAI client refuses to send no key at all, so an unauthenticated
+        # server gets the conventional placeholder.
+        api_key=str(getattr(settings, "VLLM_API_KEY", "") or "EMPTY"),
+        is_chat_model=True,
+        context_window=context_window,
+        max_tokens=max_tokens,
+        temperature=temperature,
+        timeout=float(getattr(settings, "VLLM_TIMEOUT", 300.0)),
+        max_retries=int(getattr(settings, "VLLM_MAX_RETRIES", 2)),
+        additional_kwargs=additional,
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models.configure" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">configure</span>
+
+
+<a href="#funcs.rag.load_models.configure" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">configure() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Publish the models onto llama-index's global Settings.</p>
+<p>Called first by warmup, and defensively by anything that builds an index.
+Idempotent.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">def configure() -&gt; None:
+    """
+    Publish the models onto llama-index's global Settings.
+
+    Called first by warmup, and defensively by anything that builds an index.
+    Idempotent.
+    """
+    LlamaSettings.embed_model = embed_model()
+    LlamaSettings.llm = llm(0.0)
+    log.info(
+        "llama-index configured: embed=%s llm=%s",
+        settings.EMBED_MODEL,
+        settings.LLM_MODEL,
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models.rerank" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">rerank</span>
+
+
+<a href="#funcs.rag.load_models.rerank" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">rerank(nodes: Sequence[NodeWithScore], query: str | QueryBundle, top_n: int | None = None) -&gt; list[NodeWithScore]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Score <code>nodes</code> against <code>query</code> with the cross-encoder, best first.</p>
+<p>Returns at most <code>top_n</code> (default settings.TOP_K). An empty input short-
+circuits: SentenceTransformerRerank raises on an empty node list rather
+than returning one, and "nothing was retrieved" is a normal outcome for an
+out-of-corpus question, not an error.</p>
+<p>FIX: there used to be a second function, <code>rerank_fn</code>, doing the same job
+against the same cached model with three differences, every one of them a
+bug. It took no lock, so a query running through it could observe <code>top_n</code>
+mid-mutation from this function -- the race the lock was introduced to
+prevent. Its docstring claimed the cached reranker is built with
+top_n=settings.TOP_K when reranker() builds it with
+max(POOL_SIZE, TOP_K), so its "clamped to TOP_K" warning fired on request
+sizes that were in fact servable. And it printed that warning to stdout.
+One function now, accepting the str-or-QueryBundle argument that was
+rerank_fn's only real reason to exist.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">def rerank(
+    nodes: Sequence[NodeWithScore],
+    query: str | QueryBundle,
+    top_n: int | None = None,
+) -&gt; list[NodeWithScore]:
+    """
+    Score `nodes` against `query` with the cross-encoder, best first.
+
+    Returns at most `top_n` (default settings.TOP_K). An empty input short-
+    circuits: SentenceTransformerRerank raises on an empty node list rather
+    than returning one, and "nothing was retrieved" is a normal outcome for an
+    out-of-corpus question, not an error.
+
+    FIX: there used to be a second function, `rerank_fn`, doing the same job
+    against the same cached model with three differences, every one of them a
+    bug. It took no lock, so a query running through it could observe `top_n`
+    mid-mutation from this function -- the race the lock was introduced to
+    prevent. Its docstring claimed the cached reranker is built with
+    top_n=settings.TOP_K when reranker() builds it with
+    max(POOL_SIZE, TOP_K), so its "clamped to TOP_K" warning fired on request
+    sizes that were in fact servable. And it printed that warning to stdout.
+    One function now, accepting the str-or-QueryBundle argument that was
+    rerank_fn's only real reason to exist.
+    """
+    if not nodes:
+        return []
+
+    limit = top_n or settings.TOP_K
+    bundle = query if isinstance(query, QueryBundle) else QueryBundle(query)
+    model = reranker()
+    # FIX: these were print() calls on every rerank.
+    log.debug("reranker device: %s", getattr(model, "device", "?"))
+
+    with _rerank_lock:
+        # top_n is a truncation applied after scoring, so raising it here costs
+        # nothing and lets one instance serve every request size.
+        model.top_n = max(limit, len(nodes))
+        scored = model.postprocess_nodes(list(nodes), query_bundle=bundle)
+
+    return scored[:limit]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models.complete" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">complete</span>
+
+
+<a href="#funcs.rag.load_models.complete" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">complete(prompt: str, system: str | None = None, temperature: float = 0.0) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>A single completion, returned as plain text.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">def complete(
+    prompt: str,
+    system: str | None = None,
+    temperature: float = 0.0,
+) -&gt; str:
+    """A single completion, returned as plain text."""
+    messages = []
+    if system:
+        messages.append(ChatMessage(role=MessageRole.SYSTEM, content=system))
+    messages.append(ChatMessage(role=MessageRole.USER, content=prompt))
+
+    response = llm(temperature).chat(messages)
+    return (response.message.content or "").strip()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models._first_json_object" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_first_json_object</span>
+
+
+<a href="#funcs.rag.load_models._first_json_object" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_first_json_object(text: str) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The first balanced {...} in <code>text</code>, or None.</p>
+<p>Scanned rather than regexed because the object contains braces and quoted
+strings of its own. Quotes and escapes are tracked so a brace inside a
+string value cannot close the object early -- which matters here, where
+the values are Greek sentences.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _first_json_object(text: str) -&gt; str | None:
+    """
+    The first balanced {...} in `text`, or None.
+
+    Scanned rather than regexed because the object contains braces and quoted
+    strings of its own. Quotes and escapes are tracked so a brace inside a
+    string value cannot close the object early -- which matters here, where
+    the values are Greek sentences.
+    """
+    start = text.find("{")
+    if start &lt; 0:
+        return None
+
+    depth = 0
+    in_string = False
+    escaped = False
+    for index in range(start, len(text)):
+        char = text[index]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start:index + 1]
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models.json_chat" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">json_chat</span>
+
+
+<a href="#funcs.rag.load_models.json_chat" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">json_chat(system: str, user: str, temperature: float = 0.0) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One system/user exchange, parsed as JSON.</p>
+<p>Raises ValueError on an empty response, and json.JSONDecodeError on output
+that holds no parseable object. Every caller treats both as recoverable:
+the expander falls back to the original query, the router keeps every
+document, the relevance guard lets the question through.</p>
+<p>FIX: this parsed the whole response after stripping a ``` fence, so ANY
+text around the object failed -- a leading "Sure, here is the JSON:", a
+trailing explanation, a reasoning model's preamble. And the raw text was
+discarded, so the log showed a JSONDecodeError at a character offset with
+no way to see what the model had actually said. Now the object is located
+inside the response, and a failure logs what came back.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">def json_chat(system: str, user: str, temperature: float = 0.0) -&gt; dict:
+    """
+    One system/user exchange, parsed as JSON.
+
+    Raises ValueError on an empty response, and json.JSONDecodeError on output
+    that holds no parseable object. Every caller treats both as recoverable:
+    the expander falls back to the original query, the router keeps every
+    document, the relevance guard lets the question through.
+
+    FIX: this parsed the whole response after stripping a ``` fence, so ANY
+    text around the object failed -- a leading "Sure, here is the JSON:", a
+    trailing explanation, a reasoning model's preamble. And the raw text was
+    discarded, so the log showed a JSONDecodeError at a character offset with
+    no way to see what the model had actually said. Now the object is located
+    inside the response, and a failure logs what came back.
+    """
+    raw = complete(user, system=system, temperature=temperature)
+    if not raw:
+        raise ValueError("empty model response")
+
+    stripped = _FENCE_RE.sub("", raw).strip()
+    for candidate in (stripped, _first_json_object(stripped)):
+        if not candidate:
+            continue
+        try:
+            parsed = json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict):
+            return parsed
+        # A bare list is a model answering the question without the wrapper
+        # the prompt asked for. The callers all read a key, so wrapping it
+        # here would guess which one; better to say what happened.
+        log.warning("Model returned a %s, not an object: %.200s",
+                    type(parsed).__name__, raw)
+        break
+
+    log.warning("Unparseable JSON from the model: %.400s", raw)
+    raise json.JSONDecodeError("no JSON object in the model response", raw, 0)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models.warm" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">warm</span>
+
+
+<a href="#funcs.rag.load_models.warm" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">warm() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Force every model to load. Used by the warmup stage.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">def warm() -&gt; None:
+    """Force every model to load. Used by the warmup stage."""
+    configure()
+    embed_model().get_text_embedding("ζέσταμα")
+    reranker()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.load_models.stream_complete" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">stream_complete</span>
+
+
+<a href="#funcs.rag.load_models.stream_complete" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">stream_complete(prompt: str, system: str | None = None, temperature: float = 0.0) -&gt; Iterator[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Stream a completion from the configured LLM.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>prompt</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>User message.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>system</code></b>
+                  (<code><span title="str">str</span> | None</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Optional system message.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>temperature</code></b>
+                  (<code><span title="float">float</span></code>, default:
+                      <code>0.0</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Sampling temperature (0 = deterministic).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Yields:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="str">str</span></code>
+              –
+              <div class="doc-md-description">
+                <p>Pieces of the answer text as they arrive.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/load_models.py</code></summary>
+              <pre class="highlight"><code class="language-python">def stream_complete(
+    prompt:str,
+    system: str | None = None,
+    temperature: float = 0.0
+) -&gt; Iterator[str]:
+    """
+    Stream a completion from the configured LLM.
+
+    Args:
+        prompt:      User message.
+        system:      Optional system message.
+        temperature: Sampling temperature (0 = deterministic).
+
+    Yields:
+        Pieces of the answer text as they arrive.
+    """
+
+    messages = []
+    # FIX: this said `roel=`. ChatMessage would have raised TypeError on the
+    # first streamed request that carried a system prompt. Latent only because
+    # indexing.stream_answer passes the prompt alone today.
+    if system:
+        messages.append(ChatMessage(role=MessageRole.SYSTEM, content=system))
+    messages.append(ChatMessage(role=MessageRole.USER, content=prompt))
+
+    for chunk in llm(temperature).stream_chat(messages):
+        delta = getattr(chunk, 'delta', None)
+        if delta: yield delta</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../privacy/" class="btn btn-neutral float-left" title="privacy"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../normalize/" class="btn btn-neutral float-right" title="normalize">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../../privacy/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../normalize/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../../..";</script>
+    <script src="../../../../../js/theme_extra.js"></script>
+    <script src="../../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../../js/mermaid-init.js"></script>
+      <script src="../../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

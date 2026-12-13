@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/admin_frontend/models/Type/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>Type - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Type";
+        var mkdocs_page_input_path = "reference/admin_frontend/models/Type.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/admin_frontend/models/Type/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../backend/">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../backend/core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../backend/funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../backend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../backend/scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference: admin dashboard</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >models</a>
+    <ul class="current">
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">Type</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#interfaces">Interfaces</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#admincreatefields">AdminCreateFields</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#chatmessage">ChatMessage</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_1">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#chunk">Chunk</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_2">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#chunkingconfig">ChunkingConfig</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_3">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc">Doc</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_4">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#docupdate">DocUpdate</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_5">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#facetboost">FacetBoost</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_6">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#identifierboost">IdentifierBoost</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_7">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#playgroundanswer">PlaygroundAnswer</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_8">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#playgroungquery">PlaygroungQuery</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_9">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#prompt">Prompt</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_10">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#retrievalconfig">RetrievalConfig</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_11">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#ruleset">RuleSet</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_12">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#siblinggroup">SiblingGroup</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_13">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#source">Source</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_14">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#streamerror">StreamError</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_15">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#streamsources">StreamSources</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_16">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#streamtoken">StreamToken</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_17">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#uploadfields">UploadFields</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_18">Properties</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#userdetails">UserDetails</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#properties_19">Properties</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#type-aliases">Type Aliases</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#castkind">CastKind</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#chunkstrategy">ChunkStrategy</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#configdraft">ConfigDraft</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#docstatus">DocStatus</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#normalise_1">Normalise</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#promptkind">PromptKind</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#role_3">Role</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#rulelanguage">RuleLanguage</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#sourcecounts">SourceCounts</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Frontend TypeScript Documentation</li>
+          <li class="breadcrumb-item">API Reference: admin dashboard</li>
+          <li class="breadcrumb-item">models</li>
+      <li class="breadcrumb-item active">Type</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/reference/admin_frontend/models/Type.md">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="modelstype">models/Type<a class="headerlink" href="#modelstype" title="Permanent link">&para;</a></h1>
+<h2 id="interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Permanent link">&para;</a></h2>
+<p><a id="admincreatefields"></a></p>
+<h3 id="admincreatefields">AdminCreateFields<a class="headerlink" href="#admincreatefields" title="Permanent link">&para;</a></h3>
+<p>Body of the "create administrator" request (admins page).</p>
+<h4 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">&para;</a></h4>
+<p><a id="email"></a></p>
+<h5 id="email">email<a class="headerlink" href="#email" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>email</strong>: <code>string</code></p>
+</blockquote>
+<p>Contact email of the new account.</p>
+<p><a id="password"></a></p>
+<h5 id="password">password<a class="headerlink" href="#password" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>password</strong>: <code>string</code></p>
+</blockquote>
+<p>Plain-text password; hashed by the backend, never stored client-side.</p>
+<p><a id="role"></a></p>
+<h5 id="role">role<a class="headerlink" href="#role" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>role</strong>: <code>"admin"</code> | <code>"editor"</code></p>
+</blockquote>
+<p>Role of the new account.</p>
+<p><a id="username"></a></p>
+<h5 id="username">username<a class="headerlink" href="#username" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>username</strong>: <code>string</code></p>
+</blockquote>
+<p>Login name of the new account.</p>
+<hr />
+<p><a id="chatmessage"></a></p>
+<h3 id="chatmessage">ChatMessage<a class="headerlink" href="#chatmessage" title="Permanent link">&para;</a></h3>
+<p>One turn of a playground conversation.</p>
+<h4 id="properties_1">Properties<a class="headerlink" href="#properties_1" title="Permanent link">&para;</a></h4>
+<p><a id="role-1"></a></p>
+<h5 id="role_1">role<a class="headerlink" href="#role_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>role</strong>: <code>"user"</code> | <code>"assistant"</code></p>
+</blockquote>
+<p>Who wrote the message.</p>
+<p><a id="text"></a></p>
+<h5 id="text">text<a class="headerlink" href="#text" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>text</strong>: <code>string</code></p>
+</blockquote>
+<p>Message text.</p>
+<hr />
+<p><a id="chunk"></a></p>
+<h3 id="chunk">Chunk<a class="headerlink" href="#chunk" title="Permanent link">&para;</a></h3>
+<p>One stored chunk of a document, as shown in the chunk viewer.</p>
+<h4 id="properties_2">Properties<a class="headerlink" href="#properties_2" title="Permanent link">&para;</a></h4>
+<p><a id="chunk_id"></a></p>
+<h5 id="chunk_id">chunk_id<a class="headerlink" href="#chunk_id" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>chunk_id</strong>: <code>string</code></p>
+</blockquote>
+<p>Stable chunk identifier produced by the chunker.</p>
+<p><a id="chunk_metadata"></a></p>
+<h5 id="chunk_metadata">chunk_metadata<a class="headerlink" href="#chunk_metadata" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>chunk_metadata</strong>: <code>Record</code>\&lt;<code>string</code>, <code>unknown</code>&gt;</p>
+</blockquote>
+<p>Free-form metadata attached during chunking (section, pages, course code, ...).</p>
+<p><a id="created_on"></a></p>
+<h5 id="created_on">created_on<a class="headerlink" href="#created_on" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>created_on</strong>: <code>string</code></p>
+</blockquote>
+<p>When the chunk was stored (ISO-8601).</p>
+<p><a id="id"></a></p>
+<h5 id="id">id<a class="headerlink" href="#id" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>id</strong>: <code>string</code></p>
+</blockquote>
+<p>Primary key of the chunk row.</p>
+<p><a id="node_id"></a></p>
+<h5 id="node_id">node_id<a class="headerlink" href="#node_id" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>node_id</strong>: <code>string</code></p>
+</blockquote>
+<p>Node id of the chunk in the vector store (LlamaIndex node).</p>
+<p><a id="text-1"></a></p>
+<h5 id="text_1">text<a class="headerlink" href="#text_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>text</strong>: <code>string</code></p>
+</blockquote>
+<p>The chunk text.</p>
+<hr />
+<p><a id="chunkingconfig"></a></p>
+<h3 id="chunkingconfig">ChunkingConfig<a class="headerlink" href="#chunkingconfig" title="Permanent link">&para;</a></h3>
+<p>Chunker settings, as stored by the backend.</p>
+<h4 id="properties_3">Properties<a class="headerlink" href="#properties_3" title="Permanent link">&para;</a></h4>
+<p><a id="id-1"></a></p>
+<h5 id="id_1">id<a class="headerlink" href="#id_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>id</strong>: <code>string</code></p>
+</blockquote>
+<p>Primary key.</p>
+<p><a id="max_num"></a></p>
+<h5 id="max_num">max_num<a class="headerlink" href="#max_num" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>max_num</strong>: <code>number</code></p>
+</blockquote>
+<p>Maximum chunk size (in characters or tokens, see <code>strategy</code>).</p>
+<p><a id="min_num"></a></p>
+<h5 id="min_num">min_num<a class="headerlink" href="#min_num" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>min_num</strong>: <code>number</code></p>
+</blockquote>
+<p>Minimum chunk size; smaller trailing pieces are merged.</p>
+<p><a id="overlap"></a></p>
+<h5 id="overlap">overlap<a class="headerlink" href="#overlap" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>overlap</strong>: <code>number</code></p>
+</blockquote>
+<p>How much consecutive chunks overlap (same unit as the sizes).</p>
+<p><a id="strategy"></a></p>
+<h5 id="strategy">strategy<a class="headerlink" href="#strategy" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>strategy</strong>: <a href="#chunkstrategy"><code>ChunkStrategy</code></a></p>
+</blockquote>
+<p>Unit of <code>max_num</code>, <code>min_num</code> and <code>overlap</code>.</p>
+<p><a id="updated_on"></a></p>
+<h5 id="updated_on">updated_on<a class="headerlink" href="#updated_on" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>updated_on</strong>: <code>string</code></p>
+</blockquote>
+<p>When the settings were last saved (ISO-8601).</p>
+<hr />
+<p><a id="doc"></a></p>
+<h3 id="doc">Doc<a class="headerlink" href="#doc" title="Permanent link">&para;</a></h3>
+<p>A source document known to the knowledge base (one row of the documents table).</p>
+<h4 id="properties_4">Properties<a class="headerlink" href="#properties_4" title="Permanent link">&para;</a></h4>
+<p><a id="created_on-1"></a></p>
+<h5 id="created_on_1">created_on<a class="headerlink" href="#created_on_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>created_on</strong>: <code>string</code></p>
+</blockquote>
+<p>ISO-8601 timestamps.</p>
+<p><a id="description"></a></p>
+<h5 id="description">description<a class="headerlink" href="#description" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>description</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Description of the contents, used by the document router to pick the document for a question.</p>
+<p><a id="error_message"></a></p>
+<h5 id="error_message">error_message<a class="headerlink" href="#error_message" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>error_message</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Backend error text when <code>status === 'failed'</code>.</p>
+<p><a id="id-2"></a></p>
+<h5 id="id_2">id<a class="headerlink" href="#id_2" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>id</strong>: <code>string</code></p>
+</blockquote>
+<p>Primary key (UUID).</p>
+<p><a id="index_name"></a></p>
+<h5 id="index_name">index_name<a class="headerlink" href="#index_name" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>index_name</strong>: <code>string</code></p>
+</blockquote>
+<p>Logical index / source group the document's chunks are stored under.</p>
+<p><a id="link"></a></p>
+<h5 id="link">link<a class="headerlink" href="#link" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>link</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Optional public URL of the original, shown to users as a citation link.</p>
+<p><a id="n_chunks"></a></p>
+<h5 id="n_chunks">n_chunks<a class="headerlink" href="#n_chunks" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>n_chunks</strong>: <code>number</code></p>
+</blockquote>
+<p>Number of chunks produced for this document.</p>
+<p><a id="name"></a></p>
+<h5 id="name">name<a class="headerlink" href="#name" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>name</strong>: <code>string</code></p>
+</blockquote>
+<p>Display name of the document.</p>
+<p><a id="selected"></a></p>
+<h5 id="selected">selected<a class="headerlink" href="#selected" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>selected</strong>: <code>boolean</code></p>
+</blockquote>
+<p>Whether the document is active, i.e. its chunks take part in retrieval.</p>
+<p><a id="size_bytes"></a></p>
+<h5 id="size_bytes">size_bytes<a class="headerlink" href="#size_bytes" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>size_bytes</strong>: <code>number</code> | <code>null</code></p>
+</blockquote>
+<p>Size of the uploaded file in bytes, when known.</p>
+<p><a id="status"></a></p>
+<h5 id="status">status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>status</strong>: <a href="#docstatus-1"><code>DocStatus</code></a></p>
+</blockquote>
+<p>Ingestion status; see <a href="#docstatus-1">DocStatus</a>.</p>
+<p><a id="type"></a></p>
+<h5 id="type">type<a class="headerlink" href="#type" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>type</strong>: <code>string</code></p>
+</blockquote>
+<p>File type or extension (e.g. <code>pdf</code>, <code>json</code>).</p>
+<p><a id="updated_on-1"></a></p>
+<h5 id="updated_on_1">updated_on<a class="headerlink" href="#updated_on_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>updated_on</strong>: <code>string</code></p>
+</blockquote>
+<p>When the document was last changed (ISO-8601).</p>
+<hr />
+<p><a id="docupdate"></a></p>
+<h3 id="docupdate">DocUpdate<a class="headerlink" href="#docupdate" title="Permanent link">&para;</a></h3>
+<p>Partial update of a <a href="#doc">Doc</a>: only the fields that are present are changed.</p>
+<h4 id="properties_5">Properties<a class="headerlink" href="#properties_5" title="Permanent link">&para;</a></h4>
+<p><a id="description-1"></a></p>
+<h5 id="description_1">description?<a class="headerlink" href="#description_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>description?</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>New description; null clears it.</p>
+<p><a id="index_name-1"></a></p>
+<h5 id="index_name_1">index_name?<a class="headerlink" href="#index_name_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>index_name?</strong>: <code>string</code></p>
+</blockquote>
+<p>New index / source group.</p>
+<p><a id="link-1"></a></p>
+<h5 id="link_1">link?<a class="headerlink" href="#link_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>link?</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>New public URL; null clears it.</p>
+<p><a id="name-1"></a></p>
+<h5 id="name_1">name?<a class="headerlink" href="#name_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>name?</strong>: <code>string</code></p>
+</blockquote>
+<p>New display name.</p>
+<p><a id="selected-1"></a></p>
+<h5 id="selected_1">selected?<a class="headerlink" href="#selected_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>selected?</strong>: <code>boolean</code></p>
+</blockquote>
+<p>Whether the document takes part in retrieval.</p>
+<hr />
+<p><a id="facetboost"></a></p>
+<h3 id="facetboost">FacetBoost<a class="headerlink" href="#facetboost" title="Permanent link">&para;</a></h3>
+<p>Facet rule: a phrase naming a metadata value (e.g. "7ου εξαμήνου" -&gt; semester 7).
+The first capture group of <code>pattern</code> is cast with <code>cast</code> and chunks whose
+<code>metadata[metadata_key]</code> equals it are ranked higher. Soft: it reorders, never removes.</p>
+<h4 id="properties_6">Properties<a class="headerlink" href="#properties_6" title="Permanent link">&para;</a></h4>
+<p><a id="cast"></a></p>
+<h5 id="cast">cast?<a class="headerlink" href="#cast" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>cast?</strong>: <a href="#castkind"><code>CastKind</code></a></p>
+</blockquote>
+<p>Type the captured value is cast to (default <code>int</code>).</p>
+<p><a id="metadata_key"></a></p>
+<h5 id="metadata_key">metadata_key<a class="headerlink" href="#metadata_key" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>metadata_key</strong>: <code>string</code></p>
+</blockquote>
+<p>Chunk metadata field the value is compared with.</p>
+<p><a id="name-2"></a></p>
+<h5 id="name_2">name<a class="headerlink" href="#name_2" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>name</strong>: <code>string</code></p>
+</blockquote>
+<p>Label of the rule, shown in the editor and in error messages.</p>
+<p><a id="pattern"></a></p>
+<h5 id="pattern">pattern<a class="headerlink" href="#pattern" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>pattern</strong>: <code>string</code></p>
+</blockquote>
+<p>Regular expression whose first capture group is the facet value.</p>
+<p><a id="weight"></a></p>
+<h5 id="weight">weight?<a class="headerlink" href="#weight" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>weight?</strong>: <code>number</code></p>
+</blockquote>
+<p>Score added on a match (default 0.02 when added from the UI; not editable there).</p>
+<hr />
+<p><a id="identifierboost"></a></p>
+<h3 id="identifierboost">IdentifierBoost<a class="headerlink" href="#identifierboost" title="Permanent link">&para;</a></h3>
+<p>Identifier rule: a code that names one exact record (e.g. a course code). When the
+regex <code>pattern</code> finds one in the question, it is normalised and the chunks whose
+<code>metadata[metadata_key]</code> equals it are forced into the results.</p>
+<h4 id="properties_7">Properties<a class="headerlink" href="#properties_7" title="Permanent link">&para;</a></h4>
+<p><a id="metadata_key-1"></a></p>
+<h5 id="metadata_key_1">metadata_key<a class="headerlink" href="#metadata_key_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>metadata_key</strong>: <code>string</code></p>
+</blockquote>
+<p>Chunk metadata field the identifier is compared with.</p>
+<p><a id="name-3"></a></p>
+<h5 id="name_3">name<a class="headerlink" href="#name_3" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>name</strong>: <code>string</code></p>
+</blockquote>
+<p>Label of the rule, shown in the editor and in error messages.</p>
+<p><a id="normalise"></a></p>
+<h5 id="normalise">normalise?<a class="headerlink" href="#normalise" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>normalise?</strong>: <a href="#normalise-1"><code>Normalise</code></a></p>
+</blockquote>
+<p>Normalisation applied before comparing (default <code>none</code>).</p>
+<p><a id="pattern-1"></a></p>
+<h5 id="pattern_1">pattern<a class="headerlink" href="#pattern_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>pattern</strong>: <code>string</code></p>
+</blockquote>
+<p>Regular expression that finds the identifier in the question.</p>
+<p><a id="weight-1"></a></p>
+<h5 id="weight_1">weight?<a class="headerlink" href="#weight_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>weight?</strong>: <code>number</code></p>
+</blockquote>
+<p>Strength of the boost (default 1 when added from the UI; not editable there).</p>
+<hr />
+<p><a id="playgroundanswer"></a></p>
+<h3 id="playgroundanswer">PlaygroundAnswer<a class="headerlink" href="#playgroundanswer" title="Permanent link">&para;</a></h3>
+<p>Non-streaming answer of the playground endpoint.</p>
+<h4 id="properties_8">Properties<a class="headerlink" href="#properties_8" title="Permanent link">&para;</a></h4>
+<p><a id="answer"></a></p>
+<h5 id="answer">answer<a class="headerlink" href="#answer" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>answer</strong>: <code>string</code></p>
+</blockquote>
+<p>The generated answer.</p>
+<p><a id="normalized_question"></a></p>
+<h5 id="normalized_question">normalized_question<a class="headerlink" href="#normalized_question" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>normalized_question</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>The question after the condense step rewrote it (null when unchanged / not run).</p>
+<p><a id="sources"></a></p>
+<h5 id="sources">sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>sources</strong>: <a href="#source"><code>Source</code></a>[]</p>
+</blockquote>
+<p>Passages the answer was built from, in citation order.</p>
+<hr />
+<p><a id="playgroungquery"></a></p>
+<h3 id="playgroungquery">PlaygroungQuery<a class="headerlink" href="#playgroungquery" title="Permanent link">&para;</a></h3>
+<p>Request body of a playground question. (Sic: "Playgroung" is the existing exported name.)</p>
+<h4 id="properties_9">Properties<a class="headerlink" href="#properties_9" title="Permanent link">&para;</a></h4>
+<p><a id="history"></a></p>
+<h5 id="history">history<a class="headerlink" href="#history" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>history</strong>: <a href="#chatmessage"><code>ChatMessage</code></a>[]</p>
+</blockquote>
+<p>Previous turns, sent so the backend can condense follow-up questions.</p>
+<p><a id="question"></a></p>
+<h5 id="question">question<a class="headerlink" href="#question" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>question</strong>: <code>string</code></p>
+</blockquote>
+<p>The question to answer.</p>
+<p><a id="top_n"></a></p>
+<h5 id="top_n">top_n?<a class="headerlink" href="#top_n" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>top_n?</strong>: <code>number</code> | <code>null</code></p>
+</blockquote>
+<p>Optional override of how many chunks to retrieve.</p>
+<p><a id="where"></a></p>
+<h5 id="where">where?<a class="headerlink" href="#where" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>where?</strong>: <code>Record</code>\&lt;<code>string</code>, <code>string</code> | <code>number</code> | <code>boolean</code>&gt; | <code>null</code></p>
+</blockquote>
+<p>Optional metadata filter applied to retrieval, e.g. <code>{ course_code: 'ECE_101' }</code>.</p>
+<hr />
+<p><a id="prompt"></a></p>
+<h3 id="prompt">Prompt<a class="headerlink" href="#prompt" title="Permanent link">&para;</a></h3>
+<p>A stored prompt template; there is one active row per <a href="#promptkind">PromptKind</a>.</p>
+<h4 id="properties_10">Properties<a class="headerlink" href="#properties_10" title="Permanent link">&para;</a></h4>
+<p><a id="context"></a></p>
+<h5 id="context">context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>context</strong>: <code>string</code></p>
+</blockquote>
+<p>The template text itself.</p>
+<p><a id="created_on-2"></a></p>
+<h5 id="created_on_2">created_on<a class="headerlink" href="#created_on_2" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>created_on</strong>: <code>string</code></p>
+</blockquote>
+<p>When the row was created (ISO-8601).</p>
+<p><a id="id-3"></a></p>
+<h5 id="id_3">id<a class="headerlink" href="#id_3" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>id</strong>: <code>string</code></p>
+</blockquote>
+<p>Primary key.</p>
+<p><a id="type-1"></a></p>
+<h5 id="type_1">type<a class="headerlink" href="#type_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>type</strong>: <a href="#promptkind"><code>PromptKind</code></a></p>
+</blockquote>
+<p>Which template this is.</p>
+<p><a id="updated_on-2"></a></p>
+<h5 id="updated_on_2">updated_on<a class="headerlink" href="#updated_on_2" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>updated_on</strong>: <code>string</code></p>
+</blockquote>
+<p>When the template was last saved (ISO-8601).</p>
+<hr />
+<p><a id="retrievalconfig"></a></p>
+<h3 id="retrievalconfig">RetrievalConfig<a class="headerlink" href="#retrievalconfig" title="Permanent link">&para;</a></h3>
+<p>Stored retrieval configuration: a named preset plus its rule set.</p>
+<h4 id="properties_11">Properties<a class="headerlink" href="#properties_11" title="Permanent link">&para;</a></h4>
+<p><a id="id-4"></a></p>
+<h5 id="id_4">id<a class="headerlink" href="#id_4" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>id</strong>: <code>string</code></p>
+</blockquote>
+<p>Primary key.</p>
+<p><a id="preset"></a></p>
+<h5 id="preset">preset<a class="headerlink" href="#preset" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>preset</strong>: <code>string</code></p>
+</blockquote>
+<p>Name of the preset the rules came from, or <code>custom</code>.</p>
+<p><a id="rules"></a></p>
+<h5 id="rules">rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>rules</strong>: <a href="#ruleset"><code>RuleSet</code></a></p>
+</blockquote>
+<p>The rule set in use.</p>
+<p><a id="updated_on-3"></a></p>
+<h5 id="updated_on_3">updated_on<a class="headerlink" href="#updated_on_3" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>updated_on</strong>: <code>string</code></p>
+</blockquote>
+<p>When the configuration was last saved (ISO-8601).</p>
+<hr />
+<p><a id="ruleset"></a></p>
+<h3 id="ruleset">RuleSet<a class="headerlink" href="#ruleset" title="Permanent link">&para;</a></h3>
+<p>Full rule set of the retrieval rule engine. Every section is optional.</p>
+<h4 id="properties_12">Properties<a class="headerlink" href="#properties_12" title="Permanent link">&para;</a></h4>
+<p><a id="facet_boosts"></a></p>
+<h5 id="facet_boosts">facet_boosts?<a class="headerlink" href="#facet_boosts" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>facet_boosts?</strong>: <a href="#facetboost"><code>FacetBoost</code></a>[]</p>
+</blockquote>
+<p>Soft facet rules.</p>
+<p><a id="identifier_boosts"></a></p>
+<h5 id="identifier_boosts">identifier_boosts?<a class="headerlink" href="#identifier_boosts" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>identifier_boosts?</strong>: <a href="#identifierboost"><code>IdentifierBoost</code></a>[]</p>
+</blockquote>
+<p>Exact-identifier rules.</p>
+<p><a id="language"></a></p>
+<h5 id="language">language?<a class="headerlink" href="#language" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>language?</strong>: <a href="#rulelanguage"><code>RuleLanguage</code></a></p>
+</blockquote>
+<p>Language mode; see <a href="#rulelanguage">RuleLanguage</a>.</p>
+<p><a id="sibling_groups"></a></p>
+<h5 id="sibling_groups">sibling_groups?<a class="headerlink" href="#sibling_groups" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>sibling_groups?</strong>: <a href="#siblinggroup"><code>SiblingGroup</code></a>[]</p>
+</blockquote>
+<p>Sibling expansion rules.</p>
+<p><a id="source_labels"></a></p>
+<h5 id="source_labels">source_labels?<a class="headerlink" href="#source_labels" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>source_labels?</strong>: <code>Record</code>\&lt;<code>string</code>, <code>string</code>&gt;</p>
+</blockquote>
+<p>Citation template per source name, e.g. <code>{document_name}, σελ. {pages}</code>. Braced
+placeholders are filled from chunk metadata when the passage is put in the prompt.</p>
+<hr />
+<p><a id="siblinggroup"></a></p>
+<h3 id="siblinggroup">SiblingGroup<a class="headerlink" href="#siblinggroup" title="Permanent link">&para;</a></h3>
+<p>Pulls in sibling chunks that share the <code>group_by</code> metadata value with a retrieved
+chunk (e.g. other chunks of the same course), optionally only <code>when</code> the chunk's
+metadata matches, and capped at <code>max_siblings</code>.</p>
+<h4 id="properties_13">Properties<a class="headerlink" href="#properties_13" title="Permanent link">&para;</a></h4>
+<p><a id="group_by"></a></p>
+<h5 id="group_by">group_by<a class="headerlink" href="#group_by" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>group_by</strong>: <code>string</code></p>
+</blockquote>
+<p>Metadata field whose value the siblings share.</p>
+<p><a id="max_siblings"></a></p>
+<h5 id="max_siblings">max_siblings?<a class="headerlink" href="#max_siblings" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>max_siblings?</strong>: <code>number</code></p>
+</blockquote>
+<p>Upper limit on the siblings added per chunk.</p>
+<p><a id="when"></a></p>
+<h5 id="when">when?<a class="headerlink" href="#when" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>when?</strong>: <code>Record</code>\&lt;<code>string</code>, <code>string</code> | <code>number</code> | <code>boolean</code>&gt;</p>
+</blockquote>
+<p>Only apply when the retrieved chunk's metadata matches all of these values.</p>
+<hr />
+<p><a id="source"></a></p>
+<h3 id="source">Source<a class="headerlink" href="#source" title="Permanent link">&para;</a></h3>
+<p>A retrieved chunk that was used as context for an answer (a citation).</p>
+<h4 id="properties_14">Properties<a class="headerlink" href="#properties_14" title="Permanent link">&para;</a></h4>
+<p><a id="course_code"></a></p>
+<h5 id="course_code">course_code<a class="headerlink" href="#course_code" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>course_code</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Course code, for chunks about a single course.</p>
+<p><a id="document_id"></a></p>
+<h5 id="document_id">document_id<a class="headerlink" href="#document_id" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>document_id</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Id of the document the chunk belongs to.</p>
+<p><a id="document_name"></a></p>
+<h5 id="document_name">document_name<a class="headerlink" href="#document_name" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>document_name</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Display name of that document.</p>
+<p><a id="node_id-1"></a></p>
+<h5 id="node_id_1">node_id<a class="headerlink" href="#node_id_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>node_id</strong>: <code>string</code></p>
+</blockquote>
+<p>Node id of the chunk in the vector store.</p>
+<p><a id="pages"></a></p>
+<h5 id="pages">pages<a class="headerlink" href="#pages" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>pages</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Page range of the chunk in the original, e.g. <code>12-13</code>.</p>
+<p><a id="score"></a></p>
+<h5 id="score">score<a class="headerlink" href="#score" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>score</strong>: <code>number</code> | <code>null</code></p>
+</blockquote>
+<p>Retrieval / rerank score, if the backend provides one.</p>
+<p><a id="section"></a></p>
+<h5 id="section">section<a class="headerlink" href="#section" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>section</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Section heading the chunk was taken from.</p>
+<p><a id="source-1"></a></p>
+<h5 id="source_1">source<a class="headerlink" href="#source_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>source</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Source / index name the chunk came from.</p>
+<p><a id="text-2"></a></p>
+<h5 id="text_2">text<a class="headerlink" href="#text_2" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>text</strong>: <code>string</code></p>
+</blockquote>
+<p>The chunk text.</p>
+<p><a id="url"></a></p>
+<h5 id="url">url<a class="headerlink" href="#url" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>url</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Public URL of the original document.</p>
+<hr />
+<p><a id="streamerror"></a></p>
+<h3 id="streamerror">StreamError<a class="headerlink" href="#streamerror" title="Permanent link">&para;</a></h3>
+<p>Payload of an <code>error</code> event: the stream failed server-side.</p>
+<h4 id="properties_15">Properties<a class="headerlink" href="#properties_15" title="Permanent link">&para;</a></h4>
+<p><a id="detail"></a></p>
+<h5 id="detail">detail<a class="headerlink" href="#detail" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>detail</strong>: <code>string</code></p>
+</blockquote>
+<p>Readable error message.</p>
+<hr />
+<p><a id="streamsources"></a></p>
+<h3 id="streamsources">StreamSources<a class="headerlink" href="#streamsources" title="Permanent link">&para;</a></h3>
+<p>Payload of the <code>sources</code> event, sent once before the answer tokens.</p>
+<h4 id="properties_16">Properties<a class="headerlink" href="#properties_16" title="Permanent link">&para;</a></h4>
+<p><a id="normalized_question-1"></a></p>
+<h5 id="normalized_question_1">normalized_question<a class="headerlink" href="#normalized_question_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>normalized_question</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>The question after the condense step, or null when unchanged.</p>
+<p><a id="sources-1"></a></p>
+<h5 id="sources_1">sources<a class="headerlink" href="#sources_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>sources</strong>: <a href="#source"><code>Source</code></a>[]</p>
+</blockquote>
+<p>Passages the answer will be built from.</p>
+<hr />
+<p><a id="streamtoken"></a></p>
+<h3 id="streamtoken">StreamToken<a class="headerlink" href="#streamtoken" title="Permanent link">&para;</a></h3>
+<p>Payload of a <code>token</code> event: the next piece of answer text.</p>
+<h4 id="properties_17">Properties<a class="headerlink" href="#properties_17" title="Permanent link">&para;</a></h4>
+<p><a id="text-3"></a></p>
+<h5 id="text_3">text<a class="headerlink" href="#text_3" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>text</strong>: <code>string</code></p>
+</blockquote>
+<p>The next piece of answer text.</p>
+<hr />
+<p><a id="uploadfields"></a></p>
+<h3 id="uploadfields">UploadFields<a class="headerlink" href="#uploadfields" title="Permanent link">&para;</a></h3>
+<p>Fields of the document upload form; sent as multipart/form-data.</p>
+<h4 id="properties_18">Properties<a class="headerlink" href="#properties_18" title="Permanent link">&para;</a></h4>
+<p><a id="description-2"></a></p>
+<h5 id="description_2">description?<a class="headerlink" href="#description_2" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>description?</strong>: <code>string</code></p>
+</blockquote>
+<p>Description used by the document router.</p>
+<p><a id="file"></a></p>
+<h5 id="file">file<a class="headerlink" href="#file" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>file</strong>: <code>File</code></p>
+</blockquote>
+<p>The file to upload.</p>
+<p><a id="index_name-2"></a></p>
+<h5 id="index_name_2">index_name?<a class="headerlink" href="#index_name_2" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>index_name?</strong>: <code>string</code></p>
+</blockquote>
+<p>Index / source group (default <code>default</code>).</p>
+<p><a id="link-2"></a></p>
+<h5 id="link_2">link?<a class="headerlink" href="#link_2" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>link?</strong>: <code>string</code></p>
+</blockquote>
+<p>Public URL of the original.</p>
+<p><a id="name-4"></a></p>
+<h5 id="name_4">name?<a class="headerlink" href="#name_4" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>name?</strong>: <code>string</code></p>
+</blockquote>
+<p>Display name; defaults to the file name on the server.</p>
+<p><a id="selected-2"></a></p>
+<h5 id="selected_2">selected?<a class="headerlink" href="#selected_2" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>selected?</strong>: <code>boolean</code></p>
+</blockquote>
+<p>Whether the document takes part in retrieval (default true).</p>
+<hr />
+<p><a id="userdetails"></a></p>
+<h3 id="userdetails">UserDetails<a class="headerlink" href="#userdetails" title="Permanent link">&para;</a></h3>
+<p>The signed-in user, as returned by <code>GET /auth/me</code> and <code>POST /auth/login</code>.</p>
+<h4 id="properties_19">Properties<a class="headerlink" href="#properties_19" title="Permanent link">&para;</a></h4>
+<p><a id="email-1"></a></p>
+<h5 id="email_1">email<a class="headerlink" href="#email_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>email</strong>: <code>string</code></p>
+</blockquote>
+<p>Contact email of the account.</p>
+<p><a id="role-2"></a></p>
+<h5 id="role_2">role<a class="headerlink" href="#role_2" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>role</strong>: <code>string</code></p>
+</blockquote>
+<p>Role, which decides the pages and actions available.</p>
+<p><a id="username-1"></a></p>
+<h5 id="username_1">username<a class="headerlink" href="#username_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>username</strong>: <code>string</code></p>
+</blockquote>
+<p>Login name.</p>
+<h2 id="type-aliases">Type Aliases<a class="headerlink" href="#type-aliases" title="Permanent link">&para;</a></h2>
+<p><a id="castkind"></a></p>
+<h3 id="castkind">CastKind<a class="headerlink" href="#castkind" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>CastKind</strong> = <code>"int"</code> | <code>"str"</code></p>
+</blockquote>
+<p>Type a facet value captured by a regex is cast to before it is compared with metadata.</p>
+<hr />
+<p><a id="chunkstrategy"></a></p>
+<h3 id="chunkstrategy">ChunkStrategy<a class="headerlink" href="#chunkstrategy" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>ChunkStrategy</strong> = <code>"char"</code> | <code>"token"</code></p>
+</blockquote>
+<p>Unit the chunker measures sizes in: characters or model tokens.</p>
+<hr />
+<p><a id="configdraft"></a></p>
+<h3 id="configdraft">ConfigDraft<a class="headerlink" href="#configdraft" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>ConfigDraft</strong> = <code>Omit</code>\&lt;<a href="#chunkingconfig"><code>ChunkingConfig</code></a>, <code>"id"</code> | <code>"updated_on"</code>&gt;</p>
+</blockquote>
+<p>The editable part of a <a href="#chunkingconfig">ChunkingConfig</a>, used as form state on the chunking page.</p>
+<hr />
+<p><a id="docstatus-1"></a></p>
+<h3 id="docstatus">DocStatus<a class="headerlink" href="#docstatus" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>DocStatus</strong> = <code>"pending"</code> | <code>"processing"</code> | <code>"ready"</code> | <code>"failed"</code></p>
+</blockquote>
+<p>Ingestion lifecycle of an uploaded document: queued, being chunked/indexed, done, or errored.</p>
+<hr />
+<p><a id="normalise-1"></a></p>
+<h3 id="normalise_1">Normalise<a class="headerlink" href="#normalise_1" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Normalise</strong> = <code>"none"</code> | <code>"upper"</code> | <code>"lower"</code> | <code>"greek_upper"</code></p>
+</blockquote>
+<p>How a matched identifier is normalised before comparing it with metadata (<code>greek_upper</code> also strips accents).</p>
+<hr />
+<p><a id="promptkind"></a></p>
+<h3 id="promptkind">PromptKind<a class="headerlink" href="#promptkind" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>PromptKind</strong> = <code>"system"</code> | <code>"condense"</code> | <code>"refusal"</code> | <code>"guard"</code> | <code>"off_topic"</code> | <code>"router_system"</code> | <code>"router_user"</code></p>
+</blockquote>
+<p>Which prompt template a <a href="#prompt">Prompt</a> row holds:
+- <code>system</code>        main answering prompt of the RAG chatbot.
+- <code>condense</code>      rewrites a follow-up question into a standalone one using the chat history.
+- <code>refusal</code>       text returned when the question is out of scope / no context was found.
+- <code>router_system</code> / <code>router_user</code>  system and user templates of the query router (multi-query RAG).
+- <code>guard</code>         relevance check run before retrieval; decides whether the question is on topic.
+- <code>off_topic</code>     text returned when the guard rejects a question.</p>
+<hr />
+<p><a id="role-3"></a></p>
+<h3 id="role_3">Role<a class="headerlink" href="#role_3" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Role</strong> = <code>"admin"</code> | <code>"editor"</code> | <code>string</code></p>
+</blockquote>
+<p>Role of a signed-in administrator. <code>admin</code> can manage other admins; <code>editor</code> cannot.</p>
+<hr />
+<p><a id="rulelanguage"></a></p>
+<h3 id="rulelanguage">RuleLanguage<a class="headerlink" href="#rulelanguage" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>RuleLanguage</strong> = <code>"auto"</code> | <code>"greek"</code> | <code>"generic"</code></p>
+</blockquote>
+<p>Language mode of the retrieval rule engine: auto-detect, Greek-specific rules, or generic rules.</p>
+<hr />
+<p><a id="sourcecounts"></a></p>
+<h3 id="sourcecounts">SourceCounts<a class="headerlink" href="#sourcecounts" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>SourceCounts</strong> = <code>Record</code>\&lt;<code>string</code>, <code>number</code>&gt;</p>
+</blockquote>
+<p>Count of indexed chunks per source / index name, e.g. <code>{ syllabus: 120 }</code>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../main/" class="btn btn-neutral float-left" title="main"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../pages/admins/" class="btn btn-neutral float-right" title="admins">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../../main/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../pages/admins/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/funcs/rag/rule_engine/" />
+      <link rel="shortcut icon" href="../../../../../img/favicon.ico" />
+    <title>rule_engine - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "rule_engine";
+        var mkdocs_page_input_path = "reference/backend/funcs/rag/rule_engine.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/funcs/rag/rule_engine/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >funcs</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../../aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" >rag</a>
+    <ul class="current">
+                <li class="toctree-l4"><a class="reference internal" href="../load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4 current"><a class="reference internal current" href="#">rule_engine</a>
+    <ul class="current">
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.rule_engine--why-this-file-exists">WHY THIS FILE EXISTS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.rule_engine--where-each-rule-applies">WHERE EACH RULE APPLIES</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.rule_engine.log">log</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.rule_engine.PIN_SCORE">PIN_SCORE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.rule_engine.MAX_SIBLING_TOTAL">MAX_SIBLING_TOTAL</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.rule_engine.RuleEngine">RuleEngine</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#funcs.rag.rule_engine.RuleEngine.rules">rules</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#funcs.rag.rule_engine.RuleEngine.nodes">nodes</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#funcs.rag.rule_engine.RuleEngine._by_identifier">_by_identifier</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#funcs.rag.rule_engine.RuleEngine._by_group">_by_group</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#funcs.rag.rule_engine.RuleEngine._build_identifier_index">_build_identifier_index</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#funcs.rag.rule_engine.RuleEngine._build_sibling_index">_build_sibling_index</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#funcs.rag.rule_engine.RuleEngine.apply">apply</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#funcs.rag.rule_engine.RuleEngine._nudge">_nudge</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#funcs.rag.rule_engine.RuleEngine._pin">_pin</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#funcs.rag.rule_engine.RuleEngine._raise_existing">_raise_existing</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#funcs.rag.rule_engine.RuleEngine._complete">_complete</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.rag.rule_engine.fold_query">fold_query</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">funcs</li>
+          <li class="breadcrumb-item">rag</li>
+      <li class="breadcrumb-item active">rule_engine</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/funcs/rag/rule_engine.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="funcsragrule_engine"><code>funcs.rag.rule_engine</code><a class="headerlink" href="#funcsragrule_engine" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Applying the stored RuleSet during retrieval.</p>
+<h3 id="funcs.rag.rule_engine--why-this-file-exists">WHY THIS FILE EXISTS<a class="headerlink" href="#funcs.rag.rule_engine--why-this-file-exists" title="Permanent link">&para;</a></h3>
+<p><code>funcs/rules.py</code> is the most carefully debugged file in the codebase. The
+<code>normalise</code>/<code>normalize</code> split, <code>sibling_groups</code> vs <code>siblings_groups</code>, the
+misplaced paren in <code>is_empty</code>, the preset's <code>\d{2,4}</code> -- every one of those
+fixes restored a value that nothing read.</p>
+<p><code>rules.parse</code> had exactly one caller: <code>fast_api.write_retrieval_config</code>, where
+it validated the request body and threw the result away. <code>text_tokenize.
+get_tokenizer</code> -- the function whose docstring says identifier rules are folded
+in so that a course code typed in either alphabet produces the same BM25 token
+-- had no callers at all. <code>HybridRetriever</code> built BM25 with a fixed stemmer and
+stopword list and never saw a RuleSet.</p>
+<p>What made it hard to notice is that the system RESPONDED to rule changes:
+<code>indexing._cache_key</code> folds in <code>RetrievalConfig.updated_on</code>, so editing rules
+in the dashboard invalidated the cached retriever and rebuilt it. It rebuilt
+the identical object.</p>
+<p>So: identifier_boosts, facet_boosts and sibling_groups were configured,
+validated, stored, displayed, cache-invalidated, and inert. This module is
+where they take effect.</p>
+<h3 id="funcs.rag.rule_engine--where-each-rule-applies">WHERE EACH RULE APPLIES<a class="headerlink" href="#funcs.rag.rule_engine--where-each-rule-applies" title="Permanent link">&para;</a></h3>
+<p>Deliberately all POST-FUSION, over the node list, rather than inside BM25.
+Nothing here depends on the internals of <code>llama_index.retrievers.bm25</code>, whose
+constructor signature has changed between releases; a rule that stops working
+because a dependency moved is exactly the failure this file is fixing.</p>
+<pre class="highlight"><code>IdentifierBoost -&gt; pin. The query names ECE_AK705; every chunk carrying
+                   that course_code is forced to the front of the pool,
+                   even if neither retrieval leg surfaced it. "Asking for
+                   that record" is not a similarity question.
+
+FacetBoost      -&gt; nudge. The query says "7ου εξαμήνου"; chunks whose
+                   `semester` is 7 get a small additive bonus. Soft and
+                   non-excluding on purpose: a mis-parse costs a little
+                   relevance rather than every result, which is the
+                   opposite of what apply_semester_filter used to do.
+
+SiblingGroup    -&gt; complete. A course record split across three chunks
+                   answers badly from one of them: contact hours in the
+                   first, ECTS in the second. If any chunk of a group is
+                   retrieved, its siblings come too.</code></pre>
+<p>Order matters and is fixed: nudge, then pin, then complete. Pinning after
+nudging means a boost cannot displace an exact identifier match; completing
+last means siblings are pulled for whatever actually survived.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.rule_engine.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.rule_engine.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.rule_engine.PIN_SCORE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">PIN_SCORE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.rule_engine.PIN_SCORE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">PIN_SCORE = 1000.0</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.rag.rule_engine.MAX_SIBLING_TOTAL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">MAX_SIBLING_TOTAL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.rule_engine.MAX_SIBLING_TOTAL" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">MAX_SIBLING_TOTAL = 60</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="funcs.rag.rule_engine.RuleEngine" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RuleEngine</span>
+
+
+<a href="#funcs.rag.rule_engine.RuleEngine" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">RuleEngine(rules: RuleSet | None, nodes: Sequence)</code></pre>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Compiled rules plus the corpus index they run against.</p>
+<p>Built once per retriever (i.e. per ruleset revision and per ingest, which
+is what <code>indexing._cache_key</code> already keys on) rather than per query: the
+metadata_key -&gt; value -&gt; nodes maps below are a full pass over the corpus.</p>
+
+        <p>Compile <code>rules</code> against the corpus <code>nodes</code>.</p>
+<p>Builds lookup tables once (identifier value -&gt; nodes, group value -&gt; nodes)
+so applying the rules per query needs no scan of the corpus.</p>
+
+
+
+
+
+
+
+                  <details class="quote">
+                    <summary>Source code in <code>backend/funcs/rag/rule_engine.py</code></summary>
+                    <pre class="highlight"><code class="language-python">def __init__(self, rules: RuleSet | None, nodes: Sequence):
+    """
+    Compile ``rules`` against the corpus ``nodes``.
+
+    Builds lookup tables once (identifier value -&gt; nodes, group value -&gt; nodes)
+    so applying the rules per query needs no scan of the corpus.
+    """
+    self.rules = rules
+    self.nodes = list(nodes or ())
+
+    # metadata_key -&gt; normalised value -&gt; [node]
+    self._by_identifier: dict[str, dict[str, list]] = {}
+    # group_by key -&gt; value -&gt; [node]
+    self._by_group: dict[str, dict[str, list]] = {}
+
+    if rules is None or rules.is_empty:
+        log.info("No retrieval rules configured; rule engine is a no-op")
+        return
+
+    self._build_identifier_index()
+    self._build_sibling_index()
+
+    log.info(
+        "Rule engine ready: %d identifier boost(s), %d facet boost(s), "
+        "%d sibling group(s) over %d nodes",
+        len(rules.identifier_boosts), len(rules.facet_boosts),
+        len(rules.sibling_groups), len(self.nodes),
+    )</code></pre>
+                  </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.rag.rule_engine.RuleEngine.rules" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">rules</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.rule_engine.RuleEngine.rules" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">rules = rules</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.rag.rule_engine.RuleEngine.nodes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">nodes</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.rule_engine.RuleEngine.nodes" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">nodes = list(nodes or ())</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.rag.rule_engine.RuleEngine._by_identifier" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_by_identifier</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.rule_engine.RuleEngine._by_identifier" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_by_identifier: dict[str, dict[str, list]] = {}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.rag.rule_engine.RuleEngine._by_group" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_by_group</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.rag.rule_engine.RuleEngine._by_group" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_by_group: dict[str, dict[str, list]] = {}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.rag.rule_engine.RuleEngine._build_identifier_index" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_build_identifier_index</span>
+
+
+<a href="#funcs.rag.rule_engine.RuleEngine._build_identifier_index" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_build_identifier_index() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Index nodes by the normalised value of each identifier rule's metadata key.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/rule_engine.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _build_identifier_index(self) -&gt; None:
+    """Index nodes by the normalised value of each identifier rule's metadata key."""
+    from funcs.rules import _normalise  # same folding the rule declares
+
+    for rule in self.rules.identifier_boosts:
+        bucket: dict[str, list] = {}
+        for node in self.nodes:
+            raw = (node.metadata or {}).get(rule.metadata_key)
+            if raw in (None, ""):
+                continue
+            key = _normalise(str(raw), rule.normalise)
+            bucket.setdefault(key, []).append(node)
+        self._by_identifier[rule.name] = bucket
+        log.debug("identifier %r indexed %d distinct value(s)",
+                  rule.name, len(bucket))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.rag.rule_engine.RuleEngine._build_sibling_index" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_build_sibling_index</span>
+
+
+<a href="#funcs.rag.rule_engine.RuleEngine._build_sibling_index" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_build_sibling_index() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Index nodes by their <code>group_by</code> value for each sibling group they participate in.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/rule_engine.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _build_sibling_index(self) -&gt; None:
+    """
+    Index nodes by their ``group_by`` value for each sibling group they participate in.
+    """
+    for group in self.rules.sibling_groups:
+        bucket: dict[str, list] = {}
+        for node in self.nodes:
+            metadata = node.metadata or {}
+            if not group.participates(metadata):
+                continue
+            value = metadata.get(group.group_by)
+            if value in (None, ""):
+                continue
+            bucket.setdefault(str(value), []).append(node)
+        self._by_group[group.group_by] = bucket</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.rag.rule_engine.RuleEngine.apply" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">apply</span>
+
+
+<a href="#funcs.rag.rule_engine.RuleEngine.apply" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">apply(query: str, hits: list[NodeWithScore]) -&gt; list[NodeWithScore]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Nudge, pin, complete. Returns a new list, best first.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/rule_engine.py</code></summary>
+              <pre class="highlight"><code class="language-python">def apply(self, query: str, hits: list[NodeWithScore]) -&gt; list[NodeWithScore]:
+    """Nudge, pin, complete. Returns a new list, best first."""
+    if self.rules is None or self.rules.is_empty:
+        return hits
+
+    hits = self._nudge(query, hits)
+    hits = self._pin(query, hits)
+    hits = self._complete(hits)
+    return hits</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.rag.rule_engine.RuleEngine._nudge" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_nudge</span>
+
+
+<a href="#funcs.rag.rule_engine.RuleEngine._nudge" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_nudge(query: str, hits: list[NodeWithScore]) -&gt; list[NodeWithScore]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Raise the score of hits whose metadata matches a facet (e.g. semester) named in the query.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/rule_engine.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _nudge(self, query: str, hits: list[NodeWithScore]) -&gt; list[NodeWithScore]:
+    """
+    Raise the score of hits whose metadata matches a facet (e.g. semester) named in the query.
+    """
+    wanted: list[tuple[str, object, float]] = []
+    for rule in self.rules.facet_boosts:
+        value = rule.value_in(query)
+        if value is not None:
+            wanted.append((rule.metadata_key, value, rule.weight))
+
+    if not wanted:
+        return hits
+
+    for hit in hits:
+        metadata = hit.node.metadata or {}
+        bonus = 0.0
+        for key, value, weight in wanted:
+            # Compared as strings: the corpus holds 7 from one parser and
+            # "7" from the next. See metadata_schema.normalize.
+            if str(metadata.get(key, "")).strip() == str(value):
+                bonus += weight
+        if bonus and hit.score is not None:
+            hit.score += bonus
+
+    hits.sort(key=lambda h: h.score if h.score is not None else 0.0,
+              reverse=True)
+    log.debug("facet nudge applied for %s", [w[:2] for w in wanted])
+    return hits</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.rag.rule_engine.RuleEngine._pin" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_pin</span>
+
+
+<a href="#funcs.rag.rule_engine.RuleEngine._pin" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_pin(query: str, hits: list[NodeWithScore]) -&gt; list[NodeWithScore]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Add the nodes carrying an identifier named in the query (e.g. a course
+code) to the hits, if retrieval missed them, so they cannot be lost.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/rule_engine.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _pin(self, query: str, hits: list[NodeWithScore]) -&gt; list[NodeWithScore]:
+    """
+    Add the nodes carrying an identifier named in the query (e.g. a course
+    code) to the hits, if retrieval missed them, so they cannot be lost.
+    """
+    present = {h.node.node_id for h in hits}
+    pinned: list[NodeWithScore] = []
+
+    for rule in self.rules.identifier_boosts:
+        values = rule.found_in(query)
+        if not values:
+            continue
+        bucket = self._by_identifier.get(rule.name, {})
+        for value in values:
+            for node in bucket.get(value, ()):
+                if node.node_id in present:
+                    continue
+                present.add(node.node_id)
+                pinned.append(
+                    NodeWithScore(node=node, score=PIN_SCORE * rule.weight)
+                )
+        if values:
+            log.info("identifier %r matched %s in the query",
+                     rule.name, sorted(values))
+
+    if not pinned:
+        # The identifier was named and the chunks carrying it were already
+        # retrieved. Raise them anyway -- an exact match should not sit at
+        # rank nine because a paraphrase scored better.
+        return self._raise_existing(query, hits)
+
+    return pinned + self._raise_existing(query, hits)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.rag.rule_engine.RuleEngine._raise_existing" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_raise_existing</span>
+
+
+<a href="#funcs.rag.rule_engine.RuleEngine._raise_existing" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_raise_existing(query: str, hits: list[NodeWithScore]) -&gt; list[NodeWithScore]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Move hits that match an identifier named in the query to the top of the list.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/rule_engine.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _raise_existing(self, query: str,
+                    hits: list[NodeWithScore]) -&gt; list[NodeWithScore]:
+    """Move hits that match an identifier named in the query to the top of the list."""
+    from funcs.rules import _normalise
+
+    targets: list[tuple] = []
+    for rule in self.rules.identifier_boosts:
+        values = rule.found_in(query)
+        if values:
+            targets.append((rule, values))
+    if not targets:
+        return hits
+
+    def is_match(hit: NodeWithScore) -&gt; bool:
+        """
+        True if the hit's metadata carries one of the identifiers found in the query.
+        """
+        metadata = hit.node.metadata or {}
+        return any(rule.matches(metadata, values) for rule, values in targets)
+
+    matched = [h for h in hits if is_match(h)]
+    if not matched:
+        return hits
+    rest = [h for h in hits if not is_match(h)]
+    return matched + rest</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.rag.rule_engine.RuleEngine._complete" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_complete</span>
+
+
+<a href="#funcs.rag.rule_engine.RuleEngine._complete" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_complete(hits: list[NodeWithScore]) -&gt; list[NodeWithScore]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Add the missing siblings of each hit (nodes sharing its group, e.g. the
+other parts of the same table), scored just below the hit that pulled them in.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/rule_engine.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _complete(self, hits: list[NodeWithScore]) -&gt; list[NodeWithScore]:
+    """
+    Add the missing siblings of each hit (nodes sharing its group, e.g. the
+    other parts of the same table), scored just below the hit that pulled them in.
+    """
+    if not self.rules.sibling_groups:
+        return hits
+
+    present = {h.node.node_id for h in hits}
+    added: list[NodeWithScore] = []
+    # Siblings inherit a score just under the hit that pulled them in, so
+    # they sit beside it rather than at the bottom of the list.
+    for group in self.rules.sibling_groups:
+        bucket = self._by_group.get(group.group_by, {})
+        if not bucket:
+            continue
+        for hit in list(hits):
+            metadata = hit.node.metadata or {}
+            if not group.participates(metadata):
+                continue
+            value = metadata.get(group.group_by)
+            if value in (None, ""):
+                continue
+            siblings = bucket.get(str(value), ())
+            taken = 0
+            base = hit.score if hit.score is not None else 0.0
+            for node in siblings:
+                if taken &gt;= group.max_siblings:
+                    break
+                if node.node_id in present:
+                    continue
+                present.add(node.node_id)
+                added.append(NodeWithScore(node=node, score=base * 0.99))
+                taken += 1
+                if len(added) &gt;= MAX_SIBLING_TOTAL:
+                    break
+            if len(added) &gt;= MAX_SIBLING_TOTAL:
+                break
+
+    if not added:
+        return hits
+
+    log.info("sibling grouping added %d chunk(s)", len(added))
+    merged = hits + added
+    merged.sort(key=lambda h: h.score if h.score is not None else 0.0,
+                reverse=True)
+    return merged</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.rag.rule_engine.fold_query" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">fold_query</span>
+
+
+<a href="#funcs.rag.rule_engine.fold_query" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">fold_query(rules: RuleSet | None, query: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Apply the ruleset's identifier normalisation to a query string.</p>
+<p>The counterpart to what <code>identifiers.fold</code> does for the built-in patterns,
+for the patterns an admin configured. Runs before retrieval so that BM25
+sees the same spelling the index holds -- which is what
+<code>text_tokenize.get_tokenizer</code> was written to do and was never called to do.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/rag/rule_engine.py</code></summary>
+              <pre class="highlight"><code class="language-python">def fold_query(rules: RuleSet | None, query: str) -&gt; str:
+    """
+    Apply the ruleset's identifier normalisation to a query string.
+
+    The counterpart to what `identifiers.fold` does for the built-in patterns,
+    for the patterns an admin configured. Runs before retrieval so that BM25
+    sees the same spelling the index holds -- which is what
+    `text_tokenize.get_tokenizer` was written to do and was never called to do.
+    """
+    if not query or rules is None or not rules.identifier_boosts:
+        return query
+    from funcs.rules import _normalise
+
+    out = query
+    for rule in rules.identifier_boosts:
+        out = rule.regex.sub(
+            lambda m, r=rule: _normalise(m.group(0), r.normalise), out
+        )
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../normalize/" class="btn btn-neutral float-left" title="normalize"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../store/" class="btn btn-neutral float-right" title="store">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../normalize/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../store/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../../..";</script>
+    <script src="../../../../../js/theme_extra.js"></script>
+    <script src="../../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../../js/mermaid-init.js"></script>
+      <script src="../../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

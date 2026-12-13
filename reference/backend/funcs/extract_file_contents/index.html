@@ -1,0 +1,3754 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/funcs/extract_file_contents/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>extract_file_contents - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "extract_file_contents";
+        var mkdocs_page_input_path = "reference/backend/funcs/extract_file_contents.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/funcs/extract_file_contents/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >funcs</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">extract_file_contents</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents.logger">logger</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents.__all__">__all__</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._ENCODINGS">_ENCODINGS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._FENCE">_FENCE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._JSON_DROP">_JSON_DROP</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._JSON_RENAME">_JSON_RENAME</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._JSON_LEAD">_JSON_LEAD</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._JSON_MAX_COLUMNS">_JSON_MAX_COLUMNS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._JSON_TITLE_KEYS">_JSON_TITLE_KEYS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._JSON_URL_KEYS">_JSON_URL_KEYS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._JSON_MAX_VALUE_CHARS">_JSON_MAX_VALUE_CHARS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._ATOMIC_MAX_WORDS">_ATOMIC_MAX_WORDS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._VALUE_CELL_RE">_VALUE_CELL_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents.HARD_BREAK">HARD_BREAK</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._BREAK_MARGIN">_BREAK_MARGIN</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._SPACE_WIDTH">_SPACE_WIDTH</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._CODE_EXTS">_CODE_EXTS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents.REGISTRY">REGISTRY</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents.SUPPORTED">SUPPORTED</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents.ExtractionError">ExtractionError</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents.MissingDependency">MissingDependency</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._HTMLText">_HTMLText</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.extract_file_contents._HTMLText._DROP">_DROP</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.extract_file_contents._HTMLText._VOID">_VOID</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.extract_file_contents._HTMLText._BLOCK">_BLOCK</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.extract_file_contents._HTMLText._parts">_parts</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.extract_file_contents._HTMLText._muted">_muted</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.extract_file_contents._HTMLText.handle_starttag">handle_starttag</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.extract_file_contents._HTMLText.handle_startendtag">handle_startendtag</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.extract_file_contents._HTMLText.handle_endtag">handle_endtag</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.extract_file_contents._HTMLText.handle_data">handle_data</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#funcs.extract_file_contents._HTMLText.result">result</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._is_record_shaped">_is_record_shaped</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._records_to_sections">_records_to_sections</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._flatten_record">_flatten_record</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._records_to_table">_records_to_table</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents.render_json_records">render_json_records</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_json">_read_json</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_jsonl">_read_jsonl</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._decode">_decode</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._tidy">_tidy</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._localname">_localname</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._ooxml_text">_ooxml_text</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._html_to_text">_html_to_text</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._slide_sort_key">_slide_sort_key</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_plain">_read_plain</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_delimited">_read_delimited</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_tsv">_read_tsv</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_html">_read_html</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_xml">_read_xml</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_docx">_read_docx</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_pptx">_read_pptx</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._require">_require</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_xlsx">_read_xlsx</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._cluster_lines">_cluster_lines</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._find_gutters">_find_gutters</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._columns_from_gutters">_columns_from_gutters</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._assign_columns">_assign_columns</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._words_in">_words_in</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._row_line_cells">_row_line_cells</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._split_merged_row">_split_merged_row</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._nested_in">_nested_in</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._expand_merged_rows">_expand_merged_rows</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._coalesce_headerless">_coalesce_headerless</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._forward_fill">_forward_fill</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._visual_lines">_visual_lines</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._mark_cell">_mark_cell</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._mark_hard_breaks">_mark_hard_breaks</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._flatten_cell">_flatten_cell</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._render_table">_render_table</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._select_table_rows">_select_table_rows</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._table_is_plausible">_table_is_plausible</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._extract_page">_extract_page</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents.extract_pdf">extract_pdf</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_pdf_simple">_read_pdf_simple</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents.pdf_needs_ocr">pdf_needs_ocr</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_pdf">_read_pdf</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_rtf">_read_rtf</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_epub">_read_epub</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents._read_ipynb">_read_ipynb</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents.register">register</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents.extract">extract</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.extract_file_contents.extract_bytes">extract_bytes</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">funcs</li>
+      <li class="breadcrumb-item active">extract_file_contents</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/funcs/extract_file_contents.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="funcsextract_file_contents"><code>funcs.extract_file_contents</code><a class="headerlink" href="#funcsextract_file_contents" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Plain-text extraction for every supported upload format.</p>
+<p><code>extract(path)</code> picks a reader from <code>REGISTRY</code> by file extension and
+returns the file's text, tidied (normalised newlines and spaces, at most one
+blank line in a row). <code>SUPPORTED</code> is the set of extensions with a reader;
+<code>register()</code> adds one.</p>
+<p>Formats: plain text and code, CSV/TSV, JSON/JSONL (record lists rendered as
+"key: value" blocks), HTML/XML, DOCX, PPTX (slides + notes), XLSX, PDF,
+RTF, EPUB and Jupyter notebooks.</p>
+<p>PDF extraction (<code>extract_pdf</code>) is layout-aware: it uses pdfplumber word
+coordinates to find tables and text columns, keeps table rows together,
+splits rows that were merged visually, and can mark page boundaries. A
+simpler pypdf path is used when layout is off.</p>
+<p>Optional libraries are imported only when their format is read; a missing
+one raises <code>MissingDependency</code> naming the package to install. Unreadable
+files raise <code>ExtractionError</code>.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents.logger" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">logger</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents.logger" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">logger = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents.__all__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">__all__</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents.__all__" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">__all__ = ['extract', 'extract_bytes', 'extract_pdf', 'pdf_needs_ocr', 'register', 'SUPPORTED', 'ExtractionError', 'MissingDependency']</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._ENCODINGS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ENCODINGS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._ENCODINGS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ENCODINGS = ('utf-8-sig', 'utf-8', 'cp1252', 'latin-1')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._FENCE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_FENCE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._FENCE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_FENCE = '`' * 3</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._JSON_DROP" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_JSON_DROP</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._JSON_DROP" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_JSON_DROP = {'id', 'uuid', '_id', 'page_context', 'raw', 'html'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._JSON_RENAME" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_JSON_RENAME</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._JSON_RENAME" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_JSON_RENAME = {'source': 'url', 'link': 'profile_link'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._JSON_LEAD" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_JSON_LEAD</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._JSON_LEAD" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_JSON_LEAD = ('lastname', 'firstname', 'name', 'fullname', 'title', 'course')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._JSON_MAX_COLUMNS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_JSON_MAX_COLUMNS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._JSON_MAX_COLUMNS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_JSON_MAX_COLUMNS = 40</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._JSON_TITLE_KEYS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_JSON_TITLE_KEYS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._JSON_TITLE_KEYS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_JSON_TITLE_KEYS = ('page_title', 'title', 'name', 'heading')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._JSON_URL_KEYS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_JSON_URL_KEYS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._JSON_URL_KEYS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_JSON_URL_KEYS = ('page_link', 'url', 'link', 'source')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._JSON_MAX_VALUE_CHARS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_JSON_MAX_VALUE_CHARS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._JSON_MAX_VALUE_CHARS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_JSON_MAX_VALUE_CHARS = 200</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._ATOMIC_MAX_WORDS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ATOMIC_MAX_WORDS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._ATOMIC_MAX_WORDS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ATOMIC_MAX_WORDS = 3</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._VALUE_CELL_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_VALUE_CELL_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._VALUE_CELL_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_VALUE_CELL_RE = re.compile('^\\d{1,2}(?::\\d{2})?\\s*[-–—]\\s*\\d{1,2}(?::\\d{2})?$|^\\d{1,2}\\s*[/.\\-]\\s*\\d{1,2}(?:\\s*[/.\\-]\\s*\\d{2,4})?$|^[Α-ΩA-Z][Α-ΩA-Z0-9./&amp;]{1,9}$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents.HARD_BREAK" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">HARD_BREAK</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents.HARD_BREAK" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">HARD_BREAK = '\u2028'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._BREAK_MARGIN" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_BREAK_MARGIN</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._BREAK_MARGIN" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_BREAK_MARGIN = 25.0</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._SPACE_WIDTH" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_SPACE_WIDTH</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._SPACE_WIDTH" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_SPACE_WIDTH = 3.0</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents._CODE_EXTS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_CODE_EXTS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._CODE_EXTS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_CODE_EXTS = '\n .txt .md .markdown .rst .log .ini .cfg .conf .toml .yaml .yml .env\n .py .js .jsx .ts .tsx .java .c .h .cpp .hpp .cs .go .rs .rb .php .swift\n .kt .scala .sh .bash .zsh .sql .r .m .pl .lua .vim .dockerfile .tex\n'.split()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents.REGISTRY" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">REGISTRY</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents.REGISTRY" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">REGISTRY: dict[str, Callable[[Path], str]] = {'.csv': _read_delimited, '.tsv': _read_tsv, '.json': _read_json, '.jsonl': _read_jsonl, '.ndjson': _read_jsonl, '.html': _read_html, '.htm': _read_html, '.xhtml': _read_html, '.xml': _read_xml, '.docx': _read_docx, '.pptx': _read_pptx, '.xlsx': _read_xlsx, '.xlsm': _read_xlsx, '.pdf': _read_pdf, '.rtf': _read_rtf, '.epub': _read_epub, '.ipynb': _read_ipynb}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.extract_file_contents.SUPPORTED" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">SUPPORTED</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents.SUPPORTED" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">SUPPORTED = frozenset(REGISTRY)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="funcs.extract_file_contents.ExtractionError" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ExtractionError</span>
+
+
+<a href="#funcs.extract_file_contents.ExtractionError" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="Exception">Exception</span></code></p>
+
+
+
+        <p>Raised when a file cannot be parsed</p>
+
+
+
+
+
+
+
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="funcs.extract_file_contents.MissingDependency" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">MissingDependency</span>
+
+
+<a href="#funcs.extract_file_contents.MissingDependency" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="Exception">Exception</span></code></p>
+
+
+
+        <p>Raised when an optional library is needed but not installed</p>
+
+
+
+
+
+
+
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="funcs.extract_file_contents._HTMLText" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">_HTMLText</span>
+
+
+<a href="#funcs.extract_file_contents._HTMLText" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_HTMLText()</code></pre>
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="html.parser.HTMLParser">HTMLParser</span></code></p>
+
+
+
+        <p>HTMLParser that keeps visible text, drops script/style/head, and starts a new line at block elements.</p>
+
+        <p>Start with no text collected and no muted (dropped) element open.</p>
+
+
+
+
+
+
+
+                  <details class="quote">
+                    <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+                    <pre class="highlight"><code class="language-python">def __init__(self) -&gt; None:
+    """Start with no text collected and no muted (dropped) element open."""
+    super().__init__(convert_charrefs=True)
+    self._parts: list[str] = []
+    self._muted = 0</code></pre>
+                  </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.extract_file_contents._HTMLText._DROP" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_DROP</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._HTMLText._DROP" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_DROP = {'script', 'style', 'head', 'noscript', 'svg', 'template'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.extract_file_contents._HTMLText._VOID" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_VOID</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._HTMLText._VOID" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_VOID = {'meta', 'link', 'br', 'hr', 'img', 'input', 'source', 'area', 'col'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.extract_file_contents._HTMLText._BLOCK" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_BLOCK</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._HTMLText._BLOCK" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_BLOCK = {'p', 'br', 'div', 'li', 'tr', 'section', 'article', 'header', 'footer', 'blockquote', 'pre', 'hr', 'table', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.extract_file_contents._HTMLText._parts" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_parts</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._HTMLText._parts" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_parts: list[str] = []</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="funcs.extract_file_contents._HTMLText._muted" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_muted</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#funcs.extract_file_contents._HTMLText._muted" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_muted = 0</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.extract_file_contents._HTMLText.handle_starttag" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">handle_starttag</span>
+
+
+<a href="#funcs.extract_file_contents._HTMLText.handle_starttag" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">handle_starttag(tag, attrs)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Mute text inside dropped tags; break the line at block tags.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def handle_starttag(self, tag, attrs):
+    """Mute text inside dropped tags; break the line at block tags."""
+    if tag in self._DROP: self._muted +=1
+    elif tag in self._BLOCK: self._parts.append('\n')</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.extract_file_contents._HTMLText.handle_startendtag" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">handle_startendtag</span>
+
+
+<a href="#funcs.extract_file_contents._HTMLText.handle_startendtag" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">handle_startendtag(tag, attrs)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Break the line at self-closing block tags such as <br/>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def handle_startendtag(self, tag, attrs):
+    """Break the line at self-closing block tags such as &lt;br/&gt;."""
+    if tag in self._BLOCK: self._parts.append('\n')</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.extract_file_contents._HTMLText.handle_endtag" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">handle_endtag</span>
+
+
+<a href="#funcs.extract_file_contents._HTMLText.handle_endtag" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">handle_endtag(tag)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Close a muted section, or break the line after a block tag.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def handle_endtag(self, tag):
+    """Close a muted section, or break the line after a block tag."""
+    if tag in self._DROP: self._muted = max(0, self._muted - 1)
+    elif tag in self._BLOCK: self._parts.append('\n')</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.extract_file_contents._HTMLText.handle_data" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">handle_data</span>
+
+
+<a href="#funcs.extract_file_contents._HTMLText.handle_data" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">handle_data(data)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Keep text unless inside a dropped tag.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def handle_data(self, data):
+    """Keep text unless inside a dropped tag."""
+    if not self._muted: self._parts.append(data)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="funcs.extract_file_contents._HTMLText.result" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">result</span>
+
+
+<a href="#funcs.extract_file_contents._HTMLText.result" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">result() -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The collected text, tidied.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def result(self) -&gt; str:
+    """The collected text, tidied."""
+    return _tidy("".join(self._parts))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._is_record_shaped" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_is_record_shaped</span>
+
+
+<a href="#funcs.extract_file_contents._is_record_shaped" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_is_record_shaped(rows: list[dict]) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>True if a JSON list looks like records with short field values (median length under the limit), not long prose.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _is_record_shaped(rows: list[dict]) -&gt; bool:
+    """
+    True if a JSON list looks like records with short field values (median length under the limit), not long prose.
+    """
+    for key in {k for r in rows for k in r}:
+        values = sorted(len(r[key]) for r in rows if r.get(key))
+        if values and values[len(values) // 2] &gt; _JSON_MAX_VALUE_CHARS:
+            return False
+    return True</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._records_to_sections" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_records_to_sections</span>
+
+
+<a href="#funcs.extract_file_contents._records_to_sections" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_records_to_sections(rows: list[dict]) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One markdown section per record: heading, url, body.</p>
+<p>_parse_blocks already turns '## heading' into the section stack, so the
+page title reaches chunk metadata and the citation label without any
+special casing, and the body is chunked by the normal prose path.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _records_to_sections(rows: list[dict]) -&gt; str:
+    """
+    One markdown section per record: heading, url, body.
+
+    _parse_blocks already turns '## heading' into the section stack, so the
+    page title reaches chunk metadata and the citation label without any
+    special casing, and the body is chunked by the normal prose path.
+    """
+    out = []
+    for row in rows:
+        title = next((row[k] for k in _JSON_TITLE_KEYS if row.get(k)), "")
+        url = next((row[k] for k in _JSON_URL_KEYS if row.get(k)), "")
+        body = "\n\n".join(
+            f"{k}: {v}" if len(v) &lt; 120 else v
+            for k, v in row.items()
+            if v and k not in _JSON_TITLE_KEYS and k not in _JSON_URL_KEYS
+        )
+        if not body:
+            continue
+        head = f"## {title}" if title else "##"
+        out.append(f"{head}\n{url}\n\n{body}" if url else f"{head}\n\n{body}")
+    return "\n\n".join(out)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._flatten_record" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_flatten_record</span>
+
+
+<a href="#funcs.extract_file_contents._flatten_record" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_flatten_record(record: dict) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One level of nesting is normal in scraped JSON ('metadata': {...}).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _flatten_record(record: dict) -&gt; dict:
+    """One level of nesting is normal in scraped JSON ('metadata': {...})."""
+    out: dict[str, str] = {}
+    for key, value in record.items():
+        if key in _JSON_DROP:
+            continue
+        name = _JSON_RENAME.get(key, key)
+        if isinstance(value, dict):
+            for k, v in _flatten_record(value).items():
+                out.setdefault(k, v)
+        elif isinstance(value, (list, tuple)):
+            joined = ", ".join(str(v) for v in value if v not in (None, ""))
+            if joined:
+                out[name] = " ".join(joined.split()).replace("|", "/")
+        elif value not in (None, "", []):
+            # Values carry stray newlines ('+302610996492\n') and the odd
+            # pipe. Both break the row, neither means anything here.
+            text = " ".join(str(value).split()).replace("|", "/")
+            if text:
+                out[name] = text
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._records_to_table" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_records_to_table</span>
+
+
+<a href="#funcs.extract_file_contents._records_to_table" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_records_to_table(rows: list[dict]) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One markdown table over the union of the records' keys.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _records_to_table(rows: list[dict]) -&gt; str:
+    """One markdown table over the union of the records' keys."""
+    columns: list[str] = []
+    for row in rows:
+        for key in row:
+            if key not in columns:
+                columns.append(key)
+    if not columns or len(columns) &gt; _JSON_MAX_COLUMNS:
+        return ""
+
+    lead = [c for c in _JSON_LEAD if c in columns]
+    columns = lead + [c for c in columns if c not in lead]
+
+    header = "| " + " | ".join(columns) + " |"
+    sep = "|" + "|".join("---" for _ in columns) + "|"
+    body = ["| " + " | ".join(row.get(c, "") for c in columns) + " |"
+            for row in rows]
+    return "\n".join([header, sep, *body])</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents.render_json_records" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">render_json_records</span>
+
+
+<a href="#funcs.extract_file_contents.render_json_records" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">render_json_records(data) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Render a list of objects as a markdown table, or "" if it is not
+record-shaped and should fall back to a plain dump.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def render_json_records(data) -&gt; str:
+    """
+    Render a list of objects as a markdown table, or "" if it is not
+    record-shaped and should fall back to a plain dump.
+    """
+    if isinstance(data, dict):
+        # {"items": [...]} and friends: use the one list-of-objects value.
+        lists = [v for v in data.values()
+                 if isinstance(v, list) and v and isinstance(v[0], dict)]
+        data = lists[0] if len(lists) == 1 else [data]
+    if not isinstance(data, list):
+        return ""
+
+    rows = [_flatten_record(r) for r in data if isinstance(r, dict)]
+    rows = [r for r in rows if r]
+    if len(rows) &lt; 2:
+        return ""
+    if _is_record_shaped(rows):
+        return _records_to_table(rows)
+    return _records_to_sections(rows)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_json" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_json</span>
+
+
+<a href="#funcs.extract_file_contents._read_json" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_json(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text of a JSON file: record lists rendered as readable blocks, otherwise the raw text.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_json(path: Path) -&gt; str:
+    """
+    Text of a JSON file: record lists rendered as readable blocks, otherwise the raw text.
+    """
+    raw = _decode(path.read_bytes())
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        return raw
+    rendered = render_json_records(data)
+    if rendered:
+        return rendered
+    return json.dumps(data, indent=2, ensure_ascii=False)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_jsonl" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_jsonl</span>
+
+
+<a href="#funcs.extract_file_contents._read_jsonl" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_jsonl(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text of a JSON Lines file: valid lines rendered as records, invalid lines kept as text.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_jsonl(path: Path) -&gt; str:
+    """
+    Text of a JSON Lines file: valid lines rendered as records, invalid lines kept as text.
+    """
+    records, lines = [], []
+    for line in _decode(path.read_bytes()).splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            parsed = json.loads(line)
+        except json.JSONDecodeError:
+            lines.append(line)
+            continue
+        records.append(parsed)
+        lines.append(json.dumps(parsed, ensure_ascii=False))
+
+    if records and len(records) == len(lines):
+        rendered = render_json_records(records)
+        if rendered:
+            return rendered
+    return "\n".join(lines)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._decode" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_decode</span>
+
+
+<a href="#funcs.extract_file_contents._decode" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_decode(raw: bytes) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Decode bytes trying each encoding in <code>_ENCODINGS</code> in order; UTF-8 with
+replacement characters as the last resort.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _decode(raw:bytes) -&gt; str:
+    """
+    Decode bytes trying each encoding in ``_ENCODINGS`` in order; UTF-8 with
+    replacement characters as the last resort.
+    """
+    for enc in _ENCODINGS:
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError: continue
+    return raw.decode('utf-8', errors = 'replace')</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._tidy" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_tidy</span>
+
+
+<a href="#funcs.extract_file_contents._tidy" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_tidy(text: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Normalise newlines and spaces, strip each line, and collapse 3+ newlines into one blank line.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _tidy(text:str) -&gt; str:
+    """
+    Normalise newlines and spaces, strip each line, and collapse 3+ newlines into one blank line.
+    """
+    text = text.replace('\r\n', '\n').replace('\r','\n')
+    text = re.sub(r"[ \t\f\v\u00a0]+", " ", text)
+    text = '\n'.join(line.strip() for line in text.split('\n'))
+    text = re.sub(r"\n{3,}", '\n\n', text)
+    return text.strip()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._localname" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_localname</span>
+
+
+<a href="#funcs.extract_file_contents._localname" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_localname(tag: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>XML tag name without its '{namespace}' prefix.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _localname(tag:str) -&gt; str:
+    """XML tag name without its '{namespace}' prefix."""
+    return tag.rpartition("}")[2]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._ooxml_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_ooxml_text</span>
+
+
+<a href="#funcs.extract_file_contents._ooxml_text" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ooxml_text(xml_bytes: bytes) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Pull readable text out of an OOXML part (word/document.xml,
+ppt/slides/slideN.xml, ...). .iter() walks in document order, so we can
+rebuild paragraph breaks by watching for block-level tags.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _ooxml_text(xml_bytes: bytes) -&gt; str:
+    """
+    Pull readable text out of an OOXML part (word/document.xml,
+    ppt/slides/slideN.xml, ...). .iter() walks in document order, so we can
+    rebuild paragraph breaks by watching for block-level tags.
+    """
+
+    try:
+        root = ET.fromstring(xml_bytes)
+    except ET.ParseError as exc:
+        raise ExtractionError(f'malformed OOXML part: {exc}') from exc
+
+    out: list[str] = []
+    for el in root.iter():
+        name = _localname(el.tag)
+        if name == 't': out.append(el.text or "")
+        elif name == 'tab': out.append('\t')
+        elif name in ('br', 'cr', 'p'): out.append('\n')
+    return _tidy("".join(out))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._html_to_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_html_to_text</span>
+
+
+<a href="#funcs.extract_file_contents._html_to_text" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_html_to_text(raw: bytes | str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Visible text of an HTML document (bytes are decoded first).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _html_to_text(raw: bytes | str) -&gt; str:
+    """Visible text of an HTML document (bytes are decoded first)."""
+    parser = _HTMLText()
+    parser.feed(raw if isinstance(raw, str) else _decode(raw))
+    parser.close()
+    return parser.result()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._slide_sort_key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_slide_sort_key</span>
+
+
+<a href="#funcs.extract_file_contents._slide_sort_key" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_slide_sort_key(name: str) -&gt; tuple[int, str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Sort key that orders slide files by their number (slide2 before slide10).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _slide_sort_key(name:str) -&gt; tuple[int,str]:
+    """Sort key that orders slide files by their number (slide2 before slide10)."""
+    m = re.search(r"(\d+)", Path(name).stem)
+    return (int(m.group(1)) if m else 0, name)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_plain" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_plain</span>
+
+
+<a href="#funcs.extract_file_contents._read_plain" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_plain(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text of a plain-text file, with its encoding detected.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_plain(path: Path) -&gt; str:
+    """Text of a plain-text file, with its encoding detected."""
+    return _decode(path.read_bytes())</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_delimited" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_delimited</span>
+
+
+<a href="#funcs.extract_file_contents._read_delimited" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_delimited(path: Path, delimiter: str = ',') -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text of a CSV-like file: one line per non-empty row, cells joined by tabs.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_delimited(path: Path, delimiter: str = ',') -&gt; str:
+    """Text of a CSV-like file: one line per non-empty row, cells joined by tabs."""
+    text = _decode(path.read_bytes())
+    rows = csv.reader(io.StringIO(text), delimiter=delimiter)
+    return '\n'.join('\t'.join(c.strip() for c in row) for row in rows if any(row))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_tsv" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_tsv</span>
+
+
+<a href="#funcs.extract_file_contents._read_tsv" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_tsv(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text of a tab-separated file.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_tsv(path: Path) -&gt; str:
+    """Text of a tab-separated file."""
+    return _read_delimited(path, '\t')</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_html" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_html</span>
+
+
+<a href="#funcs.extract_file_contents._read_html" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_html(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Visible text of an HTML file.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_html(path:Path) -&gt; str:
+    """Visible text of an HTML file."""
+    return _html_to_text(path.read_bytes())</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_xml" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_xml</span>
+
+
+<a href="#funcs.extract_file_contents._read_xml" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_xml(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text content of every XML element; falls back to HTML parsing if the XML is malformed.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_xml(path:Path) -&gt; str:
+    """
+    Text content of every XML element; falls back to HTML parsing if the XML is malformed.
+    """
+    try:
+        root = ET.fromstring(path.read_bytes())
+    except ET.ParseError:
+        return _html_to_text(path.read_bytes())
+    parts = []
+    for el in root.iter():
+        for chunk in (el.text, el.tail):
+            if chunk and chunk.strip():
+                parts.append(chunk.strip())
+    return _tidy('\n'.join(parts))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_docx" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_docx</span>
+
+
+<a href="#funcs.extract_file_contents._read_docx" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_docx(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text of a .docx: the body followed by headers and footers.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_docx(path:Path) -&gt; str:
+    """Text of a .docx: the body followed by headers and footers."""
+    with zipfile.ZipFile(path) as z:
+        parts = ['word/document.xml']
+        parts += sorted(n for n in z.namelist() if re.fullmatch(r'word/(header|footer)\d*\.xml', n))
+        chunks = [_ooxml_text(z.read(p)) for p in parts if p in z.namelist()]
+    return _tidy('\n\n'.join(c for c in chunks if c))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_pptx" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_pptx</span>
+
+
+<a href="#funcs.extract_file_contents._read_pptx" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_pptx(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text of a .pptx: each slide in order, with its speaker notes.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_pptx(path: Path) -&gt; str:
+    """Text of a .pptx: each slide in order, with its speaker notes."""
+    with zipfile.ZipFile(path) as z:
+        slides = sorted((n for n in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)), key = _slide_sort_key)
+        notes = {n for n in z.namelist() if re.fullmatch(r'ppt/notesSlides/notesSlide\d+\.xml', n)}
+        out = []
+        for i, slide in enumerate(slides, 1):
+            body = _ooxml_text(z.read(slide))
+            note_name = f'ppt/notesSlides/notesSlide{i}.xml'
+            if note_name in notes:
+                note = _ooxml_text(z.read(note_name))
+                if note: body += f'\n[notes] {note}'
+            out.append(f"## Slide {i}\n{body}")
+    return _tidy('\n\n'.join(out))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._require" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_require</span>
+
+
+<a href="#funcs.extract_file_contents._require" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_require(module: str, package: str)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Import an optional dependency, or raise MissingDependency telling how to install it.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _require(module:str, package:str):
+    """
+    Import an optional dependency, or raise MissingDependency telling how to install it.
+    """
+    try:
+        return importlib.import_module(module)
+    except ImportError as exc:
+        raise MissingDependency(
+            f"{package} is required to read this file type. Install it with: pip install {package}"
+        ) from exc</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_xlsx" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_xlsx</span>
+
+
+<a href="#funcs.extract_file_contents._read_xlsx" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_xlsx(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text of an .xlsx: every sheet, one tab-separated line per non-empty row (cached values, not formulas).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_xlsx(path: Path) -&gt; str:
+    """
+    Text of an .xlsx: every sheet, one tab-separated line per non-empty row (cached values, not formulas).
+    """
+    load_workbook = _require('openpyxl', 'openpyxl').load_workbook
+    wb = load_workbook(path, read_only=True, data_only=True)
+    try:
+        out = []
+        for ws in wb.worksheets:
+            rows = []
+            for row in ws.iter_rows(values_only = True):
+                if row is None or all(c is None for c in row): continue
+                rows.append('\t'.join("" if c is None else str(c) for c in row))
+            if rows: out.append(f"## Sheet: {ws.title}\n" + '\n'.join(rows))
+        return "\n\n".join(out)
+    finally: wb.close()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._cluster_lines" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_cluster_lines</span>
+
+
+<a href="#funcs.extract_file_contents._cluster_lines" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_cluster_lines(words, y_tol: float = 3.0) -&gt; list[dict]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Group words sharing a baseline into line records with a bounding box.</p>
+<p>Words on the same baseline are only joined if they are also horizontally
+adjacent. Without that second test, the last word of the left column and
+the first word of the right column merge into one line, every line then
+spans the full page, and the gutter becomes invisible to the detector
+below. The gap threshold scales with font size, so it stays well above
+normal (even justified) word spacing and well below a real gutter.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _cluster_lines(words, y_tol: float = 3.0) -&gt; list[dict]:
+    """
+    Group words sharing a baseline into line records with a bounding box.
+
+    Words on the same baseline are only joined if they are also horizontally
+    adjacent. Without that second test, the last word of the left column and
+    the first word of the right column merge into one line, every line then
+    spans the full page, and the gutter becomes invisible to the detector
+    below. The gap threshold scales with font size, so it stays well above
+    normal (even justified) word spacing and well below a real gutter.
+    """
+
+    if not words: return []
+    heights = sorted(w['bottom'] - w['top'] for w in words)
+    median_h = heights[len(heights) // 2] or 10.0
+    gap_tol = max(2.2 * median_h, 10.0)
+
+    lines: list[dict] = []
+    for w in sorted(words, key=lambda w: (round(w['top'], 1), w['x0'])):
+        if (lines and abs(w['top'] - lines[-1]['top']) &lt;= y_tol and w['x0'] - lines[-1]['x1'] &lt;= gap_tol):
+            ln = lines[-1]
+            ln['words'].append(w)
+            ln['x0'] = min(ln['x0'], w['x0'])
+            ln['x1'] = max(ln['x1'], w['x1'])
+            ln['bottom'] = max(ln['bottom'], w['bottom'])
+        else: lines.append({'top': w['top'], 'bottom': w['bottom'], 'x0':w['x0'], 'x1':w['x1'], 'words': [w]})
+
+    for ln in lines:
+        ln['text'] = ' '.join(w['text'] for w in sorted(ln['words'], key=lambda w: w['x0']))
+        ln['kind'] = 'text'
+        del ln['words']
+    return lines</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._find_gutters" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_find_gutters</span>
+
+
+<a href="#funcs.extract_file_contents._find_gutters" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_find_gutters(lines, page_width: float, bins: int = 240, straddle_ratio: float = 0.1, min_gap_ratio: float = 0.03) -&gt; list[tuple[float, float]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Locate vertical whitespace channels that run the height of the page.</p>
+<p>Each line's x-span is projected onto a histogram; a gutter is a run of
+bins almost nothing crosses. Two refinements make this survive real
+documents:</p>
+<ol>
+<li>Lines much wider than the median are dropped before projecting.
+   A full-width title or abstract sitting above a two-column body would
+   otherwise paint straight over the gutter and hide it.</li>
+<li>A small number of crossings is still tolerated, for stray wide
+   elements that survive step 1.</li>
+</ol>
+<p>Page margins are never reported, because they touch the histogram edges.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _find_gutters(lines, page_width: float, bins: int = 240, straddle_ratio: float = 0.1, min_gap_ratio: float = 0.03) -&gt; list[tuple[float, float]]:
+    """
+    Locate vertical whitespace channels that run the height of the page.
+
+    Each line's x-span is projected onto a histogram; a gutter is a run of
+    bins almost nothing crosses. Two refinements make this survive real
+    documents:
+
+    1. Lines much wider than the median are dropped before projecting.
+       A full-width title or abstract sitting above a two-column body would
+       otherwise paint straight over the gutter and hide it.
+    2. A small number of crossings is still tolerated, for stray wide
+       elements that survive step 1.
+
+    Page margins are never reported, because they touch the histogram edges.
+    """
+
+    if len(lines) &lt; 8 or page_width &lt;= 0: return []
+    widths = sorted(ln['x1'] - ln['x0'] for ln in lines)
+    median_w = widths[len(widths) // 2] or page_width
+    body = [ln for ln in lines if (ln['x1'] - ln['x0']) &lt;= 1.6 * median_w]
+    if len(body) &lt; 8: return []
+
+    bin_w = page_width / bins
+    counts = [0] * bins
+    for ln in body:
+        a = max(0, min(bins - 1, int(ln['x0'] / bin_w)))
+        b = max(0, min(bins - 1, int(ln['x1'] / bin_w)))
+        for i in range(a, b + 1): counts[i] += 1
+
+    threshold = max(1, int(len(body) * straddle_ratio))
+    min_gap = max(2, int(min_gap_ratio * bins))
+
+    gutters, i = [], 0
+    while i &lt; bins:
+        if counts[i] &gt;= threshold:
+            i+=1
+            continue
+        j = i
+        while j &lt; bins and counts[j] &lt; threshold: j+=1
+        if i &gt; 0 and j &lt; bins and (j-i) &gt;= min_gap: gutters.append((i * bin_w, j * bin_w))
+        i = j
+    return gutters</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._columns_from_gutters" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_columns_from_gutters</span>
+
+
+<a href="#funcs.extract_file_contents._columns_from_gutters" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_columns_from_gutters(gutters, page_width) -&gt; list[tuple[float, float]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Turn the empty vertical gutters of a page into (x0, x1) column ranges spanning the page width.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _columns_from_gutters(gutters, page_width) -&gt; list[tuple[float, float]]:
+    """
+    Turn the empty vertical gutters of a page into (x0, x1) column ranges spanning the page width.
+    """
+    cols, prev = [], 0.0
+    for g0, g1 in gutters:
+        cols.append((prev, g0))
+        prev = g1
+    cols.append((prev, page_width))
+    return cols</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._assign_columns" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_assign_columns</span>
+
+
+<a href="#funcs.extract_file_contents._assign_columns" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_assign_columns(elements, columns) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Tag each element with a column index, or -1 if it spans a gutter.
+Returns False if the split looks bogus and the page should be read
+as a single column.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _assign_columns(elements, columns) -&gt; bool:
+    """
+    Tag each element with a column index, or -1 if it spans a gutter.
+    Returns False if the split looks bogus and the page should be read
+    as a single column.
+    """
+
+    if len(columns) &lt; 2: return False
+    centers = [ (a + b) / 2 for a,b in zip([c[1] for c in columns[:-1]], [c[0] for c in columns[1:]])]
+    per_col = [0] * len(columns)
+    straddling = 0
+    for el in elements:
+        spans = any(el['x0'] &lt; c - 1 and el['x1'] &gt; c + 1 for c in centers)
+        if spans:
+            el['col'] = -1
+            straddling += 1
+        else:
+            mid = (el['x0'] + el['x1']) / 2
+            idx = 0
+            for k, (a, b) in enumerate(columns):
+                if a &lt;= mid &lt;= b:
+                    idx = k
+                    break
+            el['col'] = idx
+            per_col[idx] += 1
+
+    total = max(1, len(elements))
+    if min(per_col) &lt; 0.12 * total or straddling &gt; 0.4 * total: return False
+
+    # Anything sitting above the point where two columns first coexist is not
+    # really column content - it's the tail of a full-width block (the last,
+    # short line of an abstract, say) that happened to be narrow enough to
+    # clear the gutter. Only the region above is corrected: below the columns,
+    # one side often simply runs longer than the other, and reclassifying
+    # those lines would eject them from their column's reading order.
+
+    tops = [min((e['top'] for e in elements if e['col'] == k), default=None) for k in range(len(columns))]
+    known = [t for t in tops if t is not None]
+    if len(known) &gt;= 2:
+        first_multi = max(known)
+        for el in elements:
+            if el['col'] &gt;= 0 and el['bottom'] &lt;= first_multi: el['col'] = -1
+    return True</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._words_in" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_words_in</span>
+
+
+<a href="#funcs.extract_file_contents._words_in" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_words_in(words, bbox, pad: float = 1.0) -&gt; list[dict]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Words whose centre lies inside a bounding box (with a small padding).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _words_in(words, bbox, pad: float = 1.0) -&gt; list[dict]:
+    """Words whose centre lies inside a bounding box (with a small padding)."""
+    x0, top, x1, bottom = bbox
+    out = []
+    for w in words:
+        cx = (w['x0'] + w['x1']) / 2
+        cy = (w['top'] + w['bottom']) / 2
+        if x0 - pad &lt;= cx &lt;= x1 + pad and top - pad &lt;= cy &lt;= bottom + pad:
+            out.append(w)
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._row_line_cells" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_row_line_cells</span>
+
+
+<a href="#funcs.extract_file_contents._row_line_cells" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_row_line_cells(words, cells, y_tol: float = 3.0) -&gt; list[list[list[str]]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Words grouped by visual line, then by cell: <code>result[line][column]</code> is a list of word strings.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _row_line_cells(words, cells, y_tol: float = 3.0) -&gt; list[list[list[str]]]:
+    """Words grouped by visual line, then by cell: ``result[line][column]`` is a list of word strings."""
+    lefts = sorted(c[0] for c in cells)
+    lines: list[dict] = []
+    for w in sorted(words, key=lambda w: (round(w['top'], 1), w['x0'])):
+        if lines and abs(w['top'] - lines[-1]['top']) &lt;= y_tol:
+            line = lines[-1]
+        else:
+            line = {'top': w['top'], 'cells': [[] for _ in lefts]}
+            lines.append(line)
+        centre = (w['x0'] + w['x1']) / 2
+        index = 0
+        for k, left in enumerate(lefts):
+            if centre &gt;= left - 1: index = k
+        line['cells'][index].append(w['text'])
+    return [ln['cells'] for ln in lines]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._split_merged_row" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_split_merged_row</span>
+
+
+<a href="#funcs.extract_file_contents._split_merged_row" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_split_merged_row(words, cells) -&gt; list[list[str]] | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Split one table row into several, or None if it holds a single record.</p>
+<p>Blank cells in a continuation record inherit the value above them, which is
+how these tables express "same date"/"same time" -- see the 21/9 row of the
+2nd-semester table, where the second exam gives a room and a course but no
+time because it shares the one above.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _split_merged_row(words, cells) -&gt; list[list[str]] | None:
+    """
+    Split one table row into several, or None if it holds a single record.
+
+    Blank cells in a continuation record inherit the value above them, which is
+    how these tables express "same date"/"same time" -- see the 21/9 row of the
+    2nd-semester table, where the second exam gives a room and a course but no
+    time because it shares the one above.
+    """
+    lines = _row_line_cells(words, cells)
+    if len(lines) &lt; 2: return None
+
+    count = len(cells)
+    widths = [max((len(ln[k]) for ln in lines), default=0) for k in range(count)]
+    filled = [k for k in range(count) if any(ln[k] for ln in lines)]
+    if len(filled) &lt; 2: return None
+
+    primary = max(filled, key=lambda k: widths[k])
+    atomic = [k for k in filled if k != primary and widths[k] &lt;= _ATOMIC_MAX_WORDS]
+    if not atomic: return None
+
+    # FIX: this used to `return None` when widths[primary] &lt;= _ATOMIC_MAX_WORDS,
+    # on the theory that a row holds several records only if its title column
+    # wrapped. Wrong test: a stacked row whose course names are all short
+    # ("ΨΗΦΙΑΚΗ ΕΠΕΞΕΡΓΑΣΙΑ ΣΗΜΑΤΩΝ" / "ΒΑΣΕΙΣ ΔΕΔΟΜΕΝΩΝ", 3 and 2 words) never
+    # wraps, so the 9/9 row merged two exams into one record carrying two times,
+    # two rooms and two courses in the same cells.
+    #
+    # When nothing wrapped, every visual line IS a record, which the `starts`
+    # test below already recognises. The protection against splitting a wrapped
+    # title is that a continuation line has no atomic text, so it cannot open a
+    # group -- that test does the real work, and it never needed this one.
+
+    groups: list[list[list[str]]] = []
+    for line in lines:
+        starts = bool(line[primary]) and any(line[k] for k in atomic)
+        if not groups or starts:
+            groups.append([[] for _ in range(count)])
+        for k in range(count):
+            groups[-1][k].extend(line[k])
+
+    if len(groups) &lt; 2: return None
+
+    raw = [[' '.join(cell).strip() for cell in group] for group in groups]
+
+    # Real stacked records differ in at least one narrow column -- a different
+    # time, or a different room. Two groups with identical atomic cells mean the
+    # split was wrong, so decline rather than invent a second exam.
+    if not any(
+        len({r[k] for r in raw}) &gt; 1
+        and all(_VALUE_CELL_RE.match(r[k]) for r in raw if r[k])
+        for k in atomic
+    ):
+        return None
+
+    rows: list[list[str]] = []
+    for row in raw:
+        if not row[primary]:
+            # A record with no title is not a record -- the split was wrong.
+            return None
+        if rows:
+            for k in range(count):
+                if k != primary and not row[k]: row[k] = rows[-1][k]
+        rows.append(row)
+    return rows</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._nested_in" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_nested_in</span>
+
+
+<a href="#funcs.extract_file_contents._nested_in" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_nested_in(inner, outer, tol: float = 1.0) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Is <code>inner</code>'s row box contained in <code>outer</code>'s?</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _nested_in(inner, outer, tol: float = 1.0) -&gt; bool:
+    """Is `inner`'s row box contained in `outer`'s?"""
+    if not inner or not outer:
+        return False
+    return (inner[1] &gt;= outer[1] - tol and inner[3] &lt;= outer[3] + tol
+            and inner[0] &gt;= outer[0] - tol)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._expand_merged_rows" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_expand_merged_rows</span>
+
+
+<a href="#funcs.extract_file_contents._expand_merged_rows" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_expand_merged_rows(words, table, kept, rows) -&gt; list[list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Replace each merged grid row with the records stacked inside it.</p>
+<p>FIX: a row whose leading cell is merged across several printed lines has a
+bbox that <em>covers</em> the following grid rows. The finder returns those rows
+separately as well, with the merged columns blank. The old code split the
+parent into its records AND then emitted each nested row again -- so every
+stacked exam appeared twice, the second copy stripped of the date and
+weekday it had inherited. On the 8th-semester page that was 15 of 38 rows
+with no date_iso at all, which is why a date or weekday filter could not
+enumerate that semester.</p>
+<p>A parent only consumes its nested rows when the split actually succeeded.
+If _split_merged_row declines, the nested rows are the only record of that
+content and are emitted unchanged.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _expand_merged_rows(words, table, kept, rows) -&gt; list[list[str]]:
+    """
+    Replace each merged grid row with the records stacked inside it.
+
+    FIX: a row whose leading cell is merged across several printed lines has a
+    bbox that *covers* the following grid rows. The finder returns those rows
+    separately as well, with the merged columns blank. The old code split the
+    parent into its records AND then emitted each nested row again -- so every
+    stacked exam appeared twice, the second copy stripped of the date and
+    weekday it had inherited. On the 8th-semester page that was 15 of 38 rows
+    with no date_iso at all, which is why a date or weekday filter could not
+    enumerate that semester.
+
+    A parent only consumes its nested rows when the split actually succeeded.
+    If _split_merged_row declines, the nested rows are the only record of that
+    content and are emitted unchanged.
+    """
+    if len(rows) != len(kept): return rows
+
+    bbox_at: dict[int, tuple] = {}
+    for index in kept:
+        try: bbox_at[index] = tuple(float(v) for v in table.rows[index].bbox)
+        except Exception: bbox_at[index] = None
+
+    out: list[list[str]] = []
+    consumed: set[int] = set()
+
+    for cells_text, index in zip(rows, kept):
+        if index in consumed:
+            continue
+        try:
+            row = table.rows[index]
+            boxes = [c for c in row.cells if c]
+        except Exception:
+            out.append(cells_text)
+            continue
+        if len(boxes) != len(cells_text) or len(cells_text) &lt; 3:
+            out.append(cells_text)
+            continue
+        try:
+            pieces = _split_merged_row(_words_in(words, row.bbox), boxes)
+        except Exception:
+            logger.debug('merged-row split failed', exc_info=True)
+            pieces = None
+
+        if not pieces:
+            out.append(cells_text)
+            continue
+
+        out.extend(pieces)
+        parent = bbox_at.get(index)
+        for other in kept:
+            if other != index and _nested_in(bbox_at.get(other), parent):
+                consumed.add(other)
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._coalesce_headerless" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_coalesce_headerless</span>
+
+
+<a href="#funcs.extract_file_contents._coalesce_headerless" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_coalesce_headerless(rows: list[list[str]]) -&gt; list[list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Fold a column with no header into the named column on its left.</p>
+<p>A header cell that spans several printed columns is returned by the finder
+on the leftmost one only; the rest carry an empty header while their body
+cells hold real values. The 8th-semester schedule prints ΩΡΑ across three
+columns, so '12-15' lands under '' and never resolves to the <code>time</code> role --
+the exam is indexed with no time_start.</p>
+<p>Only merged when the pair never both hold a value, so nothing can collide
+and no data is lost. A table whose header row is genuinely blank is left
+alone: there is no named column to merge into.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _coalesce_headerless(rows: list[list[str]]) -&gt; list[list[str]]:
+    """
+    Fold a column with no header into the named column on its left.
+
+    A header cell that spans several printed columns is returned by the finder
+    on the leftmost one only; the rest carry an empty header while their body
+    cells hold real values. The 8th-semester schedule prints ΩΡΑ across three
+    columns, so '12-15' lands under '' and never resolves to the `time` role --
+    the exam is indexed with no time_start.
+
+    Only merged when the pair never both hold a value, so nothing can collide
+    and no data is lost. A table whose header row is genuinely blank is left
+    alone: there is no named column to merge into.
+    """
+    if len(rows) &lt; 2:
+        return rows
+    header, body = rows[0], rows[1:]
+    width = len(header)
+
+    keep = list(range(width))
+    for k in range(width - 1, 0, -1):
+        if header[k].strip():
+            continue
+        left = k - 1
+        while left &gt; 0 and left not in keep:
+            left -= 1
+        if not header[left].strip():
+            continue
+        if any(r[k].strip() and r[left].strip() for r in body):
+            continue                      # would collide -- leave it split
+        for r in body:
+            if r[k].strip():
+                r[left] = r[k]
+            r[k] = ''
+        keep.remove(k)
+
+    if len(keep) == width:
+        return rows
+    return [[r[k] for k in keep] for r in rows]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._forward_fill" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_forward_fill</span>
+
+
+<a href="#funcs.extract_file_contents._forward_fill" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_forward_fill(rows: list[list[str]]) -&gt; list[list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Carry values down into LEADING blank cells only.</p>
+<p>'Same date as the row above' is expressed by leaving the cell empty. Filling
+stops at the first cell that has its own value, so a row that opens with its
+own date is untouched and a sparse column further right is never invented.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _forward_fill(rows: list[list[str]]) -&gt; list[list[str]]:
+    """
+    Carry values down into LEADING blank cells only.
+
+    'Same date as the row above' is expressed by leaving the cell empty. Filling
+    stops at the first cell that has its own value, so a row that opens with its
+    own date is untouched and a sparse column further right is never invented.
+    """
+    out: list[list[str]] = []
+    for row in rows:
+        row = list(row)
+        if out:
+            for k in range(len(row)):
+                if row[k].strip():
+                    break
+                if k &lt; len(out[-1]):
+                    row[k] = out[-1][k]
+        out.append(row)
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._visual_lines" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_visual_lines</span>
+
+
+<a href="#funcs.extract_file_contents._visual_lines" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_visual_lines(words, y_tol: float = 3.0) -&gt; list[list[dict]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Group words into visual lines by their top coordinate (within <code>y_tol</code>), left to right.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _visual_lines(words, y_tol: float = 3.0) -&gt; list[list[dict]]:
+    """
+    Group words into visual lines by their top coordinate (within ``y_tol``), left to right.
+    """
+    lines: list[list[dict]] = []
+    for w in sorted(words, key=lambda w: (round(w['top'], 1), w['x0'])):
+        if lines and abs(w['top'] - lines[-1][0]['top']) &lt;= y_tol:
+            lines[-1].append(w)
+        else:
+            lines.append([w])
+    return lines</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._mark_cell" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_mark_cell</span>
+
+
+<a href="#funcs.extract_file_contents._mark_cell" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_mark_cell(words, text: str, box) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Distinguish a wrapped line from a genuinely separate one inside one cell.</p>
+<p>A cell holding two course names ('ΨΗΦΙΑΚΑ ΚΥΚΛΩΜΑΤΑ &amp; ΣΥΣΤΗΜΑΤΑ' /
+'ΨΗΦΙΑΚΗ ΛΟΓΙΚΗ ΣΧΕΔΙΑΣΗ' -- the same exam under two curricula) and a cell
+holding one wrapped title are both just newlines in the extracted string,
+so joining on whitespace fuses two names into a run-on that matches neither.</p>
+<p>Text length cannot tell them apart; geometry can. A wrapped line reaches its
+cell's right edge by definition, so the break AFTER a line that stops well
+short of the edge is a real separator. Marked breaks become ' / ', which is
+already how this document writes aliases that fit on one line
+('ΕΦΑΡΜΟΣΜΕΝΗ ΦΥΣΙΚΗ/ΦΥΣΙΚΗ ΙΙ Π.Π.Σ.').</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _mark_cell(words, text: str, box) -&gt; str:
+    """
+    Distinguish a wrapped line from a genuinely separate one inside one cell.
+
+    A cell holding two course names ('ΨΗΦΙΑΚΑ ΚΥΚΛΩΜΑΤΑ &amp; ΣΥΣΤΗΜΑΤΑ' /
+    'ΨΗΦΙΑΚΗ ΛΟΓΙΚΗ ΣΧΕΔΙΑΣΗ' -- the same exam under two curricula) and a cell
+    holding one wrapped title are both just newlines in the extracted string,
+    so joining on whitespace fuses two names into a run-on that matches neither.
+
+    Text length cannot tell them apart; geometry can. A wrapped line reaches its
+    cell's right edge by definition, so the break AFTER a line that stops well
+    short of the edge is a real separator. Marked breaks become ' / ', which is
+    already how this document writes aliases that fit on one line
+    ('ΕΦΑΡΜΟΣΜΕΝΗ ΦΥΣΙΚΗ/ΦΥΣΙΚΗ ΙΙ Π.Π.Σ.').
+    """
+    parts = str(text).split("\n")
+    if len(parts) &lt; 2:
+        return text
+    lines = _visual_lines(_words_in(words, box))
+    if len(lines) != len(parts):
+        return text                      # cannot align them; change nothing
+
+    right = float(box[2])
+    out = parts[0]
+    for i in range(1, len(parts)):
+        previous, following = lines[i - 1], lines[i]
+        ends_at = max(w['x1'] for w in previous)
+
+        # A line that ends on a conjunction or a slash is mid-phrase whatever
+        # the geometry says.
+        trailing = previous[-1]['text'].rstrip()
+        if trailing.endswith(('&amp;', '/', ',', '-', '–')):
+            out += " " + parts[i]
+            continue
+
+        # Did the next line's first word have room on this one? Comparing the
+        # gap to a fixed slack was not enough: a line ending well short of the
+        # edge has still wrapped if the word that follows is long. Measuring
+        # that word's own width answers the question the layout actually asked.
+        head = following[0]
+        needed = (head['x1'] - head['x0']) + _SPACE_WIDTH
+        room_left = right - ends_at
+
+        out += (HARD_BREAK if room_left - needed &gt;= _BREAK_MARGIN else " ") + parts[i]
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._mark_hard_breaks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_mark_hard_breaks</span>
+
+
+<a href="#funcs.extract_file_contents._mark_hard_breaks" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_mark_hard_breaks(words, table, kept, rows) -&gt; list[list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Mark the line breaks inside each table cell with HARD_BREAK, so merged rows can be split later.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _mark_hard_breaks(words, table, kept, rows) -&gt; list[list[str]]:
+    """
+    Mark the line breaks inside each table cell with HARD_BREAK, so merged rows can be split later.
+    """
+    out: list[list[str]] = []
+    for cells_text, index in zip(rows, kept):
+        try:
+            boxes = [c for c in table.rows[index].cells if c]
+        except Exception:
+            out.append(cells_text)
+            continue
+        if len(boxes) != len(cells_text):
+            out.append(cells_text)
+            continue
+        out.append([
+            _mark_cell(words, c, b) if c else c
+            for c, b in zip(cells_text, boxes)
+        ])
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._flatten_cell" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_flatten_cell</span>
+
+
+<a href="#funcs.extract_file_contents._flatten_cell" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_flatten_cell(value: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Single-line form of a cell: whitespace collapsed, hard breaks shown as ' / '.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _flatten_cell(value: str) -&gt; str:
+    """Single-line form of a cell: whitespace collapsed, hard breaks shown as ' / '."""
+    pieces = [" ".join(p.split()) for p in str(value).split(HARD_BREAK)]
+    return " / ".join(p for p in pieces if p)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._render_table" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_render_table</span>
+
+
+<a href="#funcs.extract_file_contents._render_table" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_render_table(rows) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Turn a pdfplumber table (list of rows of cells) into a markdown table.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _render_table(rows) -&gt; str:
+    """Turn a pdfplumber table (list of rows of cells) into a markdown table."""
+    clean = []
+    for row in rows or []:
+        cells = ['' if c is None else _flatten_cell(str(c)) for c in row]
+        if any(cells): clean.append(cells)
+    if len(clean) &lt; 2: return ""
+    width = max(len(r) for r in clean)
+    clean = [r + [''] * (width - len(r)) for r in clean]
+    if width &lt; 2: return ""
+    clean = _coalesce_headerless(clean)
+    clean = [clean[0]] + _forward_fill(clean[1:])
+    width = len(clean[0])
+    body = ["| " + ' | '.join(clean[0]) + " |",
+            "|" + "|".join(['---'] * width) + "|"]
+    body += ['| ' + " | ".join(r) + " |" for r in clean[1:]]
+    return '\n'.join(body)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._select_table_rows" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_select_table_rows</span>
+
+
+<a href="#funcs.extract_file_contents._select_table_rows" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_select_table_rows(raw, borderless: bool)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Return (rows, kept_indices) - the usable rows plus their positions in the
+finder's original row list, so the caller can shrink the table's bounding
+box to only the rows it actually kept.</p>
+<p>Empty spacer rows are always dropped. For borderless tables the finder
+also tends to annex a heading or caption sitting just above or below the
+grid; those rows have a different number of filled cells than the body,
+so they are trimmed from the top and bottom - never from the middle.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _select_table_rows(raw, borderless: bool):
+    """
+    Return (rows, kept_indices) - the usable rows plus their positions in the
+    finder's original row list, so the caller can shrink the table's bounding
+    box to only the rows it actually kept.
+
+    Empty spacer rows are always dropped. For borderless tables the finder
+    also tends to annex a heading or caption sitting just above or below the
+    grid; those rows have a different number of filled cells than the body,
+    so they are trimmed from the top and bottom - never from the middle.
+    """
+    keep = [i for i, r in enumerate(raw or [])
+            if any(c is not None and str(c).strip() for c in r)]
+    rows = [raw[i] for i in keep]
+    if not borderless or len(rows) &lt; 3: return rows, keep
+
+    counts = [sum(1 for c in r if c and str(c).strip()) for r in rows]
+    modal = max(set(counts), key = lambda v: (counts.count(v), v))
+    start, end = 0, len(rows)
+    while start &lt; end - 1 and counts[start] != modal: start += 1
+    while end - 1 &gt; start and counts[end - 1] != modal: end -= 1
+    return rows[start:end], keep[start:end]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._table_is_plausible" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_table_is_plausible</span>
+
+
+<a href="#funcs.extract_file_contents._table_is_plausible" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_table_is_plausible(rows) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Guard against the borderless-table finder turning prose into a grid.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _table_is_plausible(rows) -&gt; bool:
+    """Guard against the borderless-table finder turning prose into a grid."""
+    if not rows or len(rows) &lt; 2: return False
+    width = max(len(r) for r in rows)
+    if width &lt; 2: return False
+    cells = [c for r in rows for c in r]
+    filled = sum(1 for c in cells if c and str(c).strip())
+    return filled &gt;= 0.5*len(cells)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._extract_page" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_extract_page</span>
+
+
+<a href="#funcs.extract_file_contents._extract_page" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_extract_page(page, table_strategy: str | None, split_merged_rows: bool = True) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text of one PDF page, keeping its layout readable.</p>
+<p>Tables (found with <code>table_strategy</code>) are emitted as tab-separated rows in
+position; the remaining words are grouped into lines and text columns, and
+each column is emitted top to bottom.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _extract_page(page, table_strategy: str | None, split_merged_rows: bool = True) -&gt; str:
+    """
+    Text of one PDF page, keeping its layout readable.
+
+    Tables (found with ``table_strategy``) are emitted as tab-separated rows in
+    position; the remaining words are grouped into lines and text columns, and
+    each column is emitted top to bottom.
+    """
+    page_width = float(page.width or 0)
+    elements: list[dict] = []
+    table_boxes: list[tuple[float, float, float, float]] = []
+
+    # Words are needed by the merged-row splitter as well as by the line
+    # clusterer, so they are read once, up front.
+    try:
+        words = page.extract_words(use_text_flow = False, keep_blank_chars = False)
+    except Exception: words = []
+
+    if table_strategy:
+        settings_list = []
+        if table_strategy in ('lines', 'auto'):
+            settings_list.append({'vertical_strategy': 'lines', 'horizontal_strategy': 'lines'})
+        if table_strategy in ('text', 'auto'):
+            settings_list.append({'vertical_strategy': 'text', 'horizontal_strategy': 'text'})
+        for settings in settings_list:
+            borderless = settings['vertical_strategy'] == 'text'
+            try: found = page.find_tables(table_settings = settings)
+            except Exception: continue
+            for tbl in found:
+                bbox = tuple(float(v) for v in tbl.bbox)
+                if any(not (bbox[2] &lt; b[0] or bbox[0] &gt; b[2] or bbox[3] &lt; b[1] or bbox[1] &gt; b[3]) for b in table_boxes): continue
+                try: rows, kept = _select_table_rows(tbl.extract(), borderless)
+                except Exception: continue
+                if not _table_is_plausible(rows): continue
+                if words:
+                    rows = _mark_hard_breaks(words, tbl, kept, rows)
+                if split_merged_rows and words:
+                    rows = _expand_merged_rows(words, tbl, kept, rows)
+                rendered = _render_table(rows)
+                if not rendered: continue
+                try:
+                    boxes = [tbl.rows[i].bbox for i in kept]
+                    bbox = (bbox[0], min(b[1] for b in boxes), bbox[2], max(b[3] for b in boxes))
+                except Exception: pass
+                table_boxes.append(bbox)
+                elements.append({'x0': bbox[0], 'top': bbox[1], 'x1': bbox[2], 'bottom': bbox[3], 'text': rendered, 'kind': 'table'})
+            if table_boxes and table_strategy == 'auto': break
+
+    def _in_table(w) -&gt; bool:
+        """True if the word's centre lies inside one of the page's tables."""
+        cx, cy = (w['x0'] + w['x1']) /2, (w['top'] + w['bottom']) / 2
+        return any(b[0] - 1 &lt;= cx &lt;= b[2] + 1 and b[1] - 1 &lt;= cy &lt;= b[3] + 1 for b in table_boxes)
+
+    elements.extend(_cluster_lines([w for w in words if not _in_table(w)]))
+
+    if not elements: return ""
+
+    ##### Column Layout
+    lines_only = [e for e in elements if e['kind'] == 'text']
+    gutters = _find_gutters(lines_only, page_width)
+    columns = _columns_from_gutters(gutters, page_width)
+    multi_col = _assign_columns(elements, columns) if gutters else False
+    if not multi_col:
+        for el in elements: el['col'] = 0
+
+    # --- reading order -------------------------------------------------
+    # Walk down the page. Full-width elements (titles, wide figures) close
+    # off the current multi-column zone, so a paper reads title -&gt; left
+    # column -&gt; right column rather than zig-zagging across the gutter.
+
+    elements.sort(key = lambda e: (e['top'], e['x0']))
+    out: list[str] = []
+    zone: list[dict] = []
+    span: list[str] = []
+
+    def _flush_span() -&gt; None:
+        """Emit the collected full-width lines as one block."""
+        if span:
+            out.append('\n'.join(span))
+            span.clear()
+
+    def _flush_zone() -&gt; None:
+        """Emit the collected multi-column zone one column at a time."""
+        if not zone: return
+        for col in sorted({e['col'] for e in zone}):
+            chunk = [e['text'] for e in sorted(
+                (e for e in zone if e['col'] == col),
+                key=lambda e:(e['top'], e['x0'])) if e['text']]
+            if chunk: out.append('\n'.join(chunk))
+        zone.clear()
+
+    for el in elements:
+        if el['col'] == -1:
+            _flush_zone()
+            if el['kind'] == 'table':
+                _flush_span()
+                out.append(el['text'])
+            elif el['text']:
+                span.append(el['text'])
+        else:
+            _flush_span()
+            zone.append(el)
+
+    _flush_zone()
+    _flush_span()
+    return '\n\n'.join(out).strip()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents.extract_pdf" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">extract_pdf</span>
+
+
+<a href="#funcs.extract_file_contents.extract_pdf" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">extract_pdf(path, layout: bool = True, tables: str | None = 'lines', pages: slice | None = None, page_markers: bool = True, split_merged_rows: bool = True) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Layout-aware text of a PDF.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>path</code></b>
+              –
+              <div class="doc-md-description">
+                <p>The PDF.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>layout</code></b>
+                  (<code><span title="bool">bool</span></code>, default:
+                      <code>True</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>False uses the simple pypdf reader instead.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>tables</code></b>
+                  (<code><span title="str">str</span> | None</code>, default:
+                      <code>&#39;lines&#39;</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>pdfplumber table strategy ('lines', ...) or None for no
+          table detection.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>pages</code></b>
+                  (<code><span title="slice">slice</span> | None</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Optional slice of pages to read.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>page_markers</code></b>
+                  (<code><span title="bool">bool</span></code>, default:
+                      <code>True</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Insert a marker line at the start of every page.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def extract_pdf(path, layout: bool = True, tables: str | None = 'lines', pages: slice | None = None, page_markers: bool = True, split_merged_rows: bool = True) -&gt; str:
+    """
+    Layout-aware text of a PDF.
+
+    Args:
+        path:         The PDF.
+        layout:       False uses the simple pypdf reader instead.
+        tables:       pdfplumber table strategy ('lines', ...) or None for no
+                      table detection.
+        pages:        Optional slice of pages to read.
+        page_markers: Insert a marker line at the start of every page.
+    """
+    p = Path(path)
+    if not layout: return _read_pdf_simple(p, page_markers)
+    chunks = []
+    pdfplumber = _require('pdfplumber', 'pdfplumber')
+    with pdfplumber.open(str(p)) as pdf:
+        selected = pdf.pages[pages] if pages is not None else pdf.pages
+        for page in selected:
+            try: text = _extract_page(page, tables, split_merged_rows)
+            except Exception:
+                logger.warning('Layout extraction failed on page %s of %s', page.page_number, p.name, exc_info=True)
+                text = ""
+            finally:
+                try:
+                    page.flush_cache()
+                    page.get_textmap.cache_clear()
+                except Exception: pass
+            if text.strip():
+                head = f'[page {page.page_number}]\n' if page_markers else ""
+                chunks.append(head + text)
+    return "\n\n".join(chunks)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_pdf_simple" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_pdf_simple</span>
+
+
+<a href="#funcs.extract_file_contents._read_pdf_simple" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_pdf_simple(path: Path, page_markers: bool = True) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Plain text of a PDF with pypdf (tries an empty password on encrypted files).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_pdf_simple(path: Path, page_markers: bool = True) -&gt; str:
+    """Plain text of a PDF with pypdf (tries an empty password on encrypted files)."""
+    PdfReader = _require('pypdf', 'pypdf').PdfReader
+    reader = PdfReader(str(path))
+    if reader.is_encrypted:
+        try: reader.decrypt('')
+        except Exception as exc: raise ExtractionError("PDF is password protected") from exc
+
+    pages = []
+    for i, page in enumerate(reader.pages, 1):
+        try: text = page.extract_text() or ""
+        except Exception: text = ""
+        if text.strip(): pages.append((f"[page {i}]\n" if page_markers else "") + _tidy(text))
+
+    return '\n\n'.join(pages)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents.pdf_needs_ocr" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">pdf_needs_ocr</span>
+
+
+<a href="#funcs.extract_file_contents.pdf_needs_ocr" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">pdf_needs_ocr(path, sample: int = 3) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>True if the first few pages carry no text layer - i.e. it's a scan and
+you need OCR, not a parser. Cheap check worth running before a batch job.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def pdf_needs_ocr(path, sample: int = 3) -&gt; bool:
+    """
+    True if the first few pages carry no text layer - i.e. it's a scan and
+    you need OCR, not a parser. Cheap check worth running before a batch job.
+    """
+
+    PdfReader = _require('pypdf', 'pypdf').PdfReader
+    reader = PdfReader(str(path))
+    for page in reader.pages[:sample]:
+        try:
+            if (page.extract_text() or "").strip(): return False
+        except Exception: continue
+    return True</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_pdf" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_pdf</span>
+
+
+<a href="#funcs.extract_file_contents._read_pdf" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_pdf(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text of a PDF file (see <code>extract_pdf</code>).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_pdf(path: Path) -&gt; str:
+    """Text of a PDF file (see ``extract_pdf``)."""
+    return extract_pdf(path)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_rtf" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_rtf</span>
+
+
+<a href="#funcs.extract_file_contents._read_rtf" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_rtf(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Plain text of an RTF file.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_rtf(path: Path) -&gt; str:
+    """Plain text of an RTF file."""
+    return _tidy(_require('striprtf.striprtf', 'striprtf').rtf_to_text(_decode(path.read_bytes()), errors = 'ignore'))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_epub" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_epub</span>
+
+
+<a href="#funcs.extract_file_contents._read_epub" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_epub(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text of an EPUB: its HTML content files in reading (spine) order.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_epub(path: Path) -&gt; str:
+    """Text of an EPUB: its HTML content files in reading (spine) order."""
+    with zipfile.ZipFile(path) as z:
+        names = z.namelist()
+        opf_path = None
+        if "META-INF/container.xml" in names:
+            root = ET.fromstring(z.read('META-INF/container.xml'))
+            for el in root.iter():
+                if _localname(el.tag) == 'rootfile':
+                    opf_path = el.get('full-path')
+                    break
+
+        docs: list[str] = []
+        if opf_path and opf_path in names:
+            opf = ET.fromstring(z.read(opf_path))
+            base = str(Path(opf_path).parent)
+            manifest, spine = {}, []
+            for el in opf.iter():
+                tag = _localname(el.tag)
+                if tag == 'item': manifest[el.get('id')] = el.get('href')
+                elif tag == 'itemref': spine.append(el.get('idref'))
+            for ref in spine:
+                href = manifest.get(ref)
+                if not href: continue
+                full = str(Path(base) / href) if base != '.' else href
+                if full in names: docs.append(full)
+
+        if not docs:
+            docs = sorted(n for n in names if n.lower().endswith(('.xhtml', '.html', '.htm')))
+
+        chunks = [_html_to_text(z.read(d)) for d in docs]
+
+    return _tidy('\n\n'.join(c for c in chunks if c))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents._read_ipynb" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_read_ipynb</span>
+
+
+<a href="#funcs.extract_file_contents._read_ipynb" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_read_ipynb(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text of a notebook: markdown cells as is, code cells fenced.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _read_ipynb(path:Path) -&gt; str:
+    """Text of a notebook: markdown cells as is, code cells fenced."""
+    nb = json.loads(_decode(path.read_bytes()))
+    out = []
+    for cell in nb.get('cells', []):
+        src = ''.join(cell.get('source', [])).strip('\n')
+        if not src.strip(): continue
+        if cell.get('cell_type') == 'code': out.append(_FENCE + "\n" + src + "\n" + _FENCE)
+        else: out.append(_tidy(src))
+    return '\n\n'.join(out)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents.register" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">register</span>
+
+
+<a href="#funcs.extract_file_contents.register" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">register(extension: str, reader: Callable[[Path], str]) -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Add or replace the reader for a file extension and update SUPPORTED.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def register(extension: str, reader: Callable[[Path], str]) -&gt; None:
+    """Add or replace the reader for a file extension and update SUPPORTED."""
+    ext = extension if extension.startswith('.') else '.' + extension
+    REGISTRY[ext.lower()] = reader
+    globals()["SUPPORTED"] = frozenset(REGISTRY)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents.extract" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">extract</span>
+
+
+<a href="#funcs.extract_file_contents.extract" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">extract(path, fmt: str | None = None, fallback_to_plain: bool = True) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Extract the text of a file.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>path</code></b>
+              –
+              <div class="doc-md-description">
+                <p>The file.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>fmt</code></b>
+                  (<code><span title="str">str</span> | None</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Force a format (extension) instead of the file's own.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>fallback_to_plain</code></b>
+                  (<code><span title="bool">bool</span></code>, default:
+                      <code>True</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Read unknown extensions as plain text instead of failing.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><a class="autorefs autorefs-internal" title="ExtractionError (funcs.extract_file_contents.ExtractionError)" href="#funcs.extract_file_contents.ExtractionError">ExtractionError</a></code>
+              –
+              <div class="doc-md-description">
+                <p>if the path is not a file, the format is unsupported,
+or the reader fails.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def extract(path, fmt: str | None = None, fallback_to_plain: bool = True) -&gt; str:
+    """
+    Extract the text of a file.
+
+    Args:
+        path:              The file.
+        fmt:               Force a format (extension) instead of the file's own.
+        fallback_to_plain: Read unknown extensions as plain text instead of failing.
+
+    Raises:
+        ExtractionError: if the path is not a file, the format is unsupported,
+            or the reader fails.
+    """
+    p = Path(path)
+    if not p.is_file(): raise ExtractionError(f'not a file: {p}')
+    key = (fmt if fmt else p.suffix).lower()
+    if key and not key.startswith('.'): key = '.' + key
+
+    reader = REGISTRY.get(key)
+    if reader is None:
+        if not fallback_to_plain: raise ExtractionError(f'unsupported extension: {p.suffix}')
+        raw = p.read_bytes()
+        if b'\x00' in raw[:4096]: raise ExtractionError(f'Looks like a binary file: {p.name}')
+        return _tidy(_decode(raw))
+
+    try: return reader(p)
+    except (ExtractionError, MissingDependency): raise
+    except Exception as exc: raise ExtractionError(f"Failed to parse {p.name}: {exc}") from exc</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.extract_file_contents.extract_bytes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">extract_bytes</span>
+
+
+<a href="#funcs.extract_file_contents.extract_bytes" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">extract_bytes(data: bytes, fmt: str | None = None, name: str = 'upload') -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Extract text from in-memory bytes by writing them to a temporary file with the right extension.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/extract_file_contents.py</code></summary>
+              <pre class="highlight"><code class="language-python">def extract_bytes(data: bytes, fmt:str | None = None, name:str = 'upload') -&gt; str:
+    """
+    Extract text from in-memory bytes by writing them to a temporary file with the right extension.
+    """
+    fmt = fmt or Path(name).suffix
+    if not fmt:
+        raise ExtractionError('cannot determine a format for %r' % name)
+    ext = fmt if fmt.startswith('.') else '.' + fmt
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(suffix=ext, delete = False) as fh:
+            fh.write(data)
+            tmp = fh.name
+        return extract(tmp)
+    finally:
+        if tmp: Path(tmp).unlink(missing_ok=True)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../doc_router/" class="btn btn-neutral float-left" title="doc_router"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../funcs/" class="btn btn-neutral float-right" title="funcs">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../doc_router/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../funcs/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/funcs/funcs/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>funcs - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "funcs";
+        var mkdocs_page_input_path = "reference/backend/funcs/funcs.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/funcs/funcs/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >funcs</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">funcs</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.log">log</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.user_dao">user_dao</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.session_dao">session_dao</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.document_dao">document_dao</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.document_chunk_dao">document_chunk_dao</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.prompt_dao">prompt_dao</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.config_dao">config_dao</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.retrieval_config_dao">retrieval_config_dao</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.MIN_DATED_RECORD_RATIO">MIN_DATED_RECORD_RATIO</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.TABLE_HEALTH_MIN_RECORDS">TABLE_HEALTH_MIN_RECORDS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.MAX_ORPHAN_DATES">MAX_ORPHAN_DATES</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.REQUIRED_PLACEHOLDERS">REQUIRED_PLACEHOLDERS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.PRESETS">PRESETS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.PROMPT_DEFAULTS">PROMPT_DEFAULTS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.login_user">login_user</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs._hash_password">_hash_password</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.create_admin">create_admin</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.delete_user">delete_user</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.list_admins">list_admins</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.create_token">create_token</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.revoke_token">revoke_token</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.purge_expired_sessions">purge_expired_sessions</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.session_is_active">session_is_active</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs._invalidate_doc_router">_invalidate_doc_router</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.get_docs">get_docs</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.get_doc">get_doc</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.get_doc_index">get_doc_index</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.create_doc">create_doc</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.update_doc">update_doc</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.set_doc_status">set_doc_status</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.delete_doc">delete_doc</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.del_doc_chunks">del_doc_chunks</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs._ingest_inputs">_ingest_inputs</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs._write_chunks">_write_chunks</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.create_doc_chunks">create_doc_chunks</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.get_doc_chunks">get_doc_chunks</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.set_doc_selected">set_doc_selected</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.selected_document_ids">selected_document_ids</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.all_document_ids">all_document_ids</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.create_prompt">create_prompt</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.get_prompts">get_prompts</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.get_prompt">get_prompt</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs._seed_text">_seed_text</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.defaults">defaults</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.update_prompt">update_prompt</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.upsert_prompt">upsert_prompt</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.get_chunking_config">get_chunking_config</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.update_chunking_config">update_chunking_config</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.run_playground">run_playground</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.prepare_playground">prepare_playground</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.get_retrieval_config">get_retrieval_config</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.update_retrieval_config">update_retrieval_config</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.funcs.retrieval_sources">retrieval_sources</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">funcs</li>
+      <li class="breadcrumb-item active">funcs</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/funcs/funcs.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="funcsfuncs"><code>funcs.funcs</code><a class="headerlink" href="#funcsfuncs" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Business logic between the API routes and the data/RAG layers.</p>
+<p>Most functions here are wrapped in <code>@transactional</code>: callers do NOT pass
+<code>session</code>; it is injected, and the function's work is committed (or rolled
+back) as one unit. Routes in <code>api/fast_api.py</code> call these functions and only
+translate their results into HTTP responses.</p>
+<p>Areas covered:</p>
+<ul>
+<li>auth          -- login, session tokens (create / revoke / check);</li>
+<li>documents     -- CRUD, status changes, chunk creation and deletion;</li>
+<li>prompts       -- the 'system', 'condense' and 'guard' templates, their
+                   defaults (<code>PROMPT_DEFAULTS</code> / presets) and the
+                   placeholders each type must contain (<code>REQUIRED_PLACEHOLDERS</code>);</li>
+<li>configuration -- chunking and retrieval-rule settings;</li>
+<li>playground    -- answering a question (<code>run_playground</code>) or preparing a
+                   streamed answer (<code>prepare_playground</code>) through <code>indexing</code>.</li>
+</ul>
+<p>Changes that affect retrieval (new or edited documents, new rules) invalidate
+the cached document router / retriever so the next query sees them.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.user_dao" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">user_dao</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.user_dao" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">user_dao = UserDao()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.session_dao" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">session_dao</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.session_dao" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">session_dao = SessionDao()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.document_dao" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">document_dao</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.document_dao" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">document_dao = DocumentDao()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.document_chunk_dao" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">document_chunk_dao</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.document_chunk_dao" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">document_chunk_dao = DocumentChunkDao()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.prompt_dao" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">prompt_dao</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.prompt_dao" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">prompt_dao = PromptDao()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.config_dao" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">config_dao</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.config_dao" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">config_dao = ChunkingConfigDao()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.retrieval_config_dao" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">retrieval_config_dao</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.retrieval_config_dao" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">retrieval_config_dao = RetrievalConfigDao()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.MIN_DATED_RECORD_RATIO" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">MIN_DATED_RECORD_RATIO</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.MIN_DATED_RECORD_RATIO" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">MIN_DATED_RECORD_RATIO: float = 0.8</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.TABLE_HEALTH_MIN_RECORDS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">TABLE_HEALTH_MIN_RECORDS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.TABLE_HEALTH_MIN_RECORDS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">TABLE_HEALTH_MIN_RECORDS: int = 20</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.MAX_ORPHAN_DATES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">MAX_ORPHAN_DATES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.MAX_ORPHAN_DATES" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">MAX_ORPHAN_DATES: int = 15</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.REQUIRED_PLACEHOLDERS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">REQUIRED_PLACEHOLDERS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.REQUIRED_PLACEHOLDERS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">REQUIRED_PLACEHOLDERS = {'system': {'{retrieved_context}', '{query}'}, 'condense': {'{query}'}, 'refusal': set(), 'guard': {'{query}'}, 'off_topic': set(), 'router_system': set(), 'router_user': {'{question}', '{catalogue}'}}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.PRESETS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">PRESETS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.PRESETS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">PRESETS = {'generic': {'system': _seed_text('generic_answer'), 'condense': _seed_text('generic_normalize'), 'refusal': _seed_text('generic_refusal'), 'guard': _seed_text('generic_guard'), 'off_topic': _seed_text('generic_off_topic')}, 'ece_upatras': {'system': _seed_text('answer_prompt'), 'condense': _seed_text('normalize_prompt'), 'refusal': _seed_text('refusal_prompt'), 'guard': _seed_text('guard_prompt'), 'off_topic': _seed_text('off_topic_prompt')}}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.funcs.PROMPT_DEFAULTS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">PROMPT_DEFAULTS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.funcs.PROMPT_DEFAULTS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">PROMPT_DEFAULTS = defaults('ece_upatras')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.login_user" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">login_user</span>
+
+
+<a href="#funcs.funcs.login_user" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">login_user(session: Session, username: str, password: str) -&gt; UserDetails | ErrorMessage</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Check a username and password.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><a class="autorefs autorefs-internal" title="UserDetails (api.models.UserDetails)" href="../../api/models/#api.models.UserDetails">UserDetails</a> | <a class="autorefs autorefs-internal" title="ErrorMessage (api.models.ErrorMessage)" href="../../api/models/#api.models.ErrorMessage">ErrorMessage</a></code>
+              –
+              <div class="doc-md-description">
+                <p>The user's details on success, or <code>ErrorMessage</code> with code 401 when</p>
+              </div>
+            </li>
+            <li>
+                  <code><a class="autorefs autorefs-internal" title="UserDetails (api.models.UserDetails)" href="../../api/models/#api.models.UserDetails">UserDetails</a> | <a class="autorefs autorefs-internal" title="ErrorMessage (api.models.ErrorMessage)" href="../../api/models/#api.models.ErrorMessage">ErrorMessage</a></code>
+              –
+              <div class="doc-md-description">
+                <p>the user does not exist or the password is wrong (the two cases are</p>
+              </div>
+            </li>
+            <li>
+                  <code><a class="autorefs autorefs-internal" title="UserDetails (api.models.UserDetails)" href="../../api/models/#api.models.UserDetails">UserDetails</a> | <a class="autorefs autorefs-internal" title="ErrorMessage (api.models.ErrorMessage)" href="../../api/models/#api.models.ErrorMessage">ErrorMessage</a></code>
+              –
+              <div class="doc-md-description">
+                <p>deliberately indistinguishable).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def login_user(session: Session, username: str, password: str) -&gt; UserDetails | ErrorMessage:
+    """
+    Check a username and password.
+
+    Returns:
+        The user's details on success, or ``ErrorMessage`` with code 401 when
+        the user does not exist or the password is wrong (the two cases are
+        deliberately indistinguishable).
+    """
+    user = user_dao.fetchUser(session, username)
+    # FIX: the wrong-password branch returned error_code=402 (Payment Required).
+    # Both branches are now 401 -- which is also the correct answer for user
+    # enumeration: "no such user" and "wrong password" should be
+    # indistinguishable to a caller.
+    # FIX: this logged the plaintext password, and dereferenced `user.password`
+    # BEFORE the None check below -- so an unknown username raised
+    # AttributeError and returned 500 instead of 401. It also passed `username`
+    # as the format string, so any '%' in a typed username raised again inside
+    # logging. Three failures in one line, all on the login path.
+    if user is None:
+        return ErrorMessage(error_message='Incorrect username or password', error_code=401)
+    if not check_passwords(password, user.password):
+        return ErrorMessage(error_message='Incorrect username or password', error_code=401)
+    return UserDetails(username=user.user_name, role=user.role, email=user.email)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs._hash_password" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_hash_password</span>
+
+
+<a href="#funcs.funcs._hash_password" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_hash_password(plain: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Hash a password with whatever <code>database.crypt.encrypt_decrypt</code> provides.</p>
+<p><code>check_passwords</code> is imported at the top of this module but its hashing
+counterpart is not, and different revisions of that module have named it
+differently. Resolved by name at call time so this fails with a readable
+message at the first attempt to create an admin, rather than silently
+storing a plaintext password.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _hash_password(plain: str) -&gt; str:
+    """
+    Hash a password with whatever `database.crypt.encrypt_decrypt` provides.
+
+    `check_passwords` is imported at the top of this module but its hashing
+    counterpart is not, and different revisions of that module have named it
+    differently. Resolved by name at call time so this fails with a readable
+    message at the first attempt to create an admin, rather than silently
+    storing a plaintext password.
+    """
+    from database.crypt import encrypt_decrypt as crypt
+
+    for name in ("encrypt_password", "hash_password", "hash_pass",
+                 "encrypt", "get_password_hash", "make_password"):
+        fn = getattr(crypt, name, None)
+        if callable(fn):
+            return fn(plain)
+    raise RuntimeError(
+        "No password hashing function found in database.crypt.encrypt_decrypt. "
+        "Point funcs._hash_password at the function that produces the value "
+        "check_passwords() compares against."
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.create_admin" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">create_admin</span>
+
+
+<a href="#funcs.funcs.create_admin" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">create_admin(session: Session, username: str, email: str, password: str, role: str = 'admin') -&gt; UserDetails | ErrorMessage</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Create an administrator account.</p>
+<p>Callers must already be an admin -- that is enforced by the route, not
+here, so this stays usable from a CLI or a first-run bootstrap.</p>
+<p>The password is hashed before it reaches the session and is never logged.
+Note that login_user() a few lines above currently logs the password it was
+given; that is a separate defect and this function does not repeat it.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def create_admin(session: Session, username: str, email: str, password: str,
+                 role: str = "admin") -&gt; UserDetails | ErrorMessage:
+    """
+    Create an administrator account.
+
+    Callers must already be an admin -- that is enforced by the route, not
+    here, so this stays usable from a CLI or a first-run bootstrap.
+
+    The password is hashed before it reaches the session and is never logged.
+    Note that login_user() a few lines above currently logs the password it was
+    given; that is a separate defect and this function does not repeat it.
+    """
+    username = (username or "").strip().lower()
+    email = (email or "").strip()
+
+    if not username or not password:
+        return ErrorMessage(error_message="Username and password are required",
+                            error_code=400)
+
+    # Checked rather than relying on the unique constraint, so the caller gets
+    # a 409 with a usable message instead of an IntegrityError surfacing as a
+    # 500. There is no enumeration concern: the caller is an authenticated
+    # admin and needs to know the name is taken.
+    if user_dao.fetchUser(session, username) is not None:
+        return ErrorMessage(error_message=f"User {username!r} already exists",
+                            error_code=409)
+
+    # `user_name`, not `username`: that is the attribute the entity declares --
+    # login_user reads `user.user_name`. Constructing with the wrong keyword
+    # either raises or sets an attribute SQLAlchemy never persists, so the row
+    # lands with a NULL user name and the account can never sign in.
+    user = User(
+        user_name=username,
+        email=email,
+        role=role,
+        password=_hash_password(password),
+    )
+    session.add(user)
+    session.flush()
+
+    log.info("Created %s account %r", role, username)
+    return UserDetails(username=user.user_name, role=user.role, email=user.email)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.delete_user" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">delete_user</span>
+
+
+<a href="#funcs.funcs.delete_user" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">delete_user(session: Session, username: str, actor: str) -&gt; ErrorMessage | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Delete an account. Returns None on success, ErrorMessage otherwise.</p>
+<p>Two guards, both about not locking everyone out:</p>
+<ul>
+<li>You cannot delete yourself. Doing so leaves a live session holding a
+  token for a user that no longer exists, and every subsequent request
+  fails somewhere less obvious than here.</li>
+<li>You cannot delete the last administrator. Editors cannot reach this
+  endpoint at all, so removing the final admin would leave an installation
+  where nobody can create accounts and the only fix is a manual database
+  write.</li>
+</ul>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def delete_user(session: Session, username: str,
+                actor: str) -&gt; ErrorMessage | None:
+    """
+    Delete an account. Returns None on success, ErrorMessage otherwise.
+
+    Two guards, both about not locking everyone out:
+
+    * You cannot delete yourself. Doing so leaves a live session holding a
+      token for a user that no longer exists, and every subsequent request
+      fails somewhere less obvious than here.
+    * You cannot delete the last administrator. Editors cannot reach this
+      endpoint at all, so removing the final admin would leave an installation
+      where nobody can create accounts and the only fix is a manual database
+      write.
+    """
+    username = (username or "").strip().lower()
+    if not username:
+        return ErrorMessage(error_message="Username is required", error_code=400)
+
+    if username == (actor or "").strip().lower():
+        return ErrorMessage(
+            error_message="You cannot delete the account you are signed in with",
+            error_code=400,
+        )
+
+    user = user_dao.fetchUser(session, username)
+    if user is None:
+        return ErrorMessage(error_message=f"User {username!r} does not exist",
+                            error_code=404)
+
+    if user.role == "admin":
+        remaining = (
+            session.query(User)
+            .filter(User.role == "admin", User.user_name != username)
+            .count()
+        )
+        if remaining == 0:
+            return ErrorMessage(
+                error_message="This is the last administrator; promote another "
+                              "account before deleting it",
+                error_code=409,
+            )
+
+    session.delete(user)
+    log.info("Account %r deleted by %r", username, actor)
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.list_admins" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">list_admins</span>
+
+
+<a href="#funcs.funcs.list_admins" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">list_admins(session: Session) -&gt; list[UserDetails]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Every account, for the admin screen. Never returns password hashes.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def list_admins(session: Session) -&gt; list[UserDetails]:
+    """Every account, for the admin screen. Never returns password hashes."""
+    users = session.query(User).order_by(User.user_name).all()
+    return [UserDetails(username=u.user_name, role=u.role, email=u.email or "")
+            for u in users]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.create_token" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">create_token</span>
+
+
+<a href="#funcs.funcs.create_token" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">create_token(session: Session, username: str, token: str, expires_at) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Store a login session for <code>username</code> with its JWT and expiry; False if the user does not exist.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def create_token(session: Session, username: str, token: str, expires_at) -&gt; bool:
+    """
+    Store a login session for ``username`` with its JWT and expiry; False if the user does not exist.
+    """
+    user = user_dao.fetchUser(session, username)
+    if user is None:
+        return False
+    session_dao.create(session, SessionModel(user.id, token, expires_at))
+    return True</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.revoke_token" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">revoke_token</span>
+
+
+<a href="#funcs.funcs.revoke_token" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">revoke_token(session: Session, token: str) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Revoke the session holding this JWT (logout); False if none matched.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def revoke_token(session: Session, token: str) -&gt; bool:
+    """Revoke the session holding this JWT (logout); False if none matched."""
+    return session_dao.revokeToken(session, token)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.purge_expired_sessions" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">purge_expired_sessions</span>
+
+
+<a href="#funcs.funcs.purge_expired_sessions" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">purge_expired_sessions(session: Session) -&gt; int</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Delete login sessions whose expiry has passed; returns how many.</p>
+<p>Called once at startup from main.lifespan. Nothing else prunes the table.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def purge_expired_sessions(session: Session) -&gt; int:
+    """
+    Delete login sessions whose expiry has passed; returns how many.
+
+    Called once at startup from main.lifespan. Nothing else prunes the table.
+    """
+    return session_dao.deleteExpired(session)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.session_is_active" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">session_is_active</span>
+
+
+<a href="#funcs.funcs.session_is_active" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">session_is_active(session: Session, token: str) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>True if this JWT has a session row that is not revoked and not expired.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def session_is_active(session: Session, token: str) -&gt; bool:
+    """True if this JWT has a session row that is not revoked and not expired."""
+    row: SessionModel | None = session_dao.fetchByToken(session, token)
+    return bool(row and row.is_active)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs._invalidate_doc_router" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_invalidate_doc_router</span>
+
+
+<a href="#funcs.funcs._invalidate_doc_router" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_invalidate_doc_router() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Import the router only after <code>funcs</code> has finished initialising.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _invalidate_doc_router() -&gt; None:
+    """Import the router only after ``funcs`` has finished initialising."""
+    from funcs import doc_router
+
+    doc_router.invalidate()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.get_docs" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_docs</span>
+
+
+<a href="#funcs.funcs.get_docs" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">get_docs(session: Session) -&gt; list[Document]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>All documents, newest first.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def get_docs(session: Session) -&gt; list[Document]:
+    """All documents, newest first."""
+    return document_dao.fetchAll(session)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.get_doc" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_doc</span>
+
+
+<a href="#funcs.funcs.get_doc" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">get_doc(session: Session, document_id: UUID) -&gt; Document | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One document by id, or None.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def get_doc(session: Session, document_id: UUID) -&gt; Document | None:
+    """One document by id, or None."""
+    return document_dao.fetchDocument(session, document_id)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.get_doc_index" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_doc_index</span>
+
+
+<a href="#funcs.funcs.get_doc_index" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">get_doc_index(session: Session, index_name: str | None = None) -&gt; list[Document]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Documents of one logical index; all documents when <code>index_name</code> is empty.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def get_doc_index(session: Session, index_name: str | None = None) -&gt; list[Document]:
+    """Documents of one logical index; all documents when ``index_name`` is empty."""
+    # FIX: the route passes index_name=None to mean "all documents", which was
+    # being handed straight to fetchDocumentIndex as a filter value -- matching
+    # zero rows instead of returning everything. (Confirmed against the DAO:
+    # fetchDocumentIndex filters index_name == the argument, no None handling.)
+    if not index_name:
+        return document_dao.fetchAll(session)
+    return document_dao.fetchDocumentIndex(session, index_name)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.create_doc" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">create_doc</span>
+
+
+<a href="#funcs.funcs.create_doc" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">create_doc(session: Session, document: Document) -&gt; Document</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Insert a new document and invalidate the document router's cache.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def create_doc(session: Session, document: Document) -&gt; Document:
+    """Insert a new document and invalidate the document router's cache."""
+
+    # The router caches its decisions against the document catalogue; a new
+    # document changes it.
+    _invalidate_doc_router()
+    return document_dao.create(session, document)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.update_doc" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">update_doc</span>
+
+
+<a href="#funcs.funcs.update_doc" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">update_doc(session: Session, document_id: UUID, **fields) -&gt; Document | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Partially update a document and invalidate the document router's cache; None if missing.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def update_doc(session: Session, document_id: UUID, **fields) -&gt; Document | None:
+    """
+    Partially update a document and invalidate the document router's cache; None if missing.
+    """
+    # An edited description is exactly what the router reads.
+    _invalidate_doc_router()
+    return document_dao.updateDocument(session, document_id, **fields)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.set_doc_status" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">set_doc_status</span>
+
+
+<a href="#funcs.funcs.set_doc_status" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">set_doc_status(session: Session, document_id: UUID, status: str, error_message: str | None = None, n_chunks: int | None = None) -&gt; Document | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Change a document's ingestion status.</p>
+<p><code>error_message</code> is stored as '' when not given; <code>n_chunks</code> is only
+written when given. Returns the updated document (or None if missing).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def set_doc_status(
+    session: Session,
+    document_id: UUID,
+    status: str,
+    error_message: str | None = None,
+    n_chunks: int | None = None,
+) -&gt; Document | None:
+    """
+    Change a document's ingestion status.
+
+    ``error_message`` is stored as '' when not given; ``n_chunks`` is only
+    written when given. Returns the updated document (or None if missing).
+    """
+    # FIX: n_chunks is NOT NULL, and this used to pass n_chunks=None whenever
+    # it was only changing the status -- an IntegrityError on the very first
+    # write of every ingest. Omit the field entirely instead of sending None.
+    fields = {"status": status, "error_message": error_message or ""}
+    if n_chunks is not None:
+        fields["n_chunks"] = n_chunks
+    # Returns the updated row so a caller that must respond with the document's
+    # NEW state does not have to re-fetch it. The reindex route depends on this:
+    # its BackgroundTask runs after the response is sent, so anything it fetched
+    # beforehand still carries the old status.
+    return document_dao.updateDocument(session, document_id=document_id, **fields)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.delete_doc" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">delete_doc</span>
+
+
+<a href="#funcs.funcs.delete_doc" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">delete_doc(session: Session, document_id: UUID) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Delete a document, its chunks, its vectors and its stored file.</p>
+<p>Vector removal failures are logged but do not stop the delete.
+Returns False if the document does not exist.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def delete_doc(session: Session, document_id: UUID) -&gt; bool:
+    """
+    Delete a document, its chunks, its vectors and its stored file.
+
+    Vector removal failures are logged but do not stop the delete.
+    Returns False if the document does not exist.
+    """
+    doc = document_dao.fetchDocument(session, document_id)
+    if doc is None:
+        return False
+    # Vectors live in the shared corpus index, so removal is by node id with
+    # a metadata sweep behind it. A failure here must not abort the delete:
+    # an undeletable document is worse than a stray vector, and the sweep in
+    # delete_document_nodes cleans those up on the next attempt.
+    node_ids = document_chunk_dao.fetchNodeIds(session, document_id)
+    try:
+        indexing.delete_document_nodes(document_id, node_ids)
+    except Exception:
+        log.exception("Could not remove the index for %s; deleting the row anyway", document_id)
+    storage_path = doc.storage_path
+
+    # FIX: delete the chunk rows explicitly rather than relying on the FK
+    # cascade. The entity declares ForeignKey(..., ondelete='CASCADE') and
+    # Document.chunks sets passive_deletes=True -- which tells SQLAlchemy NOT
+    # to delete children itself, because the database is supposed to. The
+    # constraint actually in the database has no ON DELETE CASCADE (it is
+    # hand-written, and named plain "document_id"), so nobody deleted them and
+    # the FK blocked the parent delete.
+    #
+    # Worth fixing the constraint too -- see the notes -- but doing it here as
+    # well means a delete works on any schema, cascading or not.
+    document_chunk_dao.deleteChunks(session, document_id)
+
+    document_dao.deleteDocument(session, document_id)
+    delete_file(storage_path)
+    return True</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.del_doc_chunks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">del_doc_chunks</span>
+
+
+<a href="#funcs.funcs.del_doc_chunks" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">del_doc_chunks(session: Session, document_id: UUID) -&gt; int</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Delete a document's chunks and their vectors; returns the number of chunk rows removed.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def del_doc_chunks(session: Session, document_id: UUID) -&gt; int:
+    """
+    Delete a document's chunks and their vectors; returns the number of chunk rows removed.
+    """
+    node_ids = document_chunk_dao.fetchNodeIds(session, document_id)
+    indexing.delete_document_nodes(document_id, node_ids)
+    return document_chunk_dao.deleteChunks(session, document_id)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs._ingest_inputs" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_ingest_inputs</span>
+
+
+<a href="#funcs.funcs._ingest_inputs" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ingest_inputs(session: Session, document_id: UUID) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Everything ingestion needs for one document: its stored file path, the
+chunking config and document details.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="ValueError">ValueError</span></code>
+              –
+              <div class="doc-md-description">
+                <p>if the document does not exist or has no stored file.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def _ingest_inputs(session: Session, document_id: UUID) -&gt; dict:
+    """
+    Everything ingestion needs for one document: its stored file path, the
+    chunking config and document details.
+
+    Raises:
+        ValueError: if the document does not exist or has no stored file.
+    """
+    doc = document_dao.fetchDocument(session, document_id)
+    if doc is None:
+        raise ValueError(f"No document with id {document_id}")
+    if not doc.storage_path:
+        raise ValueError(f"Document with id:{document_id} has no stored file")
+    config = config_dao.fetchConfig(session)
+    # Plain values, not ORM instances: these outlive the session, and a lazy
+    # attribute read after close raises DetachedInstanceError even with
+    # expire_on_commit=False.
+    return {
+        "storage_path": doc.storage_path,
+        "index_name": doc.index_name,
+        "name": doc.name,
+        "link": doc.link,
+        "config": config,
+    }</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs._write_chunks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_write_chunks</span>
+
+
+<a href="#funcs.funcs._write_chunks" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_write_chunks(session: Session, document_id: UUID, chunks: list[Chunk], node_ids: list[str]) -&gt; int</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Replace a document's chunk rows with <code>chunks</code> (paired with their vector <code>node_ids</code>); returns the count.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def _write_chunks(
+    session: Session,
+    document_id: UUID,
+    chunks: list[Chunk],
+    node_ids: list[str],
+) -&gt; int:
+    """
+    Replace a document's chunk rows with ``chunks`` (paired with their vector ``node_ids``); returns the count.
+    """
+    document_chunk_dao.deleteChunks(session, document_id)
+    rows = [
+        DocumentChunk(
+            document_id=document_id,
+            chunk_id=i,
+            node_id=node_ids[i],
+            text=chunk.text,
+            chunk_metadata=chunk.metadata
+        )
+        for i, chunk in enumerate(chunks)
+    ]
+    document_chunk_dao.bulkCreate(session, rows)
+    document_dao.updateDocument(
+        session, document_id,
+        status=DocumentStatus.READY.value,
+        n_chunks=len(rows),
+        error_message=""
+    )
+    return len(rows)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.create_doc_chunks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">create_doc_chunks</span>
+
+
+<a href="#funcs.funcs.create_doc_chunks" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">create_doc_chunks(document_id: UUID) -&gt; int</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Ingest one document end to end: chunk the stored file, copy the
+document's link onto every chunk, embed and index the chunks, then save the
+chunk rows and mark the document READY with its chunk count.</p>
+<p>Not transactional as a whole: the slow chunking/embedding runs outside a
+database transaction, and each database step opens its own.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="ValueError">ValueError</span></code>
+              –
+              <div class="doc-md-description">
+                <p>if chunking produces nothing, or if too many table rows
+have a date in their text but no date field (table extraction
+looks broken; see <code>MAX_ORPHAN_DATES</code>).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">def create_doc_chunks(document_id: UUID) -&gt; int:
+    """
+    Ingest one document end to end: chunk the stored file, copy the
+    document's link onto every chunk, embed and index the chunks, then save the
+    chunk rows and mark the document READY with its chunk count.
+
+    Not transactional as a whole: the slow chunking/embedding runs outside a
+    database transaction, and each database step opens its own.
+
+    Raises:
+        ValueError: if chunking produces nothing, or if too many table rows
+            have a date in their text but no date field (table extraction
+            looks broken; see ``MAX_ORPHAN_DATES``).
+    """
+    info = _ingest_inputs(document_id=document_id)
+
+    chunks = build_chunks(info["storage_path"], info["config"])
+    if not chunks:
+        raise ValueError("Chunking produced no output")
+
+    health = table_extraction_report(chunks)
+    if health['records']:
+        log.info("Table extraction for %s: %s", document_id, health)
+    if health['orphan_dates'] &gt;= MAX_ORPHAN_DATES:
+        raise ValueError(
+            f"Table extraction looks broken: {health['orphan_dates']} rows contain "
+            f"a date in their text but carry no date field. The date column did "
+            f"not resolve -- run diagnose_tables.py against this file. "
+            f"({health['headerless']} rows had a header recovered from a "
+            f"neighbouring table.)"
+        )
+
+    # Carry the document's link down onto every chunk, so it reaches BOTH the
+    # node metadata (for citations) and DocumentChunk.chunk_metadata (for the
+    # inspector). setdefault, not assignment: an extractor that found a more
+    # specific URL for a chunk knows better than the document-level link.
+    if info["link"]:
+        for chunk in chunks:
+            chunk.metadata.setdefault('url', info["link"])
+            chunk.metadata['document_link'] = info["link"]
+
+    # Embedding happens here, outside any transaction.
+    nodes = indexing.build_nodes(
+        chunks, document_id, info["index_name"], info["name"]
+    )
+    node_ids = indexing.build_document_index(document_id, nodes)
+
+    return _write_chunks(
+        document_id=document_id, chunks=chunks, node_ids=node_ids
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.get_doc_chunks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_doc_chunks</span>
+
+
+<a href="#funcs.funcs.get_doc_chunks" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">get_doc_chunks(session: Session, document_id: UUID) -&gt; list[DocumentChunk]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>A document's chunks in order.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def get_doc_chunks(session: Session, document_id: UUID) -&gt; list[DocumentChunk]:
+    """A document's chunks in order."""
+    return document_chunk_dao.fetchDocumentChunks(session, document_id)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.set_doc_selected" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">set_doc_selected</span>
+
+
+<a href="#funcs.funcs.set_doc_selected" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">set_doc_selected(session: Session, document_id: UUID, selected: bool) -&gt; Document | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Include or exclude a document from retrieval; None if missing.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def set_doc_selected(session: Session, document_id: UUID, selected: bool) -&gt; Document | None:
+    """Include or exclude a document from retrieval; None if missing."""
+    return document_dao.updateDocument(session, document_id, selected=selected)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.selected_document_ids" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">selected_document_ids</span>
+
+
+<a href="#funcs.funcs.selected_document_ids" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">selected_document_ids(session: Session) -&gt; list[UUID]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Ids of the documents selected for retrieval.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def selected_document_ids(session: Session) -&gt; list[UUID]:
+    """Ids of the documents selected for retrieval."""
+    docs: list[Document] = document_dao.fetchAll(session)
+    # FIX: returned the Document objects, not their ids, despite the name and
+    # the return annotation both promising ids.
+    return [doc.id for doc in docs if doc.selected]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.all_document_ids" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">all_document_ids</span>
+
+
+<a href="#funcs.funcs.all_document_ids" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">all_document_ids(session: Session) -&gt; list[UUID]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Ids of every document (used to re-ingest after a chunking change).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def all_document_ids(session: Session) -&gt; list[UUID]:
+    """Ids of every document (used to re-ingest after a chunking change)."""
+    docs: list[Document] = document_dao.fetchAll(session)
+    return [doc.id for doc in docs]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.create_prompt" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">create_prompt</span>
+
+
+<a href="#funcs.funcs.create_prompt" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">create_prompt(session: Session, prompt: Prompt) -&gt; Prompt</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Insert a prompt row.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def create_prompt(session: Session, prompt: Prompt) -&gt; Prompt:
+    """Insert a prompt row."""
+    return prompt_dao.create(session, prompt)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.get_prompts" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_prompts</span>
+
+
+<a href="#funcs.funcs.get_prompts" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">get_prompts(session: Session) -&gt; list[Prompt]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>All prompt templates ([] if none).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def get_prompts(session: Session) -&gt; list[Prompt]:
+    """All prompt templates ([] if none)."""
+    return prompt_dao.fetchPrompts(session) or []</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.get_prompt" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_prompt</span>
+
+
+<a href="#funcs.funcs.get_prompt" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">get_prompt(session: Session, prompt_type: str) -&gt; Prompt | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The template of one prompt type, or None.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def get_prompt(session: Session, prompt_type: str) -&gt; Prompt | None:
+    """The template of one prompt type, or None."""
+    return prompt_dao.fetchPrompt(session, prompt_type=prompt_type)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs._seed_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_seed_text</span>
+
+
+<a href="#funcs.funcs._seed_text" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_seed_text(prompt_type: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Context of a seeded default prompt row, or '' when the row is missing.</p>
+<p>FIX: PRESETS called <code>get_prompt(...).context</code> directly at import time, so
+a database without these seed rows (a fresh install) raised AttributeError
+on <code>None.context</code> and the whole app failed to import. Now a missing row
+logs a warning and its default is empty; the stored prompt of the same
+type, saved from the dashboard, still takes precedence wherever it exists.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _seed_text(prompt_type: str) -&gt; str:
+    """
+    Context of a seeded default prompt row, or '' when the row is missing.
+
+    FIX: PRESETS called ``get_prompt(...).context`` directly at import time, so
+    a database without these seed rows (a fresh install) raised AttributeError
+    on ``None.context`` and the whole app failed to import. Now a missing row
+    logs a warning and its default is empty; the stored prompt of the same
+    type, saved from the dashboard, still takes precedence wherever it exists.
+    """
+    row = get_prompt(prompt_type=prompt_type)
+    if row is None:
+        log.warning("Default prompt row %r is missing; its default is empty", prompt_type)
+        return ""
+    return row.context</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.defaults" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">defaults</span>
+
+
+<a href="#funcs.funcs.defaults" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">defaults(preset: str = 'generic') -&gt; dict[str, str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Default prompt texts of a preset (falls back to 'generic').</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">def defaults(preset: str = "generic") -&gt; dict[str, str]:
+    """Default prompt texts of a preset (falls back to 'generic')."""
+    return PRESETS.get(preset, PRESETS["generic"])</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.update_prompt" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">update_prompt</span>
+
+
+<a href="#funcs.funcs.update_prompt" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">update_prompt(session: Session, prompt_id: UUID, prompt_type: str, text: str) -&gt; Prompt | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Overwrite a prompt by id; None if missing.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def update_prompt(session: Session, prompt_id: UUID, prompt_type: str, text: str) -&gt; Prompt | None:
+    """Overwrite a prompt by id; None if missing."""
+    return prompt_dao.updatePrompt(session, prompt_id, prompt_type, text)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.upsert_prompt" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">upsert_prompt</span>
+
+
+<a href="#funcs.funcs.upsert_prompt" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">upsert_prompt(session: Session, prompt_type: str, context: str) -&gt; Prompt</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Create or replace the template of a prompt type.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def upsert_prompt(session: Session, prompt_type: str, context: str) -&gt; Prompt:
+    """Create or replace the template of a prompt type."""
+    return prompt_dao.upsert(session, prompt_type, context)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.get_chunking_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_chunking_config</span>
+
+
+<a href="#funcs.funcs.get_chunking_config" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">get_chunking_config(session: Session) -&gt; ChunkingConfig</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The chunking configuration (seeded with defaults if missing).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def get_chunking_config(session: Session) -&gt; ChunkingConfig:
+    """The chunking configuration (seeded with defaults if missing)."""
+    return config_dao.fetchConfig(session)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.update_chunking_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">update_chunking_config</span>
+
+
+<a href="#funcs.funcs.update_chunking_config" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">update_chunking_config(session: Session, max_num: int, min_num: int, overlap: int, strategy: str) -&gt; ChunkingConfig</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Save new chunking settings and return the config row.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def update_chunking_config(
+    session: Session,
+    max_num: int,
+    min_num: int,
+    overlap: int,
+    strategy: str,
+) -&gt; ChunkingConfig:
+    """Save new chunking settings and return the config row."""
+    # CORRECTION: my previous pass called
+    #     config_dao.updateConfig(session, current.id, max_num, min_num, overlap, strategy)
+    # positionally. The DAO's parameters after `id` were keyword-only (`*`), so
+    # that would have been a TypeError -- I was guessing at the signature
+    # without having seen the file. updateConfig now resolves the single-row
+    # config itself and takes keywords, so there is no id to pass.
+    return config_dao.updateConfig(
+        session,
+        max_num=max_num,
+        min_num=min_num,
+        overlap=overlap,
+        strategy=strategy,
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.run_playground" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">run_playground</span>
+
+
+<a href="#funcs.funcs.run_playground" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">run_playground(session: Session, question: str, top_n: int | None = None, history: list[dict] | None = None, where: dict | None = None) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Answer a question with the full pipeline and return the answer and sources.</p>
+<p>Loads the 'system' (answer), 'condense' (rewrite follow-up questions) and
+'guard' prompts and passes them to <code>indexing.answer</code>.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>question</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The question.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>top_n</code></b>
+                  (<code><span title="int">int</span> | None</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Passages to use (None = default).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>history</code></b>
+                  (<code><span title="list">list</span>[<span title="dict">dict</span>] | None</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Earlier chat turns, <code>[{"role": ..., "text": ...}]</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>where</code></b>
+                  (<code><span title="dict">dict</span> | None</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Exact-match metadata filter.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="dict">dict</span></code>
+              –
+              <div class="doc-md-description">
+                <p><code>{"answer": str, "normalized_question": str | None, "sources": [...]}</code>.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def run_playground(
+    session: Session,
+    question: str,
+    top_n: int | None = None,
+    history: list[dict] | None = None,
+    where: dict | None = None,
+) -&gt; dict:
+    """
+    Answer a question with the full pipeline and return the answer and sources.
+
+    Loads the 'system' (answer), 'condense' (rewrite follow-up questions) and
+    'guard' prompts and passes them to ``indexing.answer``.
+
+    Args:
+        question: The question.
+        top_n:    Passages to use (None = default).
+        history:  Earlier chat turns, ``[{"role": ..., "text": ...}]``.
+        where:    Exact-match metadata filter.
+
+    Returns:
+        ``{"answer": str, "normalized_question": str | None, "sources": [...]}``.
+    """
+
+    answer_template = get_prompt(prompt_type='system')
+    normalize_template = get_prompt(prompt_type='condense')
+    guard_template = get_prompt(prompt_type='guard')
+    # indexing.answer takes the session so it can ask which documents are
+    # selected and ready. The vectors themselves come off disk.
+    return indexing.answer(
+        session,
+        question,
+        answer_template=(answer_template.context if answer_template else PROMPT_DEFAULTS['system']),
+        normalize_template=(normalize_template.context if normalize_template else PROMPT_DEFAULTS['condense']),
+        guard_template=(guard_template.context if guard_template else PROMPT_DEFAULTS.get('guard')),
+        history=history,
+        where=where,
+        # FIX: was top_k=, which indexing.answer does not accept.
+        top_n=top_n,
+        department_url=None,
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.prepare_playground" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">prepare_playground</span>
+
+
+<a href="#funcs.funcs.prepare_playground" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">prepare_playground(session: Session, question: str, top_n: int | None = None, history: list[dict] | None = None, where: dict | None = None) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Run everything up to generation (rewrite, retrieval, prompt building) for a
+streamed answer. Same arguments as <code>run_playground</code>.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="dict">dict</span></code>
+              –
+              <div class="doc-md-description">
+                <p>A dict with <code>sources</code>, <code>normalized_question</code> and what</p>
+              </div>
+            </li>
+            <li>
+                  <code><span title="dict">dict</span></code>
+              –
+              <div class="doc-md-description">
+                <p><code>indexing.stream_answer</code> needs to generate the answer.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def prepare_playground(
+    session: Session,
+    question: str,
+    top_n: int | None = None,
+    history: list[dict] | None = None,
+    where: dict | None = None,
+) -&gt; dict:
+    """
+    Run everything up to generation (rewrite, retrieval, prompt building) for a
+    streamed answer. Same arguments as ``run_playground``.
+
+    Returns:
+        A dict with ``sources``, ``normalized_question`` and what
+        ``indexing.stream_answer`` needs to generate the answer.
+    """
+
+
+
+    answer_template = get_prompt(prompt_type='system')
+    normalize_template = get_prompt(prompt_type='condense')
+    guard_template = get_prompt(prompt_type='guard')
+    return indexing.prepare(
+        session,
+        question,
+        answer_template=(answer_template.context if answer_template else PROMPT_DEFAULTS['system']),
+        normalize_template=(normalize_template.context if normalize_template else PROMPT_DEFAULTS['condense']),
+        guard_template=(guard_template.context if guard_template else PROMPT_DEFAULTS.get('guard')),
+        history=history,
+        where=where,
+        top_n=top_n,
+        department_url=None,
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.get_retrieval_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_retrieval_config</span>
+
+
+<a href="#funcs.funcs.get_retrieval_config" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">get_retrieval_config(session: Session)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The stored retrieval rules row.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def get_retrieval_config(session: Session):
+    """The stored retrieval rules row."""
+    return retrieval_config_dao.fetchConfig(session)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.update_retrieval_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">update_retrieval_config</span>
+
+
+<a href="#funcs.funcs.update_retrieval_config" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">update_retrieval_config(session: Session, rules: dict, preset: str = 'custom')</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Save retrieval rules and invalidate the cached retriever so they apply to the next query.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def update_retrieval_config(session: Session, rules: dict, preset: str = 'custom'):
+    """
+    Save retrieval rules and invalidate the cached retriever so they apply to the next query.
+    """
+    config = retrieval_config_dao.updateConfig(session, rules, preset)
+    indexing.invalidate()
+    return config</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.funcs.retrieval_sources" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">retrieval_sources</span>
+
+
+<a href="#funcs.funcs.retrieval_sources" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">retrieval_sources(session: Session) -&gt; dict[str, int]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Number of chunks per index name, over selected documents only (for the playground).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/funcs.py</code></summary>
+              <pre class="highlight"><code class="language-python">@transactional
+def retrieval_sources(session: Session) -&gt; dict[str, int]:
+    """
+    Number of chunks per index name, over selected documents only (for the playground).
+    """
+    # Was: build the whole in-memory retriever just to count its buckets.
+    # There is no in-memory corpus any more, and this is a GROUP BY.
+    from sqlalchemy import func as sa_func, select as sa_select
+    rows = session.execute(
+        sa_select(Document.index_name, sa_func.count(DocumentChunk.id))
+        .join(DocumentChunk, DocumentChunk.document_id == Document.id)
+        .where(
+            Document.selected.is_(True),
+            Document.status == DocumentStatus.READY.value,
+        )
+        .group_by(Document.index_name)
+    ).all()
+    return {name: count for name, count in rows}</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../extract_file_contents/" class="btn btn-neutral float-left" title="extract_file_contents"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../identifiers/" class="btn btn-neutral float-right" title="identifiers">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../extract_file_contents/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../identifiers/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

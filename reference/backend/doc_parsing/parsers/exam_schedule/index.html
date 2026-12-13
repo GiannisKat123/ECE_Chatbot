@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/doc_parsing/parsers/exam_schedule/" />
+      <link rel="shortcut icon" href="../../../../../img/favicon.ico" />
+    <title>exam_schedule - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "exam_schedule";
+        var mkdocs_page_input_path = "reference/backend/doc_parsing/parsers/exam_schedule.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/doc_parsing/parsers/exam_schedule/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >doc_parsing</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../../greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../loader/">loader</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" >parsers</a>
+    <ul class="current">
+                <li class="toctree-l4"><a class="reference internal" href="../course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4 current"><a class="reference internal current" href="#">exam_schedule</a>
+    <ul class="current">
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule--one-record-per-exam-never-split">ONE RECORD PER EXAM, NEVER SPLIT</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule--what-this-document-does-that-naive-parsing-gets-wrong">WHAT THIS DOCUMENT DOES THAT NAIVE PARSING GETS WRONG</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule.log">log</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule.KIND">KIND</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule.EXPECTED">EXPECTED</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule._NOTE_WORDS">_NOTE_WORDS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule._PART_RE">_PART_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule._INSTRUCTION_RE">_INSTRUCTION_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule._split_part">_split_part</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule.score">score</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule._note_in_row">_note_in_row</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule._note_in">_note_in</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule.parse">parse</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule._flush_group">_flush_group</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule._exam_period">_exam_period</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.exam_schedule._render">_render</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">doc_parsing</li>
+          <li class="breadcrumb-item">parsers</li>
+      <li class="breadcrumb-item active">exam_schedule</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/doc_parsing/parsers/exam_schedule.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="doc_parsingparsersexam_schedule"><code>doc_parsing.parsers.exam_schedule</code><a class="headerlink" href="#doc_parsingparsersexam_schedule" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Exam schedules: <code>jan2026_v3.pdf</code>, <code>monasept2026_v1__1_.pdf</code>,
+<code>zigasept2026_v1__1_.pdf</code>, and whatever they are called next term.</p>
+<h3 id="doc_parsing.parsers.exam_schedule--one-record-per-exam-never-split">ONE RECORD PER EXAM, NEVER SPLIT<a class="headerlink" href="#doc_parsing.parsers.exam_schedule--one-record-per-exam-never-split" title="Permanent link">&para;</a></h3>
+<p>Each row is a complete answer to "πότε εξετάζεται X" -- date, weekday, hour,
+room, course, examiner. Splitting one produces two fragments that each answer
+nothing, which is why <code>exam</code> belongs in <code>settings.atomic_kinds</code>.</p>
+<h3 id="doc_parsing.parsers.exam_schedule--what-this-document-does-that-naive-parsing-gets-wrong">WHAT THIS DOCUMENT DOES THAT NAIVE PARSING GETS WRONG<a class="headerlink" href="#doc_parsing.parsers.exam_schedule--what-this-document-does-that-naive-parsing-gets-wrong" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p>The header alternates between ΗΜΕΡΟΜΗΝΙΑ (January) and ΗΜΕΡ/ΝΙΑ
+  (September) across editions of the same document. Resolved by role, so both
+  work and neither is hard-coded.</p>
+</li>
+<li>
+<p>A date cell is merged across several exams. <code>grids.forward_fill</code> carries it
+  down, over the date and weekday columns only -- named by role, not index.</p>
+</li>
+<li>
+<p>Several exams share one grid row as stacked sub-rows. The 7th-semester
+  September table does this on nearly every date. <code>grids.split_stacked</code>
+  expands them; without it, 28/8 reads as one exam in two rooms at two times.</p>
+</li>
+<li>
+<p>Some rows have no date at all: "Σε συνεννόηση με τον καθηγητή",
+  "Σύμφωνα με το πρόγραμμα των Η/Υ". These are real, answerable records --
+  the answer is "arrange it with the lecturer" -- so they are kept with
+  <code>date</code> empty and the phrase preserved in <code>scheduling_note</code>. Dropping them
+  would make the assistant say no exam exists.</p>
+</li>
+<li>
+<p>The banner above each table names the semester, and only the banner does.
+  <code>table_fields.canonical_fields</code> is given the banner rows as <code>captions</code> for
+  exactly this reason.</p>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.exam_schedule.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.exam_schedule.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.exam_schedule.KIND" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">KIND</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.exam_schedule.KIND" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">KIND = 'exam_schedule'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.exam_schedule.EXPECTED" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">EXPECTED</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.exam_schedule.EXPECTED" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">EXPECTED = {'exam': (20, 400)}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.exam_schedule._NOTE_WORDS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_NOTE_WORDS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.exam_schedule._NOTE_WORDS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_NOTE_WORDS = ('ΣΥΝΕΝΝΟΗΣΗ', 'ΣΥΜΦΩΝΑ ΜΕ ΤΟ ΠΡΟΓΡΑΜΜΑ', 'ΠΡΟΓΡΑΜΜΑ ΤΩΝ')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.exam_schedule._PART_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_PART_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.exam_schedule._PART_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_PART_RE = re.compile("[ΑΒΓΔΕ]['\\u0384\\u2019\\u02bc]?\\s*ΜΕΡΟΣ[^Α-Ω]*(?:ΕΞΕΤΑΣ\\w*)?\\s*(?:\\([^)]*\\))?", re.IGNORECASE)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.exam_schedule._INSTRUCTION_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_INSTRUCTION_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.exam_schedule._INSTRUCTION_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_INSTRUCTION_RE = re.compile('ΟΔΗΓΙΕΣ[^.]*', re.IGNORECASE)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.exam_schedule._split_part" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_split_part</span>
+
+
+<a href="#doc_parsing.parsers.exam_schedule._split_part" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_split_part(course: str) -&gt; tuple[str, list[str], list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Separate a course title from the sitting labels printed with it.</p>
+<p>Returns (title, sitting labels in printed order, other notes). An empty
+title means the cell held nothing but labels, and the caller inherits the
+title from the sub-row above.</p>
+<p>The labels come back as a LIST rather than one joined string. They are
+printed in the same order as the sittings, so the caller can hand the
+first to the first sub-row and the second to the second -- which is what
+the document means, and what one joined string cannot express.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/exam_schedule.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _split_part(course: str) -&gt; tuple[str, list[str], list[str]]:
+    """
+    Separate a course title from the sitting labels printed with it.
+
+    Returns (title, sitting labels in printed order, other notes). An empty
+    title means the cell held nothing but labels, and the caller inherits the
+    title from the sub-row above.
+
+    The labels come back as a LIST rather than one joined string. They are
+    printed in the same order as the sittings, so the caller can hand the
+    first to the first sub-row and the second to the second -- which is what
+    the document means, and what one joined string cannot express.
+    """
+    if not course:
+        return "", [], []
+    folded = grids.strip_accents(course).upper()
+    if "ΜΕΡΟΣ" not in folded and "ΟΔΗΓΙΕΣ" not in folded:
+        return course, [], []
+
+    parts: list[str] = []
+    notes: list[str] = []
+
+    def take_part(match):
+        """Regex callback: collect a matched part label and remove it from the text."""
+        text = match.group(0).strip(" -\u2013,")
+        if text:
+            parts.append(text)
+        return " "
+
+    def take_note(match):
+        """Regex callback: collect a matched note and remove it from the text."""
+        text = match.group(0).strip(" -\u2013,")
+        if text:
+            notes.append(text)
+        return " "
+
+    stripped = _PART_RE.sub(take_part, course)
+    stripped = _INSTRUCTION_RE.sub(take_note, stripped)
+    return grids.flatten(stripped), parts, notes</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.exam_schedule.score" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">score</span>
+
+
+<a href="#doc_parsing.parsers.exam_schedule.score" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">score(probe) -&gt; float</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>See registry.py for what a scorer may look at and why.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/exam_schedule.py</code></summary>
+              <pre class="highlight"><code class="language-python">def score(probe) -&gt; float:
+    """See registry.py for what a scorer may look at and why."""
+    if probe.document is None:
+        return 0.0
+
+    value = 0.0
+
+    # The masthead. Strongest single signal, and the one most likely to be
+    # rewritten, so it is worth less than half the total on its own.
+    if probe.has_any("ΠΡΟΓΡΑΜΜΑ ΕΞΕΤΑΣΕΩΝ", "ΠΡΟΓΡΑΜΜΑ ΕΞΕΤΑΣΤΙΚΗΣ",
+                     "ΕΞΕΤΑΣΤΙΚΗΣ ΠΕΡΙΟΔΟΥ"):
+        value += 0.4
+
+    # The shape. A table carrying date + course + examiner columns is an exam
+    # schedule regardless of what the page is titled.
+    with_roles = probe.tables_with_roles("date", "course", "examiners")
+    if with_roles:
+        value += 0.45
+    elif probe.tables_with_roles("date", "course"):
+        value += 0.25
+
+    # Distinguishes it from the weekly timetable, whose tables also carry
+    # course cells but whose columns are weekday NAMES rather than a weekday
+    # column, and which never has an examiner column.
+    if probe.tables_with_roles("room") and with_roles:
+        value += 0.1
+
+    # A weekly timetable that happens to mention exams must not win here.
+    if probe.has_any("ΩΡΟΛΟΓΙΟ ΠΡΟΓΡΑΜΜΑ", "ΠΡΟΓΡΑΜΜΑ ΧΕΙΜΕΡΙΝΟΥ ΕΞΑΜΗΝΟΥ",
+                     "ΠΡΟΓΡΑΜΜΑ ΕΑΡΙΝΟΥ ΕΞΑΜΗΝΟΥ"):
+        value -= 0.35
+
+    return value</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.exam_schedule._note_in_row" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_note_in_row</span>
+
+
+<a href="#doc_parsing.parsers.exam_schedule._note_in_row" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_note_in_row(raw, roles: dict[str, int]) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The scheduling note in any column before the course, or None.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/exam_schedule.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _note_in_row(raw, roles: dict[str, int]) -&gt; str | None:
+    """The scheduling note in any column before the course, or None."""
+    limit = roles.get("course", len(raw))
+    for cell in raw[:limit]:
+        note = _note_in(cell)
+        if note:
+            return note
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.exam_schedule._note_in" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_note_in</span>
+
+
+<a href="#doc_parsing.parsers.exam_schedule._note_in" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_note_in(value: str) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The value if it contains a note word (e.g. a remark), else None.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/exam_schedule.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _note_in(value: str) -&gt; str | None:
+    """The value if it contains a note word (e.g. a remark), else None."""
+    folded = grids.strip_accents(value).upper()
+    return value if any(w in folded for w in _NOTE_WORDS) else None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.exam_schedule.parse" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">parse</span>
+
+
+<a href="#doc_parsing.parsers.exam_schedule.parse" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">parse(path: str | Path) -&gt; Iterator[Record]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Parse an exam-schedule PDF into one 'exam' Record per sitting (course, date, time, room, period).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/exam_schedule.py</code></summary>
+              <pre class="highlight"><code class="language-python">def parse(path: str | Path) -&gt; Iterator[Record]:
+    """
+    Parse an exam-schedule PDF into one 'exam' Record per sitting (course, date, time, room, period).
+    """
+    from funcs import table_fields
+
+    path = Path(path)
+    document = loader.load(path)
+    seen = 0
+    above = grids.captions_for_tables(document)
+    # The title of the previous sub-row, for a sitting that names no course.
+    previous_course = ""
+
+    for table in getattr(document, "tables", []) or []:
+        rows = grids.table_grid(table)
+        if not rows:
+            continue
+
+        header_index = grids.header_row(rows)
+        if header_index is None:
+            continue
+
+        roles = grids.role_columns(rows[header_index])
+        if "course" not in roles:
+            # Not an exam table. The mastheads on these PDFs are themselves
+            # laid out as tables and would otherwise produce junk records.
+            continue
+
+        # Banner rows inside the table first, then the lines printed above
+        # it. Order matters: canonical_fields takes the FIRST caption that
+        # yields a semester, and a table that states its own semester must
+        # win over the page heading.
+        captions = (grids.captions_above(rows, header_index)
+                    + above.get(getattr(table, "self_ref", None), []))
+        page = grids.table_page(table)
+        lookup = line_repair.lookup_for(path, page)
+
+        # Which printed columns already have a canonical home. Anything NOT in
+        # here is a column this package has no role for and gets appended to
+        # the record text verbatim; anything in here must not be, or every
+        # record repeats its own date and examiner as unlabelled trailing
+        # text. The old test compared VALUES, and "3/9/2026" does not equal
+        # the canonical "2026-09-03", so every dated row echoed itself.
+        header_names = [grids.flatten(c) for c in rows[header_index]]
+        consumed = {header_names[i] for i in roles.values()
+                    if i &lt; len(header_names) and header_names[i]}
+
+        # Merge-repair only the columns that are actually merged in the
+        # original. Forward-filling the course column would copy a title onto
+        # the next exam.
+        mergeable = [roles[r] for r in ("date", "weekday") if r in roles]
+        body = grids.forward_fill(rows, mergeable, stop=_note_in)
+
+        # Sub-rows are collected per source grid row, so the sitting labels
+        # printed once in a shared cell can be distributed across the sittings
+        # they name. See _flush_group.
+        pending: list[dict] = []
+        current_group = None
+
+        for fields, raw, group in grids.rows_as_dicts(body, header_index, lookup):
+            if group != current_group:
+                for record in _flush_group(pending):
+                    yield record
+                    seen += 1
+                pending = []
+                current_group = group
+
+            canonical = table_fields.canonical_fields(fields, captions=captions)
+
+            # What the document actually PRINTED in each roled column, before
+            # parsing. Needed because a cell that does not parse into a date,
+            # a time or a room still says something a student needs to read --
+            # "Σύμφωνα με το πρόγραμμα των Η/Υ" is the answer to "πότε and πού
+            # εξετάζεται", not a missing value.
+            printed = {role: grids.flatten(raw[i])
+                       for role, i in roles.items() if i &lt; len(raw)}
+
+            course = canonical.get("course") or ""
+            course, parts, notes = _split_part(course)
+            if not course.strip():
+                if not previous_course:
+                    continue
+                course = previous_course
+            else:
+                previous_course = course
+            canonical["course"] = course
+
+            metadata: dict = dict(fields)          # printed headers, as printed
+            metadata.update(canonical)             # stable keys alongside
+
+            # metadata_schema's canonical vocabulary. `date` is what
+            # DateAwarePostProcessor and structured.extremes sort on, and it
+            # has to be the ISO form or neither works.
+            metadata["kind"] = "exam"
+            metadata["date"] = canonical.get("date_iso", "")
+            metadata["time"] = canonical.get("time_start", "")
+            metadata["room"] = canonical.get("room", "")
+            metadata["examiners"] = canonical.get("examiners", "")
+            metadata["course_title"] = course
+            metadata["course"] = course
+            metadata["identifiers"] = table_fields.row_identifiers(canonical)
+
+            # A row whose date column holds a sentence rather than a date.
+            #
+            # Read from the RAW row, not from `fields`: `fields` omits empty
+            # cells, so its key order does not line up with column indices.
+            # Scanned across every column BEFORE the course, because the note
+            # is printed in a cell merged across date, day, time and room and
+            # docling may attribute it to any of them.
+            note = _note_in_row(raw, roles)
+            if note:
+                # The note is not a date, a time or a room, and must not be
+                # indexed as one. It must also not inherit the values
+                # forward_fill carried down from the row above: without this,
+                # "Σύμφωνα με το πρόγραμμα των Η/Υ" came out as an exam on
+                # Πέμπτη, a weekday belonging to a different exam entirely.
+                for key in ("date_iso", "date_md", "weekday",
+                            "time_start", "time_end", "room"):
+                    canonical[key] = ""
+                metadata["date"] = ""
+                metadata["time"] = ""
+                metadata["room"] = ""
+                metadata["weekday"] = ""
+                metadata["scheduling_note"] = note
+
+                # Drop the copies stored under the printed headers, so the
+                # note cannot reach a `where` filter as a room.
+                for key, value in list(metadata.items()):
+                    if isinstance(value, str) and _note_in(value) and key != "scheduling_note":
+                        metadata.pop(key, None)
+
+                # The note IS the answer to "πότε και πού", so it belongs in
+                # the text even though no field can hold it.
+                printed = {"date": note, "time": printed.get("time", ""),
+                           "room": printed.get("room", "") or note}
+
+            for caption in captions:
+                period = _exam_period(caption)
+                if period:
+                    metadata.setdefault("exam_period", period)
+
+            pending.append({
+                "canonical": canonical, "fields": fields, "captions": captions,
+                "consumed": consumed, "printed": printed, "metadata": metadata,
+                "page": page, "parts": parts, "notes": notes,
+            })
+
+        for record in _flush_group(pending):
+            yield record
+            seen += 1
+
+    log.info("%s: %d exam record(s)", path.name, seen)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.exam_schedule._flush_group" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_flush_group</span>
+
+
+<a href="#doc_parsing.parsers.exam_schedule._flush_group" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_flush_group(pending: list[dict])</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Turn one grid row's sub-rows into records, distributing sitting labels.</p>
+<p>A course examined in two sittings prints the labels once, stacked in the
+course cell:</p>
+<pre class="highlight"><code>9-12  | ΚΥΠΕΣ  | ΑΝΑΛΥΣΗ ΔΙΚΤΥΩΝ ΙΣΧΥΟΣ
+12-15 | Α.Φ.Ε. | Α' ΜΕΡΟΣ ΕΞΕΤΑΣΗΣ (ΚΥΠΕΣ)
+                 Β' ΜΕΡΟΣ ΕΞΕΤΑΣΗΣ (ΑΦΕ)</code></pre>
+<p>Which line belongs to which sitting is not recoverable from the geometry
+-- all three labels sit inside the second sub-row's band -- but it IS
+recoverable from the ORDER. The labels are printed in sitting order, so
+when a row yields exactly as many labels as sittings, the nth label
+describes the nth sitting.</p>
+<p>Attaching all of them to one record, as this did before, tells a student
+reading the 12-15 sitting that it is both the ΚΥΠΕΣ part and the Α.Φ.Ε.
+part, and tells the 9-12 sitting nothing at all.</p>
+<p>When the counts do not line up the labels are left where they were found,
+because a guessed distribution is worse than an untidy one.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/exam_schedule.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _flush_group(pending: list[dict]):
+    """
+    Turn one grid row's sub-rows into records, distributing sitting labels.
+
+    A course examined in two sittings prints the labels once, stacked in the
+    course cell:
+
+        9-12  | ΚΥΠΕΣ  | ΑΝΑΛΥΣΗ ΔΙΚΤΥΩΝ ΙΣΧΥΟΣ
+        12-15 | Α.Φ.Ε. | Α' ΜΕΡΟΣ ΕΞΕΤΑΣΗΣ (ΚΥΠΕΣ)
+                         Β' ΜΕΡΟΣ ΕΞΕΤΑΣΗΣ (ΑΦΕ)
+
+    Which line belongs to which sitting is not recoverable from the geometry
+    -- all three labels sit inside the second sub-row's band -- but it IS
+    recoverable from the ORDER. The labels are printed in sitting order, so
+    when a row yields exactly as many labels as sittings, the nth label
+    describes the nth sitting.
+
+    Attaching all of them to one record, as this did before, tells a student
+    reading the 12-15 sitting that it is both the ΚΥΠΕΣ part and the Α.Φ.Ε.
+    part, and tells the 9-12 sitting nothing at all.
+
+    When the counts do not line up the labels are left where they were found,
+    because a guessed distribution is worse than an untidy one.
+    """
+    if not pending:
+        return
+
+    labels = [label for entry in pending for label in entry["parts"]]
+    if labels and len(labels) == len(pending):
+        for entry, label in zip(pending, labels):
+            entry["parts"] = [label]
+
+    # Instructions ("ΟΔΗΓΙΕΣ ΣΤΟ ECLASS") apply to the whole exam, not to one
+    # sitting, so every record carries them.
+    shared = [note for entry in pending for note in entry["notes"]]
+
+    for entry in pending:
+        part = " ".join(entry["parts"])
+        if part:
+            entry["metadata"]["exam_part"] = part
+        if shared:
+            entry["metadata"]["exam_note"] = " ".join(dict.fromkeys(shared))
+
+        yield Record(
+            kind="exam",
+            text=_render(entry["canonical"], entry["fields"], entry["captions"],
+                         entry["consumed"], entry["printed"], part,
+                         " ".join(dict.fromkeys(shared))),
+            metadata=entry["metadata"],
+            page=entry["page"],
+        )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.exam_schedule._exam_period" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_exam_period</span>
+
+
+<a href="#doc_parsing.parsers.exam_schedule._exam_period" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_exam_period(caption: str) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Exam period named in a table caption, e.g. 'Ιουνιου 2025', or None.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/exam_schedule.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _exam_period(caption: str) -&gt; str | None:
+    """Exam period named in a table caption, e.g. 'Ιουνιου 2025', or None."""
+    folded = grids.strip_accents(caption).upper()
+    for month in ("ΙΑΝΟΥΑΡΙΟΥ", "ΦΕΒΡΟΥΑΡΙΟΥ", "ΙΟΥΝΙΟΥ", "ΣΕΠΤΕΜΒΡΙΟΥ"):
+        if month in folded:
+            year = re.search(r"\b(20\d{2})\b", folded)
+            return f"{month.title()} {year.group(1)}" if year else month.title()
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.exam_schedule._render" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_render</span>
+
+
+<a href="#doc_parsing.parsers.exam_schedule._render" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_render(canonical: dict, fields: dict, captions: list[str], consumed: set[str] | None = None, printed: dict[str, str] | None = None, part: str = '', note: str = '') -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The sentence a student would read.</p>
+<p>Prose rather than a pipe-separated row: this text is what the embedding
+sees, and "ΨΗΦΙΑΚΗ ΕΠΕΞΕΡΓΑΣΙΑ ΣΗΜΑΤΩΝ | 19.01.2026 | 15-18 | ΗΛ5" embeds
+as a list of tokens, while a sentence embeds near the question that asks
+for it. The metadata block that <code>indexing._context_meta</code> prints above the
+passage carries the same values in labelled form for the model to quote.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/exam_schedule.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _render(canonical: dict, fields: dict, captions: list[str],
+            consumed: set[str] | None = None,
+            printed: dict[str, str] | None = None,
+            part: str = "", note: str = "") -&gt; str:
+    """
+    The sentence a student would read.
+
+    Prose rather than a pipe-separated row: this text is what the embedding
+    sees, and "ΨΗΦΙΑΚΗ ΕΠΕΞΕΡΓΑΣΙΑ ΣΗΜΑΤΩΝ | 19.01.2026 | 15-18 | ΗΛ5" embeds
+    as a list of tokens, while a sentence embeds near the question that asks
+    for it. The metadata block that `indexing._context_meta` prints above the
+    passage carries the same values in labelled form for the model to quote.
+    """
+    course = canonical.get("course", "")
+    bits = [f"Εξέταση: {course}."]
+    if part:
+        bits.append(f"Μέρος εξέτασης: {part}.")
+    if note:
+        bits.append(f"{note}.")
+
+    when = []
+    if canonical.get("weekday"):
+        when.append(canonical["weekday"].title())
+    if canonical.get("date_iso"):
+        iso = canonical["date_iso"]
+        when.append(f"{iso[8:10]}/{iso[5:7]}/{iso[0:4]}")
+    elif canonical.get("date_md"):
+        month_day = canonical["date_md"]
+        when.append(f"{month_day[3:5]}/{month_day[0:2]}")
+    if canonical.get("time_start"):
+        when.append(f"{canonical['time_start']}-{canonical.get('time_end', '')}".rstrip("-"))
+    printed = printed or {}
+
+    if when:
+        bits.append("Ημερομηνία και ώρα: " + ", ".join(when) + ".")
+    else:
+        # Nothing parsed, but the column was not empty. Print it verbatim
+        # rather than leaving the record silent about when the exam is: the
+        # metadata stays blank so no filter can match a sentence, and the
+        # reader still gets the instruction the department published.
+        raw_when = " ".join(
+            v for v in (printed.get("date"), printed.get("time")) if v
+        )
+        if raw_when:
+            bits.append(f"Ημερομηνία και ώρα: {raw_when}.")
+
+    if canonical.get("room"):
+        bits.append(f"Αίθουσα: {canonical['room']}.")
+    elif printed.get("room"):
+        bits.append(f"Αίθουσα: {printed['room']}.")
+    if canonical.get("examiners"):
+        bits.append("Εξεταστής: " + ", ".join(canonical["examiners"]) + ".")
+    if canonical.get("semester"):
+        bits.append(f"Εξάμηνο: {canonical['semester']}ο.")
+    for caption in captions:
+        if grids.strip_accents(caption).upper().startswith("ΠΡΟΓΡΑΜΜΑ"):
+            bits.append(caption + ".")
+            break
+
+    # Anything the table printed that has no role -- a new column next term --
+    # is appended verbatim rather than dropped. Selected by COLUMN, not by
+    # value: a value test cannot tell a genuinely new column from a known one
+    # whose canonical form is written differently.
+    consumed = consumed or set()
+    extra = [f"{k}: {grids.flatten(v)}" for k, v in fields.items()
+             if k not in consumed and len(grids.flatten(v)) &gt; 2]
+    if extra:
+        bits.append(" ".join(extra))
+
+    return " ".join(bits)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../course_timetable/" class="btn btn-neutral float-left" title="course_timetable"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../generic/" class="btn btn-neutral float-right" title="generic">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../course_timetable/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../generic/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../../..";</script>
+    <script src="../../../../../js/theme_extra.js"></script>
+    <script src="../../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../../js/mermaid-init.js"></script>
+      <script src="../../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

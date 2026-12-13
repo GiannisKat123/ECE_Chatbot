@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/doc_parsing/parsers/json_sources/" />
+      <link rel="shortcut icon" href="../../../../../img/favicon.ico" />
+    <title>json_sources - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "json_sources";
+        var mkdocs_page_input_path = "reference/backend/doc_parsing/parsers/json_sources.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/doc_parsing/parsers/json_sources/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >doc_parsing</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../../greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../loader/">loader</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" >parsers</a>
+    <ul class="current">
+                <li class="toctree-l4"><a class="reference internal" href="../course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../generic/">generic</a>
+                </li>
+                <li class="toctree-l4 current"><a class="reference internal current" href="#">json_sources</a>
+    <ul class="current">
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources--why-empty-fields-are-emitted-rather-than-dropped">WHY EMPTY FIELDS ARE EMITTED RATHER THAN DROPPED</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources--why-the-scrape-errors-are-not-repaired-here">WHY THE SCRAPE ERRORS ARE NOT REPAIRED HERE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources.log">log</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources.KIND">KIND</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources.EXPECTED">EXPECTED</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources._STAFF_FIELDS">_STAFF_FIELDS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources._ENVELOPE">_ENVELOPE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources._STAFF_KINDS">_STAFF_KINDS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources._PAGE_KINDS">_PAGE_KINDS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources.envelope_score">envelope_score</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources.kind_share">kind_share</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources.score">score</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources.parse">parse</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources._record">_record</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources._staff">_staff</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.json_sources._webpage">_webpage</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">doc_parsing</li>
+          <li class="breadcrumb-item">parsers</li>
+      <li class="breadcrumb-item active">json_sources</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/doc_parsing/parsers/json_sources.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="doc_parsingparsersjson_sources"><code>doc_parsing.parsers.json_sources</code><a class="headerlink" href="#doc_parsingparsersjson_sources" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>The scraped JSON sources: <code>staff.json</code> and <code>navigation_page_info_clean.json</code>.</p>
+<p>Both are lists of <code>{id, page_context, metadata}</code> from the department site
+scraper. Same envelope, different payload, distinguished by <code>metadata.kind</code>.</p>
+<h3 id="doc_parsing.parsers.json_sources--why-empty-fields-are-emitted-rather-than-dropped">WHY EMPTY FIELDS ARE EMITTED RATHER THAN DROPPED<a class="headerlink" href="#doc_parsing.parsers.json_sources--why-empty-fields-are-emitted-rather-than-dropped" title="Permanent link">&para;</a></h3>
+<p>staff.json writes <code>"office": null</code> for the people whose office is not
+published. That null is an ANSWER: "δεν καταγράφεται γραφείο για τον/την X".</p>
+<p>The old pipeline dropped it twice -- <code>metadata_schema.normalize</code> dropped empty
+values, then <code>indexing._clean_metadata</code> dropped them again -- so by the time a
+passage reached the model there was no difference between "this person has no
+office on record" and "office is not a field this system knows about". Asked
+for Παλιουράς's office the model invented one, lifted from the neighbouring
+passage; asked which members have an office recorded, it named people who do
+not.</p>
+<p><code>Record.clean_metadata</code> therefore keeps the KEYS in
+<code>metadata_schema.ABSENCE_SIGNIFICANT</code> even when their value is empty, and
+<code>metadata_schema.normalize</code> collects them into a single <code>fields_empty</code> string
+that survives to the prompt. <code>missing_entity._blank_attribute</code> reads exactly
+that string. This parser is the start of that chain and must not "tidy up" the
+nulls.</p>
+<h3 id="doc_parsing.parsers.json_sources--why-the-scrape-errors-are-not-repaired-here">WHY THE SCRAPE ERRORS ARE NOT REPAIRED HERE<a class="headerlink" href="#doc_parsing.parsers.json_sources--why-the-scrape-errors-are-not-repaired-here" title="Permanent link">&para;</a></h3>
+<p>This corpus has known bad rows: one person carrying another's email, two
+lecturers sharing a Google Scholar id. <code>conflicts.py</code> detects them at query
+time and <code>structured.duplicates</code> can enumerate them with a GROUP BY. Silently
+"fixing" them at ingest would mean the assistant states a value that appears
+nowhere in the department's own data, which is worse than reporting the
+disagreement. The right place to fix them is the department's website.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.json_sources.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.json_sources.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.json_sources.KIND" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">KIND</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.json_sources.KIND" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">KIND = 'json_sources'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.json_sources.EXPECTED" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">EXPECTED</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.json_sources.EXPECTED" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">EXPECTED = {'staff': (0, 500), 'webpage': (0, 500)}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.json_sources._STAFF_FIELDS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_STAFF_FIELDS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.json_sources._STAFF_FIELDS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_STAFF_FIELDS = ('email', 'telephone', 'office', 'contact_hours', 'personal_website', 'google_scholar', 'staff_category', 'staff_rank', 'lab', 'courses')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.json_sources._ENVELOPE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ENVELOPE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.json_sources._ENVELOPE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ENVELOPE = {'id', 'metadata', 'page_context'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.json_sources._STAFF_KINDS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_STAFF_KINDS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.json_sources._STAFF_KINDS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_STAFF_KINDS = {'staff'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.json_sources._PAGE_KINDS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_PAGE_KINDS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.json_sources._PAGE_KINDS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_PAGE_KINDS = {'navigation page', 'webpage', 'page', 'navigation'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.json_sources.envelope_score" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">envelope_score</span>
+
+
+<a href="#doc_parsing.parsers.json_sources.envelope_score" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">envelope_score(probe) -&gt; float</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>How much this looks like one of the department's scrape files at all.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/json_sources.py</code></summary>
+              <pre class="highlight"><code class="language-python">def envelope_score(probe) -&gt; float:
+    """How much this looks like one of the department's scrape files at all."""
+    if probe.suffix != ".json":
+        return 0.0
+    data = probe.json
+    if not isinstance(data, list) or not data:
+        return 0.0
+
+    sample = data[: min(20, len(data))]
+    shaped = sum(
+        1 for row in sample
+        if isinstance(row, dict) and _ENVELOPE &amp; set(row) and "metadata" in row
+    )
+    if not shaped:
+        return 0.0
+    return 0.6 * (shaped / len(sample))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.json_sources.kind_share" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">kind_share</span>
+
+
+<a href="#doc_parsing.parsers.json_sources.kind_share" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">kind_share(probe, wanted: set[str]) -&gt; float</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The fraction of sampled rows whose metadata.kind is one of <code>wanted</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/json_sources.py</code></summary>
+              <pre class="highlight"><code class="language-python">def kind_share(probe, wanted: set[str]) -&gt; float:
+    """The fraction of sampled rows whose metadata.kind is one of `wanted`."""
+    data = probe.json
+    if not isinstance(data, list) or not data:
+        return 0.0
+    sample = [row for row in data[: min(40, len(data))] if isinstance(row, dict)]
+    if not sample:
+        return 0.0
+    hits = sum(
+        1 for row in sample
+        if str((row.get("metadata") or {}).get("kind", "")).strip().lower() in wanted
+    )
+    return hits / len(sample)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.json_sources.score" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">score</span>
+
+
+<a href="#doc_parsing.parsers.json_sources.score" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">score(probe) -&gt; float</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Kept for the old single-parser behaviour; the registry uses the two below.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/json_sources.py</code></summary>
+              <pre class="highlight"><code class="language-python">def score(probe) -&gt; float:
+    """Kept for the old single-parser behaviour; the registry uses the two below."""
+    base = envelope_score(probe)
+    if not base:
+        return 0.0
+    share = max(kind_share(probe, _STAFF_KINDS), kind_share(probe, _PAGE_KINDS))
+    return base + 0.4 * (1.0 if share else 0.0)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.json_sources.parse" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">parse</span>
+
+
+<a href="#doc_parsing.parsers.json_sources.parse" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">parse(path: str | Path) -&gt; Iterator[Record]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Parse a scraped-site JSON file (a list of rows) into Records.</p>
+<p>Each row becomes a 'staff' or 'webpage' Record depending on its
+<code>metadata.kind</code>; rows without usable content are skipped.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="ValueError">ValueError</span></code>
+              –
+              <div class="doc-md-description">
+                <p>if the file does not contain a JSON list.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/json_sources.py</code></summary>
+              <pre class="highlight"><code class="language-python">def parse(path: str | Path) -&gt; Iterator[Record]:
+    """
+    Parse a scraped-site JSON file (a list of rows) into Records.
+
+    Each row becomes a 'staff' or 'webpage' Record depending on its
+    ``metadata.kind``; rows without usable content are skipped.
+
+    Raises:
+        ValueError: if the file does not contain a JSON list.
+    """
+    path = Path(path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise ValueError(f"{path.name}: expected a list of records")
+
+    counts: dict[str, int] = {}
+    for row in data:
+        if not isinstance(row, dict):
+            continue
+        record = _record(row, path.name)
+        if record is None:
+            continue
+        counts[record.kind] = counts.get(record.kind, 0) + 1
+        yield record
+
+    log.info("%s: %s", path.name,
+             ", ".join(f"{k}={v}" for k, v in sorted(counts.items())) or "nothing")</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.json_sources._record" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_record</span>
+
+
+<a href="#doc_parsing.parsers.json_sources._record" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_record(row: dict, filename: str) -&gt; Record | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Turn one JSON row into a Record: staff rows via <code>_staff</code>, everything else via <code>_webpage</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/json_sources.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _record(row: dict, filename: str) -&gt; Record | None:
+    """
+    Turn one JSON row into a Record: staff rows via ``_staff``, everything else via ``_webpage``.
+    """
+    metadata_in: dict[str, Any] = row.get("metadata") or {}
+    context = grids.flatten(row.get("page_context") or "")
+    kind = str(metadata_in.get("kind", "")).strip().lower()
+
+    if kind == "staff":
+        return _staff(metadata_in, context, filename)
+    return _webpage(metadata_in, context, filename)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.json_sources._staff" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_staff</span>
+
+
+<a href="#doc_parsing.parsers.json_sources._staff" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_staff(metadata_in: dict, context: str, filename: str) -&gt; Record | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Build a 'staff' Record for one person; None if no name can be found.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/json_sources.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _staff(metadata_in: dict, context: str, filename: str) -&gt; Record | None:
+    """Build a 'staff' Record for one person; None if no name can be found."""
+    name = grids.flatten(metadata_in.get("name") or "")
+    if not name:
+        # staff.json also splits the name in two on some rows.
+        parts = [metadata_in.get("firstname"), metadata_in.get("lastname")]
+        name = grids.flatten(" ".join(str(p) for p in parts if p))
+    if not name:
+        return None
+
+    metadata: dict[str, Any] = {
+        "kind": "staff",
+        "name": name,
+        "title": name,
+        # `link` before `source`: metadata_schema.URL_KEYS ranks the record's
+        # OWN page above the listing every record in the file shares, because
+        # ranking the listing first made all forty staff citations point at
+        # /didaktiko-prosopiko/, which answers nothing about the person.
+        "link": metadata_in.get("link") or "",
+        "source_document": filename,
+    }
+    for field in _STAFF_FIELDS:
+        value = metadata_in.get(field)
+        metadata[field] = "" if value is None else value
+
+    # Kept because it is genuinely answerable material -- "ποιος διευθύνει το
+    # Εργαστήριο X", "με τι ασχολείται ο X" were unanswerable while this prose
+    # went unindexed. structured.FILTERABLE lists these keys for the same run.
+    for field in ("subject_area", "directs_lab", "research_interests",
+                  "education", "teaching_status"):
+        if metadata_in.get(field):
+            metadata[field] = metadata_in[field]
+
+    lines = [name + "."]
+    if metadata.get("staff_rank"):
+        lines.append(f"Βαθμίδα: {metadata['staff_rank']}.")
+    if metadata.get("staff_category"):
+        lines.append(f"Κατηγορία: {metadata['staff_category']}.")
+    if metadata.get("lab"):
+        lines.append(f"Εργαστήριο/Τομέας: {metadata['lab']}.")
+    if metadata.get("email"):
+        lines.append(f"Email: {metadata['email']}.")
+    if metadata.get("telephone"):
+        lines.append(f"Τηλέφωνο: {metadata['telephone']}.")
+    if metadata.get("office"):
+        lines.append(f"Γραφείο: {metadata['office']}.")
+    if metadata.get("contact_hours"):
+        lines.append(f"Ώρες συνεργασίας: {metadata['contact_hours']}.")
+    if context and context.replace("\n", " ") not in " ".join(lines):
+        lines.append(context)
+
+    return Record(
+        kind="staff",
+        text=" ".join(lines),
+        metadata=metadata,
+        source_url=metadata.get("link") or metadata_in.get("source") or None,
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.json_sources._webpage" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_webpage</span>
+
+
+<a href="#doc_parsing.parsers.json_sources._webpage" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_webpage(metadata_in: dict, context: str, filename: str) -&gt; Record | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Build a 'webpage' Record from a page's title, URL and text; None if the page has no text.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/json_sources.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _webpage(metadata_in: dict, context: str, filename: str) -&gt; Record | None:
+    """
+    Build a 'webpage' Record from a page's title, URL and text; None if the page has no text.
+    """
+    if not context:
+        return None
+    title = grids.flatten(
+        metadata_in.get("title") or metadata_in.get("page_title") or ""
+    )
+    url = (metadata_in.get("page_link") or metadata_in.get("url")
+           or metadata_in.get("link") or "")
+
+    metadata = {
+        "kind": "webpage",
+        "title": title or "Σελίδα Τμήματος",
+        "url": url,
+        "source_document": filename,
+        "content_type": "website",
+    }
+    text = f"{title}\n{context}" if title else context
+    return Record(kind="webpage", text=text, metadata=metadata,
+                  source_url=url or None)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../generic/" class="btn btn-neutral float-left" title="generic"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../navigation_json/" class="btn btn-neutral float-right" title="navigation_json">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../generic/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../navigation_json/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../../..";</script>
+    <script src="../../../../../js/theme_extra.js"></script>
+    <script src="../../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../../js/mermaid-init.js"></script>
+      <script src="../../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

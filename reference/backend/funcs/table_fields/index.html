@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/funcs/table_fields/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>table_fields - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "table_fields";
+        var mkdocs_page_input_path = "reference/backend/funcs/table_fields.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/funcs/table_fields/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >funcs</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../structured/">structured</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">table_fields</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.__all__">__all__</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.CANONICAL_KEYS">CANONICAL_KEYS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._ROOM_CONFUSABLES">_ROOM_CONFUSABLES</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._LATIN_CONFUSABLES">_LATIN_CONFUSABLES</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._ALIAS_PART">_ALIAS_PART</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._ALIASES">_ALIASES</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._WEEKDAYS">_WEEKDAYS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._DATE_RE">_DATE_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._DATE_SHAPED_RE">_DATE_SHAPED_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._TIME_RE">_TIME_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._GROUP_RE">_GROUP_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._TRACK_RE">_TRACK_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._BARE_TRACKS">_BARE_TRACKS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._QUERY_DATE_RE">_QUERY_DATE_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._QUERY_WEEKDAY_RE">_QUERY_WEEKDAY_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.ENUMERATING_KEYS">ENUMERATING_KEYS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._MONTHS">_MONTHS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._MONTH_DATE_RE">_MONTH_DATE_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._ARTICLE">_ARTICLE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._AFTER_RE">_AFTER_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._BEFORE_RE">_BEFORE_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._SCHEDULE_RE">_SCHEDULE_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.AGGREGATES">AGGREGATES</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._BOUNDS_RE">_BOUNDS_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._BUSIEST_RE">_BUSIEST_RE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.RANGE_SUFFIXES">RANGE_SUFFIXES</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.fold_room">fold_room</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.split_aliases">split_aliases</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._strip_accents">_strip_accents</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._norm_header">_norm_header</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._parse_date">_parse_date</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._parse_time">_parse_time</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.semester_in">semester_in</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.group_in">group_in</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.track_in">track_in</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.date_shaped">date_shaped</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._split_examiners">_split_examiners</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.canonical_fields">canonical_fields</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.row_identifiers">row_identifiers</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.aggregate_in">aggregate_in</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.equality_keys">equality_keys</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.wants_full_list">wants_full_list</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.is_enumerating">is_enumerating</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields.filters_in">filters_in</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.table_fields._bound_before">_bound_before</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">funcs</li>
+      <li class="breadcrumb-item active">table_fields</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/funcs/table_fields.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="funcstable_fields"><code>funcs.table_fields</code><a class="headerlink" href="#funcstable_fields" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Canonical fields for record-style table rows.</p>
+<p>The chunker promotes every table column to metadata under its printed header,
+which is what makes <code>where={"ΜΑΘΗΜΑ": ...}</code> work without any mapping. The
+problem is that the header is whatever the document happened to print: the
+exam schedule uses ΗΜΕΡ/ΝΙΑ on one page and ΗΜΕΡΟΜΗΝΙΑ on the next, so a
+filter on either one silently misses half the corpus.</p>
+<p>This module adds a second, stable set of keys alongside the raw ones. Nothing
+is removed -- the Greek headers stay exactly as they were, so existing filters
+and the LLM-visible rendering are unaffected.</p>
+<p>Deliberately not an LLM pass. On a 128-row corpus a confidently wrong filter
+returns zero rows, and the user cannot tell that from "no exam scheduled".
+Everything here either matches a pattern or leaves the field unset.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields.__all__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">__all__</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields.__all__" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">__all__ = ['canonical_fields', 'row_identifiers', 'filters_in', 'semester_in', 'group_in', 'track_in', 'date_shaped', 'CANONICAL_KEYS', 'ENUMERATING_KEYS']</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields.CANONICAL_KEYS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">CANONICAL_KEYS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields.CANONICAL_KEYS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">CANONICAL_KEYS = ('date_iso', 'date_md', 'date_note', 'weekday', 'time_start', 'time_end', 'room', 'course', 'course_aliases', 'examiners', 'semester', 'track', 'course_group', 'person')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._ROOM_CONFUSABLES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ROOM_CONFUSABLES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._ROOM_CONFUSABLES" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ROOM_CONFUSABLES = str.maketrans('ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ', 'ABEZHIKMNOPTYX')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._LATIN_CONFUSABLES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_LATIN_CONFUSABLES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._LATIN_CONFUSABLES" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_LATIN_CONFUSABLES = str.maketrans('ABEZHIKMNOPTYX', 'ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._ALIAS_PART" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ALIAS_PART</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._ALIAS_PART" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ALIAS_PART = re.compile('\\S+\\s+\\S+|Π\\.?Π\\.?Σ')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._ALIASES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ALIASES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._ALIASES" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ALIASES: dict[str, str] = {'ΗΜΕΡΝΙΑ': 'date', 'ΗΜΕΡΟΜΗΝΙΑ': 'date', 'ΗΜΝΙΑ': 'date', 'DATE': 'date', 'ΗΜΕΡΑ': 'weekday', 'DAY': 'weekday', 'ΩΡΑ': 'time', 'ΩΡΕΣ': 'time', 'TIME': 'time', 'ΑΙΘΟΥΣΑ': 'room', 'ΑΙΘΟΥΣΕΣ': 'room', 'ROOM': 'room', 'ΜΑΘΗΜΑ': 'course', 'ΜΑΘΗΜΑΤΑ': 'course', 'COURSE': 'course', 'ΕΞΕΤΑΣΤΗΣ': 'examiners', 'ΕΞΕΤΑΣΤΕΣ': 'examiners', 'ΔΙΔΑΣΚΩΝ': 'examiners', 'ΔΙΔΑΣΚΟΝΤΕΣ': 'examiners', 'ΕΞΑΜΗΝΟ': 'semester', 'SEMESTER': 'semester', 'LASTNAME': 'lastname', 'ΕΠΩΝΥΜΟ': 'lastname', 'SURNAME': 'lastname', 'FIRSTNAME': 'firstname', 'ΟΝΟΜΑ': 'firstname', 'ΟΝΟΜΑΤΕΠΩΝΥΜΟ': 'person', 'NAME': 'person', 'FULLNAME': 'person', 'ΚΩΔΙΚΟΣΜΑΘΗΜΑΤΟΣ': 'course_code', 'ΚΩΔΙΚΟΣ': 'course_code', 'ΤΙΤΛΟΣΜΑΘΗΜΑΤΟΣ': 'course', 'ΤΙΤΛΟΣ': 'course', 'ECTS': 'ects', 'ΠΙΣΤΩΤΙΚΕΣΜΟΝΑΔΕΣ': 'ects', 'ΩΡΕΣΔΙΔΑΣΚΑΛΙΑΣ': 'teaching_hours', 'ΑΝΑΘΕΣΕΙΣ': 'teachers', 'ΑΝΑΘΕΣΗ': 'teachers', 'ΤΗΛΕΦΩΝΟΕΠΙΚΟΙΝΩΝΙΑΣ': 'telephone', 'ΤΗΛΕΦΩΝΟ': 'telephone', 'ΔΙΕΥΘΥΝΣΗΗΛΕΚΤΡΟΝΙΚΟΥΤΑΧΥΔΡΟΜΕΙΟΥ': 'email', 'EMAIL': 'email'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._WEEKDAYS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_WEEKDAYS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._WEEKDAYS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_WEEKDAYS = {'ΔΕΥΤΕΡΑ': 'ΔΕΥΤΕΡΑ', 'ΤΡΙΤΗ': 'ΤΡΙΤΗ', 'ΤΕΤΑΡΤΗ': 'ΤΕΤΑΡΤΗ', 'ΠΕΜΠΤΗ': 'ΠΕΜΠΤΗ', 'ΠΑΡΑΣΚΕΥΗ': 'ΠΑΡΑΣΚΕΥΗ', 'ΣΑΒΒΑΤΟ': 'ΣΑΒΒΑΤΟ', 'ΚΥΡΙΑΚΗ': 'ΚΥΡΙΑΚΗ'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._DATE_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_DATE_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._DATE_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_DATE_RE = re.compile('\\b(\\d{1,2})\\s*[/.\\-]\\s*(\\d{1,2})(?:\\s*[/.\\-]\\s*(\\d{2,4}))?\\b')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._DATE_SHAPED_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_DATE_SHAPED_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._DATE_SHAPED_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_DATE_SHAPED_RE = re.compile('\\b\\d{1,2}\\s*[/.\\-]\\s*\\d{1,2}\\s*[/.\\-]\\s*\\d{2,4}\\b|\\b(?:[12]\\d|3[01])\\s*/\\s*\\d{1,2}\\b')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._TIME_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_TIME_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._TIME_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_TIME_RE = re.compile('\\b(\\d{1,2})(?::(\\d{2}))?\\s*[-–—]\\s*(\\d{1,2})(?::(\\d{2}))?\\b')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._GROUP_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_GROUP_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._GROUP_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_GROUP_RE = re.compile('\\bΟΜΑΔΑ\\s+([ΑΒ])\\b')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._TRACK_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_TRACK_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._TRACK_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_TRACK_RE = re.compile('\\bΚΑΤΕΥΘΥΝΣ(?:Η|ΕΙΣ)\\s*:?\\s*(.+)$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._BARE_TRACKS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_BARE_TRACKS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._BARE_TRACKS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_BARE_TRACKS = {'ΣΥΣΤΗΜΑΤΑ, ΕΛΕΓΧΟΣ ΚΑΙ ΡΟΜΠΟΤΙΚΗ', 'ΣΥΣΤΗΜΑΤΑ ΕΛΕΓΧΟΣ ΚΑΙ ΡΟΜΠΟΤΙΚΗ'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._QUERY_DATE_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_QUERY_DATE_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._QUERY_DATE_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_QUERY_DATE_RE = _DATE_RE</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._QUERY_WEEKDAY_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_QUERY_WEEKDAY_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._QUERY_WEEKDAY_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_QUERY_WEEKDAY_RE = re.compile('|'.join(sorted(_WEEKDAYS, key=len, reverse=True)), re.IGNORECASE)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields.ENUMERATING_KEYS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ENUMERATING_KEYS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields.ENUMERATING_KEYS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">ENUMERATING_KEYS = frozenset({'date_iso', 'date_md', 'weekday', 'date_iso__gte', 'date_iso__lte', 'date_md__gte', 'date_md__lte'})</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._MONTHS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_MONTHS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._MONTHS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_MONTHS = {'ΙΑΝΟΥΑΡΙ': 1, 'ΦΕΒΡΟΥΑΡΙ': 2, 'ΜΑΡΤΙ': 3, 'ΑΠΡΙΛΙ': 4, 'ΜΑΙ': 5, 'ΙΟΥΝΙ': 6, 'ΙΟΥΛΙ': 7, 'ΑΥΓΟΥΣΤ': 8, 'ΣΕΠΤΕΜΒΡΙ': 9, 'ΟΚΤΩΒΡΙ': 10, 'ΝΟΕΜΒΡΙ': 11, 'ΔΕΚΕΜΒΡΙ': 12}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._MONTH_DATE_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_MONTH_DATE_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._MONTH_DATE_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_MONTH_DATE_RE = re.compile('(\\d{1,2})\\s+(' + '|'.join(sorted(_MONTHS, key=len, reverse=True)) + ')\\w*')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._ARTICLE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ARTICLE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._ARTICLE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ARTICLE = '\\s*(ΑΠΟ\\s*)?(ΤΙΣ|ΤΗΝ|ΤΟ|ΤΗ)?\\s*$'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._AFTER_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_AFTER_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._AFTER_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_AFTER_RE = re.compile('(ΜΕΤΑ|ΥΣΤΕΡΑ|ΑΠΟ)' + _ARTICLE)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._BEFORE_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_BEFORE_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._BEFORE_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_BEFORE_RE = re.compile('(ΠΡΙΝ|ΜΕΧΡΙ|ΕΩΣ|ΩΣ)' + _ARTICLE)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._SCHEDULE_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_SCHEDULE_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._SCHEDULE_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_SCHEDULE_RE = re.compile('ΕΞΕΤΑ(ΣΗ|ΣΕΙΣ|ΖΟΝΤΑΙ|ΣΤΙΚ)|ΠΕΦΤ|ΠΡΟΓΡΑΜΜΑ ΕΞΕΤ|ΑΙΘΟΥΣ|ΩΡΑ|ΗΜΕΡΑ|ΜΕΡΑ|ΗΜΕΡΟΜΗΝΙ|ΦΟΡΤΩΜΕΝ|ΔΙΝΟΥΜΕ|ΔΙΝΩ')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields.AGGREGATES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">AGGREGATES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields.AGGREGATES" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">AGGREGATES = ('date_bounds', 'busiest_day')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._BOUNDS_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_BOUNDS_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._BOUNDS_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_BOUNDS_RE = re.compile('ΠΡΩΤΗ.{0,40}ΤΕΛΕΥΤΑΙΑ|ΤΕΛΕΥΤΑΙΑ.{0,40}ΠΡΩΤΗ|ΠΟΤΕ.{0,20}ΑΡΧΙΖΕΙ.{0,40}(ΤΕΛΕΙΩΝΕΙ|ΛΗΓΕΙ)|(ΑΡΧΗ|ΕΝΑΡΞΗ).{0,30}(ΤΕΛΟΣ|ΛΗΞΗ)')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields._BUSIEST_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_BUSIEST_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields._BUSIEST_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_BUSIEST_RE = re.compile('ΠΙΟ ΦΟΡΤΩΜΕΝ|ΠΙΟ ΠΥΚΝ|ΠΙΟ ΒΑΡΙ|(ΠΕΡΙΣΣΟΤΕΡΕΣ|ΠΙΟ ΠΟΛΛΕΣ) ΕΞΕΤΑΣΕΙΣ')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.table_fields.RANGE_SUFFIXES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">RANGE_SUFFIXES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.table_fields.RANGE_SUFFIXES" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">RANGE_SUFFIXES = ('__gte', '__lte')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields.fold_room" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">fold_room</span>
+
+
+<a href="#funcs.table_fields.fold_room" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">fold_room(value: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>'Α..Φ.Ε' and 'Α.Φ.Ε.' and 'A.F.E.' all reach one spelling.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def fold_room(value: str) -&gt; str:
+    """'Α..Φ.Ε' and 'Α.Φ.Ε.' and 'A.F.E.' all reach one spelling."""
+    text = " ".join(str(value or "").split()).upper()
+    text = re.sub(r"\.{2,}", ".", text).strip(" .")
+    return text.translate(_ROOM_CONFUSABLES)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields.split_aliases" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">split_aliases</span>
+
+
+<a href="#funcs.table_fields.split_aliases" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">split_aliases(value: str) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The alternative names a course cell lists.</p>
+<p>Both spellings the schedule uses land here: 'A / B' from a cell that printed
+the names on separate lines, and 'A/B' from one that fitted them on one. The
+full string stays in <code>course</code>, so nothing that already matched stops
+matching; these are additional names to match ON.</p>
+<p>A part that is not a plausible title on its own ('ΠΡΟΗΓΜΕΝΑ ΜΙΚΤΑ ΑΝΑΛΟΓΙΚΑ
+/ΨΗΦΙΑΚΑ ...' is one course, not two) is dropped rather than promoted.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def split_aliases(value: str) -&gt; list[str]:
+    """
+    The alternative names a course cell lists.
+
+    Both spellings the schedule uses land here: 'A / B' from a cell that printed
+    the names on separate lines, and 'A/B' from one that fitted them on one. The
+    full string stays in `course`, so nothing that already matched stops
+    matching; these are additional names to match ON.
+
+    A part that is not a plausible title on its own ('ΠΡΟΗΓΜΕΝΑ ΜΙΚΤΑ ΑΝΑΛΟΓΙΚΑ
+    /ΨΗΦΙΑΚΑ ...' is one course, not two) is dropped rather than promoted.
+    """
+    text = " ".join(str(value or "").split())
+    if "/" not in text:
+        return []
+    parts = [" ".join(p.split()) for p in text.split("/")]
+    parts = [p for p in parts if p and _ALIAS_PART.search(p)]
+    if len(parts) &lt; 2:
+        return []
+    return list(dict.fromkeys(parts))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields._strip_accents" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_strip_accents</span>
+
+
+<a href="#funcs.table_fields._strip_accents" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_strip_accents(value: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Remove diacritics from a string.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _strip_accents(value: str) -&gt; str:
+    """Remove diacritics from a string."""
+    return "".join(
+        c for c in unicodedata.normalize("NFD", value)
+        if unicodedata.category(c) != "Mn"
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields._norm_header" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_norm_header</span>
+
+
+<a href="#funcs.table_fields._norm_header" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_norm_header(name: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>ΗΜΕΡ/ΝΙΑ, Ημερ/νία and ΗΜΕΡΝΙΑ all collapse to the same key.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _norm_header(name: str) -&gt; str:
+    """ΗΜΕΡ/ΝΙΑ, Ημερ/νία and ΗΜΕΡΝΙΑ all collapse to the same key."""
+    return re.sub(r"[^\w]", "", _strip_accents(str(name)).upper())</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields._parse_date" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_parse_date</span>
+
+
+<a href="#funcs.table_fields._parse_date" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_parse_date(value: str) -&gt; tuple[str | None, str | None]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Return (date_iso, date_md).</p>
+<p><code>date_md</code> exists so that "στις 27/8" -- no year -- can still filter, which
+is how people actually refer to an exam period inside a single year.</p>
+<p>A cell like "Σε συνεννόηση με τον καθηγητή" has no date in it. It is left
+unset rather than guessed at, and preserved verbatim in <code>date_note</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _parse_date(value: str) -&gt; tuple[str | None, str | None]:
+    """
+    Return (date_iso, date_md).
+
+    `date_md` exists so that "στις 27/8" -- no year -- can still filter, which
+    is how people actually refer to an exam period inside a single year.
+
+    A cell like "Σε συνεννόηση με τον καθηγητή" has no date in it. It is left
+    unset rather than guessed at, and preserved verbatim in `date_note`.
+    """
+    m = _DATE_RE.search(value or "")
+    if not m:
+        return None, None
+
+    day, month, year = int(m.group(1)), int(m.group(2)), m.group(3)
+    if not (1 &lt;= day &lt;= 31 and 1 &lt;= month &lt;= 12):
+        return None, None
+
+    date_md = f"{month:02d}-{day:02d}"
+    if not year:
+        return None, date_md
+
+    y = int(year)
+    if y &lt; 100:
+        y += 2000 if y &lt; 70 else 1900
+    return f"{y:04d}-{date_md}", date_md</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields._parse_time" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_parse_time</span>
+
+
+<a href="#funcs.table_fields._parse_time" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_parse_time(value: str) -&gt; tuple[str | None, str | None]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>'15-18' and '9:30-12' both become zero-padded HH:MM, so they sort.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _parse_time(value: str) -&gt; tuple[str | None, str | None]:
+    """'15-18' and '9:30-12' both become zero-padded HH:MM, so they sort."""
+    m = _TIME_RE.search(value or "")
+    if not m:
+        return None, None
+    start_h, start_m, end_h, end_m = m.groups()
+    if not (0 &lt;= int(start_h) &lt;= 23 and 0 &lt;= int(end_h) &lt;= 23):
+        return None, None
+    return (
+        f"{int(start_h):02d}:{int(start_m or 0):02d}",
+        f"{int(end_h):02d}:{int(end_m or 0):02d}",
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields.semester_in" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">semester_in</span>
+
+
+<a href="#funcs.table_fields.semester_in" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">semester_in(text: str) -&gt; int | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The semester a heading or cell names, or None.</p>
+<p>Anchored on the word itself rather than on "first number in the string":
+"στις 21/9 στο 2ο εξάμηνο" must yield 2, not 21. The number adjacent to
+ΕΞΑΜΗΝ wins, on either side of it, and nothing further away counts.</p>
+<p>A bare "ανά εξάμηνο" or "από ποιο εξάμηνο" has no adjacent ordinal and
+correctly returns None, which is what keeps this off regulation questions.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def semester_in(text: str) -&gt; int | None:
+    """
+    The semester a heading or cell names, or None.
+
+    Anchored on the word itself rather than on "first number in the string":
+    "στις 21/9 στο 2ο εξάμηνο" must yield 2, not 21. The number adjacent to
+    ΕΞΑΜΗΝ wins, on either side of it, and nothing further away counts.
+
+    A bare "ανά εξάμηνο" or "από ποιο εξάμηνο" has no adjacent ordinal and
+    correctly returns None, which is what keeps this off regulation questions.
+    """
+    # FIX: folded to Greek first. Two of the nine schedule pages print the
+    # banner with a Latin O, so `[Α-Ω]*` stopped at it, semester_in returned
+    # None, and those tables silently inherited a neighbouring page's banner
+    # -- 7 rows of the 4th semester filed under the 2nd, and 7 of the 6th
+    # under the 8th. No query for either semester could reach them.
+    t = _strip_accents(str(text or "")).upper().translate(_LATIN_CONFUSABLES)
+    at = t.find("ΕΞΑΜΗΝ")
+    if at &lt; 0:
+        return None
+
+    # Both spellings are TRIED, and the first that yields a plausible semester
+    # wins.
+    #
+    # FIX 1: the forward pattern was `[Α-Ω]*\s*`, which cannot cross a Latin
+    # letter. The 4th and 6th semester tables print "ΕΞΑΜΗΝ O 4o" -- the
+    # ordinal Ο typed as a Latin O and separated by a space -- so
+    # _LATIN_CONFUSABLES folded the letter but the character class still
+    # stopped at it, and those tables came out with no semester at all.
+    # Bounded at ten characters and non-greedy, so "ΕΞΑΜΗΝΟ ΚΑΤΕΥΘΥΝΣΗ ... 8"
+    # cannot match across an unrelated word.
+    #
+    # FIX 2: the backward pattern was tried first and, if it matched, the
+    # forward one was never reached -- even when what it had matched was
+    # nonsense. Docling merges the masthead into the banner, giving
+    # "ΠΡΟΓΡΑΜΜΑ ... ΣΕΠΤΕΜΒΡΙΟΥ 2026 ΕΞΑΜΗΝ O 4o", where the backward pattern
+    # reads the tail of the YEAR as "26", finds 26 out of range and returns
+    # None. Every table whose banner docling happened to merge lost its
+    # semester, which is most of them.
+    candidates = []
+    m = re.search(r"(\d{1,2})\s*Ο?[ΥΣ]?\s*$", t[:at])       # "2ου ΕΞΑΜΗΝΟΥ"
+    if m:
+        candidates.append(int(m.group(1)))
+    m = re.match(r"[Α-ΩA-Z\s]{0,10}?(\d{1,2})", t[at:])      # "ΕΞΑΜΗΝΟ 7ο"
+    if m:
+        candidates.append(int(m.group(1)))
+
+    for n in candidates:
+        if 1 &lt;= n &lt;= 10:
+            return n
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields.group_in" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">group_in</span>
+
+
+<a href="#funcs.table_fields.group_in" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">group_in(text: str) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>'ΟΜΑΔΑ Α' -&gt; 'Α'.</p>
+<p>The A/B split is what the 7th-9th semester rules are stated in terms of --
+"τουλάχιστον 5 μαθήματα Α' Ομάδας" -- so it has to be filterable, not just
+present in the prose.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def group_in(text: str) -&gt; str | None:
+    """
+    'ΟΜΑΔΑ Α' -&gt; 'Α'.
+
+    The A/B split is what the 7th-9th semester rules are stated in terms of --
+    "τουλάχιστον 5 μαθήματα Α' Ομάδας" -- so it has to be filterable, not just
+    present in the prose.
+    """
+    m = _GROUP_RE.search(_strip_accents(str(text or "")).upper())
+    return m.group(1) if m else None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields.track_in" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">track_in</span>
+
+
+<a href="#funcs.table_fields.track_in" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">track_in(text: str) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The κατεύθυνση a banner names, without the leading word.</p>
+<p>'7Ο ΕΞΑΜΗΝΟ' appears once per κατεύθυνση, so semester on its own does not
+identify a table. The pair does.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def track_in(text: str) -&gt; str | None:
+    """
+    The κατεύθυνση a banner names, without the leading word.
+
+    '7Ο ΕΞΑΜΗΝΟ' appears once per κατεύθυνση, so semester on its own does not
+    identify a table. The pair does.
+    """
+    folded = " ".join(
+        _strip_accents(str(text or "")).upper().split()
+    ).strip(" ,")
+    m = _TRACK_RE.search(folded)
+    if not m:
+        return folded if folded in _BARE_TRACKS else None
+    name = " ".join(m.group(1).split()).strip(" ,")
+    return name or None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields.date_shaped" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">date_shaped</span>
+
+
+<a href="#funcs.table_fields.date_shaped" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">date_shaped(text: str) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Does this text contain something that looks like a date at all?</p>
+<p>Used by the ingest health check to find rows whose date was visible and
+not captured. Intentionally the same pattern the parser uses, so the check
+cannot flag something the parser had no chance of reading. It does mean a
+numbered clause like "8.5" reads as a date; table records rarely carry
+those, but that is the direction the false positives go.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def date_shaped(text: str) -&gt; bool:
+    """
+    Does this text contain something that looks like a date at all?
+
+    Used by the ingest health check to find rows whose date was visible and
+    not captured. Intentionally the same pattern the parser uses, so the check
+    cannot flag something the parser had no chance of reading. It does mean a
+    numbered clause like "8.5" reads as a date; table records rarely carry
+    those, but that is the direction the false positives go.
+    """
+    return bool(_DATE_SHAPED_RE.search(text or ""))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields._split_examiners" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_split_examiners</span>
+
+
+<a href="#funcs.table_fields._split_examiners" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_split_examiners(value: str) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>'ΑΝΤΩΝΑΚΟΠΟΥΛΟΣ/ΔΕΝΑΖΗΣ ΚΟΥΛΟΥΡΙΔΗΣ/ΚΩΤΣΟΠΟΥΛΟΣ' is four people.</p>
+<p>Slash is the reliable separator, but the source also uses a bare space
+between surnames. Splitting on space unconditionally would break
+'ΜΠΙΡΜΠΑΣ Μ.' into a name and an initial, so a space only separates when
+both sides look like surnames rather than initials.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _split_examiners(value: str) -&gt; list[str]:
+    """
+    'ΑΝΤΩΝΑΚΟΠΟΥΛΟΣ/ΔΕΝΑΖΗΣ ΚΟΥΛΟΥΡΙΔΗΣ/ΚΩΤΣΟΠΟΥΛΟΣ' is four people.
+
+    Slash is the reliable separator, but the source also uses a bare space
+    between surnames. Splitting on space unconditionally would break
+    'ΜΠΙΡΜΠΑΣ Μ.' into a name and an initial, so a space only separates when
+    both sides look like surnames rather than initials.
+    """
+    out: list[str] = []
+    for part in re.split(r"[/,;]", value or ""):
+        tokens = [t.strip(" .") for t in part.split() if t.strip(" .")]
+        if not tokens:
+            continue
+        current: list[str] = []
+        for token in tokens:
+            if current and len(token) &gt;= 4:
+                out.append(" ".join(current))
+                current = [token]
+            else:
+                current.append(token)
+        if current:
+            out.append(" ".join(current))
+    return [n for n in dict.fromkeys(out) if len(n) &gt;= 2]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields.canonical_fields" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">canonical_fields</span>
+
+
+<a href="#funcs.table_fields.canonical_fields" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">canonical_fields(fields: dict[str, str], captions: list[str] | None = None) -&gt; dict[str, Any]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Stable keys derived from one table row's printed columns.</p>
+<p>Returns only what could be parsed. An unparseable date leaves <code>date_iso</code>
+absent and the original text in <code>date_note</code>, which is a fact the LLM can
+still answer from ("σε συνεννόηση με τον καθηγητή") even though no filter
+will ever match it.</p>
+<p><code>captions</code> are the table's own banner rows, passed in by _record_chunks --
+'ΚΑΤΕΥΘΥΝΣΗ ΕΠΙΚΟΙΝΩΝΙΕΣ', '7Ο ΕΞΑΜΗΝΟ', 'ΟΜΑΔΑ Α'. They are the only
+trusted source for semester, track and group; see the note below.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def canonical_fields(
+    fields: dict[str, str],
+    captions: list[str] | None = None,
+) -&gt; dict[str, Any]:
+    """
+    Stable keys derived from one table row's printed columns.
+
+    Returns only what could be parsed. An unparseable date leaves `date_iso`
+    absent and the original text in `date_note`, which is a fact the LLM can
+    still answer from ("σε συνεννόηση με τον καθηγητή") even though no filter
+    will ever match it.
+
+    `captions` are the table's own banner rows, passed in by _record_chunks --
+    'ΚΑΤΕΥΘΥΝΣΗ ΕΠΙΚΟΙΝΩΝΙΕΣ', '7Ο ΕΞΑΜΗΝΟ', 'ΟΜΑΔΑ Α'. They are the only
+    trusted source for semester, track and group; see the note below.
+    """
+    by_role: dict[str, str] = {}
+    for name, value in (fields or {}).items():
+        role = _ALIASES.get(_norm_header(name))
+        if role and str(value).strip() and role not in by_role:
+            by_role[role] = str(value).strip()
+
+    out: dict[str, Any] = {}
+
+    raw_date = by_role.get("date", "")
+    if raw_date:
+        date_iso, date_md = _parse_date(raw_date)
+        if date_iso:
+            out["date_iso"] = date_iso
+        if date_md:
+            out["date_md"] = date_md
+        if not date_md:
+            out["date_note"] = raw_date
+
+    weekday = _WEEKDAYS.get(_strip_accents(by_role.get("weekday", "")).upper())
+    if weekday:
+        out["weekday"] = weekday
+
+    start, end = _parse_time(by_role.get("time", ""))
+    if start:
+        out["time_start"] = start
+        out["time_end"] = end
+
+    if by_role.get("room"):
+        out["room"] = by_role["room"]
+    if by_role.get("course_code"):
+        out["course_code"] = by_role["course_code"]
+    if by_role.get("ects"):
+        out["ects"] = by_role["ects"]
+    if by_role.get("teaching_hours"):
+        out["teaching_hours"] = by_role["teaching_hours"]
+    if by_role.get("teachers"):
+        out["teachers"] = by_role["teachers"]
+    if by_role.get("telephone"):
+        out["telephone"] = by_role["telephone"]
+    if by_role.get("email"):
+        out["email"] = by_role["email"]
+    if by_role.get("course"):
+        out["course"] = by_role["course"]
+        aliases = split_aliases(by_role["course"])
+        if aliases:
+            out["course_aliases"] = aliases
+
+    examiners = _split_examiners(by_role.get("examiners", ""))
+    if examiners:
+        out["examiners"] = examiners
+
+    # A staff row is addressed by name the way an exam row is addressed by
+    # examiner. Without this the person is in the text but not in
+    # `identifiers`, so the vocabulary leg can never pin them and a question
+    # naming one lecturer competes with the whole directory on similarity.
+    person = by_role.get("person")
+    if not person:
+        parts = [by_role.get("lastname"), by_role.get("firstname")]
+        person = " ".join(p for p in parts if p)
+    if person:
+        out["person"] = person
+
+    # Semester, track and group come from the table's own banner rows, or from
+    # an explicit column -- never from the chunker's heading stack. That stack
+    # persists across unrelated content (a staff directory inherits the last
+    # course code seen), so a table can sit under a heading that contradicts
+    # its own banner. Absent is recoverable; wrong is not.
+    for caption in captions or ():
+        if "track" not in out:
+            track = track_in(caption)
+            if track:
+                out["track"] = track
+        if "course_group" not in out:
+            group = group_in(caption)
+            if group:
+                out["course_group"] = group
+
+    semester = semester_in(by_role.get("semester", ""))
+    if semester is None:
+        for caption in captions or ():
+            semester = semester_in(caption)
+            if semester is not None:
+                break
+    if semester is not None:
+        out["semester"] = semester
+
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields.row_identifiers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">row_identifiers</span>
+
+
+<a href="#funcs.table_fields.row_identifiers" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">row_identifiers(canonical: dict[str, Any]) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Exact-match tokens for this row, for the identifier retrieval leg.</p>
+<p>Surnames go in accent-stripped uppercase so that a question typed with
+accents ('Καζάκος') reaches a cell printed without them ('ΚΑΖΑΚΟΣ').
+Uppercasing also folds the final sigma, so 'Καζάκος' and 'ΚΑΖΑΚΟΣ' agree.</p>
+<p>Track and group are deliberately absent. They are broad categories rather
+than record identifiers, and pinning every row of a κατεύθυνση on the word
+would drown the pool.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def row_identifiers(canonical: dict[str, Any]) -&gt; list[str]:
+    """
+    Exact-match tokens for this row, for the identifier retrieval leg.
+
+    Surnames go in accent-stripped uppercase so that a question typed with
+    accents ('Καζάκος') reaches a cell printed without them ('ΚΑΖΑΚΟΣ').
+    Uppercasing also folds the final sigma, so 'Καζάκος' and 'ΚΑΖΑΚΟΣ' agree.
+
+    Track and group are deliberately absent. They are broad categories rather
+    than record identifiers, and pinning every row of a κατεύθυνση on the word
+    would drown the pool.
+    """
+    out: set[str] = set()
+    for name in canonical.get("examiners") or []:
+        folded = _strip_accents(name).upper()
+        if len(folded) &gt;= 3:
+            out.add(folded)
+
+    person = canonical.get("person")
+    if person:
+        folded = _strip_accents(str(person)).upper()
+        if len(folded) &gt;= 3:
+            out.add(folded)
+            # Surname alone, because questions say "ώρες Πυργιώτη" rather than
+            # the full name as the directory prints it. Short tokens are left
+            # out: an initial would pin half the corpus.
+            for token in folded.split():
+                if len(token) &gt;= 4:
+                    out.add(token)
+
+    if canonical.get("date_iso"):
+        out.add(canonical["date_iso"])
+    if canonical.get("room"):
+        folded = fold_room(_strip_accents(str(canonical["room"])))
+        for token in re.split(r"[\s/]+", folded):
+            if len(token) &gt;= 3:
+                out.add(token)
+    return sorted(out)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields.aggregate_in" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">aggregate_in</span>
+
+
+<a href="#funcs.table_fields.aggregate_in" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">aggregate_in(query: str) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The aggregate a question is asking for, or None.</p>
+<p>Deliberately narrow. A wrong aggregate answers a question nobody asked
+with total confidence, which is worse than falling back to ordinary
+retrieval and saying less.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def aggregate_in(query: str) -&gt; str | None:
+    """
+    The aggregate a question is asking for, or None.
+
+    Deliberately narrow. A wrong aggregate answers a question nobody asked
+    with total confidence, which is worse than falling back to ordinary
+    retrieval and saying less.
+    """
+    text = _strip_accents(query or "").upper()
+    if _BOUNDS_RE.search(text):
+        return "date_bounds"
+    if _BUSIEST_RE.search(text):
+        return "busiest_day"
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields.equality_keys" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">equality_keys</span>
+
+
+<a href="#funcs.table_fields.equality_keys" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">equality_keys(filters: dict[str, str]) -&gt; set[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The filters that name a value rather than a bound.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def equality_keys(filters: dict[str, str]) -&gt; set[str]:
+    """The filters that name a value rather than a bound."""
+    return {k for k in filters if not k.endswith(RANGE_SUFFIXES)}</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields.wants_full_list" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">wants_full_list</span>
+
+
+<a href="#funcs.table_fields.wants_full_list" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">wants_full_list(query: str, filters: dict[str, str]) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Should the answer enumerate every passage it was given?</p>
+<p>Stricter than is_enumerating: a bound on its own does not qualify. "μετά
+τις 22/6/2026" in a question about whether the schedule has been revised
+selects every row in the corpus, and telling the model those rows are the
+complete answer turned a correct "I cannot know" into a confident list of
+26 exams under the heading "the schedule HAS changed".</p>
+<p>A bound alongside a named value ("2ου εξαμήνου μετά τις 20 Σεπτεμβρίου")
+still qualifies -- there the bound narrows something real.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def wants_full_list(query: str, filters: dict[str, str]) -&gt; bool:
+    """
+    Should the answer enumerate every passage it was given?
+
+    Stricter than is_enumerating: a bound on its own does not qualify. "μετά
+    τις 22/6/2026" in a question about whether the schedule has been revised
+    selects every row in the corpus, and telling the model those rows are the
+    complete answer turned a correct "I cannot know" into a confident list of
+    26 exams under the heading "the schedule HAS changed".
+
+    A bound alongside a named value ("2ου εξαμήνου μετά τις 20 Σεπτεμβρίου")
+    still qualifies -- there the bound narrows something real.
+    """
+    if aggregate_in(query):
+        return True
+    if not equality_keys(filters):
+        return False
+    return is_enumerating(query, filters)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields.is_enumerating" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">is_enumerating</span>
+
+
+<a href="#funcs.table_fields.is_enumerating" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">is_enumerating(query: str, filters: dict[str, str]) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Does this question want every matching row rather than the best few?</p>
+<p>A date or weekday always does. A semester does only alongside schedule
+vocabulary -- that is the distinction ENUMERATING_KEYS could not express,
+and the reason "πιο φορτωμένη μέρα για το 8ο εξάμηνο" came back with one
+day out of four.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def is_enumerating(query: str, filters: dict[str, str]) -&gt; bool:
+    """
+    Does this question want every matching row rather than the best few?
+
+    A date or weekday always does. A semester does only alongside schedule
+    vocabulary -- that is the distinction ENUMERATING_KEYS could not express,
+    and the reason "πιο φορτωμένη μέρα για το 8ο εξάμηνο" came back with one
+    day out of four.
+    """
+    if filters.keys() &amp; ENUMERATING_KEYS:
+        return True
+    if aggregate_in(query):
+        return True
+    if "semester" in filters:
+        return bool(_SCHEDULE_RE.search(_strip_accents(query or "").upper()))
+    return False</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields.filters_in" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">filters_in</span>
+
+
+<a href="#funcs.table_fields.filters_in" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">filters_in(query: str) -&gt; dict[str, str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Metadata equality filters implied by the question, or {}.</p>
+<p>Exhaustive-answer questions ("τι εξετάσεις έχω στις 27/8;") need every
+matching row, not the six most similar ones. This is what tells the
+retriever such a question was asked.</p>
+<p>Predicates accumulate: "μαθήματα 9ου εξαμήνου στις 9/9" is one query with
+two constraints, and returning only the first of them is how a
+nine-course day comes back as five.</p>
+<p>Room is deliberately absent. Room cells are not atomic ("ΚΥΠΕΣ ΗΛ6/ΗΛ7"),
+so an equality filter silently drops the compound ones; rooms are reached
+through the identifier leg instead.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def filters_in(query: str) -&gt; dict[str, str]:
+    """
+    Metadata equality filters implied by the question, or {}.
+
+    Exhaustive-answer questions ("τι εξετάσεις έχω στις 27/8;") need every
+    matching row, not the six most similar ones. This is what tells the
+    retriever such a question was asked.
+
+    Predicates accumulate: "μαθήματα 9ου εξαμήνου στις 9/9" is one query with
+    two constraints, and returning only the first of them is how a
+    nine-course day comes back as five.
+
+    Room is deliberately absent. Room cells are not atomic ("ΚΥΠΕΣ ΗΛ6/ΗΛ7"),
+    so an equality filter silently drops the compound ones; rooms are reached
+    through the identifier leg instead.
+    """
+    if not query:
+        return {}
+
+    out: dict[str, str] = {}
+
+    m = _QUERY_DATE_RE.search(query)
+    named = _MONTH_DATE_RE.search(_strip_accents(query).upper())
+
+    if m:
+        date_iso, date_md = _parse_date(m.group(0))
+        bound = _bound_before(query, m.start())
+        if bound and date_iso:
+            out[f"date_iso__{bound}"] = date_iso
+        elif date_iso:
+            out["date_iso"] = date_iso
+        elif date_md:
+            out["date_md"] = date_md
+    elif named:
+        day, month = int(named.group(1)), _MONTHS[named.group(2)]
+        if 1 &lt;= day &lt;= 31:
+            # No year is named, so none is invented -- same contract as
+            # _parse_date. date_md is "MM-DD", which sorts chronologically
+            # within a year, so it bounds a range just as well as date_iso.
+            date_md = f"{month:02d}-{day:02d}"
+            bound = _bound_before(query, named.start())
+            out[f"date_md__{bound}" if bound else "date_md"] = date_md
+
+    if "date_iso" not in out and "date_md" not in out:
+        w = _QUERY_WEEKDAY_RE.search(_strip_accents(query).upper())
+        if w:
+            weekday = _WEEKDAYS.get(w.group(0).upper())
+            if weekday:
+                out["weekday"] = weekday
+
+    semester = semester_in(query)
+    if semester is not None:
+        out["semester"] = str(semester)
+
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.table_fields._bound_before" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_bound_before</span>
+
+
+<a href="#funcs.table_fields._bound_before" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_bound_before(query: str, at: int) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>'gte' / 'lte' / None, from the words immediately preceding the date.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/table_fields.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _bound_before(query: str, at: int) -&gt; str | None:
+    """'gte' / 'lte' / None, from the words immediately preceding the date."""
+    lead = _strip_accents(query[:at]).upper()
+    if _AFTER_RE.search(lead):
+        return "gte"
+    if _BEFORE_RE.search(lead):
+        return "lte"
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../structured/" class="btn btn-neutral float-left" title="structured"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../text_tokenize/" class="btn btn-neutral float-right" title="text_tokenize">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../structured/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../text_tokenize/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

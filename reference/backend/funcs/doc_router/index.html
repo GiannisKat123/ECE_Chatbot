@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/funcs/doc_router/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>doc_router - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "doc_router";
+        var mkdocs_page_input_path = "reference/backend/funcs/doc_router.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/funcs/doc_router/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >funcs</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">doc_router</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router--why-this-is-worth-a-model-call">WHY THIS IS WORTH A MODEL CALL</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router--failing-open-is-the-whole-design">FAILING OPEN IS THE WHOLE DESIGN</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router.log">log</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router.MIN_DOCUMENTS">MIN_DOCUMENTS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router.MAX_DESCRIPTION_CHARS">MAX_DESCRIPTION_CHARS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router.CACHE_SECONDS">CACHE_SECONDS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router._cache">_cache</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router._lock">_lock</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router._prompts">_prompts</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router._router_prompts">_router_prompts</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router._catalogue">_catalogue</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router._parse_ids">_parse_ids</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router.choose">choose</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router._uuid">_uuid</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#funcs.doc_router.invalidate">invalidate</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">funcs</li>
+      <li class="breadcrumb-item active">doc_router</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/funcs/doc_router.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="funcsdoc_router"><code>funcs.doc_router</code><a class="headerlink" href="#funcsdoc_router" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Choose which documents a question could be answered from, before retrieving.</p>
+<p>Retrieval already scopes to the documents an admin selected -- see
+<code>indexing._allowed_documents</code>. That is a standing preference, the same for every
+question. This narrows it PER QUESTION, using the description each document was
+uploaded with.</p>
+<h3 id="funcs.doc_router--why-this-is-worth-a-model-call">WHY THIS IS WORTH A MODEL CALL<a class="headerlink" href="#funcs.doc_router--why-this-is-worth-a-model-call" title="Permanent link">&para;</a></h3>
+<p>The corpus holds documents that answer disjoint questions: an exam timetable, a
+study guide, a staff directory, a scrape of the department site. A question
+about office hours has no business retrieving from the exam timetable, but BM25
+finds the professor's surname there and the cross-encoder happily scores it,
+because the passage really is about that person. The wrong document does not
+look wrong at the passage level -- only at the document level, which is where
+the description lives.</p>
+<p>Metadata filters cannot express this. <code>kind</code> and <code>semester</code> are properties of a
+chunk; "which document is this question about" is a judgement over free text,
+and free text is what an LLM is for.</p>
+<h3 id="funcs.doc_router--failing-open-is-the-whole-design">FAILING OPEN IS THE WHOLE DESIGN<a class="headerlink" href="#funcs.doc_router--failing-open-is-the-whole-design" title="Permanent link">&para;</a></h3>
+<p>Every failure path returns None, meaning "no opinion, keep all documents".
+A router that wrongly EXCLUDES the right document produces a confident "δεν
+βρέθηκε" with no trace of why, and the passage that would have answered was
+never retrieved. That is the worst outcome this codebase can produce and we have
+hit it repeatedly by other means. A router that wrongly INCLUDES one costs a
+little precision, which the cross-encoder then mostly undoes.</p>
+<p>So: no descriptions, one document, an unparseable reply, a model error, an empty
+selection, or a selection naming nothing real -&gt; None.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.doc_router.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.doc_router.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.doc_router.MIN_DOCUMENTS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">MIN_DOCUMENTS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.doc_router.MIN_DOCUMENTS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">MIN_DOCUMENTS = 3</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.doc_router.MAX_DESCRIPTION_CHARS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">MAX_DESCRIPTION_CHARS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.doc_router.MAX_DESCRIPTION_CHARS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">MAX_DESCRIPTION_CHARS = 300</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.doc_router.CACHE_SECONDS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">CACHE_SECONDS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.doc_router.CACHE_SECONDS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">CACHE_SECONDS = 300</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.doc_router._cache" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_cache</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.doc_router._cache" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_cache: dict[tuple, tuple[float, set[str] | None]] = {}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.doc_router._lock" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_lock</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.doc_router._lock" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_lock = threading.Lock()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="funcs.doc_router._prompts" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_prompts</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#funcs.doc_router._prompts" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_prompts: tuple[str, str] | None = None</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.doc_router._router_prompts" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_router_prompts</span>
+
+
+<a href="#funcs.doc_router._router_prompts" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_router_prompts() -&gt; tuple[str, str] | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The (system, user) templates, fetched once and cached.</p>
+<p>Returns None when either is missing. It used to do
+<code>get_prompt(...).context</code> unguarded: get_prompt returns None for an
+unknown type, so an install that had never saved the router prompts
+raised AttributeError on every question. choose() caught it and failed
+open, so routing was off and the only evidence was a traceback per query.
+Not configured is a normal state, not an error.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/doc_router.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _router_prompts() -&gt; tuple[str, str] | None:
+    """
+    The (system, user) templates, fetched once and cached.
+
+    Returns None when either is missing. It used to do
+    `get_prompt(...).context` unguarded: get_prompt returns None for an
+    unknown type, so an install that had never saved the router prompts
+    raised AttributeError on every question. choose() caught it and failed
+    open, so routing was off and the only evidence was a traceback per query.
+    Not configured is a normal state, not an error.
+    """
+    global _prompts
+    if _prompts is None:
+        # `funcs.funcs`, NOT `funcs`. `funcs` is the package this module lives
+        # in; get_prompt is defined in the module funcs/funcs.py inside it, and
+        # the package does not re-export it. Importing from the package gives
+        # "cannot import name 'get_prompt' from 'funcs' (unknown location)".
+        from funcs.funcs import get_prompt
+
+        system = get_prompt(prompt_type="router_system")
+        user = get_prompt(prompt_type="router_user")
+        if system is None or user is None:
+            log.info("Router prompts are not configured; skipping the router")
+            return None
+        _prompts = (system.context, user.context)
+    return _prompts</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.doc_router._catalogue" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_catalogue</span>
+
+
+<a href="#funcs.doc_router._catalogue" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_catalogue(documents: list[dict]) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Format the candidate documents as a numbered list for the routing prompt.</p>
+<p>Each line holds the document name and its description, cut to
+<code>MAX_DESCRIPTION_CHARS</code> at a word boundary.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/doc_router.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _catalogue(documents: list[dict]) -&gt; str:
+    """
+    Format the candidate documents as a numbered list for the routing prompt.
+
+    Each line holds the document name and its description, cut to
+    ``MAX_DESCRIPTION_CHARS`` at a word boundary.
+    """
+    lines = []
+    for i, doc in enumerate(documents, start=1):
+        description = (doc.get("description") or "").strip()
+        if len(description) &gt; MAX_DESCRIPTION_CHARS:
+            description = description[:MAX_DESCRIPTION_CHARS].rsplit(" ", 1)[0] + "…"
+        # The name is included as well as the description: a description can be
+        # vague where the filename is not, and vice versa.
+        lines.append(f"{i}. {doc['name']}"
+                     + (f" — {description}" if description else ""))
+    return "\n".join(lines)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.doc_router._parse_ids" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_parse_ids</span>
+
+
+<a href="#funcs.doc_router._parse_ids" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_parse_ids(reply: Any, count: int) -&gt; set[int] | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The 1-based indices the model chose, or None if it said nothing usable.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/doc_router.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _parse_ids(reply: Any, count: int) -&gt; set[int] | None:
+    """The 1-based indices the model chose, or None if it said nothing usable."""
+    if isinstance(reply, dict):
+        raw = reply.get("ids")
+    else:
+        return None
+    if not isinstance(raw, list):
+        return None
+
+    chosen: set[int] = set()
+    for item in raw:
+        try:
+            n = int(item)
+        except (TypeError, ValueError):
+            continue
+        # Out-of-range indices are dropped rather than clamped: a model that
+        # invents "9" out of five documents is guessing, and clamping would
+        # turn that guess into a real selection.
+        if 1 &lt;= n &lt;= count:
+            chosen.add(n)
+    return chosen or None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.doc_router.choose" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">choose</span>
+
+
+<a href="#funcs.doc_router.choose" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">choose(session, question: str, allowed: dict[str, str], chat=None) -&gt; set[str] | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The subset of <code>allowed</code> this question could be answered from.</p>
+<p><code>allowed</code> is document_id -&gt; name, exactly as <code>_allowed_documents</code> returns.
+Returns a subset of its keys, or None meaning "keep all of them".</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/doc_router.py</code></summary>
+              <pre class="highlight"><code class="language-python">def choose(session, question: str, allowed: dict[str, str],
+           chat=None) -&gt; set[str] | None:
+    """
+    The subset of `allowed` this question could be answered from.
+
+    `allowed` is document_id -&gt; name, exactly as `_allowed_documents` returns.
+    Returns a subset of its keys, or None meaning "keep all of them".
+    """
+    if len(allowed) &lt; MIN_DOCUMENTS:
+        return None
+
+    from database.entities.document import Document
+
+    rows = (
+        session.query(Document.id, Document.name, Document.description)
+        .filter(Document.id.in_([_uuid(i) for i in allowed]))
+        .all()
+    )
+    documents = [
+        {"id": str(doc_id), "name": name, "description": description}
+        for doc_id, name, description in rows
+    ]
+    # Routing on names alone is guesswork; this feature is the descriptions.
+    if not any((d["description"] or "").strip() for d in documents):
+        log.debug("No document descriptions; skipping the router")
+        return None
+
+    documents.sort(key=lambda d: d["name"] or "")
+    key = (question.strip().lower(),
+           tuple(sorted((d["id"], d["description"] or "") for d in documents)))
+    now = time.monotonic()
+    with _lock:
+        hit = _cache.get(key)
+        if hit and now - hit[0] &lt; CACHE_SECONDS:
+            return hit[1]
+
+    result: set[str] | None = None
+    try:
+        if chat is None:
+            from funcs.rag.load_models import json_chat as chat
+        prompts = _router_prompts()
+        if prompts is None:
+            return None
+        router_system, router_user = prompts
+        reply = chat(router_system,
+                     router_user.format(question=question,
+                                        catalogue=_catalogue(documents)))
+
+        indices = _parse_ids(reply, len(documents))
+        log.debug("Router reply for %r: %s -&gt; %s", question[:60], reply, indices)
+        if indices and len(indices) &lt; len(documents):
+            result = {documents[i - 1]["id"] for i in sorted(indices)}
+            log.info("Router kept %d/%d documents: %s",
+                     len(result), len(documents),
+                     ", ".join(documents[i - 1]["name"] for i in sorted(indices)))
+        # indices covering everything is the same as no opinion, and saying so
+        # keeps the caller's code path identical.
+    except json.JSONDecodeError:
+        # The model answered with something that is not an object. Recoverable,
+        # and not worth a traceback on every query: json_chat has already
+        # logged what came back, and the outcome -- keep every document -- is
+        # exactly the same as having no opinion.
+        log.info("Router reply was not JSON; keeping every document")
+        result = None
+    except Exception:
+        # Fails open. See the module docstring: a wrong exclusion is silent and
+        # total, a wrong inclusion is a rounding error.
+        log.exception("Document router failed; keeping every document")
+        result = None
+
+    with _lock:
+        _cache[key] = (now, result)
+        if len(_cache) &gt; 512:
+            for stale in [k for k, (t, _) in _cache.items()
+                          if now - t &gt; CACHE_SECONDS]:
+                _cache.pop(stale, None)
+    return result</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.doc_router._uuid" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_uuid</span>
+
+
+<a href="#funcs.doc_router._uuid" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_uuid(value: str)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Parse a string as a UUID; return the input unchanged if it is not one.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/doc_router.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _uuid(value: str):
+    """Parse a string as a UUID; return the input unchanged if it is not one."""
+    from uuid import UUID
+    try:
+        return UUID(value)
+    except (TypeError, ValueError):
+        return value</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="funcs.doc_router.invalidate" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">invalidate</span>
+
+
+<a href="#funcs.doc_router.invalidate" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">invalidate() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Drop the caches. Call after a document is added, edited or removed.</p>
+<p>Also clears the cached router prompts, so editing one in the dashboard
+takes effect without restarting the process.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/funcs/doc_router.py</code></summary>
+              <pre class="highlight"><code class="language-python">def invalidate() -&gt; None:
+    """
+    Drop the caches. Call after a document is added, edited or removed.
+
+    Also clears the cached router prompts, so editing one in the dashboard
+    takes effect without restarting the process.
+    """
+    global _prompts
+    with _lock:
+        _cache.clear()
+        _prompts = None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../conflicts/" class="btn btn-neutral float-left" title="conflicts"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../extract_file_contents/" class="btn btn-neutral float-right" title="extract_file_contents">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../conflicts/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../extract_file_contents/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

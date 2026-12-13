@@ -1,0 +1,2789 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/doc_parsing/parsers/weekly_timetable/" />
+      <link rel="shortcut icon" href="../../../../../img/favicon.ico" />
+    <title>weekly_timetable - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "weekly_timetable";
+        var mkdocs_page_input_path = "reference/backend/doc_parsing/parsers/weekly_timetable.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/doc_parsing/parsers/weekly_timetable/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >doc_parsing</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../../greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../loader/">loader</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" >parsers</a>
+    <ul class="current">
+                <li class="toctree-l4"><a class="reference internal" href="../course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4 current"><a class="reference internal current" href="#">weekly_timetable</a>
+    <ul class="current">
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable--one-record-per-course-not-per-hour">ONE RECORD PER COURSE, NOT PER HOUR</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable--a-different-table-shape-from-the-exam-schedule">A DIFFERENT TABLE SHAPE FROM THE EXAM SCHEDULE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable--what-is-and-is-not-extracted-from-a-cell">WHAT IS AND IS NOT EXTRACTED FROM A CELL</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable.log">log</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable.KIND">KIND</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable.EXPECTED">EXPECTED</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._DAY_ORDER">_DAY_ORDER</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._WEEKDAYS">_WEEKDAYS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._DAY_LABEL">_DAY_LABEL</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._SLOT_RE">_SLOT_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._ROOM_TAIL_RE">_ROOM_TAIL_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._KYPES_TAIL_RE">_KYPES_TAIL_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._TTP_TAIL_RE">_TTP_TAIL_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._SESSION_RE">_SESSION_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._GROUP_RE">_GROUP_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._LEADING_GROUP_RE">_LEADING_GROUP_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._INITIAL_RE">_INITIAL_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._ALLCAPS_RE">_ALLCAPS_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._ROOM_GROUP_RE">_ROOM_GROUP_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._LETTERS_RE">_LETTERS_RE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable.score">score</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._weekday_in_cell">_weekday_in_cell</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._weekday_header">_weekday_header</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._day_columns">_day_columns</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._slot">_slot</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._segments">_segments</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._strip_unbracketed_venue">_strip_unbracketed_venue</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._split_cell">_split_cell</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._mid_words">_mid_words</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._claim">_claim</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._course_key">_course_key</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._subject_tokens">_subject_tokens</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._one_edit_apart">_one_edit_apart</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._token_alias">_token_alias</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._subject_match">_subject_match</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._strip_group_from_course">_strip_group_from_course</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._resolve_subject_aliases">_resolve_subject_aliases</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._strip_known_teachers">_strip_known_teachers</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._strip_room_tail">_strip_room_tail</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._merge_spans">_merge_spans</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._render_course">_render_course</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._hours">_hours</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._looks_like_schedule">_looks_like_schedule</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._native_schedule_grid">_native_schedule_grid</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable.parse">parse</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._split_on_titles">_split_on_titles</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._period">_period</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.weekly_timetable._render">_render</a>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">doc_parsing</li>
+          <li class="breadcrumb-item">parsers</li>
+      <li class="breadcrumb-item active">weekly_timetable</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/doc_parsing/parsers/weekly_timetable.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="doc_parsingparsersweekly_timetable"><code>doc_parsing.parsers.weekly_timetable</code><a class="headerlink" href="#doc_parsingparsersweekly_timetable" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Weekly class timetables: <code>earino202526.pdf</code> and
+<code>Ωρολόγιο_πρόγραμμα_..._χειμερινού_εξαμήνου_2025-26_v3.pdf</code>.</p>
+<h3 id="doc_parsing.parsers.weekly_timetable--one-record-per-course-not-per-hour">ONE RECORD PER COURSE, NOT PER HOUR<a class="headerlink" href="#doc_parsing.parsers.weekly_timetable--one-record-per-course-not-per-hour" title="Permanent link">&para;</a></h3>
+<p>The table is a grid of hour cells, and the obvious parse is one record per
+cell. That is wrong for every question a student actually asks. A three-hour
+lecture occupies three cells, so "πότε έχω Ευφυή Έλεγχο" retrieved three
+near-identical passages saying 13:00-14:00, 14:00-15:00 and 15:00-16:00, and
+the answer to "τι ώρα" was whichever fragment ranked first. A course taught on
+two days produced records that did not know about each other at all.</p>
+<p>So the unit is the COURSE, within one semester and κατεύθυνση: consecutive
+hours on the same day collapse into one span, and every span the course
+occupies is listed in a single record. <code>kind</code> is <code>timetable_course</code>.</p>
+<p>The per-hour information is not lost -- each span keeps its day, its clock
+times, its room and whether it is a lecture, a φροντιστήριο or a lab -- but it
+is now in one passage the model can read as a schedule rather than five it has
+to reconcile.</p>
+<h3 id="doc_parsing.parsers.weekly_timetable--a-different-table-shape-from-the-exam-schedule">A DIFFERENT TABLE SHAPE FROM THE EXAM SCHEDULE<a class="headerlink" href="#doc_parsing.parsers.weekly_timetable--a-different-table-shape-from-the-exam-schedule" title="Permanent link">&para;</a></h3>
+<p>The exam schedule is a record table: one row per exam, one column per
+attribute. This is a MATRIX: rows are hour slots, columns are weekdays, and
+the information is in the cell.</p>
+<pre class="highlight"><code>Ώρα   | Δευτέρα                  | Τρίτη | ...
+9-10  | ΗΛΕΚΤΡΙΚΑ ΚΥΚΛΩΜΑΤΑ Ι    |       |
+      | ΜΠΕΧΛΙΟΥΛΗΣ (ΒΑ)         |       |</code></pre>
+<p>So the column HEADER is data (which day), not a role. <code>grids.role_columns</code>
+finds nothing useful here and is not used; the weekday columns are found by
+matching header cells against the weekday names, which is the same
+header-driven principle applied to a different axis.</p>
+<h3 id="doc_parsing.parsers.weekly_timetable--what-is-and-is-not-extracted-from-a-cell">WHAT IS AND IS NOT EXTRACTED FROM A CELL<a class="headerlink" href="#doc_parsing.parsers.weekly_timetable--what-is-and-is-not-extracted-from-a-cell" title="Permanent link">&para;</a></h3>
+<p>Extracted, because each has an unambiguous marker:</p>
+<pre class="highlight"><code>room          the parenthesised tail, "(ΒΑ)", "(ΗΛ3-ΗΛ4)"
+session_type  a lone Φ (φροντιστήριο) or Ε/E (εργαστήριο) token; absent
+              means a lecture
+day, time     the row and column the cell sits in
+semester      the banner above the table
+track, group  the banner, when it names one</code></pre>
+<p>Deliberately NOT extracted with confidence: which part of the cell is the
+course and which is the lecturer. Both are printed in capitals with no
+separator, and "ΤΕΧΝΙΚΗ ΜΗΧΑΝΙΚΗ ΠΟΛΥΖΑΚΗΣ" gives a parser no signal that
+ΠΟΛΥΖΑΚΗΣ is a person. A guess here produces a wrong teacher attributed to a
+real course, which is the exact failure <code>funcs/conflicts.py</code> exists to warn
+about and <code>missing_entity.py</code> exists to catch -- and unlike those, it would be
+baked into the index where neither can see it.</p>
+<p>The conservative rule below only claims <code>teachers</code> when the LAST line of the
+cell, after the room is stripped, is a short all-capitals run. That matches
+the layout the department actually uses without inventing anything when it
+does not. The full cell text is always preserved verbatim, so the model can
+still answer from it and the reader can see what the timetable says.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable.KIND" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">KIND</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable.KIND" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">KIND = 'weekly_timetable'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable.EXPECTED" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">EXPECTED</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable.EXPECTED" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">EXPECTED = {'timetable_course': (15, 600)}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._DAY_ORDER" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_DAY_ORDER</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._DAY_ORDER" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_DAY_ORDER = {day: index for index, day in enumerate(('ΔΕΥΤΕΡΑ', 'ΤΡΙΤΗ', 'ΤΕΤΑΡΤΗ', 'ΠΕΜΠΤΗ', 'ΠΑΡΑΣΚΕΥΗ', 'ΣΑΒΒΑΤΟ', 'ΚΥΡΙΑΚΗ'))}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._WEEKDAYS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_WEEKDAYS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._WEEKDAYS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_WEEKDAYS = ('ΔΕΥΤΕΡΑ', 'ΤΡΙΤΗ', 'ΤΕΤΑΡΤΗ', 'ΠΕΜΠΤΗ', 'ΠΑΡΑΣΚΕΥΗ', 'ΣΑΒΒΑΤΟ', 'ΚΥΡΙΑΚΗ')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._DAY_LABEL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_DAY_LABEL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._DAY_LABEL" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_DAY_LABEL = {'ΔΕΥΤΕΡΑ': 'Δευτέρα', 'ΤΡΙΤΗ': 'Τρίτη', 'ΤΕΤΑΡΤΗ': 'Τετάρτη', 'ΠΕΜΠΤΗ': 'Πέμπτη', 'ΠΑΡΑΣΚΕΥΗ': 'Παρασκευή', 'ΣΑΒΒΑΤΟ': 'Σάββατο', 'ΚΥΡΙΑΚΗ': 'Κυριακή'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._SLOT_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_SLOT_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._SLOT_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_SLOT_RE = re.compile('^\\s*(\\d{1,2})(?::(\\d{2}))?\\s*[-–—]\\s*(\\d{1,2})(?::(\\d{2}))?\\s*$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._ROOM_TAIL_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ROOM_TAIL_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._ROOM_TAIL_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ROOM_TAIL_RE = re.compile('\\(([^)]{1,40})\\)[\\s\\]\\.,;:]*$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._KYPES_TAIL_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_KYPES_TAIL_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._KYPES_TAIL_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_KYPES_TAIL_RE = re.compile('(?:^|\\s)(ΚΥΠΕΣ\\s*[IVXΙ]+(?:\\s*[,/]\\s*[IVXΙ]+)*)\\s*$', re.I)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._TTP_TAIL_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_TTP_TAIL_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._TTP_TAIL_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_TTP_TAIL_RE = re.compile('(?:^|\\s)(?:[ΕE]\\s+)?(Τ\\s*&amp;\\s*Τ[ΠP])\\s*$', re.I)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._SESSION_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_SESSION_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._SESSION_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_SESSION_RE = re.compile('(?:^|\\s)([ΦΕE])(?:\\s|$)')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._GROUP_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_GROUP_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._GROUP_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_GROUP_RE = re.compile('(?&lt;![Α-ΩA-Z0-9])(?:ΟΜΑΔΑ|ΟΜΑΔ|ΟΜ\\.)\\s*:?\\s*([Α-ΩA-Z0-9\\-]{1,3}(?:\\s*/\\s*[Α-ΩA-Z0-9\\-]{1,3})?)(?![Α-ΩA-Z0-9])')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._LEADING_GROUP_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_LEADING_GROUP_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._LEADING_GROUP_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_LEADING_GROUP_RE = re.compile("^\\s*([Α-ΩA-Z0-9]{1,3})[’'΄]?\\s+ΟΜΑΔΑ\\b\\s*", re.I)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._INITIAL_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_INITIAL_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._INITIAL_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_INITIAL_RE = re.compile('^[Α-ΩA-Z]\\.?$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._ALLCAPS_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ALLCAPS_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._ALLCAPS_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ALLCAPS_RE = re.compile('^[Α-ΩΆΈΉΊΌΎΏΪΫA-Z\\s./&amp;Μ.\\-]+$')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._ROOM_GROUP_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ROOM_GROUP_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._ROOM_GROUP_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ROOM_GROUP_RE = re.compile('\\([^)]{1,40}\\)')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._LETTERS_RE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_LETTERS_RE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.weekly_timetable._LETTERS_RE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_LETTERS_RE = re.compile('[Α-ΩA-Zα-ωa-z]')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable.score" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">score</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable.score" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">score(probe) -&gt; float</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>How confident this parser is that the document is a weekly timetable (0.0 - 1.0), from its key phrases and tables.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def score(probe) -&gt; float:
+    """
+    How confident this parser is that the document is a weekly timetable (0.0 - 1.0), from its key phrases and tables.
+    """
+    if probe.document is None:
+        return 0.0
+
+    value = 0.0
+    if probe.has_any("ΩΡΟΛΟΓΙΟ ΠΡΟΓΡΑΜΜΑ", "ΠΡΟΓΡΑΜΜΑ ΧΕΙΜΕΡΙΝΟΥ ΕΞΑΜΗΝΟΥ",
+                     "ΠΡΟΓΡΑΜΜΑ ΕΑΡΙΝΟΥ ΕΞΑΜΗΝΟΥ"):
+        value += 0.4
+
+    # The decisive structural test, and the one that survives any retitling:
+    # a header row naming three or more weekdays is a weekly matrix and
+    # nothing else in this corpus is.
+    matrix_tables = 0
+    for table in probe.tables[:12]:
+        rows = grids.table_grid(table)
+        if _weekday_header(rows) is not None:
+            matrix_tables += 1
+    if matrix_tables &gt;= 2:
+        value += 0.5
+    elif matrix_tables == 1:
+        value += 0.3
+
+    # An examiner column means it is the exam schedule, not this.
+    if probe.tables_with_roles("date", "examiners"):
+        value -= 0.4
+
+    return value</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._weekday_in_cell" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_weekday_in_cell</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._weekday_in_cell" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_weekday_in_cell(cell: str) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Weekday named anywhere in a header cell, not necessarily by itself.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _weekday_in_cell(cell: str) -&gt; str | None:
+    """Weekday named anywhere in a header cell, not necessarily by itself."""
+    folded = grids.strip_accents(grids.flatten(cell)).upper()
+    for day in _WEEKDAYS:
+        if re.search(rf"(?&lt;![Α-ΩA-Z]){day}(?![Α-ΩA-Z])", folded):
+            return day
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._weekday_header" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_weekday_header</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._weekday_header" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_weekday_header(rows: list[list[str]]) -&gt; int | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Index of the row naming the weekdays, or None.</p>
+<p>Scans the WHOLE table. This used to look only at the first six rows, on
+the assumption that the banner above the header is short. It usually is --
+but "ΚΑΤΕΥΘΥΝΣΕΙΣ ΕΞΥΠΝΑ ΔΙΚΤΥΑ ΜΕ ΑΠΕ-ΥΨΗΛΕΣ ΤΑΣΕΙΣ - ΜΕΤΑΤΡΟΠΗ
+ΕΝΕΡΓΕΙΑΣ-..." is not, and if docling wraps a banner like that over several
+rows, or folds the page masthead into the same table, the header falls
+outside the window and the ENTIRE table is skipped in silence. A whole
+semester disappears and nothing says so.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _weekday_header(rows: list[list[str]]) -&gt; int | None:
+    """
+    Index of the row naming the weekdays, or None.
+
+    Scans the WHOLE table. This used to look only at the first six rows, on
+    the assumption that the banner above the header is short. It usually is --
+    but "ΚΑΤΕΥΘΥΝΣΕΙΣ ΕΞΥΠΝΑ ΔΙΚΤΥΑ ΜΕ ΑΠΕ-ΥΨΗΛΕΣ ΤΑΣΕΙΣ - ΜΕΤΑΤΡΟΠΗ
+    ΕΝΕΡΓΕΙΑΣ-..." is not, and if docling wraps a banner like that over several
+    rows, or folds the page masthead into the same table, the header falls
+    outside the window and the ENTIRE table is skipped in silence. A whole
+    semester disappears and nothing says so.
+    """
+    for index, row in enumerate(rows):
+        found = {_weekday_in_cell(cell) for cell in row}
+        found.discard(None)
+        if len(found) &gt;= 3:
+            return index
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._day_columns" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_day_columns</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._day_columns" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_day_columns(header: list[str]) -&gt; dict[int, str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Column index -&gt; weekday, repairing an explicitly blank interior header.</p>
+<p>The spring 2025-26 4th-semester table physically has five weekday columns
+but its Tuesday header cell is empty.  The surrounding labels are Monday
+at column 1 and Wednesday at column 3.  When the COLUMN GAP and WEEKDAY
+GAP agree exactly, the missing label is deterministic and can be restored
+without guessing from body contents.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _day_columns(header: list[str]) -&gt; dict[int, str]:
+    """
+    Column index -&gt; weekday, repairing an explicitly blank interior header.
+
+    The spring 2025-26 4th-semester table physically has five weekday columns
+    but its Tuesday header cell is empty.  The surrounding labels are Monday
+    at column 1 and Wednesday at column 3.  When the COLUMN GAP and WEEKDAY
+    GAP agree exactly, the missing label is deterministic and can be restored
+    without guessing from body contents.
+    """
+    out: dict[int, str] = {}
+    for index, cell in enumerate(header):
+        day = _weekday_in_cell(cell)
+        if day:
+            out[index] = day
+
+    ordered = {day: i for i, day in enumerate(_WEEKDAYS)}
+    known = sorted(out.items())
+    for (left_col, left_day), (right_col, right_day) in zip(known, known[1:]):
+        col_gap = right_col - left_col
+        day_gap = ordered[right_day] - ordered[left_day]
+        if col_gap &lt;= 1 or col_gap != day_gap:
+            continue
+        for step in range(1, col_gap):
+            col = left_col + step
+            if col not in out:
+                out[col] = _WEEKDAYS[ordered[left_day] + step]
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._slot" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_slot</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._slot" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_slot(value: str) -&gt; tuple[str, str] | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Parse a time slot like '09:00-11:00' into (start, end); None if it is not a valid slot.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _slot(value: str) -&gt; tuple[str, str] | None:
+    """
+    Parse a time slot like '09:00-11:00' into (start, end); None if it is not a valid slot.
+    """
+    m = _SLOT_RE.match(grids.flatten(value))
+    if not m:
+        return None
+    sh, sm, eh, em = m.groups()
+    if not (0 &lt;= int(sh) &lt;= 23 and 0 &lt;= int(eh) &lt;= 23):
+        return None
+    return f"{int(sh):02d}:{int(sm or 0):02d}", f"{int(eh):02d}:{int(em or 0):02d}"</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._segments" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_segments</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._segments" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_segments(cell: str) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Split a physical matrix cell only at source-visible boundaries.</p>
+
+
+<details class="two-important-rules" open>
+  <summary>Two important rules</summary>
+  <ul>
+<li>preserve NEWLINES.  Flattening before the split destroyed the
+  lecturer/title boundary of the first subject in a merged cell;</li>
+<li>a room/venue line closes one subject when more text follows.  This
+  includes parenthesised rooms, KΥΠΕΣ and the T&amp;Τπ location marker.</li>
+</ul>
+</details>        <p>A special case handles one subject printed once followed by parallel group
+lecturer lines ("Α’ ΟΜΑΔΑ ...", "Β’ ΟΜΑΔΑ ..."): each group becomes a
+session of the SAME subject, not a new subject named after the lecturer.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _segments(cell: str) -&gt; list[str]:
+    """
+    Split a physical matrix cell only at source-visible boundaries.
+
+    Two important rules:
+      * preserve NEWLINES.  Flattening before the split destroyed the
+        lecturer/title boundary of the first subject in a merged cell;
+      * a room/venue line closes one subject when more text follows.  This
+        includes parenthesised rooms, KΥΠΕΣ and the T&amp;Τπ location marker.
+
+    A special case handles one subject printed once followed by parallel group
+    lecturer lines ("Α’ ΟΜΑΔΑ ...", "Β’ ΟΜΑΔΑ ..."): each group becomes a
+    session of the SAME subject, not a new subject named after the lecturer.
+    """
+    raw_lines = [line.strip() for line in str(cell or "").split("\n")
+                 if line.strip()]
+    if not raw_lines:
+        return []
+
+    # Subject header + two or more group-specific lecturer/room lines.
+    if len(raw_lines) &gt;= 3 and not _LEADING_GROUP_RE.match(raw_lines[0]):
+        grouped = raw_lines[1:]
+        if len(grouped) &gt;= 2 and all(_LEADING_GROUP_RE.match(line) for line in grouped):
+            return [raw_lines[0] + "\n" + line for line in grouped]
+
+    def closes(line: str) -&gt; bool:
+        """
+        True if a line ends a timetable entry (it ends with a room or a known tail marker).
+        """
+        if _ROOM_TAIL_RE.search(line):
+            return True
+        return bool(_KYPES_TAIL_RE.search(line) or _TTP_TAIL_RE.search(line))
+
+    # Line-preserving split.  This catches the spring cells where a T&amp;Τπ or
+    # KΥΠΕΣ venue sits between two subjects.
+    pieces: list[str] = []
+    current: list[str] = []
+    for pos, line in enumerate(raw_lines):
+        current.append(line)
+        if closes(line) and any(x.strip() for x in raw_lines[pos + 1:]):
+            pieces.append("\n".join(current))
+            current = []
+    if current:
+        pieces.append("\n".join(current))
+    if len(pieces) &gt; 1:
+        return pieces
+
+    # Same-line fallback: a parenthesised room can be followed immediately by
+    # another title with no newline.  Split on the RAW string so any existing
+    # line breaks before the room remain available to _claim().
+    raw = str(cell or "")
+    groups = list(_ROOM_GROUP_RE.finditer(raw))
+    if not groups:
+        return [cell]
+    if not any(raw[g.end():].strip() for g in groups):
+        return [cell]
+
+    out: list[str] = []
+    cursor = 0
+    for group in groups:
+        chunk = raw[cursor:group.end()].strip()
+        if chunk:
+            out.append(chunk)
+        cursor = group.end()
+    tail = raw[cursor:].strip()
+    if tail:
+        out.append(tail)
+
+    cleaned: list[str] = []
+    for piece in out:
+        if len(_LETTERS_RE.findall(piece)) &lt; 3 and cleaned:
+            cleaned[-1] = f"{cleaned[-1]} {piece}".strip()
+        else:
+            cleaned.append(piece)
+    return cleaned or [cell]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._strip_unbracketed_venue" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_strip_unbracketed_venue</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._strip_unbracketed_venue" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_strip_unbracketed_venue(line: str) -&gt; tuple[str, str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Remove a trailing unparenthesised venue and return (text, room).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _strip_unbracketed_venue(line: str) -&gt; tuple[str, str]:
+    """Remove a trailing unparenthesised venue and return (text, room)."""
+    for pattern in (_KYPES_TAIL_RE, _TTP_TAIL_RE):
+        m = pattern.search(line)
+        if m:
+            room = grids.flatten(m.group(1))
+            return grids.flatten(line[:m.start()]), room
+    return line, ""</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._split_cell" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_split_cell</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._split_cell" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_split_cell(cell: str) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Pull what is unambiguous out of one timetable cell.</p>
+<p>Returns the room, the session type, the subgroup label and the remaining
+LINES. Which line is the lecturer is decided later, in <code>parse</code>, because
+that decision needs evidence from the whole document -- see <code>_claim</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _split_cell(cell: str) -&gt; dict:
+    """
+    Pull what is unambiguous out of one timetable cell.
+
+    Returns the room, the session type, the subgroup label and the remaining
+    LINES. Which line is the lecturer is decided later, in `parse`, because
+    that decision needs evidence from the whole document -- see `_claim`.
+    """
+    out: dict = {}
+    lines = [l.strip() for l in cell.split("\n") if l.strip()]
+    if not lines:
+        return out
+
+    session = None
+    cleaned: list[str] = []
+    for line in lines:
+        m = _ROOM_TAIL_RE.search(line)
+        if m:
+            out.setdefault("room", grids.flatten(m.group(1)))
+            line = line[:m.start()].strip()
+        else:
+            line, room = _strip_unbracketed_venue(line)
+            if room:
+                out.setdefault("room", room)
+        s = _SESSION_RE.search(" " + line + " ")
+        if s:
+            session = {"Φ": "φροντιστήριο"}.get(s.group(1), "εργαστήριο")
+            line = _SESSION_RE.sub(" ", " " + line + " ").strip()
+        folded_line = grids.strip_accents(line).upper()
+        leading = _LEADING_GROUP_RE.match(folded_line)
+        if leading:
+            out.setdefault("group", leading.group(1).replace(" ", ""))
+            # Keep the lecturer/remaining text, drop only "Α’ ΟΜΑΔΑ".
+            line = _LEADING_GROUP_RE.sub("", line).strip()
+            folded_line = grids.strip_accents(line).upper()
+        g = _GROUP_RE.search(folded_line)
+        if g:
+            out.setdefault("group", g.group(1).replace(" ", ""))
+            line = _GROUP_RE.sub(" ", grids.strip_accents(line).upper()).strip()
+        if line:
+            cleaned.append(grids.flatten(line))
+
+    if session:
+        out["session_type"] = session
+    out["lines"] = cleaned
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._mid_words" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_mid_words</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._mid_words" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_mid_words(lines: list[str]) -&gt; set[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Words printed somewhere other than at the end of a line.</p>
+<p>A lecturer's name is always last. The second line of a wrapped title is
+not, and it looks exactly like a surname when it stands alone: "ΨΗΦΙΑΚΗ
+ΕΠΕΞΕΡΓΑΣΙΑ / ΣΗΜΑΤΩΝ Ε" taught the parser that ΣΗΜΑΤΩΝ was a person, and
+every cell of that course then lost the word from its title. A token
+followed by an initial or by a slash-joined run is not counted as a
+middle, or "ΜΠΙΡΜΠΑΣ Α./ΜΠΙΡΜΠΑΣ Μ." would disqualify ΜΠΙΡΜΠΑΣ.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _mid_words(lines: list[str]) -&gt; set[str]:
+    """
+    Words printed somewhere other than at the end of a line.
+
+    A lecturer's name is always last. The second line of a wrapped title is
+    not, and it looks exactly like a surname when it stands alone: "ΨΗΦΙΑΚΗ
+    ΕΠΕΞΕΡΓΑΣΙΑ / ΣΗΜΑΤΩΝ Ε" taught the parser that ΣΗΜΑΤΩΝ was a person, and
+    every cell of that course then lost the word from its title. A token
+    followed by an initial or by a slash-joined run is not counted as a
+    middle, or "ΜΠΙΡΜΠΑΣ Α./ΜΠΙΡΜΠΑΣ Μ." would disqualify ΜΠΙΡΜΠΑΣ.
+    """
+    out: set[str] = set()
+    tokens = " ".join(lines).split()
+    for index in range(len(tokens) - 1):
+        following = tokens[index + 1]
+        # Not a middle if what follows is an initial, a slash-joined run, or
+        # a bracket: "ΔΕΝΑΖΗΣ (Αίθουσα Η/ΥΤ&amp;ΤΠ)" has an opening bracket the
+        # room regex could not close, and counting ΔΕΝΑΖΗΣ as a middle
+        # disqualified a real lecturer everywhere else in the document.
+        if _INITIAL_RE.match(following) or "/" in following \
+                or following.startswith("(") or tokens[index].endswith("/"):
+            continue
+        out.add(grids.strip_accents(tokens[index]).upper())
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._claim" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_claim</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._claim" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_claim(lines: list[str], banned: set[str]) -&gt; tuple[str, list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>(course, lecturers) for one cell's lines.</p>
+<p>Lecturer blocks can occupy MORE THAN ONE trailing line.  Spring 2025-26
+contains, for example, a course title followed by
+"ΜΙΧΑΛΑΚΑΚΟΥ/ΚΟΥΤΜΟΣ" and then
+"ΝΙΚΟΛΑΙΔΗΣ/ΡΩΜΑΙΟΣ/ΣΟΥΦΛΑΣ".  Peeling only the final line left the
+first lecturer line inside the subject name.</p>
+<p>We peel trailing lines only while each line satisfies the same conservative
+surname-run test used previously.  Wrapped title words that the document
+also prints mid-title remain protected by <code>banned</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _claim(lines: list[str], banned: set[str]) -&gt; tuple[str, list[str]]:
+    """
+    (course, lecturers) for one cell's lines.
+
+    Lecturer blocks can occupy MORE THAN ONE trailing line.  Spring 2025-26
+    contains, for example, a course title followed by
+    "ΜΙΧΑΛΑΚΑΚΟΥ/ΚΟΥΤΜΟΣ" and then
+    "ΝΙΚΟΛΑΙΔΗΣ/ΡΩΜΑΙΟΣ/ΣΟΥΦΛΑΣ".  Peeling only the final line left the
+    first lecturer line inside the subject name.
+
+    We peel trailing lines only while each line satisfies the same conservative
+    surname-run test used previously.  Wrapped title words that the document
+    also prints mid-title remain protected by `banned`.
+    """
+    if not lines:
+        return "", []
+
+    from funcs.table_fields import _split_examiners
+
+    remaining = list(lines)
+    claimed_rev: list[list[str]] = []
+    while len(remaining) &gt; 1:
+        tail = remaining[-1]
+        unambiguous = bool(tail) and _ALLCAPS_RE.match(tail) and (
+            "/" in tail or (len(tail.split()) == 1 and len(tail) &gt;= 5)
+        )
+        if not unambiguous:
+            break
+        parts = [p for p in tail.split("/") if p.strip()]
+        if any(grids.strip_accents(p.split()[0]).upper() in banned
+               for p in parts if p.split()):
+            break
+        people = _split_examiners(tail)
+        if not people:
+            break
+        claimed_rev.append(people)
+        remaining.pop()
+
+    people: list[str] = []
+    for group in reversed(claimed_rev):
+        for person in group:
+            if person not in people:
+                people.append(person)
+    return " ".join(remaining), people</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._course_key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_course_key</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._course_key" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_course_key(course: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>What makes two cells the same course.</p>
+<p>Accent- and case-insensitive, punctuation and spacing removed, because the
+same course is printed "ΤΕΧΝΙΚΗ ΜΗΧΑΝΙΚΗ" in one cell and "ΤΕΧΝΙΚΗ
+ΜΗΧΑΝΙΚΗ Φ" in the next -- the session marker has already been stripped by
+_split_cell, but the spacing has not.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _course_key(course: str) -&gt; str:
+    """
+    What makes two cells the same course.
+
+    Accent- and case-insensitive, punctuation and spacing removed, because the
+    same course is printed "ΤΕΧΝΙΚΗ ΜΗΧΑΝΙΚΗ" in one cell and "ΤΕΧΝΙΚΗ
+    ΜΗΧΑΝΙΚΗ Φ" in the next -- the session marker has already been stripped by
+    _split_cell, but the spacing has not.
+    """
+    from funcs.identifiers import GREEK_TO_LATIN
+
+    folded = grids.strip_accents(course).upper().translate(GREEK_TO_LATIN)
+    return re.sub(r"[^Α-ΩA-Z0-9]", "", folded)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._subject_tokens" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_subject_tokens</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._subject_tokens" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_subject_tokens(course: str) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Stable word tokens used only to decide whether two titles are aliases.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _subject_tokens(course: str) -&gt; list[str]:
+    """Stable word tokens used only to decide whether two titles are aliases."""
+    from funcs.identifiers import GREEK_TO_LATIN
+
+    folded = grids.strip_accents(course).upper().translate(GREEK_TO_LATIN)
+    return re.findall(r"[A-Z0-9]+", folded)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._one_edit_apart" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_one_edit_apart</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._one_edit_apart" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_one_edit_apart(left: str, right: str) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>True for a single insertion/deletion/substitution in long OCR tokens.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _one_edit_apart(left: str, right: str) -&gt; bool:
+    """True for a single insertion/deletion/substitution in long OCR tokens."""
+    if left == right:
+        return True
+    if abs(len(left) - len(right)) &gt; 1:
+        return False
+    if len(left) &gt; len(right):
+        left, right = right, left
+    if len(left) == len(right):
+        return sum(a != b for a, b in zip(left, right)) &lt;= 1
+    # right is exactly one character longer
+    i = j = misses = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] == right[j]:
+            i += 1; j += 1
+        else:
+            misses += 1; j += 1
+            if misses &gt; 1:
+                return False
+    return True</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._token_alias" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_token_alias</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._token_alias" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_token_alias(left: str, right: str) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Whether two title tokens can be the same printed word.</p>
+<p>Exact words always match.  A token of at least three characters may also
+be an abbreviation of the other ("ΣΥΣΤ." -&gt; "ΣΥΣΤΗΜΑΤΑ", "ΟΛΟΚΛ" -&gt;
+"ΟΛΟΚΛΗΡΩΜΕΝΩΝ").  One- and two-character tokens are kept exact so roman
+numerals and short words cannot create broad fuzzy matches.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _token_alias(left: str, right: str) -&gt; bool:
+    """
+    Whether two title tokens can be the same printed word.
+
+    Exact words always match.  A token of at least three characters may also
+    be an abbreviation of the other ("ΣΥΣΤ." -&gt; "ΣΥΣΤΗΜΑΤΑ", "ΟΛΟΚΛ" -&gt;
+    "ΟΛΟΚΛΗΡΩΜΕΝΩΝ").  One- and two-character tokens are kept exact so roman
+    numerals and short words cannot create broad fuzzy matches.
+    """
+    if left == right:
+        return True
+    if min(len(left), len(right)) &lt; 3:
+        return False
+    if left.startswith(right) or right.startswith(left):
+        return True
+    # Long Greek OCR/text-layer words occasionally lose one character
+    # (ΗΛΕΚΤΡΑΚΟΥΣΤΙΚΗ vs ΗΛΕΚΤΡΟΑΚΟΥΣΤΙΚΗ).  A one-edit allowance is narrow
+    # enough to repair that without turning subject matching into fuzzy search.
+    return min(len(left), len(right)) &gt;= 8 and _one_edit_apart(left, right)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._subject_match" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_subject_match</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._subject_match" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_subject_match(left: str, right: str) -&gt; tuple[int, int, int] | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Conservative evidence that two parsed titles name the same subject.</p>
+<p>Returns a sortable score, or None.  This deliberately is not edit-distance
+fuzzy matching: two real course names in the same track may share many
+words.  We only accept ordered, token-prefix relations that are exactly
+what the timetable uses for abbreviated lab labels.</p>
+<p>Score fields are (strength, matched tokens, -extra tokens).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _subject_match(left: str, right: str) -&gt; tuple[int, int, int] | None:
+    """
+    Conservative evidence that two parsed titles name the same subject.
+
+    Returns a sortable score, or None.  This deliberately is not edit-distance
+    fuzzy matching: two real course names in the same track may share many
+    words.  We only accept ordered, token-prefix relations that are exactly
+    what the timetable uses for abbreviated lab labels.
+
+    Score fields are (strength, matched tokens, -extra tokens).
+    """
+    a, b = _subject_tokens(left), _subject_tokens(right)
+    if not a or not b:
+        return None
+    if a == b:
+        return (4, len(a), 0)
+
+    # Same number of words, some abbreviated in one spelling.
+    if len(a) == len(b) and all(_token_alias(x, y) for x, y in zip(a, b)):
+        if any(x != y for x, y in zip(a, b)):
+            return (3, len(a), 0)
+
+    # One title is the beginning of the other.  This covers lab labels such as
+    # "ΠΡΟΗΓΜΕΝΑ ΜΙΚΡΟΥΠΟΛΟΓΙΣΤΙΚΑ" vs
+    # "ΠΡΟΗΓΜΕΝΑ ΜΙΚΡΟΥΠΟΛΟΓΙΣΤΙΚΑ ΣΥΣΤΗΜΑΤΑ".  Two words are normally
+    # required.  A single long word is accepted only for a non-lecture variant
+    # by _resolve_subject_aliases below.
+    short, long = (a, b) if len(a) &lt; len(b) else (b, a)
+    if all(_token_alias(x, y) for x, y in zip(short, long)):
+        if len(short) &gt;= 2:
+            return (2, len(short), -(len(long) - len(short)))
+        if len(short[0]) &gt;= 8:
+            return (1, 1, -(len(long) - 1))
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._strip_group_from_course" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_strip_group_from_course</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._strip_group_from_course" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_strip_group_from_course(course: str) -&gt; tuple[str, str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Remove a subgroup label even when PDF extraction glued it to the title.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _strip_group_from_course(course: str) -&gt; tuple[str, str]:
+    """Remove a subgroup label even when PDF extraction glued it to the title."""
+    folded = grids.strip_accents(course).upper()
+    match = _GROUP_RE.search(folded)
+    if not match:
+        return grids.flatten(course), ""
+    group = match.group(1).replace(" ", "")
+    # Positions are stable here: strip_accents/case conversion do not change
+    # string length for the Greek/ASCII text used in these labels.
+    cleaned = (course[:match.start()] + " " + course[match.end():]).strip()
+    return grids.flatten(cleaned), group</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._resolve_subject_aliases" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_resolve_subject_aliases</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._resolve_subject_aliases" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_resolve_subject_aliases(cells: list[dict]) -&gt; dict[str, tuple[str, str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>parsed-title key -&gt; (canonical key, canonical display title).</p>
+<p>Subject <em>identity</em> may use an abbreviated lab/tutorial spelling, but the
+DISPLAY TITLE must come from a trustworthy full subject spelling actually
+printed in the timetable.  The previous implementation let aliases vote
+for one another transitively.  That could choose a short/mangled spelling
+as the canonical title even when a clean lecture title existed.</p>
+<p>The rule here is intentionally asymmetric:</p>
+<ol>
+<li>ordinary lecture/theory cells are anchors;</li>
+<li>lab/tutorial/group variants may attach to one uniquely matching
+     anchor using the conservative token-prefix matcher above;</li>
+<li>an anchor is never renamed by a non-anchor;</li>
+<li>if no unique anchor exists, the exact printed title is kept.</li>
+</ol>
+<p>This gives "one record per subject" without synthesising a new title and
+without letting a laboratory abbreviation become the subject name.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _resolve_subject_aliases(cells: list[dict]) -&gt; dict[str, tuple[str, str]]:
+    """
+    parsed-title key -&gt; (canonical key, canonical display title).
+
+    Subject *identity* may use an abbreviated lab/tutorial spelling, but the
+    DISPLAY TITLE must come from a trustworthy full subject spelling actually
+    printed in the timetable.  The previous implementation let aliases vote
+    for one another transitively.  That could choose a short/mangled spelling
+    as the canonical title even when a clean lecture title existed.
+
+    The rule here is intentionally asymmetric:
+
+      1. ordinary lecture/theory cells are anchors;
+      2. lab/tutorial/group variants may attach to one uniquely matching
+         anchor using the conservative token-prefix matcher above;
+      3. an anchor is never renamed by a non-anchor;
+      4. if no unique anchor exists, the exact printed title is kept.
+
+    This gives "one record per subject" without synthesising a new title and
+    without letting a laboratory abbreviation become the subject name.
+    """
+    stats: dict[str, dict] = {}
+    for cell in cells:
+        title = grids.flatten(cell.get("course", ""))
+        if not title:
+            continue
+        key = _course_key(title)
+        if not key:
+            continue
+        item = stats.setdefault(key, {
+            "titles": [], "count": 0, "lectures": 0, "nonlectures": 0,
+            "grouped": 0,
+        })
+        if title not in item["titles"]:
+            item["titles"].append(title)
+        item["count"] += 1
+        if cell.get("session_type", "διάλεξη") == "διάλεξη":
+            item["lectures"] += 1
+        else:
+            item["nonlectures"] += 1
+        if cell.get("group"):
+            item["grouped"] += 1
+
+    if not stats:
+        return {}
+
+    # Exact-key display title.  We never construct a title from tokens; the
+    # chosen value is always a spelling that appeared in the source.
+    display = {
+        key: max(item["titles"], key=lambda t: (len(_subject_tokens(t)), len(t)))
+        for key, item in stats.items()
+    }
+
+    # Strong anchors are titles seen as ordinary lectures.  A title that only
+    # appears in a lab/tutorial must not rename a lecture subject.
+    anchors = [key for key, item in stats.items() if item["lectures"] &gt; 0]
+    aliases: dict[str, tuple[str, str]] = {
+        key: (key, display[key]) for key in stats
+    }
+
+    for key, item in stats.items():
+        # A clean lecture spelling is already the preferred subject name.  It
+        # can still be an abbreviated lecture in theory, but renaming anchors
+        # is where the old transitive alias logic made display names unstable.
+        if key in anchors:
+            continue
+
+        title = display[key]
+        candidates: list[tuple[tuple[int, int, int], str]] = []
+        for anchor in anchors:
+            match = _subject_match(title, display[anchor])
+            if match is None:
+                continue
+            candidates.append((match, anchor))
+
+        if not candidates:
+            continue
+
+        candidates.sort(reverse=True)
+        best_match, best = candidates[0]
+        # Two equally good anchors means the abbreviation is ambiguous.  Keep
+        # it separate rather than inventing a subject assignment.
+        if len(candidates) &gt; 1 and candidates[1][0] == best_match:
+            continue
+
+        aliases[key] = (best, display[best])
+
+    return aliases</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._strip_known_teachers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_strip_known_teachers</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._strip_known_teachers" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_strip_known_teachers(course: str, known: set[str]) -&gt; tuple[str, list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Remove a trailing lecturer name the cell ran into the course title.</p>
+<p><code>_split_cell</code> can only claim a lecturer when the cell has a last LINE to
+look at. Where the same course is printed on one line -- "ΗΛΕΚΤΡΙΚΑ
+ΚΥΚΛΩΜΑΤΑ Ι ΜΠΕΧΛΙΟΥΛΗΣ (ΒΑ)" -- it cannot, and the name stays in the
+title. The course then looks like a different course from the cell that
+happened to wrap, and one course became three records.</p>
+<p>Guessing is still not allowed. A trailing token is removed only when the
+SAME document already claimed it as a lecturer somewhere a line break made
+it unambiguous. The evidence comes from the timetable itself, never from a
+pattern that merely looks like a surname.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _strip_known_teachers(course: str, known: set[str]) -&gt; tuple[str, list[str]]:
+    """
+    Remove a trailing lecturer name the cell ran into the course title.
+
+    `_split_cell` can only claim a lecturer when the cell has a last LINE to
+    look at. Where the same course is printed on one line -- "ΗΛΕΚΤΡΙΚΑ
+    ΚΥΚΛΩΜΑΤΑ Ι ΜΠΕΧΛΙΟΥΛΗΣ (ΒΑ)" -- it cannot, and the name stays in the
+    title. The course then looks like a different course from the cell that
+    happened to wrap, and one course became three records.
+
+    Guessing is still not allowed. A trailing token is removed only when the
+    SAME document already claimed it as a lecturer somewhere a line break made
+    it unambiguous. The evidence comes from the timetable itself, never from a
+    pattern that merely looks like a surname.
+    """
+    if not known:
+        return course, []
+
+    # "ΜΠΙΡΜΠΑΣ Α." and "ΜΠΙΡΜΠΑΣ Μ." are two claimed names and one surname.
+    # Matching only the full string left "ΔΕΝΑΖΗΣ/ΜΠΙΡΜΠΑΣ Μ." in the title
+    # and made a second copy of a course that already existed.
+    known = set(known) | {name.split()[0] for name in known if name.split()}
+
+    tokens = course.split()
+    found: list[str] = []
+    while tokens:
+        # "ΔΕΝΑΖΗΣ/ΜΠΙΡΜΠΑΣ Μ." arrives as two tokens and the initial is not a
+        # name, so the run stopped dead on it and the whole thing stayed in
+        # the title.
+        if len(tokens) &gt; 1 and _INITIAL_RE.match(tokens[-1]):
+            head = grids.strip_accents(tokens[-2]).upper().strip("/.,")
+            if head and all(any(grids.strip_accents(k).upper() == n
+                                for k in known)
+                            for n in head.split("/") if n):
+                initial = tokens.pop()
+                names = [n for n in head.split("/") if n]
+                names[-1] = f"{names[-1]} {initial}"
+                found[:0] = names
+                tokens.pop()
+                continue
+        tail = grids.strip_accents(tokens[-1]).upper().strip("/.,")
+        names = [n for n in tail.split("/") if n]
+        if names and all(
+                any(grids.strip_accents(k).upper() == n for k in known)
+                for n in names):
+            found[:0] = names
+            tokens.pop()
+            continue
+        break
+
+    # An empty result means the cell held nothing but names. That is not a
+    # course and the caller must not treat it as one -- it is the tail of the
+    # cell above, which docling split across two rows.
+    return " ".join(tokens), found</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._strip_room_tail" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_strip_room_tail</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._strip_room_tail" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_strip_room_tail(course: str, rooms: set[str]) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Remove a room the source printed without its opening bracket.</p>
+<p>One cell of the ninth semester reads "ΠΡΟΣΑΡΜΟΣΤΙΚΟΣ ΕΛΕΓΧΟΣ &amp; ΕΝΙΣΧΥΤΙΚΗ
+ΜΑΘΗΣΗ E Εργ.Υπολ.Ελέγχου)" -- the bracket never opens, <code>_ROOM_TAIL_RE</code>
+cannot match, and the course split in two. Only rooms this document names
+properly somewhere else are removed.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _strip_room_tail(course: str, rooms: set[str]) -&gt; str:
+    """
+    Remove a room the source printed without its opening bracket.
+
+    One cell of the ninth semester reads "ΠΡΟΣΑΡΜΟΣΤΙΚΟΣ ΕΛΕΓΧΟΣ &amp; ΕΝΙΣΧΥΤΙΚΗ
+    ΜΑΘΗΣΗ E Εργ.Υπολ.Ελέγχου)" -- the bracket never opens, `_ROOM_TAIL_RE`
+    cannot match, and the course split in two. Only rooms this document names
+    properly somewhere else are removed.
+    """
+    if not rooms:
+        return course
+    words = course.split()
+    while len(words) &gt; 1:
+        for size in (3, 2, 1):
+            if len(words) &lt;= size:
+                continue
+            tail = _course_key(" ".join(words[-size:]))
+            if tail and tail in rooms:
+                words = words[:-size]
+                break
+        else:
+            break
+    return " ".join(words)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._merge_spans" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_merge_spans</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._merge_spans" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_merge_spans(entries: list[dict]) -&gt; list[dict]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Collapse consecutive hours of the same session into one span.</p>
+<p>Two cells merge when they are the same day, the same room, the same kind
+of session, and the second starts exactly when the first ends. Anything
+else stays separate: a course taught 9-11 and again 15-17 on one day is
+two spans and should read as two.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _merge_spans(entries: list[dict]) -&gt; list[dict]:
+    """
+    Collapse consecutive hours of the same session into one span.
+
+    Two cells merge when they are the same day, the same room, the same kind
+    of session, and the second starts exactly when the first ends. Anything
+    else stays separate: a course taught 9-11 and again 15-17 on one day is
+    two spans and should read as two.
+    """
+    entries.sort(key=lambda e: (_DAY_ORDER.get(e["day"], 99), e["start"]))
+    out: list[dict] = []
+    for entry in entries:
+        previous = out[-1] if out else None
+        if (previous
+                and previous["day"] == entry["day"]
+                and previous["room"] == entry["room"]
+                and previous["session_type"] == entry["session_type"]
+                and previous.get("group", "") == entry.get("group", "")
+                and previous["end"] == entry["start"]):
+            previous["end"] = entry["end"]
+            continue
+        out.append(dict(entry))
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._render_course" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_render_course</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._render_course" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_render_course(course: str, spans: list[dict], meta: dict, printed: list[str]) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Greek text summary of one course: semester, track and every weekly session.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _render_course(course: str, spans: list[dict], meta: dict,
+                   printed: list[str]) -&gt; str:
+    """Greek text summary of one course: semester, track and every weekly session."""
+    bits = [f"{course}."]
+
+    if meta.get("semester"):
+        bits.append(f"Εξάμηνο: {meta['semester']}ο.")
+    if meta.get("track"):
+        bits.append(f"Κατεύθυνση: {meta['track']}.")
+    if meta.get("group"):
+        bits.append(f"Ομάδα: {meta['group']}.")
+    if meta.get("teachers"):
+        bits.append("Διδάσκων: " + ", ".join(meta["teachers"]) + ".")
+
+    lines = []
+    for span in spans:
+        detail = []
+        if span["session_type"] != "διάλεξη":
+            detail.append(span["session_type"])
+        if span["room"]:
+            detail.append(f"αίθουσα {span['room']}")
+        if span.get("group"):
+            detail.append(f"ομάδα {span['group']}")
+        suffix = f" ({', '.join(detail)})" if detail else ""
+        day = _DAY_LABEL.get(span["day"], span["day"].title())
+        lines.append(f"{day} {span['start']}-{span['end']}{suffix}")
+    bits.append("Ωρολόγιο πρόγραμμα: " + "· ".join(lines) + ".")
+
+    total = sum(_hours(span) for span in spans)
+    if total:
+        bits.append(f"Σύνολο ωρών εβδομαδιαίως: {total}.")
+
+    # The cells as printed, once each. If the course/lecturer split was wrong
+    # in any of them, the original text is still in front of the model.
+    if printed:
+        bits.append("Όπως τυπώνεται στο πρόγραμμα: "
+                    + "; ".join(f"«{p}»" for p in printed) + ".")
+    return " ".join(bits)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._hours" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_hours</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._hours" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_hours(span: dict) -&gt; int</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Length of a session in whole hours (0 if the times cannot be read).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _hours(span: dict) -&gt; int:
+    """Length of a session in whole hours (0 if the times cannot be read)."""
+    try:
+        return int(span["end"][:2]) - int(span["start"][:2])
+    except (ValueError, TypeError):
+        return 0</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._looks_like_schedule" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_looks_like_schedule</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._looks_like_schedule" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_looks_like_schedule(rows: list[list[str]]) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Enough matrix evidence to preserve a table even if its header broke.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _looks_like_schedule(rows: list[list[str]]) -&gt; bool:
+    """Enough matrix evidence to preserve a table even if its header broke."""
+    weekdays = {
+        day for row in rows for cell in row
+        if (day := _weekday_in_cell(cell)) is not None
+    }
+    slots = sum(1 for row in rows for cell in row if _slot(cell))
+    return len(weekdays) &gt;= 3 or slots &gt;= 2</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._native_schedule_grid" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_native_schedule_grid</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._native_schedule_grid" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_native_schedule_grid(path: Path, page: int | None, used: dict[int, set[int]]) -&gt; list[list[str]] | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>A complete, internally consistent PDF table matrix for this Docling table.</p>
+<p>Docling and pdfplumber may choose different column boundaries.  The old
+implementation took Docling's column indices and then repaired individual
+cell contents with pdfplumber.  On this document that moved the leading
+time cell to the final column, assigned courses to the wrong weekdays and
+turned lecturer-only fragments into courses.</p>
+<p>For PDFs we instead take header, times and course cells from ONE complete
+pdfplumber matrix.  Docling still supplies routing, page provenance and the
+captions above the table.  If no native matrix matches, the caller falls
+back to the complete Docling grid; the two coordinate systems are never
+mixed.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _native_schedule_grid(
+    path: Path,
+    page: int | None,
+    used: dict[int, set[int]],
+) -&gt; list[list[str]] | None:
+    """
+    A complete, internally consistent PDF table matrix for this Docling table.
+
+    Docling and pdfplumber may choose different column boundaries.  The old
+    implementation took Docling's column indices and then repaired individual
+    cell contents with pdfplumber.  On this document that moved the leading
+    time cell to the final column, assigned courses to the wrong weekdays and
+    turned lecturer-only fragments into courses.
+
+    For PDFs we instead take header, times and course cells from ONE complete
+    pdfplumber matrix.  Docling still supplies routing, page provenance and the
+    captions above the table.  If no native matrix matches, the caller falls
+    back to the complete Docling grid; the two coordinate systems are never
+    mixed.
+    """
+    if page is None:
+        return None
+    already = used.setdefault(page, set())
+    for index, matrix in enumerate(line_repair.table_grids_for(path, page)):
+        if index in already or _weekday_header(matrix) is None:
+            continue
+        already.add(index)
+        return matrix
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable.parse" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">parse</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable.parse" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">parse(path: str | Path) -&gt; Iterator[Record]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Every table is READ before any of it is grouped.</p>
+<p>Two of the rules below need evidence from the whole document rather than
+from one table:</p>
+<ul>
+<li>
+<p>whether a word is a lecturer. ΦΕΙΔΑΣ stands alone on the seventh
+    semester's page and is run into the title on the third's; read a table
+    at a time, the third semester never learns it and "ΑΝΤΙΚΕΙΜΕΝΟΣΤΡΕΦΗΣ
+    ΤΕΧΝΟΛΟΓΙΑ ΦΕΙΔΑΣ" stays a course whose name ends in a person.</p>
+</li>
+<li>
+<p>whether a cell holds two courses. "ΥΨΗΛΕΣ ΤΑΣΕΙΣ ΗΛΕΚΤΡΟΝΙΚΑ ΙΣΧΥΟΣ Ι"
+    is two labs printed in one cell with no bracket between them, and the
+    only way to know that is that both halves are courses this document
+    names elsewhere.</p>
+</li>
+</ul>
+<p>So: pass 1 reads the cells, pass 2 decides names and titles from what all
+of them say together, pass 3 groups and emits.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def parse(path: str | Path) -&gt; Iterator[Record]:
+    """
+    Every table is READ before any of it is grouped.
+
+    Two of the rules below need evidence from the whole document rather than
+    from one table:
+
+      * whether a word is a lecturer. ΦΕΙΔΑΣ stands alone on the seventh
+        semester's page and is run into the title on the third's; read a table
+        at a time, the third semester never learns it and "ΑΝΤΙΚΕΙΜΕΝΟΣΤΡΕΦΗΣ
+        ΤΕΧΝΟΛΟΓΙΑ ΦΕΙΔΑΣ" stays a course whose name ends in a person.
+
+      * whether a cell holds two courses. "ΥΨΗΛΕΣ ΤΑΣΕΙΣ ΗΛΕΚΤΡΟΝΙΚΑ ΙΣΧΥΟΣ Ι"
+        is two labs printed in one cell with no bracket between them, and the
+        only way to know that is that both halves are courses this document
+        names elsewhere.
+
+    So: pass 1 reads the cells, pass 2 decides names and titles from what all
+    of them say together, pass 3 groups and emits.
+    """
+    from funcs import table_fields
+
+    path = Path(path)
+    document = loader.load(path)
+    seen = 0
+    records: list[Record] = []
+    failures: list[str] = []
+    native_used: dict[int, set[int]] = {}
+    above = grids.captions_for_tables(document)
+    blocks: list[dict] = []
+
+    # ---- pass 1: read every cell of every table -----------------------------
+    for table in getattr(document, "tables", []) or []:
+        page = grids.table_page(table)
+        docling_rows = grids.table_grid(table)
+        native_rows = _native_schedule_grid(path, page, native_used)
+        rows = native_rows or docling_rows
+        source = "pdfplumber" if native_rows is not None else "docling"
+        if not rows:
+            failures.append(f"page {page}: empty table")
+            continue
+        captions = above.get(getattr(table, "self_ref", None), [])
+        header_index = _weekday_header(rows)
+        if header_index is None:
+            # Loud, not silent. A skipped table is a whole semester missing
+            # from the index, and the only symptom otherwise is that the
+            # assistant does not know those courses exist. The first row is
+            # logged so the reason is diagnosable without a debugger.
+            log.warning(
+                "timetable: no weekday header in the %d-row table on page %s; "
+                "skipping it. First row: %.120s",
+                len(rows), page, " | ".join(rows[0]))
+            if _looks_like_schedule(rows):
+                failures.append(f"page {page}: no weekday header")
+            continue
+
+        days = _day_columns(rows[header_index])
+        captions = grids.captions_above(rows, header_index) + captions
+        # A native matrix already contains pdfplumber's line breaks.  Running
+        # the old per-cell repair over it would mix two table detections again.
+        lookup = ({} if native_rows is not None
+                  else line_repair.lookup_for(path, page))
+
+        banner = table_fields.canonical_fields({}, captions=captions)
+
+        cells: list[dict] = []
+        for row in rows[header_index + 1:]:
+            # Line breaks restored before the cell is read: without them every
+            # cell is one line, the "last line is the lecturer" rule can never
+            # fire, and the lecturer stays glued to the course title -- which
+            # made the same course look like two different ones depending on
+            # whether its cell happened to name a lecturer.
+            row = line_repair.restore(row, lookup) if lookup else list(row)
+
+            slot = None
+            # Search every column before the first weekday. Some Docling
+            # layouts insert a masthead fragment before Ώρα, so row[:2] can
+            # miss the actual time column.
+            first_day = min(days) if days else min(2, len(row))
+            for cell in row[:max(1, first_day)]:
+                slot = _slot(cell)
+                if slot:
+                    break
+            if not slot:
+                continue
+            start, end = slot
+
+            for index, day in days.items():
+                if index &gt;= len(row):
+                    continue
+                cell = row[index]
+                if not cell.strip():
+                    continue
+                # An hour label that leaked into a day column. docling
+                # sometimes shifts the leading Ώρα column into the grid, and
+                # "10-11" was being indexed as a course taught on Friday.
+                if _slot(cell):
+                    continue
+                for segment in _segments(cell):
+                    parsed = _split_cell(segment)
+                    if not parsed.get("lines"):
+                        continue
+                    parsed.update({"day": day, "start": start, "end": end,
+                                   "column": index,
+                                   "printed": grids.flatten(segment)})
+                    cells.append(parsed)
+
+        blocks.append({
+            "page": page, "rows": rows, "source": source, "days": days,
+            "header_index": header_index, "cells": cells,
+            "semester": banner.get("semester"), "track": banner.get("track"),
+            "group": banner.get("course_group"),
+            "period": next((p for p in (_period(c) for c in captions) if p),
+                           None),
+        })
+
+    # ---- pass 2: decide names and titles from the whole document ------------
+    middles: set[str] = set()
+    for block in blocks:
+        for parsed in block["cells"]:
+            middles |= _mid_words(parsed["lines"])
+
+    known: set[str] = set()
+    for block in blocks:
+        for parsed in block["cells"]:
+            course, people = _claim(parsed["lines"], middles)
+            parsed["course"], parsed["teachers"] = course, people
+            known.update(people)
+
+    rooms = {_course_key(parsed["room"]) for block in blocks
+             for parsed in block["cells"] if parsed.get("room")}
+    for block in blocks:
+        for parsed in block["cells"]:
+            course, extra = _strip_known_teachers(
+                _strip_room_tail(parsed["course"], rooms), known)
+            course, embedded_group = _strip_group_from_course(course)
+            parsed["course"] = course
+            if embedded_group and not parsed.get("group"):
+                parsed["group"] = embedded_group
+            parsed["teachers"] = list(parsed["teachers"]) + [
+                name for name in extra if name not in parsed["teachers"]]
+
+    # Keep the best source spelling for every title key.  Besides the exact
+    # word-boundary split, _split_on_titles can now recover two subjects that
+    # pdfplumber placed in one cell with an unparenthesised venue between them
+    # (common in the 2025-26 spring timetable).
+    title_map: dict[str, str] = {}
+    for block in blocks:
+        for parsed in block["cells"]:
+            title = grids.flatten(parsed.get("course", ""))
+            key = _course_key(title)
+            if key and (key not in title_map or len(title) &gt; len(title_map[key])):
+                title_map[key] = title
+    for block in blocks:
+        block["cells"] = [piece for parsed in block["cells"]
+                          for piece in _split_on_titles(parsed, title_map)]
+
+    # ---- pass 3: resolve subject aliases, then group ------------------------
+    # A subject may be printed in full for theory and abbreviated for a lab or
+    # tutorial.  Resolve those spellings BEFORE dictionary grouping so the
+    # session type/group affects the span, never the identity of the record.
+    for block in blocks:
+        block["subject_aliases"] = _resolve_subject_aliases(block["cells"])
+
+    for block in blocks:
+        page, semester = block["page"], block["semester"]
+        track, group, period = block["track"], block["group"], block["period"]
+        courses: dict[str, dict] = {}
+        # The course each day column was last talking about, so a cell holding
+        # only a lecturer can be attached to it.
+        last_in_column: dict[int, str] = {}
+
+        for parsed in block["cells"]:
+            canonical_title = ""
+            course = parsed["course"]
+            if not course.strip():
+                # The cell was nothing but lecturer names -- the tail of the
+                # cell above, which docling split across two rows, or the
+                # second subgroup of a lab: "ΟΜΑΔΑ Β ΚΑΛΕΡΗΣ". It was
+                # arriving as a course called "ΜΟΥΡΤΖΟΠΟΥΛΟΣ/ΧΑΤΖΗΑΝΤΩΝΙΟΥ".
+                # Its hour is real and belongs to whatever that column was
+                # last teaching.
+                previous = last_in_column.get(parsed["column"])
+                if previous is None:
+                    continue
+                key = previous
+            else:
+                raw_key = _course_key(course)
+                key, canonical_title = block["subject_aliases"].get(
+                    raw_key, (raw_key, course))
+                last_in_column[parsed["column"]] = key
+
+            if key in courses:
+                bucket = courses[key]
+                # Canonical subject resolution chooses the richest safe title;
+                # never let a short lab abbreviation replace it afterwards.
+                if course.strip() and not bucket.get("title"):
+                    bucket["title"] = canonical_title or course
+            else:
+                title = (canonical_title if course.strip() else course)
+                bucket = courses.setdefault(key, {
+                    "title": title, "entries": [], "teachers": [],
+                    "printed": [], "page": page,
+                })
+            # Teachers, printed variants and sessions are accumulated across
+            # theory/lab/tutorial spellings of the same subject.
+            for person in parsed["teachers"]:
+                if person not in bucket["teachers"]:
+                    bucket["teachers"].append(person)
+            if parsed["printed"] not in bucket["printed"]:
+                bucket["printed"].append(parsed["printed"])
+            bucket["entries"].append({
+                "day": parsed["day"], "start": parsed["start"],
+                "end": parsed["end"], "room": parsed.get("room", ""),
+                "session_type": parsed.get("session_type", "διάλεξη"),
+                "group": parsed.get("group", ""),
+            })
+
+        log.info("timetable page %s (%s): %d rows, header at %d, "
+                 "%d day column(s), semester=%s track=%s -&gt; %d course(s)",
+                 page, block["source"], len(block["rows"]),
+                 block["header_index"], len(block["days"]),
+                 semester, (track or "-")[:30], len(courses))
+
+        if not courses and _looks_like_schedule(block["rows"]):
+            failures.append(f"page {page}: structured parse produced no courses")
+            continue
+
+        for bucket in courses.values():
+            spans = _merge_spans(bucket["entries"])
+            title = bucket["title"]
+
+            metadata: dict = {
+                "kind": "timetable_course",
+                "course": title,
+                "course_title": title,
+                "teachers": bucket["teachers"],
+                "day": [span["day"] for span in spans],
+                "time": [f"{span['start']}-{span['end']}" for span in spans],
+                "room": [span["room"] for span in spans if span["room"]],
+                "session_type": sorted({span["session_type"] for span in spans}),
+                "sessions": len(spans),
+                "weekly_hours": sum(_hours(span) for span in spans),
+            }
+            groups = [span["group"] for span in spans if span.get("group")]
+            if semester is not None:
+                metadata["semester"] = semester
+            if track:
+                metadata["track"] = track
+            if group:
+                metadata["group"] = group
+            elif groups:
+                metadata["group"] = sorted(dict.fromkeys(groups))
+            if period:
+                metadata["period"] = period
+
+            records.append(Record(
+                kind="timetable_course",
+                text=_render_course(title, spans, metadata, bucket["printed"]),
+                metadata=metadata,
+                page=bucket["page"],
+            ))
+            seen += 1
+
+    # Atomic failure: do not yield a mixture of good structured records and
+    # giant pseudo-records.  Ingestion catches this and invokes its genuine
+    # emergency chunker.  Direct parser callers get a clear exception instead
+    # of silently indexing corrupt weekday/course metadata.
+    if failures:
+        raise RuntimeError("weekly timetable parse incomplete: "
+                           + "; ".join(failures))
+    if not records:
+        raise RuntimeError("weekly timetable parser produced no course records")
+
+    log.info("%s: %d timetable course record(s)", path.name, seen)
+    yield from records</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._split_on_titles" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_split_on_titles</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._split_on_titles" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_split_on_titles(parsed: dict, titles: dict[str, str]) -&gt; list[dict]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Split one extracted cell when it demonstrably contains multiple subjects.</p>
+<p>Older code only tried every whitespace cut and therefore failed when a
+venue sat between the titles, e.g.</p>
+<pre class="highlight"><code>ΣΥΣΤΗΜΑΤΑ ΑΥΤΟΜΑΤΟΥ ΕΛΕΓΧΟΥ Ε ΚΥΠΕΣ III ΗΛΕΚΤΡΙΚΕΣ ΜΗΧΑΝΕΣ Ε</code></pre>
+<p>After session extraction the KΥΠΕΣ text remains between the two known
+course names, so no whitespace cut yields two exact keys.  We now use the
+document's own independently observed course-title keys as anchors.  Two
+or more non-overlapping anchors must occur in the combined key; otherwise
+nothing is split.  The emitted display title is an actual spelling seen
+elsewhere in this same timetable, never a synthesized guess.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _split_on_titles(parsed: dict, titles: dict[str, str]) -&gt; list[dict]:
+    """
+    Split one extracted cell when it demonstrably contains multiple subjects.
+
+    Older code only tried every whitespace cut and therefore failed when a
+    venue sat between the titles, e.g.
+
+        ΣΥΣΤΗΜΑΤΑ ΑΥΤΟΜΑΤΟΥ ΕΛΕΓΧΟΥ Ε ΚΥΠΕΣ III ΗΛΕΚΤΡΙΚΕΣ ΜΗΧΑΝΕΣ Ε
+
+    After session extraction the KΥΠΕΣ text remains between the two known
+    course names, so no whitespace cut yields two exact keys.  We now use the
+    document's own independently observed course-title keys as anchors.  Two
+    or more non-overlapping anchors must occur in the combined key; otherwise
+    nothing is split.  The emitted display title is an actual spelling seen
+    elsewhere in this same timetable, never a synthesized guess.
+    """
+    course = grids.flatten(parsed.get("course", ""))
+    whole = _course_key(course)
+    if not whole:
+        return [parsed]
+
+    # Preserve the simple exact-word split first; it is maximally transparent.
+    words = course.split()
+    for cut in range(1, len(words)):
+        head, tail = " ".join(words[:cut]), " ".join(words[cut:])
+        hk, tk = _course_key(head), _course_key(tail)
+        if hk in titles and tk in titles:
+            first, second = dict(parsed), dict(parsed)
+            first["course"], second["course"] = titles[hk], titles[tk]
+            return [first, second]
+
+    # Find proper title-key substrings.  Prefer longer anchors so a short title
+    # nested inside a longer independently named subject does not win.
+    hits: list[tuple[int, int, str]] = []
+    for key, title in titles.items():
+        if not key or key == whole or len(key) &lt; 8:
+            continue
+        pos = whole.find(key)
+        while pos &gt;= 0:
+            hits.append((pos, pos + len(key), key))
+            pos = whole.find(key, pos + 1)
+    if len(hits) &lt; 2:
+        return [parsed]
+
+    selected: list[tuple[int, int, str]] = []
+    for hit in sorted(hits, key=lambda h: (-(h[1] - h[0]), h[0])):
+        if any(not (hit[1] &lt;= x[0] or hit[0] &gt;= x[1]) for x in selected):
+            continue
+        selected.append(hit)
+    selected.sort()
+    if len(selected) &lt; 2:
+        return [parsed]
+
+    # Be conservative: the known subject anchors must explain most of the
+    # combined key.  The uncovered part may be venue/session debris, but not a
+    # third unknown academic title.
+    covered = sum(end - start for start, end, _ in selected)
+    if covered / max(1, len(whole)) &lt; 0.68:
+        return [parsed]
+
+    out: list[dict] = []
+    for _start, _end, key in selected:
+        piece = dict(parsed)
+        piece["course"] = titles[key]
+        out.append(piece)
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._period" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_period</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._period" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_period(caption: str) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Teaching period in a caption: 'χειμερινό' (winter), 'εαρινό' (spring) or None.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _period(caption: str) -&gt; str | None:
+    """Teaching period in a caption: 'χειμερινό' (winter), 'εαρινό' (spring) or None."""
+    folded = grids.strip_accents(caption).upper()
+    if "ΧΕΙΜΕΡΙΝ" in folded:
+        return "χειμερινό"
+    if "ΕΑΡΙΝ" in folded:
+        return "εαρινό"
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.weekly_timetable._render" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_render</span>
+
+
+<a href="#doc_parsing.parsers.weekly_timetable._render" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_render(day: str, start: str, end: str, parsed: dict, metadata: dict, raw: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Greek text of one timetable slot: day, time, course, session type, room and more.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/weekly_timetable.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _render(day: str, start: str, end: str, parsed: dict,
+            metadata: dict, raw: str) -&gt; str:
+    """Greek text of one timetable slot: day, time, course, session type, room and more."""
+    label = _DAY_LABEL.get(day, day.title())
+    bits = [f"{label} {start}-{end}: {parsed.get('course', '')}."]
+    if parsed.get("session_type") and parsed["session_type"] != "διάλεξη":
+        bits.append(f"Τύπος: {parsed['session_type']}.")
+    if parsed.get("room"):
+        bits.append(f"Αίθουσα: {parsed['room']}.")
+    if parsed.get("teachers"):
+        bits.append("Διδάσκων: " + ", ".join(parsed["teachers"]) + ".")
+    if metadata.get("semester"):
+        bits.append(f"Εξάμηνο: {metadata['semester']}ο.")
+    if metadata.get("track"):
+        bits.append(f"Κατεύθυνση: {metadata['track']}.")
+    if metadata.get("group"):
+        bits.append(f"Ομάδα: {metadata['group']}.")
+    # The cell as printed, always. If the split above got the course/lecturer
+    # boundary wrong, the correct text is still in front of the model.
+    bits.append(f"Όπως τυπώνεται στο πρόγραμμα: «{grids.flatten(raw)}».")
+    return " ".join(b for b in bits if b)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../study_guide/" class="btn btn-neutral float-left" title="study_guide"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../records/" class="btn btn-neutral float-right" title="records">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../study_guide/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../records/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../../..";</script>
+    <script src="../../../../../js/theme_extra.js"></script>
+    <script src="../../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../../js/mermaid-init.js"></script>
+      <script src="../../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

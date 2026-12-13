@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/core/multi_query_rag_architecture/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>multi_query_rag_architecture - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "multi_query_rag_architecture";
+        var mkdocs_page_input_path = "reference/backend/core/multi_query_rag_architecture.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/core/multi_query_rag_architecture/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="../">core</a>
+    <ul class="current">
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">multi_query_rag_architecture</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.log">log</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.ChatFn">ChatFn</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.RerankFn">RerankFn</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.EXPAND_SYSTEM">EXPAND_SYSTEM</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.EXPAND_USER">EXPAND_USER</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.LLMQueryExpander">LLMQueryExpander</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.LLMQueryExpander.chat">chat</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.LLMQueryExpander.n_variants">n_variants</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.LLMQueryExpander.max_chars">max_chars</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.LLMQueryExpander.expand">expand</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryResult">MultiQueryResult</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryResult.query">query</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryResult.variants">variants</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryResult.fused">fused</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryResult.reranked">reranked</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryResult.expanded">expanded</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryResult.widened">widened</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryRetriever">MultiQueryRetriever</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryRetriever.retriever">retriever</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryRetriever.rerank_fn">rerank_fn</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryRetriever.expander">expander</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryRetriever.top_n">top_n</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryRetriever.original_weight">original_weight</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryRetriever.variant_weight">variant_weight</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryRetriever.max_workers">max_workers</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryRetriever._fan_out">_fan_out</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.MultiQueryRetriever.retrieve">retrieve</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.RetrievalState">RetrievalState</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.RetrievalState.query">query</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.RetrievalState.hints">hints</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.RetrievalState.variants">variants</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.RetrievalState.fused">fused</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.RetrievalState.reranked">reranked</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.RetrievalState.attempt">attempt</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.RetrievalState.expanded">expanded</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.RetrievalState.widened">widened</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.RetrievalState.doc_ids">doc_ids</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#core.multi_query_rag_architecture.RetrievalState.where">where</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.dedupe_queries">dedupe_queries</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.should_expand">should_expand</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.widen">widen</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.build_graph">build_graph</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#core.multi_query_rag_architecture.build_pipeline">build_pipeline</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item"><a href="../">core</a></li>
+      <li class="breadcrumb-item active">multi_query_rag_architecture</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/core/multi_query_rag_architecture.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="coremulti_query_rag_architecture"><code>core.multi_query_rag_architecture</code><a class="headerlink" href="#coremulti_query_rag_architecture" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Multi-query retrieval on top of the hybrid retriever.</p>
+<p>A single phrasing of a question can miss passages that use different words.
+This module asks the LLM for a few paraphrases, runs hybrid retrieval for the
+original and each paraphrase in parallel, fuses all the rankings with RRF
+(the original weighted higher), and reranks against the ORIGINAL question.</p>
+<p>Three configurations, chosen by <code>build_pipeline</code>:</p>
+<ul>
+<li>no <code>chat</code> function      -&gt; single-query hybrid retrieval;</li>
+<li>with <code>chat</code>             -&gt; <code>MultiQueryRetriever</code> (paraphrase + fuse);</li>
+<li><code>use_langgraph=True</code>    -&gt; the same steps as a LangGraph state machine
+                               (<code>build_graph</code>) that skips expansion for
+                               precise questions and retries once with relaxed
+                               semester/date hints when results are thin.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="core.multi_query_rag_architecture.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="core.multi_query_rag_architecture.ChatFn" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ChatFn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.ChatFn" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">ChatFn = Callable[[str, str], dict]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="core.multi_query_rag_architecture.RerankFn" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">RerankFn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.RerankFn" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">RerankFn = Callable[[Sequence[NodeWithScore], str, int], list[NodeWithScore]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="core.multi_query_rag_architecture.EXPAND_SYSTEM" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">EXPAND_SYSTEM</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.EXPAND_SYSTEM" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">EXPAND_SYSTEM = 'Είσαι βοηθός αναζήτησης για ιστότοπο ελληνικού πανεπιστημιακού τμήματος.\nΔίνεται μια ερώτηση φοιτητή. Γράψε εναλλακτικές διατυπώσεις που θα βοηθούσαν\nτην ανάκτηση εγγράφων.\n\nΚανόνες:\n- Διατήρησε ΑΚΡΙΒΩΣ κάθε αριθμό, εξάμηνο, έτος, κωδικό ή όνομα μαθήματος.\n- Άλλαξε τη διατύπωση και τους όρους, όχι το νόημα.\n- Μία διατύπωση να χρησιμοποιεί επίσημη/διοικητική ορολογία.\n- Απάντησε ΜΟΝΟ με JSON: {"queries": ["...", "..."]}'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="core.multi_query_rag_architecture.EXPAND_USER" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">EXPAND_USER</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.EXPAND_USER" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">EXPAND_USER = 'Ερώτηση: {query}\nΔώσε {n} εναλλακτικές διατυπώσεις.'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="core.multi_query_rag_architecture.LLMQueryExpander" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">LLMQueryExpander</span>
+
+
+<a href="#core.multi_query_rag_architecture.LLMQueryExpander" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">LLMQueryExpander(chat: ChatFn, n_variants: int = 3, max_chars: int = 300)</code></pre>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Generates paraphrases of a question with the LLM.</p>
+
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>chat</code></b>
+                  (<code><a class="autorefs autorefs-internal" title="ChatFn
+
+
+  
+      module-attribute
+   (core.multi_query_rag_architecture.ChatFn)" href="#core.multi_query_rag_architecture.ChatFn">ChatFn</a></code>)
+              –
+              <div class="doc-md-description">
+                <p>LLM call, see <code>ChatFn</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>n_variants</code></b>
+                  (<code><span title="int">int</span></code>, default:
+                      <code>3</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Paraphrases to request by default.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>max_chars</code></b>
+                  (<code><span title="int">int</span></code>, default:
+                      <code>300</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Each query is cut to this length.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+                  <details class="quote">
+                    <summary>Source code in <code>backend/core/multi_query_rag_architecture.py</code></summary>
+                    <pre class="highlight"><code class="language-python">def __init__(self, chat: ChatFn, n_variants: int = 3, max_chars: int = 300):
+    """
+    Args:
+        chat:       LLM call, see ``ChatFn``.
+        n_variants: Paraphrases to request by default.
+        max_chars:  Each query is cut to this length.
+    """
+    self.chat = chat
+    self.n_variants = n_variants
+    self.max_chars = max_chars</code></pre>
+                  </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.LLMQueryExpander.chat" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">chat</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.LLMQueryExpander.chat" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">chat = chat</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.LLMQueryExpander.n_variants" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">n_variants</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.LLMQueryExpander.n_variants" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">n_variants = n_variants</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.LLMQueryExpander.max_chars" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">max_chars</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.LLMQueryExpander.max_chars" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">max_chars = max_chars</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="core.multi_query_rag_architecture.LLMQueryExpander.expand" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">expand</span>
+
+
+<a href="#core.multi_query_rag_architecture.LLMQueryExpander.expand" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">expand(query: str, n: int | None = None) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Return the original question followed by up to <code>n</code> paraphrases.</p>
+<p>Never raises: if the LLM call fails, the result is <code>[query]</code> and
+retrieval simply runs without paraphrases.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/core/multi_query_rag_architecture.py</code></summary>
+              <pre class="highlight"><code class="language-python">def expand(self, query: str, n: int | None = None) -&gt; list[str]:
+    """
+    Return the original question followed by up to ``n`` paraphrases.
+
+    Never raises: if the LLM call fails, the result is ``[query]`` and
+    retrieval simply runs without paraphrases.
+    """
+    n = n or self.n_variants
+    try:
+        out = self.chat(EXPAND_SYSTEM, EXPAND_USER.format(query=query, n=n))
+        raw = out.get('queries') or []
+    except Exception:
+        # Expansion is an optimisation. Losing it degrades recall;
+        # raising here would lose the query.
+        log.warning("Query expansion failed; using the original only",
+                    exc_info=True)
+        return [query]
+
+    log.debug("Expanded %r -&gt; %s", query, raw)
+    return dedupe_queries([query, *raw], self.max_chars)[: n + 1]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="core.multi_query_rag_architecture.MultiQueryResult" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">MultiQueryResult</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryResult" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">MultiQueryResult(query: str, variants: list[str], fused: list[NodeWithScore], reranked: list[NodeWithScore], expanded: bool, widened: bool = False)</code></pre>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Outcome of a multi-query retrieval.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>query</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The original question.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>variants</code></b>
+                  (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Queries actually searched (original first).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>fused</code></b>
+                  (<code><span title="list">list</span>[<span title="llama_index.core.schema.NodeWithScore">NodeWithScore</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>RRF-fused pool before reranking.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>reranked</code></b>
+                  (<code><span title="list">list</span>[<span title="llama_index.core.schema.NodeWithScore">NodeWithScore</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Final passages after reranking.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>expanded</code></b>
+                  (<code><span title="bool">bool</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>True if paraphrases were used.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>widened</code></b>
+                  (<code><span title="bool">bool</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>True if hints were relaxed for a retry (graph mode only).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryResult.query" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">query</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryResult.query" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">query: str</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryResult.variants" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">variants</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryResult.variants" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">variants: list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryResult.fused" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">fused</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryResult.fused" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">fused: list[NodeWithScore]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryResult.reranked" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">reranked</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryResult.reranked" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">reranked: list[NodeWithScore]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryResult.expanded" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">expanded</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryResult.expanded" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">expanded: bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryResult.widened" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">widened</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryResult.widened" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">widened: bool = False</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="core.multi_query_rag_architecture.MultiQueryRetriever" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">MultiQueryRetriever</span>
+
+
+<a href="#core.multi_query_rag_architecture.MultiQueryRetriever" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">MultiQueryRetriever(retriever: HybridRetriever, rerank_fn: RerankFn, expander: LLMQueryExpander | None = None, top_n: int = 5, original_weight: float = 1.0, variant_weight: float = 0.6, max_workers: int = 4)</code></pre>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Retrieve for each variant, fuse all result lists by RRF.</p>
+<p>The original query is weighted above its paraphrases. Without that, three
+generated variants outvote the thing the user actually asked -- a paraphrase
+that subtly drifts gets the same say as the real query.</p>
+<p>Every variant shares one scope (<code>doc_ids</code> + <code>where</code>), which is pushed into
+the retriever rather than applied to its output. See
+HybridRetriever.retrieve_with_hints.</p>
+
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>retriever</code></b>
+                  (<code><a class="autorefs autorefs-internal" title="HybridRetriever (core.rag_architecture.HybridRetriever)" href="../rag_architecture/#core.rag_architecture.HybridRetriever">HybridRetriever</a></code>)
+              –
+              <div class="doc-md-description">
+                <p>Shared HybridRetriever.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>rerank_fn</code></b>
+                  (<code><a class="autorefs autorefs-internal" title="RerankFn
+
+
+  
+      module-attribute
+   (core.multi_query_rag_architecture.RerankFn)" href="#core.multi_query_rag_architecture.RerankFn">RerankFn</a></code>)
+              –
+              <div class="doc-md-description">
+                <p>Reranker, see <code>RerankFn</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>expander</code></b>
+                  (<code><a class="autorefs autorefs-internal" title="LLMQueryExpander (core.multi_query_rag_architecture.LLMQueryExpander)" href="#core.multi_query_rag_architecture.LLMQueryExpander">LLMQueryExpander</a> | None</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Paraphrase generator; None disables expansion.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>top_n</code></b>
+                  (<code><span title="int">int</span></code>, default:
+                      <code>5</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Passages to keep after reranking.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>original_weight</code></b>
+                  (<code><span title="float">float</span></code>, default:
+                      <code>1.0</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>RRF weight of the original question's ranking.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>variant_weight</code></b>
+                  (<code><span title="float">float</span></code>, default:
+                      <code>0.6</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>RRF weight of each paraphrase's ranking.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>max_workers</code></b>
+                  (<code><span title="int">int</span></code>, default:
+                      <code>4</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Threads used to retrieve variants in parallel.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+                  <details class="quote">
+                    <summary>Source code in <code>backend/core/multi_query_rag_architecture.py</code></summary>
+                    <pre class="highlight"><code class="language-python">def __init__(self, retriever: HybridRetriever, rerank_fn: RerankFn,
+             expander: LLMQueryExpander | None = None, top_n: int = 5,
+             original_weight: float = 1.0, variant_weight: float = 0.6,
+             max_workers: int = 4):
+    """
+    Args:
+        retriever:       Shared HybridRetriever.
+        rerank_fn:       Reranker, see ``RerankFn``.
+        expander:        Paraphrase generator; None disables expansion.
+        top_n:           Passages to keep after reranking.
+        original_weight: RRF weight of the original question's ranking.
+        variant_weight:  RRF weight of each paraphrase's ranking.
+        max_workers:     Threads used to retrieve variants in parallel.
+    """
+    self.retriever = retriever
+    self.rerank_fn = rerank_fn
+    self.expander = expander
+    self.top_n = top_n
+    self.original_weight = original_weight
+    self.variant_weight = variant_weight
+    self.max_workers = max_workers</code></pre>
+                  </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryRetriever.retriever" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">retriever</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryRetriever.retriever" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">retriever = retriever</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryRetriever.rerank_fn" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">rerank_fn</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryRetriever.rerank_fn" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">rerank_fn = rerank_fn</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryRetriever.expander" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">expander</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryRetriever.expander" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">expander = expander</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryRetriever.top_n" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">top_n</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryRetriever.top_n" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">top_n = top_n</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryRetriever.original_weight" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">original_weight</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryRetriever.original_weight" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">original_weight = original_weight</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryRetriever.variant_weight" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">variant_weight</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryRetriever.variant_weight" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">variant_weight = variant_weight</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryRetriever.max_workers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">max_workers</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.MultiQueryRetriever.max_workers" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">max_workers = max_workers</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryRetriever._fan_out" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_fan_out</span>
+
+
+<a href="#core.multi_query_rag_architecture.MultiQueryRetriever._fan_out" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">_fan_out(variants: Sequence[str], hints: QueryHints, doc_ids: Sequence[str] | None = None, where: dict | None = None) -&gt; list[list[NodeWithScore]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One retrieval per variant, in parallel, all sharing hints and scope.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/core/multi_query_rag_architecture.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _fan_out(self, variants: Sequence[str], hints: QueryHints,
+             doc_ids: Sequence[str] | None = None,
+             where: dict | None = None) -&gt; list[list[NodeWithScore]]:
+    """One retrieval per variant, in parallel, all sharing hints and scope."""
+    def run(q: str) -&gt; list[NodeWithScore]:
+        """Retrieve for one query variant, with the shared hints and scope."""
+        # Folded per variant, not once on the original. The expander
+        # generates new Greek text, so a paraphrase can reintroduce a
+        # course code in Greek capitals that the caller already folded out
+        # -- and the exact-match leg would miss it.
+
+        return self.retriever.retrieve_with_hints(
+            QueryBundle(identifiers.fold(q)), hints,
+            doc_ids=doc_ids, where=where,
+        )
+
+    if len(variants) == 1:
+        return [run(variants[0])]
+    with ThreadPoolExecutor(max_workers=self.max_workers) as pool:
+        return list(pool.map(run, variants))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="core.multi_query_rag_architecture.MultiQueryRetriever.retrieve" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">retrieve</span>
+
+
+<a href="#core.multi_query_rag_architecture.MultiQueryRetriever.retrieve" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">retrieve(query: str, hints: QueryHints | None = None, force_expand: bool | None = None, allowed_docs: dict | None = None, where: dict | None = None) -&gt; MultiQueryResult</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Paraphrase (if useful), retrieve for every variant, fuse, rerank.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>query</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The question.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>hints</code></b>
+                  (<code><a class="autorefs autorefs-internal" title="QueryHints
+
+
+  
+      dataclass
+   (core.rag_architecture.QueryHints)" href="../rag_architecture/#core.rag_architecture.QueryHints">QueryHints</a> | None</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Precomputed QueryHints (inferred if None).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>force_expand</code></b>
+                  (<code><span title="bool">bool</span> | None</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>True/False overrides <code>should_expand</code>.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>allowed_docs</code></b>
+                  (<code><span title="dict">dict</span> | None</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Document ids in scope (any iterable of ids; only
+          the keys are used if a dict is passed).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>where</code></b>
+                  (<code><span title="dict">dict</span> | None</code>, default:
+                      <code>None</code>
+)
+              –
+              <div class="doc-md-description">
+                <p>Exact-match metadata filter.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/core/multi_query_rag_architecture.py</code></summary>
+              <pre class="highlight"><code class="language-python">def retrieve(self, query: str, hints: QueryHints | None = None,
+             force_expand: bool | None = None,
+             allowed_docs: dict | None = None,
+             where: dict | None = None) -&gt; MultiQueryResult:
+    """
+    Paraphrase (if useful), retrieve for every variant, fuse, rerank.
+
+    Args:
+        query:        The question.
+        hints:        Precomputed QueryHints (inferred if None).
+        force_expand: True/False overrides ``should_expand``.
+        allowed_docs: Document ids in scope (any iterable of ids; only
+                      the keys are used if a dict is passed).
+        where:        Exact-match metadata filter.
+    """
+    # `allowed_docs: dict = {}` was a shared mutable default -- anything
+    # mutating it would leak into every later call on every instance.
+    hints = hints or QueryHints.infer(query, self.retriever.today)
+    doc_ids = list(allowed_docs or ())
+
+    started = time.perf_counter()
+    expand = (force_expand if force_expand is not None
+              else self.expander is not None and should_expand(query, hints))
+    variants = self.expander.expand(query) if expand else [query]
+
+    log.debug("[multi_query] scope=%s variants=%s",
+              scope_key(doc_ids, where), variants)
+
+    rankings = self._fan_out(variants, hints, doc_ids, where)
+
+    # FIX: this was `for node in rankings: print(node.metadata, node.score)`
+    # -- rankings is a list OF LISTS, so it raised AttributeError the
+    # moment retrieval stopped failing earlier.
+    # Titles and ids only. Printing the whole metadata dict for every
+    # node buried the one number that matters -- how many DISTINCT
+    # documents survived -- under several screens of output per query.
+    if log.isEnabledFor(logging.DEBUG):
+        for i, ranking in enumerate(rankings):
+            log.debug("[multi_query] variant %d: %d nodes -&gt; %s", i,
+                      len(ranking),
+                      [(n.node.metadata or {}).get("title") for n in ranking[:8]])
+    total = sum(len(r) for r in rankings)
+
+    weights = ([self.original_weight]
+               + [self.variant_weight] * (len(variants) - 1))
+    fused = reciprocal_rank_fusion(rankings, weights=weights)
+
+    # The distribution across documents is the thing worth watching: a
+    # fused list that is 90% one document means the per-document BM25
+    # split is not doing its job.
+    if log.isEnabledFor(logging.DEBUG):
+        spread: dict[str, int] = {}
+        for nws in fused:
+            name = (nws.node.metadata or {}).get("document_name") or "?"
+            spread[name] = spread.get(name, 0) + 1
+        log.debug("[multi_query] total=%d fused=%d by document=%s",
+                  total, len(fused), spread)
+
+    retrieved_at = time.perf_counter()
+    reranked = self.rerank_fn(fused, query, self.top_n)
+
+    # FIX: this was a print() handed log-style %-arguments, so it emitted
+    # the literal format string followed by a tuple of numbers.
+    log.info("multi_query: %d variants, retrieve %.2fs -&gt; %d fused, "
+             "rerank %.2fs -&gt; %d",
+             len(variants), retrieved_at - started, len(fused),
+             time.perf_counter() - retrieved_at, len(reranked))
+
+    return MultiQueryResult(
+        query=query, variants=variants, fused=fused,
+        reranked=reranked,
+        expanded=len(variants) &gt; 1,
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="core.multi_query_rag_architecture.RetrievalState" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RetrievalState</span>
+
+
+<a href="#core.multi_query_rag_architecture.RetrievalState" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="typing_extensions.TypedDict">TypedDict</span></code></p>
+
+
+
+        <p>Graph state. Declared at module level, not inside build_graph.</p>
+<p>LangGraph resolves the annotations with get_type_hints against the
+defining module's globals; a TypedDict nested in a function combined with
+<code>from __future__ import annotations</code> leaves NotRequired unresolvable.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.RetrievalState.query" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">query</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.RetrievalState.query" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">query: str</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.RetrievalState.hints" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">hints</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.RetrievalState.hints" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">hints: NotRequired[QueryHints]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.RetrievalState.variants" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">variants</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.RetrievalState.variants" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">variants: NotRequired[list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.RetrievalState.fused" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">fused</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.RetrievalState.fused" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">fused: NotRequired[list[NodeWithScore]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.RetrievalState.reranked" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">reranked</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.RetrievalState.reranked" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">reranked: NotRequired[list[NodeWithScore]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.RetrievalState.attempt" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">attempt</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.RetrievalState.attempt" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">attempt: NotRequired[int]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.RetrievalState.expanded" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">expanded</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.RetrievalState.expanded" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">expanded: NotRequired[bool]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.RetrievalState.widened" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">widened</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.RetrievalState.widened" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">widened: NotRequired[bool]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.RetrievalState.doc_ids" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">doc_ids</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.RetrievalState.doc_ids" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">doc_ids: NotRequired[list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="core.multi_query_rag_architecture.RetrievalState.where" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">where</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#core.multi_query_rag_architecture.RetrievalState.where" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">where: NotRequired[dict]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="core.multi_query_rag_architecture.dedupe_queries" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">dedupe_queries</span>
+
+
+<a href="#core.multi_query_rag_architecture.dedupe_queries" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">dedupe_queries(queries: Sequence[Any], max_chars: int = 300) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Clean a list of queries: drop non-strings and empties, collapse
+whitespace, cut to <code>max_chars</code>, and remove duplicates (ignoring case and
+trailing punctuation). Order is preserved.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/core/multi_query_rag_architecture.py</code></summary>
+              <pre class="highlight"><code class="language-python">def dedupe_queries(queries: Sequence[Any], max_chars: int = 300) -&gt; list[str]:
+    """
+    Clean a list of queries: drop non-strings and empties, collapse
+    whitespace, cut to ``max_chars``, and remove duplicates (ignoring case and
+    trailing punctuation). Order is preserved.
+    """
+    seen: set[str] = set()
+    out: list[str] = []
+    for q in queries:
+        if not isinstance(q, str):
+            continue
+        q = ' '.join(q.split())[:max_chars]
+        if not q:
+            continue
+        key = q.casefold().strip(" ;?.!·")
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(q)
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="core.multi_query_rag_architecture.should_expand" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">should_expand</span>
+
+
+<a href="#core.multi_query_rag_architecture.should_expand" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">should_expand(query: str, hints: QueryHints, min_words: int = 4) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Decide whether paraphrasing is worth an LLM call.</p>
+<p>Skipped when the question already names both a semester and a record
+kind (it is precise enough). Otherwise expand if it has at least
+<code>min_words</code> words or no record kind was recognised.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/core/multi_query_rag_architecture.py</code></summary>
+              <pre class="highlight"><code class="language-python">def should_expand(query: str, hints: QueryHints, min_words: int = 4) -&gt; bool:
+    """
+    Decide whether paraphrasing is worth an LLM call.
+
+    Skipped when the question already names both a semester and a record
+    kind (it is precise enough). Otherwise expand if it has at least
+    ``min_words`` words or no record kind was recognised.
+    """
+    if hints.semesters and hints.kinds:
+        return False
+    return len(query.split()) &gt;= min_words or not hints.kinds</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="core.multi_query_rag_architecture.widen" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">widen</span>
+
+
+<a href="#core.multi_query_rag_architecture.widen" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">widen(hints: QueryHints) -&gt; QueryHints</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Relax hard constraints for a second attempt.</p>
+<p>Semester and date filters are the usual reason a query returns nothing:
+the answer exists but is tagged with a different semester, or has no date
+metadata at all. Document kind is kept -- it steers ranking rather than
+excluding, so relaxing it buys little and costs precision. The document
+scope is never widened: it is the admin's explicit selection.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/core/multi_query_rag_architecture.py</code></summary>
+              <pre class="highlight"><code class="language-python">def widen(hints: QueryHints) -&gt; QueryHints:
+    """Relax hard constraints for a second attempt.
+
+    Semester and date filters are the usual reason a query returns nothing:
+    the answer exists but is tagged with a different semester, or has no date
+    metadata at all. Document kind is kept -- it steers ranking rather than
+    excluding, so relaxing it buys little and costs precision. The document
+    scope is never widened: it is the admin's explicit selection.
+    """
+    return replace(hints, semesters=(), after_date=None)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="core.multi_query_rag_architecture.build_graph" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">build_graph</span>
+
+
+<a href="#core.multi_query_rag_architecture.build_graph" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">build_graph(retriever: HybridRetriever, rerank_fn: RerankFn, expander: LLMQueryExpander | None = None, top_n: int = 5, min_results: int = 3, max_attempts: int = 2)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Compile the retrieval pipeline as a LangGraph state machine.</p>
+<p>Graph shape:</p>
+<pre class="highlight"><code>START -&gt; infer -&gt; (expand?) -&gt; retrieve -&gt; rerank -&gt; (widen?) -&gt; END
+                     |                                  |
+                     +-&gt; retrieve                       +-&gt; retrieve</code></pre>
+<p>The two conditional edges are the reason to use a graph here rather than a
+function: expansion is skipped for precise queries, and a thin result set
+re-enters retrieval with relaxed filters. Both are decisions about control
+flow that depend on runtime state.</p>
+<p>Returns a compiled graph; invoke with
+{"query": "...", "doc_ids": [...], "where": {...}}.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/core/multi_query_rag_architecture.py</code></summary>
+              <pre class="highlight"><code class="language-python">def build_graph(retriever: HybridRetriever, rerank_fn: RerankFn,
+                expander: LLMQueryExpander | None = None, top_n: int = 5,
+                min_results: int = 3, max_attempts: int = 2):
+    """Compile the retrieval pipeline as a LangGraph state machine.
+
+    Graph shape:
+
+        START -&gt; infer -&gt; (expand?) -&gt; retrieve -&gt; rerank -&gt; (widen?) -&gt; END
+                             |                                  |
+                             +-&gt; retrieve                       +-&gt; retrieve
+
+    The two conditional edges are the reason to use a graph here rather than a
+    function: expansion is skipped for precise queries, and a thin result set
+    re-enters retrieval with relaxed filters. Both are decisions about control
+    flow that depend on runtime state.
+
+    Returns a compiled graph; invoke with
+    {"query": "...", "doc_ids": [...], "where": {...}}.
+    """
+    # Imported here, not at module scope: only RETRIEVAL_MODE='graph' needs
+    # langgraph, and a top-level import made it a hard dependency of plain
+    # multi-query retrieval as well.
+    from langgraph.graph import END, START, StateGraph
+
+    mq = MultiQueryRetriever(retriever, rerank_fn, expander, top_n)
+
+    def infer_node(state: RetrievalState) -&gt; dict:
+        """Graph step: infer hints and initialise the state."""
+        return {"hints": QueryHints.infer(state["query"], retriever.today),
+                "attempt": 0, "expanded": False, "widened": False,
+                "variants": [state["query"]],
+                "doc_ids": list(state.get("doc_ids") or []),
+                "where": state.get("where") or {}}
+
+    def expand_node(state: RetrievalState) -&gt; dict:
+        """Graph step: generate paraphrases."""
+        variants = expander.expand(state["query"])
+        return {"variants": variants, "expanded": len(variants) &gt; 1}
+
+    def retrieve_node(state: RetrievalState) -&gt; dict:
+        """Graph step: retrieve for every variant and fuse with RRF."""
+        rankings = mq._fan_out(state["variants"], state["hints"],
+                               state.get("doc_ids") or None,
+                               state.get("where") or None)
+        weights = ([mq.original_weight]
+                   + [mq.variant_weight] * (len(state["variants"]) - 1))
+        return {"fused": reciprocal_rank_fusion(rankings, weights=weights),
+                "attempt": state.get("attempt", 0) + 1}
+
+    def rerank_node(state: RetrievalState) -&gt; dict:
+        """Graph step: rerank the fused pool against the original question."""
+        return {"reranked": rerank_fn(state["fused"], state["query"], top_n)}
+
+    def widen_node(state: RetrievalState) -&gt; dict:
+        """Graph step: drop semester/date hints before a retry."""
+        return {"hints": widen(state["hints"]), "widened": True}
+
+    def route_expand(state: RetrievalState) -&gt; str:
+        """Branch: 'expand' if paraphrasing is enabled and useful, else 'retrieve'."""
+        if expander is None or getattr(expander, "n_variants", 0) &lt;= 0:
+            return "retrieve"
+        if not should_expand(state["query"], state["hints"]):
+            return "retrieve"
+        return "expand"
+
+    def route_sufficient(state: RetrievalState) -&gt; str:
+        """
+        Branch after rerank: 'widen' to retry with relaxed hints when too few
+        results came back and there is something to relax; otherwise 'done'.
+        """
+        enough = len(state.get("reranked") or []) &gt;= min_results
+        if enough or state.get("widened") or state["attempt"] &gt;= max_attempts:
+            return "done"
+        if not (state["hints"].semesters or state["hints"].after_date):
+            return "done"          # nothing left to relax
+        return "widen"
+
+    g = StateGraph(RetrievalState)
+    g.add_node("infer", infer_node)
+    g.add_node("expand", expand_node)
+    g.add_node("retrieve", retrieve_node)
+    g.add_node("rerank", rerank_node)
+    g.add_node("widen", widen_node)
+
+    g.add_edge(START, "infer")
+    g.add_conditional_edges("infer", route_expand,
+                            {"expand": "expand", "retrieve": "retrieve"})
+    g.add_edge("expand", "retrieve")
+    g.add_edge("retrieve", "rerank")
+    g.add_conditional_edges("rerank", route_sufficient,
+                            {"widen": "widen", "done": END})
+    g.add_edge("widen", "retrieve")
+    return g.compile()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="core.multi_query_rag_architecture.build_pipeline" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">build_pipeline</span>
+
+
+<a href="#core.multi_query_rag_architecture.build_pipeline" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">build_pipeline(retriever: HybridRetriever, rerank_fn: RerankFn, chat: ChatFn | None = None, top_n: int = 10, n_variants: int = 3, use_langgraph: bool = False)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One entry point for all three configurations.</p>
+<p>chat=None            -&gt; single-query hybrid retrieval
+chat=fn              -&gt; multi-query with RRF over variants
+use_langgraph=True   -&gt; same, plus conditional expansion and widen-on-thin</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/core/multi_query_rag_architecture.py</code></summary>
+              <pre class="highlight"><code class="language-python">def build_pipeline(retriever: HybridRetriever, rerank_fn: RerankFn,
+                   chat: ChatFn | None = None, top_n: int = 10,
+                   n_variants: int = 3, use_langgraph: bool = False):
+    """One entry point for all three configurations.
+
+    chat=None            -&gt; single-query hybrid retrieval
+    chat=fn              -&gt; multi-query with RRF over variants
+    use_langgraph=True   -&gt; same, plus conditional expansion and widen-on-thin
+    """
+    expander = LLMQueryExpander(chat, n_variants) if chat and n_variants &gt; 0 else None
+    if use_langgraph:
+        return build_graph(retriever, rerank_fn, expander, top_n)
+    return MultiQueryRetriever(retriever, rerank_fn, expander, top_n)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="core"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../rag_architecture/" class="btn btn-neutral float-right" title="rag_architecture">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../rag_architecture/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

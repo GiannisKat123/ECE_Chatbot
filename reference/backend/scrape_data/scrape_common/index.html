@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/scrape_data/scrape_common/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>scrape_common - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "scrape_common";
+        var mkdocs_page_input_path = "reference/backend/scrape_data/scrape_common.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/scrape_data/scrape_common/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >scrape_data</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">scrape_common</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.HOST">HOST</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.SITE_ROOT">SITE_ROOT</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.DELAY">DELAY</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.MAX_RETRIES">MAX_RETRIES</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.POLITE_PAUSE">POLITE_PAUSE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.TIMEOUT">TIMEOUT</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.USER_AGENT">USER_AGENT</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common._ID_NAMESPACE">_ID_NAMESPACE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.ScrapeResult">ScrapeResult</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#scrape_data.scrape_common.ScrapeResult.records">records</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#scrape_data.scrape_common.ScrapeResult.failed_keys">failed_keys</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#scrape_data.scrape_common.ScrapeResult.failed_groups">failed_groups</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#scrape_data.scrape_common.ScrapeResult.extend">extend</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.normalize_url">normalize_url</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.absolute_url">absolute_url</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.stable_id">stable_id</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.record_key">record_key</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.staff_key">staff_key</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.merge_records">merge_records</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common._content">_content</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common._ca_issuer_url">_ca_issuer_url</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common._load_cert">_load_cert</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.build_ca_bundle">build_ca_bundle</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.make_session">make_session</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.fetch">fetch</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.scrape_common.clean_text">clean_text</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">scrape_data</li>
+      <li class="breadcrumb-item active">scrape_common</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/scrape_data/scrape_common.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="scrape_datascrape_common"><code>scrape_data.scrape_common</code><a class="headerlink" href="#scrape_datascrape_common" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Shared plumbing for the department-site scrapers (<code>scripts.scrape_common</code>).</p>
+<p>Used by <code>parse_website_data</code> and <code>staff_data_scraping_new_website</code> when run
+by hand, and by <code>funcs.source_refresh</code> when the daily refresh runs inside the
+API process. Everything here is free of application settings, so the scripts
+still run from a plain shell with nothing but <code>requests</code>, <code>beautifulsoup4</code>,
+<code>certifi</code> and <code>cryptography</code> installed.</p>
+<p>What lives here and why:</p>
+<ul>
+<li><strong>One verified HTTP session.</strong> www.ece.upatras.gr serves an incomplete
+  certificate chain (the intermediate is missing), so a default <code>requests</code>
+  session fails verification. <code>make_session</code> downloads the missing
+  intermediate from the leaf certificate's AIA extension and verifies against
+  certifi's roots plus that intermediate. It never falls back to
+  <code>verify=False</code>: an unattended job that silently stops verifying is worse
+  than one that fails and says so.</li>
+</ul>
+<p>The staff scraper used <code>truststore.inject_into_ssl()</code> instead. That patches
+  the <code>ssl</code> module for the WHOLE process, which is acceptable in a throwaway
+  script but not inside the API, where it would also change how the LLM and
+  embedding clients verify their connections. Both scrapers now share this
+  session instead.</p>
+<ul>
+<li>
+<p><strong>Retries.</strong> <code>fetch</code> retries transient errors <code>MAX_RETRIES</code> times and
+  re-raises the last one. Certificate errors are not retried.</p>
+</li>
+<li>
+<p><strong>Stable record keys and ids.</strong> The old scripts gave every record a fresh
+  <code>uuid4()</code>, so two runs over an unchanged site produced different files and
+  there was no way to tell "same page, new text" from "new page". Records now
+  carry a <code>key</code> (the page URL, or the staff profile URL) and an <code>id</code>
+  derived from it with <code>uuid5</code>. Same page -&gt; same key -&gt; same id, run after
+  run. <code>merge_records</code> uses the key to upsert.</p>
+</li>
+<li>
+<p><strong>ScrapeResult.</strong> A scraper reports not only what it found but what it could
+  NOT fetch (<code>failed_keys</code>) and which whole groups failed (<code>failed_groups</code>,
+  e.g. a listing page that did not load). The refresh keeps the previous
+  version of those records instead of deleting them: a timeout on one profile
+  page must not remove that person from the chatbot until tomorrow.</p>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.scrape_common.HOST" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">HOST</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.scrape_common.HOST" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">HOST = 'www.ece.upatras.gr'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.scrape_common.SITE_ROOT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">SITE_ROOT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.scrape_common.SITE_ROOT" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">SITE_ROOT = f'https://{HOST}/'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.scrape_common.DELAY" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DELAY</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.scrape_common.DELAY" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">DELAY = 5</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.scrape_common.MAX_RETRIES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">MAX_RETRIES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.scrape_common.MAX_RETRIES" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">MAX_RETRIES = 3</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.scrape_common.POLITE_PAUSE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">POLITE_PAUSE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.scrape_common.POLITE_PAUSE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">POLITE_PAUSE = float(os.environ.get('SCRAPER_POLITE_PAUSE', '1'))</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.scrape_common.TIMEOUT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">TIMEOUT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.scrape_common.TIMEOUT" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">TIMEOUT = 20</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.scrape_common.USER_AGENT" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">USER_AGENT</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.scrape_common.USER_AGENT" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">USER_AGENT = os.environ.get('SCRAPER_USER_AGENT', 'ECE-NavBot-Seeded/1.0 (department chatbot; contact: you@upatras.gr)')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.scrape_common._ID_NAMESPACE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ID_NAMESPACE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.scrape_common._ID_NAMESPACE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ID_NAMESPACE = uuid.UUID('6f1d2c1e-6a49-4c1b-9d7e-3f6a1c0b9e21')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="scrape_data.scrape_common.ScrapeResult" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ScrapeResult</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#scrape_data.scrape_common.ScrapeResult" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">ScrapeResult(records: list[dict] = list(), failed_keys: set[str] = set(), failed_groups: set[str] = set())</code></pre>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Output of one scraper run.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>records</code></b>
+                  (<code><span title="list">list</span>[<span title="dict">dict</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Records in the ingestion envelope
+           (<code>{id, key, page_context, metadata}</code>).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>failed_keys</code></b>
+                  (<code><span title="set">set</span>[<span title="str">str</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Keys of records that exist on the site but could not be
+           fetched or parsed this run (keep the previous version).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>failed_groups</code></b>
+                  (<code><span title="set">set</span>[<span title="str">str</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Groups (<code>metadata.scrape_group</code>) that failed as a
+           whole, e.g. a listing page that did not load (keep every
+           previous record of that group).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="scrape_data.scrape_common.ScrapeResult.records" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">records</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.scrape_common.ScrapeResult.records" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">records: list[dict] = field(default_factory=list)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="scrape_data.scrape_common.ScrapeResult.failed_keys" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">failed_keys</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.scrape_common.ScrapeResult.failed_keys" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">failed_keys: set[str] = field(default_factory=set)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="scrape_data.scrape_common.ScrapeResult.failed_groups" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">failed_groups</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.scrape_common.ScrapeResult.failed_groups" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">failed_groups: set[str] = field(default_factory=set)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="scrape_data.scrape_common.ScrapeResult.extend" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">extend</span>
+
+
+<a href="#scrape_data.scrape_common.ScrapeResult.extend" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">extend(other: 'ScrapeResult') -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Add another result's records and failures to this one.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def extend(self, other: "ScrapeResult") -&gt; None:
+    """Add another result's records and failures to this one."""
+    self.records.extend(other.records)
+    self.failed_keys |= other.failed_keys
+    self.failed_groups |= other.failed_groups</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.scrape_common.normalize_url" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">normalize_url</span>
+
+
+<a href="#scrape_data.scrape_common.normalize_url" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">normalize_url(url: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Canonical form of a site URL, used as a record key.</p>
+<p>Drops the <code>#fragment</code>, lower-cases scheme and host, forces https for the
+department host and gives the path a trailing slash (WordPress serves
+<code>/foo</code> and <code>/foo/</code> as the same page). Query strings are kept.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def normalize_url(url: str) -&gt; str:
+    """
+    Canonical form of a site URL, used as a record key.
+
+    Drops the ``#fragment``, lower-cases scheme and host, forces https for the
+    department host and gives the path a trailing slash (WordPress serves
+    ``/foo`` and ``/foo/`` as the same page). Query strings are kept.
+    """
+    url, _ = urldefrag(url.strip())
+    parts = urlsplit(url)
+    scheme = parts.scheme.lower()
+    netloc = parts.netloc.lower()
+    if netloc in (HOST, HOST.removeprefix("www.")):
+        scheme, netloc = "https", HOST
+    path = parts.path or "/"
+    last = path.rsplit("/", 1)[-1]
+    if not path.endswith("/") and "." not in last:
+        path += "/"
+    return urlunsplit((scheme, netloc, path, parts.query, ""))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.scrape_common.absolute_url" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">absolute_url</span>
+
+
+<a href="#scrape_data.scrape_common.absolute_url" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">absolute_url(base: str, href: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Resolve a link found on <code>base</code>.</p>
+<p>The staff script built links as <code>f"{BASE_URL}/{href}"</code>, which doubles the
+slash for relative links and produces nonsense for absolute ones
+(<code>https://.../didaktiko-prosopiko//https://...</code>). <code>urljoin</code> handles
+both.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def absolute_url(base: str, href: str) -&gt; str:
+    """
+    Resolve a link found on ``base``.
+
+    The staff script built links as ``f"{BASE_URL}/{href}"``, which doubles the
+    slash for relative links and produces nonsense for absolute ones
+    (``https://.../didaktiko-prosopiko//https://...``). ``urljoin`` handles
+    both.
+    """
+    return urljoin(base, href.strip())</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.scrape_common.stable_id" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">stable_id</span>
+
+
+<a href="#scrape_data.scrape_common.stable_id" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">stable_id(key: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Deterministic record id for a key: the same key always gives the same id.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def stable_id(key: str) -&gt; str:
+    """Deterministic record id for a key: the same key always gives the same id."""
+    return str(uuid.uuid5(_ID_NAMESPACE, key))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.scrape_common.record_key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">record_key</span>
+
+
+<a href="#scrape_data.scrape_common.record_key" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">record_key(record: dict) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The stable key of an envelope record.</p>
+<p>Prefers the <code>key</code> field written by the current scrapers. Files written
+by the old scripts have no <code>key</code>, so it is derived the same way the
+scrapers derive it: a page's <code>page_link</code>; a staff member's profile
+<code>link</code>; and for staff without a profile page of their own (the
+administrative staff all share the listing URL) the category plus email,
+or plus name when there is no email.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def record_key(record: dict) -&gt; str | None:
+    """
+    The stable key of an envelope record.
+
+    Prefers the ``key`` field written by the current scrapers. Files written
+    by the old scripts have no ``key``, so it is derived the same way the
+    scrapers derive it: a page's ``page_link``; a staff member's profile
+    ``link``; and for staff without a profile page of their own (the
+    administrative staff all share the listing URL) the category plus email,
+    or plus name when there is no email.
+    """
+    if record.get("key"):
+        return record["key"]
+    meta = record.get("metadata") or {}
+    if meta.get("kind") == "staff":
+        return staff_key(
+            link=meta.get("link"),
+            listing=meta.get("source"),
+            category=meta.get("staff_category"),
+            email=meta.get("email"),
+            name=meta.get("name"),
+        )
+    link = meta.get("page_link") or meta.get("url") or meta.get("link")
+    return normalize_url(link) if link else None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.scrape_common.staff_key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">staff_key</span>
+
+
+<a href="#scrape_data.scrape_common.staff_key" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">staff_key(*, link: str | None, listing: str | None, category: str | None, email: str | None, name: str | None) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Key for one staff member: their own profile URL when they have one,
+otherwise <code>staff:&lt;category&gt;:&lt;name or email&gt;</code>.</p>
+<p>Name before email: the administrative staff share mailboxes (three people
+list ecestudents@upatras.gr), so an email key would merge them into one.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def staff_key(*, link: str | None, listing: str | None, category: str | None,
+              email: str | None, name: str | None) -&gt; str | None:
+    """
+    Key for one staff member: their own profile URL when they have one,
+    otherwise ``staff:&lt;category&gt;:&lt;name or email&gt;``.
+
+    Name before email: the administrative staff share mailboxes (three people
+    list ecestudents@upatras.gr), so an email key would merge them into one.
+    """
+    if link and link.strip() not in ("", "#") and (
+            not listing or normalize_url(link) != normalize_url(listing)):
+        return normalize_url(link)
+    who = " ".join((name or "").split()).lower() or (email or "").strip().lower()
+    if not who:
+        return None
+    return f"staff:{category or ''}:{who}"</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.scrape_common.merge_records" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">merge_records</span>
+
+
+<a href="#scrape_data.scrape_common.merge_records" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">merge_records(previous: list[dict], result: ScrapeResult) -&gt; tuple[list[dict], dict]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Upsert a fresh scrape onto the previous version of a source file.</p>
+<ul>
+<li>a key in both            -&gt; the new record replaces the old one (updated
+                              or unchanged);</li>
+<li>a key only in the scrape -&gt; added;</li>
+<li>a key only in the old file:<ul>
+<li>kept when it failed this run (<code>failed_keys</code>, or its
+  <code>metadata.scrape_group</code> is in <code>failed_groups</code>, or -- for files
+  written before groups existed -- its staff category is);</li>
+<li>removed otherwise: the site no longer lists it.</li>
+</ul>
+</li>
+</ul>
+<p>Returns <code>(merged_records, report)</code> where the report counts
+added/updated/unchanged/removed/kept. New records come first in scrape
+order, kept ones after them.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def merge_records(previous: list[dict], result: ScrapeResult) -&gt; tuple[list[dict], dict]:
+    """
+    Upsert a fresh scrape onto the previous version of a source file.
+
+    * a key in both            -&gt; the new record replaces the old one (updated
+                                  or unchanged);
+    * a key only in the scrape -&gt; added;
+    * a key only in the old file:
+        - kept when it failed this run (``failed_keys``, or its
+          ``metadata.scrape_group`` is in ``failed_groups``, or -- for files
+          written before groups existed -- its staff category is);
+        - removed otherwise: the site no longer lists it.
+
+    Returns ``(merged_records, report)`` where the report counts
+    added/updated/unchanged/removed/kept. New records come first in scrape
+    order, kept ones after them.
+    """
+    old_by_key: dict[str, dict] = {}
+    for rec in previous:
+        key = record_key(rec)
+        if key:
+            old_by_key.setdefault(key, rec)
+
+    merged: list[dict] = []
+    seen: set[str] = set()
+    report = {"added": 0, "updated": 0, "unchanged": 0, "removed": 0, "kept": 0}
+
+    for rec in result.records:
+        key = record_key(rec)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        merged.append(rec)
+        old = old_by_key.get(key)
+        if old is None:
+            report["added"] += 1
+        elif _content(old) == _content(rec):
+            report["unchanged"] += 1
+        else:
+            report["updated"] += 1
+
+    for key, old in old_by_key.items():
+        if key in seen:
+            continue
+        meta = old.get("metadata") or {}
+        group = meta.get("scrape_group") or meta.get("staff_category")
+        if key in result.failed_keys or (group and group in result.failed_groups):
+            old = dict(old, key=key, id=stable_id(key))
+            merged.append(old)
+            report["kept"] += 1
+        else:
+            report["removed"] += 1
+
+    return merged, report</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.scrape_common._content" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_content</span>
+
+
+<a href="#scrape_data.scrape_common._content" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_content(record: dict) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>What counts as a change: the text and the metadata, not the id.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _content(record: dict) -&gt; str:
+    """What counts as a change: the text and the metadata, not the id."""
+    return json.dumps(
+        [record.get("page_context"), record.get("metadata") or {}],
+        sort_keys=True, ensure_ascii=False, default=str,
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.scrape_common._ca_issuer_url" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_ca_issuer_url</span>
+
+
+<a href="#scrape_data.scrape_common._ca_issuer_url" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ca_issuer_url(cert: Certificate) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>URL of the issuing CA certificate from a certificate's AIA extension, or None.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _ca_issuer_url(cert: x509.Certificate) -&gt; str | None:
+    """URL of the issuing CA certificate from a certificate's AIA extension, or None."""
+    try:
+        aia = cert.extensions.get_extension_for_oid(
+            ExtensionOID.AUTHORITY_INFORMATION_ACCESS
+        ).value
+    except x509.ExtensionNotFound:
+        return None
+    for desc in aia:
+        if desc.access_method == AuthorityInformationAccessOID.CA_ISSUERS:
+            return desc.access_location.value
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.scrape_common._load_cert" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_load_cert</span>
+
+
+<a href="#scrape_data.scrape_common._load_cert" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_load_cert(data: bytes) -&gt; x509.Certificate</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Load a certificate from DER, falling back to PEM.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _load_cert(data: bytes) -&gt; x509.Certificate:
+    """Load a certificate from DER, falling back to PEM."""
+    try:
+        return x509.load_der_x509_certificate(data)
+    except ValueError:
+        return x509.load_pem_x509_certificate(data)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.scrape_common.build_ca_bundle" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">build_ca_bundle</span>
+
+
+<a href="#scrape_data.scrape_common.build_ca_bundle" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">build_ca_bundle(host: str, path: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Write a CA bundle for <code>host</code> to <code>path</code> and return the path.</p>
+<p>The bundle is certifi's roots plus every intermediate reachable by walking
+the AIA "CA Issuers" links up from the server's leaf certificate (at most
+three levels). Fetching the leaf here does not verify it -- that is fine,
+because the bundle only ADDS intermediates; the real request that uses it
+still has to chain up to one of certifi's trusted roots.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def build_ca_bundle(host: str, path: str) -&gt; str:
+    """
+    Write a CA bundle for ``host`` to ``path`` and return the path.
+
+    The bundle is certifi's roots plus every intermediate reachable by walking
+    the AIA "CA Issuers" links up from the server's leaf certificate (at most
+    three levels). Fetching the leaf here does not verify it -- that is fine,
+    because the bundle only ADDS intermediates; the real request that uses it
+    still has to chain up to one of certifi's trusted roots.
+    """
+    leaf_pem = ssl.get_server_certificate((host, 443), timeout=TIMEOUT)
+    cert = x509.load_pem_x509_certificate(leaf_pem.encode())
+
+    extra: list[str] = []
+    for _ in range(3):
+        url = _ca_issuer_url(cert)
+        if not url or cert.issuer == cert.subject:
+            break
+        resp = requests.get(url, timeout=TIMEOUT)
+        resp.raise_for_status()
+        cert = _load_cert(resp.content)
+        extra.append(cert.public_bytes(Encoding.PEM).decode())
+
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(certifi.where(), encoding="utf-8") as f:
+        base = f.read()
+    tmp = f"{path}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(base + "\n" + "\n".join(extra))
+    os.replace(tmp, path)  # never leave a half-written bundle behind
+    return path</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.scrape_common.make_session" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">make_session</span>
+
+
+<a href="#scrape_data.scrape_common.make_session" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">make_session(bundle_path: str, host: str = HOST) -&gt; requests.Session</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>A <code>requests</code> session with the bot's User-Agent that verifies <code>host</code>.</p>
+<p>Tries the system/certifi defaults first (in case the site fixes its
+chain), then the downloaded-intermediate bundle. Raises if neither
+verifies; there is no unverified fallback.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def make_session(bundle_path: str, host: str = HOST) -&gt; requests.Session:
+    """
+    A ``requests`` session with the bot's User-Agent that verifies ``host``.
+
+    Tries the system/certifi defaults first (in case the site fixes its
+    chain), then the downloaded-intermediate bundle. Raises if neither
+    verifies; there is no unverified fallback.
+    """
+    s = requests.Session()
+    s.headers.update({"User-Agent": USER_AGENT})
+    try:
+        s.get(f"https://{host}/", timeout=TIMEOUT).raise_for_status()
+        return s
+    except requests.exceptions.SSLError:
+        pass
+    s.verify = build_ca_bundle(host, bundle_path)
+    s.get(f"https://{host}/", timeout=TIMEOUT).raise_for_status()
+    return s</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.scrape_common.fetch" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">fetch</span>
+
+
+<a href="#scrape_data.scrape_common.fetch" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">fetch(session: Session, url: str, log=print) -&gt; requests.Response</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>GET <code>url</code> with retries.</p>
+<p>Retries connection errors, timeouts and HTTP errors up to MAX_RETRIES
+times, <code>DELAY</code> seconds apart, then re-raises the last error. An
+<code>SSLError</code> is raised at once: retrying cannot fix a certificate.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def fetch(session: requests.Session, url: str, log=print) -&gt; requests.Response:
+    """
+    GET ``url`` with retries.
+
+    Retries connection errors, timeouts and HTTP errors up to MAX_RETRIES
+    times, ``DELAY`` seconds apart, then re-raises the last error. An
+    ``SSLError`` is raised at once: retrying cannot fix a certificate.
+    """
+    last_err: Exception | None = None
+    for attempt in range(1, MAX_RETRIES + 1):
+        try:
+            r = session.get(url, timeout=TIMEOUT)
+            r.raise_for_status()
+            return r
+        except requests.exceptions.SSLError:
+            raise
+        except requests.RequestException as e:
+            last_err = e
+            log(f"Attempt {attempt}/{MAX_RETRIES} failed for {url}: {e}")
+            if attempt &lt; MAX_RETRIES:
+                time.sleep(DELAY)
+    assert last_err is not None
+    raise last_err</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.scrape_common.clean_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">clean_text</span>
+
+
+<a href="#scrape_data.scrape_common.clean_text" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">clean_text(value: str | None) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Collapse whitespace (including non-breaking spaces); None for empty.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/scrape_common.py</code></summary>
+              <pre class="highlight"><code class="language-python">def clean_text(value: str | None) -&gt; str | None:
+    """Collapse whitespace (including non-breaking spaces); None for empty."""
+    if value is None:
+        return None
+    text = " ".join(value.replace("\xa0", " ").split())
+    return text or None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../process_staff_json_files/" class="btn btn-neutral float-left" title="process_staff_json_files"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../staff_data_scraping_new_website/" class="btn btn-neutral float-right" title="staff_data_scraping_new_website">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../process_staff_json_files/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../staff_data_scraping_new_website/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/api/fast_api/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>fast_api - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "fast_api";
+        var mkdocs_page_input_path = "reference/backend/api/fast_api.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/api/fast_api/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >api</a>
+    <ul class="current">
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">fast_api</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.log">log</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.router">router</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.auth_rooter">auth_rooter</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.doc_router">doc_router</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.prompt_router">prompt_router</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.config_router">config_router</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.play_router">play_router</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.admin_router">admin_router</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.public_router">public_router</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api._slots">_slots</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api._hits">_hits</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api._hits_lock">_hits_lock</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api._PUBLIC_SOURCE_FIELDS">_PUBLIC_SOURCE_FIELDS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.login">login</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.logout">logout</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.me">me</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.list_documents">list_documents</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api._ingest">_ingest</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.upload_document">upload_document</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.get_document">get_document</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.update_document">update_document</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.set_document_selected">set_document_selected</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.reindex_document">reindex_document</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.list_chunks">list_chunks</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.delete_document">delete_document</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.list_prompts">list_prompts</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.get_prompt">get_prompt</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.upsert_prompt">upsert_prompt</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.read_retrieval_config">read_retrieval_config</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.read_retrieval_presets">read_retrieval_presets</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.write_retrieval_config">write_retrieval_config</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.read_extractors">read_extractors</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.read_config">read_config</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.write_config">write_config</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.read_source_refresh">read_source_refresh</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.run_source_refresh">run_source_refresh</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.list_sources">list_sources</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.list_admin_accounts">list_admin_accounts</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.create_admin_account">create_admin_account</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.delete_admin_account">delete_admin_account</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.playground_query">playground_query</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.sse">sse</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.playground_query_stream">playground_query_stream</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api._acquire_slot">_acquire_slot</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api._client_ip">_client_ip</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api._rate_limit">_rate_limit</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api._public_source">_public_source</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.public_chat_stream">public_chat_stream</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#api.fast_api.public_chat">public_chat</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">api</li>
+      <li class="breadcrumb-item active">fast_api</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/api/fast_api.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="apifast_api"><code>api.fast_api</code><a class="headerlink" href="#apifast_api" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>HTTP API routes.</p>
+<p>Routers and who may call them:</p>
+<p>=================  ==============  =============================================
+Prefix             Guard           Purpose
+=================  ==============  =============================================
+<code>/auth</code>          none / staff    login, logout, current user
+<code>/documents</code>     staff           upload, list, edit, reindex, delete documents
+<code>/prompts</code>       staff           read and save prompt templates
+<code>/config</code>        staff           chunking + retrieval settings, extractors,
+                                  daily source refresh (status / run now)
+<code>/playground</code>    staff           test questions against the live pipeline
+<code>/admins</code>        admin           manage admin/editor accounts
+<code>/chat</code>          public          website widget; rate-limited and capped
+=================  ==============  =============================================</p>
+<p>"staff" means an admin or an editor. Guards are set on the router itself, so a
+route added to a router automatically gets its protection.</p>
+<p>Streaming endpoints answer with Server-Sent Events built by <code>sse()</code>; the
+event sequence is <code>[status] -&gt; sources -&gt; token* -&gt; done | error</code>.</p>
+<p>Business logic lives in <code>funcs</code> (not in this file); routes only validate,
+translate errors into HTTP status codes, and schedule background work.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="api.fast_api.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#api.fast_api.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="api.fast_api.router" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">router</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#api.fast_api.router" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">router = APIRouter()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="api.fast_api.auth_rooter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">auth_rooter</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#api.fast_api.auth_rooter" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">auth_rooter = APIRouter(prefix='/auth', tags=['auth'])</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="api.fast_api.doc_router" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">doc_router</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#api.fast_api.doc_router" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">doc_router = APIRouter(prefix='/documents', tags=['documents'], dependencies=[Depends(require_staff)])</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="api.fast_api.prompt_router" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">prompt_router</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#api.fast_api.prompt_router" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">prompt_router = APIRouter(prefix='/prompts', tags=['prompts'], dependencies=[Depends(require_staff)])</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="api.fast_api.config_router" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">config_router</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#api.fast_api.config_router" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">config_router = APIRouter(prefix='/config', tags=['config'], dependencies=[Depends(require_staff)])</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="api.fast_api.play_router" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">play_router</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#api.fast_api.play_router" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">play_router = APIRouter(prefix='/playground', tags=['playground'], dependencies=[Depends(require_staff)])</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="api.fast_api.admin_router" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">admin_router</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#api.fast_api.admin_router" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">admin_router = APIRouter(prefix='/admins', tags=['admins'], dependencies=[Depends(require_admin)])</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="api.fast_api.public_router" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">public_router</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#api.fast_api.public_router" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">public_router = APIRouter(prefix='/chat', tags=['public-chat'])</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="api.fast_api._slots" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_slots</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#api.fast_api._slots" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_slots = BoundedSemaphore(settings.PUBLIC_MAX_CONCURRENT)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="api.fast_api._hits" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_hits</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#api.fast_api._hits" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_hits: dict[str, deque[float]] = defaultdict(deque)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="api.fast_api._hits_lock" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_hits_lock</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#api.fast_api._hits_lock" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_hits_lock = Lock()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="api.fast_api._PUBLIC_SOURCE_FIELDS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_PUBLIC_SOURCE_FIELDS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#api.fast_api._PUBLIC_SOURCE_FIELDS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_PUBLIC_SOURCE_FIELDS = ('node_id', 'title', 'kind', 'document_name', 'section', 'pages', 'url', 'course_code', 'text')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.login" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">login</span>
+
+
+<a href="#api.fast_api.login" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">login(data: UserCredentials, response: Response)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Sign in with username and password.</p>
+<p>On success: creates a JWT (claims <code>sub</code>, <code>role</code>, <code>email</code>), stores it
+as a server-side session row, and sets it as an HttpOnly cookie.</p>
+<p>Returns the user's details. Errors: 401 (or the code <code>funcs.login_user</code>
+returns) on bad credentials.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@auth_rooter.post('/login', response_model=models.UserDetails)
+def login(data: models.UserCredentials, response: Response):
+    """
+    Sign in with username and password.
+
+    On success: creates a JWT (claims ``sub``, ``role``, ``email``), stores it
+    as a server-side session row, and sets it as an HttpOnly cookie.
+
+    Returns the user's details. Errors: 401 (or the code ``funcs.login_user``
+    returns) on bad credentials.
+    """
+    auth_res = funcs.login_user(username=data.username, password=data.password)
+    # FIX: HTTPException takes `status_code`, not `error_code` -- so a failed
+    # login raised TypeError (500) instead of returning 401.
+    if isinstance(auth_res, models.ErrorMessage):
+        raise HTTPException(status_code=auth_res.error_code, detail=auth_res.error_message)
+
+    access_token, expires = create_access_token(
+        {'sub': auth_res.username, 'role': auth_res.role, 'email': auth_res.email}
+    )
+    # FIX: funcs.create_token is (session, username, token, expires_at) and
+    # `token` was not being passed -- so EVERY SUCCESSFUL login raised
+    # TypeError. The session row was never written either, which means
+    # session_is_active() would have rejected the cookie even if it had.
+    funcs.create_token(username=auth_res.username, token=access_token, expires_at=expires)
+
+    response.set_cookie(
+        key=COOKIE_NAME,
+        value=access_token,
+        httponly=True,
+        secure=settings.COOKIE_SECURE,
+        samesite=settings.COOKIE_SAMESITE,
+        max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+        path='/'
+    )
+    return auth_res</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.logout" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">logout</span>
+
+
+<a href="#api.fast_api.logout" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">logout(token: str | None = Cookie(default=None, alias=COOKIE_NAME))</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Sign out: revoke the session server-side and delete the cookie.</p>
+<p>Always 204, also when there is no cookie, so the client can call it
+unconditionally.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@auth_rooter.post('/logout', status_code=status.HTTP_204_NO_CONTENT)
+def logout(token: str | None = Cookie(default=None, alias=COOKIE_NAME)):
+    """
+    Sign out: revoke the session server-side and delete the cookie.
+
+    Always 204, also when there is no cookie, so the client can call it
+    unconditionally.
+    """
+    # FIX: called as revoke_token(token=...) against a signature of
+    # (session, token_id) -&gt; TypeError. funcs.revoke_token now names the
+    # parameter `token` to match what it actually receives (a JWT string).
+    if token:
+        funcs.revoke_token(token=token)
+    response = Response(status_code=status.HTTP_204_NO_CONTENT)
+    response.delete_cookie(key=COOKIE_NAME, path='/')
+    return response</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.me" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">me</span>
+
+
+<a href="#api.fast_api.me" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">me(user: UserDetails = Depends(require_staff))</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Who is signed in. <code>require_staff</code>, not <code>require_admin</code>.</p>
+<p>auth_context calls this on every mount and treats any failure as "signed
+out". With <code>require_admin</code> an editor logged in successfully, got a cookie,
+and was then bounced straight back to the login page by ProtectedRoute --
+which looks precisely like a cookie that was never set, and sends you
+looking at set_cookie instead of here.</p>
+<p>It was missed when the other routers moved to require_staff because
+auth_rooter has no router-level dependency; this is the only route on it
+that guards anything.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@auth_rooter.get('/me', response_model=models.UserDetails)
+def me(user: models.UserDetails = Depends(require_staff)):
+    """
+    Who is signed in. `require_staff`, not `require_admin`.
+
+    auth_context calls this on every mount and treats any failure as "signed
+    out". With `require_admin` an editor logged in successfully, got a cookie,
+    and was then bounced straight back to the login page by ProtectedRoute --
+    which looks precisely like a cookie that was never set, and sends you
+    looking at set_cookie instead of here.
+
+    It was missed when the other routers moved to require_staff because
+    auth_rooter has no router-level dependency; this is the only route on it
+    that guards anything.
+    """
+    return user</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.list_documents" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">list_documents</span>
+
+
+<a href="#api.fast_api.list_documents" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">list_documents(index_name: str | None = Query(default=None))</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>List documents, optionally only those of one logical <code>index_name</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@doc_router.get('', response_model=list[models.Doc])
+@doc_router.get('/', response_model=list[models.Doc], include_in_schema=False)
+def list_documents(index_name: str | None = Query(default=None)):
+    """List documents, optionally only those of one logical ``index_name``."""
+    return funcs.get_doc_index(index_name=index_name)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api._ingest" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_ingest</span>
+
+
+<a href="#api.fast_api._ingest" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ingest(document_id: UUID) -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Background task: chunk, embed and index one document.</p>
+<p>Moves the document to 'processing', builds its chunks, and on any error
+marks it 'failed' with the error text, so the UI shows a failure instead of
+an endless spinner. Never raises: it runs after the response was sent.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _ingest(document_id: UUID) -&gt; None:
+    """
+    Background task: chunk, embed and index one document.
+
+    Moves the document to 'processing', builds its chunks, and on any error
+    marks it 'failed' with the error text, so the UI shows a failure instead of
+    an endless spinner. Never raises: it runs after the response was sent.
+    """
+    try:
+        # FIX: was models.DocStatus.PROCESSING.value. models.DocStatus is a
+        # typing Literal, not an Enum, so that was an AttributeError on the
+        # first line -- and because this runs in a BackgroundTask, the upload
+        # still returned 201 while the document sat at 'pending' forever with
+        # no error recorded. That is the indefinite spinner in the UI.
+        funcs.set_doc_status(document_id=document_id, status=DocumentStatus.PROCESSING.value)
+        n = funcs.create_doc_chunks(document_id=document_id)
+        # FIX: print() does not do %-formatting; this printed the literal
+        # format string followed by a tuple.
+        log.info("Indexed document %s (%d chunks)", document_id, n)
+    except Exception as exc:
+        log.exception("Indexing failed for %s", document_id)
+        funcs.set_doc_status(
+            document_id=document_id,
+            status=DocumentStatus.FAILED.value,
+            error_message=str(exc)
+        )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.upload_document" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">upload_document</span>
+
+
+<a href="#api.fast_api.upload_document" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">upload_document(background: BackgroundTasks, file: UploadFile = File(...), name: str | None = Form(default=None), index_name: str | None = Form(default='default'), link: str | None = Form(default=None), description: str | None = Form(default=None), selected: bool = Form(default=True))</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Upload a document (multipart form) and queue it for indexing.</p>
+<p>Steps: save the file, check text can be extracted from it, insert the
+document row as 'pending', then index it in a background task. Poll
+<code>GET /documents/{id}</code> to see it become 'ready' or 'failed'.</p>
+<p>Returns 201 with the new document; 422 if the file is rejected (too
+large, unsupported type, nothing extractable).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@doc_router.post('', response_model=models.Doc, status_code=status.HTTP_201_CREATED)
+def upload_document(
+    background: BackgroundTasks,
+    file: UploadFile = File(...),
+    name: str | None = Form(default=None),
+    index_name: str | None = Form(default='default'),
+    link: str | None = Form(default=None),
+    description: str | None = Form(default=None),
+    selected: bool = Form(default=True)
+):
+    """
+    Upload a document (multipart form) and queue it for indexing.
+
+    Steps: save the file, check text can be extracted from it, insert the
+    document row as 'pending', then index it in a background task. Poll
+    ``GET /documents/{id}`` to see it become 'ready' or 'failed'.
+
+    Returns 201 with the new document; 422 if the file is rejected (too
+    large, unsupported type, nothing extractable).
+    """
+    # Trimmed to None rather than kept as '': an empty string and "no
+    # description" are the same thing to every reader, and storing both means
+    # every consumer has to check for two falsy values instead of one.
+    description = (description or "").strip() or None
+
+    document = Document(
+        name=name or file.filename,
+        type=(file.filename or "").rsplit(".", 1)[-1].lower(),
+        index_name=index_name or 'default',
+        link=link,
+        description=description,
+        selected=selected
+    )
+
+    saved = None
+    try:
+        saved = save_upload(file.file, file.filename or 'upload', document.id)
+        verify_extractable(saved['storage_path'])
+    except UploadRejected as exc:
+        # FIX: a rejected file was left on disk (save_upload had already written it).
+        if saved:
+            delete_file(saved['storage_path'])
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+    finally:
+        file.file.close()
+
+    document.storage_path = saved['storage_path']
+    document.checksum = saved['checksum']
+    document.size_bytes = saved['size_bytes']
+    document.type = saved['type']
+    try:
+        created = funcs.create_doc(document=document)
+    except Exception:
+        # FIX: a failed insert left an orphaned upload on disk.
+        delete_file(document.storage_path)
+        raise
+    background.add_task(_ingest, created.id)
+    return created</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.get_document" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_document</span>
+
+
+<a href="#api.fast_api.get_document" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">get_document(document_id: UUID)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One document by id; 404 if it does not exist.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@doc_router.get('/{document_id}', response_model=models.Doc)
+def get_document(document_id: UUID):
+    """One document by id; 404 if it does not exist."""
+    doc = funcs.get_doc(document_id=document_id)
+    if doc is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found")
+    return doc</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.update_document" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">update_document</span>
+
+
+<a href="#api.fast_api.update_document" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">update_document(document_id: UUID, payload: DocUpdate)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Edit a document's details (name, index, link, description, selected).</p>
+<p>Only fields present in the body change. Does not reindex. 404 if missing.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@doc_router.patch('/{document_id}', response_model=models.Doc)
+def update_document(document_id: UUID, payload: models.DocUpdate):
+    """
+    Edit a document's details (name, index, link, description, selected).
+
+    Only fields present in the body change. Does not reindex. 404 if missing.
+    """
+    fields = payload.model_dump(exclude_unset=True)
+    # Same rule as the upload route: an empty description is no description.
+    if "description" in fields:
+        fields["description"] = (fields["description"] or "").strip() or None
+    doc = funcs.update_doc(document_id=document_id, **fields)
+    if doc is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found")
+    return doc</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.set_document_selected" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">set_document_selected</span>
+
+
+<a href="#api.fast_api.set_document_selected" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">set_document_selected(document_id: UUID, payload: DocSelect)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Include (true) or exclude (false) a document from retrieval; 404 if missing.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@doc_router.patch('/{document_id}/selected', response_model=models.Doc)
+def set_document_selected(document_id: UUID, payload: models.DocSelect):
+    """Include (true) or exclude (false) a document from retrieval; 404 if missing."""
+    # FIX: payload.select -&gt; payload.selected, matching both the corrected
+    # DocSelect model and what the frontend actually sends.
+    doc = funcs.set_doc_selected(document_id=document_id, selected=payload.selected)
+    if doc is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found")
+    return doc</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.reindex_document" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">reindex_document</span>
+
+
+<a href="#api.fast_api.reindex_document" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">reindex_document(document_id: UUID, background: BackgroundTasks)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Throw away a document's chunks and index it again from the stored file.</p>
+<p>The document goes back to 'pending' with zero chunks and the work runs in
+the background. Returns 202; 404 if the document does not exist.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@doc_router.post('/{document_id}/reindex', response_model=models.Doc, status_code=status.HTTP_202_ACCEPTED)
+def reindex_document(document_id: UUID, background: BackgroundTasks):
+    """
+    Throw away a document's chunks and index it again from the stored file.
+
+    The document goes back to 'pending' with zero chunks and the work runs in
+    the background. Returns 202; 404 if the document does not exist.
+    """
+    doc = funcs.get_doc(document_id=document_id)
+    if doc is None: raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found")
+    funcs.del_doc_chunks(document_id=document_id)
+    updated = funcs.set_doc_status(
+        document_id=document_id,
+        status = DocumentStatus.PENDING.value,
+        error_message='',
+        n_chunks = 0
+    )    
+    background.add_task(_ingest, document_id)
+    return updated or doc</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.list_chunks" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">list_chunks</span>
+
+
+<a href="#api.fast_api.list_chunks" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">list_chunks(document_id: UUID)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The chunks of a document, in document order.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@doc_router.get('/{document_id}/chunks', response_model=list[models.Chunk])
+def list_chunks(document_id: UUID):
+    """The chunks of a document, in document order."""
+    return funcs.get_doc_chunks(document_id=document_id)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.delete_document" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">delete_document</span>
+
+
+<a href="#api.fast_api.delete_document" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">delete_document(document_id: UUID)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Delete a document and its chunks. 204 on success, 404 if missing.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@doc_router.delete('/{document_id}', status_code=status.HTTP_204_NO_CONTENT)
+def delete_document(document_id: UUID):
+    """Delete a document and its chunks. 204 on success, 404 if missing."""
+    if not funcs.delete_doc(document_id=document_id):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Document not found")
+    return Response(status_code=status.HTTP_204_NO_CONTENT)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.list_prompts" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">list_prompts</span>
+
+
+<a href="#api.fast_api.list_prompts" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">list_prompts()</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>All prompt templates.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@prompt_router.get('', response_model=list[models.Prompt])
+def list_prompts():
+    """All prompt templates."""
+    return funcs.get_prompts()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.get_prompt" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">get_prompt</span>
+
+
+<a href="#api.fast_api.get_prompt" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">get_prompt(prompt_type: str)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The template of one prompt type; 404 if it was never saved.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@prompt_router.get('/{prompt_type}', response_model=models.Prompt)
+def get_prompt(prompt_type: str):
+    """The template of one prompt type; 404 if it was never saved."""
+    prompt = funcs.get_prompt(prompt_type=prompt_type)
+    if prompt is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Prompt not found")
+    return prompt</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.upsert_prompt" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">upsert_prompt</span>
+
+
+<a href="#api.fast_api.upsert_prompt" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">upsert_prompt(payload: PromptUpsert)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Create or replace the template of a prompt type.</p>
+<p>422 if the type is unknown or the text lacks a placeholder that type
+requires (see <code>REQUIRED_PLACEHOLDERS</code>).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@prompt_router.put('', response_model=models.Prompt)
+def upsert_prompt(payload: models.PromptUpsert):
+    """
+    Create or replace the template of a prompt type.
+
+    422 if the type is unknown or the text lacks a placeholder that type
+    requires (see ``REQUIRED_PLACEHOLDERS``).
+    """
+    # A template missing {retrieved_context} silently produces an ungrounded
+    # assistant -- fluent, confident, and answering from the model's own
+    # knowledge. Reject it here rather than discover it in production.
+    if payload.type not in REQUIRED_PLACEHOLDERS:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
+            f"Unknown prompt type: {payload.type!r}"
+        )
+    missing = sorted(
+        p for p in REQUIRED_PLACEHOLDERS.get(payload.type, set())
+        if p not in payload.context
+    )
+    if missing:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT,
+            f"The prompt must contain {', '.join(missing)}"
+        )
+    return funcs.upsert_prompt(prompt_type=payload.type, context=payload.context)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.read_retrieval_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_retrieval_config</span>
+
+
+<a href="#api.fast_api.read_retrieval_config" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">read_retrieval_config()</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The current retrieval rules and their preset name.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@config_router.get("/retrieval", response_model=models.RetrievalConfig)
+def read_retrieval_config():
+    """The current retrieval rules and their preset name."""
+    return funcs.get_retrieval_config()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.read_retrieval_presets" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_retrieval_presets</span>
+
+
+<a href="#api.fast_api.read_retrieval_presets" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">read_retrieval_presets()</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Starting points: <code>generic</code> (no domain rules) and shipped corpora.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@config_router.get("/retrieval/presets", response_model=dict[str, dict])
+def read_retrieval_presets():
+    """Starting points: `generic` (no domain rules) and shipped corpora."""
+    return rules_mod.PRESETS</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.write_retrieval_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">write_retrieval_config</span>
+
+
+<a href="#api.fast_api.write_retrieval_config" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">write_retrieval_config(payload: RetrievalConfigUpdate)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Save new retrieval rules. 422 with the parser's message if they are invalid.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@config_router.put("/retrieval", response_model=models.RetrievalConfig)
+def write_retrieval_config(payload: models.RetrievalConfigUpdate):
+    """Save new retrieval rules. 422 with the parser's message if they are invalid."""
+    try:
+        rules_mod.parse(payload.rules)
+    except rules_mod.RuleError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+    return funcs.update_retrieval_config(rules=payload.rules, preset=payload.preset)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.read_extractors" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_extractors</span>
+
+
+<a href="#api.fast_api.read_extractors" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">read_extractors()</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Which document conversion tools this machine actually has.</p>
+<p>FIX: this imported <code>doc_parsing.extractors</code>, a module that does not exist
+in the project, so every call failed with ImportError (500). It now
+reports the configured backend and checks the real dependencies directly:
+docling (tier-2 conversion and routing), pdfplumber (table geometry, the
+study guide) and the <code>pdftotext</code> binary from poppler (study guide layout).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@config_router.get("/extractors", response_model=dict[str, object])
+def read_extractors():
+    """
+    Which document conversion tools this machine actually has.
+
+    FIX: this imported `doc_parsing.extractors`, a module that does not exist
+    in the project, so every call failed with ImportError (500). It now
+    reports the configured backend and checks the real dependencies directly:
+    docling (tier-2 conversion and routing), pdfplumber (table geometry, the
+    study guide) and the `pdftotext` binary from poppler (study guide layout).
+    """
+    import importlib.util
+    import shutil
+
+    available = {
+        "docling": importlib.util.find_spec("docling") is not None,
+        "pdfplumber": importlib.util.find_spec("pdfplumber") is not None,
+        "pdftotext": shutil.which("pdftotext") is not None,
+    }
+    return {
+        "configured": settings.DOC_BACKEND,
+        "available": available,
+        # The tier-1 parsers ignore DOC_BACKEND by design; saying so here
+        # saves someone changing it and wondering why the study guide is
+        # unchanged.
+        "applies_to": "generic (tier-2) documents only",
+    }</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.read_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_config</span>
+
+
+<a href="#api.fast_api.read_config" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">read_config()</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The chunking configuration (created with defaults on first read).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@config_router.get("", response_model=models.Config)
+def read_config():
+    """The chunking configuration (created with defaults on first read)."""
+    return funcs.get_chunking_config()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.write_config" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">write_config</span>
+
+
+<a href="#api.fast_api.write_config" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">write_config(payload: ConfigUpdate, background: BackgroundTasks, reindex: bool = Query(True, description='Re-chunk every document with the new settings'))</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Save the chunking configuration.</p>
+<p>With <code>?reindex=true</code> (the default) every document is re-ingested in the
+background, so the whole index uses the same chunk settings. 422 if the
+values are inconsistent (see <code>ConfigUpdate.validated</code>).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@config_router.put("", response_model=models.Config)
+def write_config(
+    payload: models.ConfigUpdate,
+    background: BackgroundTasks,
+    reindex: bool = Query(True, description="Re-chunk every document with the new settings"),
+):
+    """
+    Save the chunking configuration.
+
+    With ``?reindex=true`` (the default) every document is re-ingested in the
+    background, so the whole index uses the same chunk settings. 422 if the
+    values are inconsistent (see ``ConfigUpdate.validated``).
+    """
+    try:
+        payload.validated()
+    except ValueError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+
+    # FIX: funcs.update_chunking_config was (session, config: ChunkingConfig)
+    # and this called it with **payload.model_dump() -&gt; TypeError on every
+    # save. funcs now takes the individual fields, which is what this call
+    # site always assumed.
+    config = funcs.update_chunking_config(**payload.model_dump())
+    if reindex:
+        # Existing chunks were produced under the old settings; leaving them
+        # in the index means retrieval mixes two chunk sizes.
+        for document_id in funcs.all_document_ids():
+            background.add_task(_ingest, document_id)
+    return config</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.read_source_refresh" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_source_refresh</span>
+
+
+<a href="#api.fast_api.read_source_refresh" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">read_source_refresh()</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>State of the daily website/staff refresh: whether it is enabled, its time
+and time zone, the next scheduled run, whether a run is in progress, and
+the report of the last run (per source: created / updated / unchanged /
+failed, with added/updated/removed/kept record counts).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@config_router.get('/source-refresh')
+def read_source_refresh():
+    """
+    State of the daily website/staff refresh: whether it is enabled, its time
+    and time zone, the next scheduled run, whether a run is in progress, and
+    the report of the last run (per source: created / updated / unchanged /
+    failed, with added/updated/removed/kept record counts).
+    """
+    return source_refresh.status()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.run_source_refresh" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">run_source_refresh</span>
+
+
+<a href="#api.fast_api.run_source_refresh" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">run_source_refresh()</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Start a refresh now, in the background, instead of waiting for the
+scheduled time. 202 with the current state; 409 if a run is in progress.
+Poll <code>GET /config/source-refresh</code> for the result.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@config_router.post('/source-refresh', status_code=status.HTTP_202_ACCEPTED)
+def run_source_refresh():
+    """
+    Start a refresh now, in the background, instead of waiting for the
+    scheduled time. 202 with the current state; 409 if a run is in progress.
+    Poll ``GET /config/source-refresh`` for the result.
+    """
+    if not source_refresh.trigger_now():
+        raise HTTPException(status.HTTP_409_CONFLICT, "A source refresh is already running")
+    return source_refresh.status()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.list_sources" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">list_sources</span>
+
+
+<a href="#api.fast_api.list_sources" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">list_sources()</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Chunk count per source name, for the playground scope panel.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@play_router.get("/sources", response_model=dict[str, int])
+def list_sources():
+    """Chunk count per source name, for the playground scope panel."""
+    return funcs.retrieval_sources()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.list_admin_accounts" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">list_admin_accounts</span>
+
+
+<a href="#api.fast_api.list_admin_accounts" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">list_admin_accounts()</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Existing accounts, so the screen can show who already has access.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@admin_router.get('', response_model=list[models.UserDetails])
+@admin_router.get('/', response_model=list[models.UserDetails], include_in_schema=False)
+def list_admin_accounts():
+    """Existing accounts, so the screen can show who already has access."""
+    return funcs.list_admins()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.create_admin_account" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">create_admin_account</span>
+
+
+<a href="#api.fast_api.create_admin_account" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">create_admin_account(payload: AdminCreate, actor: UserDetails = Depends(require_admin))</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Create a new administrator.</p>
+<p><code>actor</code> comes from the cookie rather than the body: who performed this is
+not something the caller gets to assert. It is logged, because creating an
+account with full access is worth an audit line.</p>
+<p>Both paths are registered for the same reason as /documents: the frontend
+posts without a trailing slash and lists with one, and a 307 on a POST
+drops the body on some clients.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@admin_router.post('', response_model=models.UserDetails,
+                   status_code=status.HTTP_201_CREATED)
+@admin_router.post('/', response_model=models.UserDetails,
+                   status_code=status.HTTP_201_CREATED, include_in_schema=False)
+def create_admin_account(payload: models.AdminCreate,
+                         actor: models.UserDetails = Depends(require_admin)):
+    """
+    Create a new administrator.
+
+    `actor` comes from the cookie rather than the body: who performed this is
+    not something the caller gets to assert. It is logged, because creating an
+    account with full access is worth an audit line.
+
+    Both paths are registered for the same reason as /documents: the frontend
+    posts without a trailing slash and lists with one, and a 307 on a POST
+    drops the body on some clients.
+    """
+    result = funcs.create_admin(
+        username=payload.username,
+        email=payload.email,
+        password=payload.password,
+        role=payload.role,
+    )
+    if isinstance(result, models.ErrorMessage):
+        raise HTTPException(status_code=result.error_code,
+                            detail=result.error_message)
+    log.info("Admin %r created account %r", actor.username, result.username)
+    return result</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.delete_admin_account" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">delete_admin_account</span>
+
+
+<a href="#api.fast_api.delete_admin_account" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">delete_admin_account(username: str, actor: UserDetails = Depends(require_admin))</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Delete an administrator or editor.</p>
+<p><code>actor</code> comes from the cookie, so "who is deleting" cannot be spoofed by
+the caller, and it is what the self-deletion guard compares against.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@admin_router.delete('/{username}', status_code=status.HTTP_204_NO_CONTENT)
+def delete_admin_account(username: str,
+                         actor: models.UserDetails = Depends(require_admin)):
+    """
+    Delete an administrator or editor.
+
+    `actor` comes from the cookie, so "who is deleting" cannot be spoofed by
+    the caller, and it is what the self-deletion guard compares against.
+    """
+    result = funcs.delete_user(username=username, actor=actor.username)
+    if result is not None:
+        raise HTTPException(status_code=result.error_code,
+                            detail=result.error_message)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.playground_query" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">playground_query</span>
+
+
+<a href="#api.fast_api.playground_query" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">playground_query(payload: PlaygroundRequest)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Answer a question with the live pipeline and return answer + sources.</p>
+<p>For staff testing. 502 with the error text if anything in retrieval or
+generation fails.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@play_router.post("/query", response_model=models.PlaygroundResponse)
+def playground_query(payload: models.PlaygroundRequest):
+    """
+    Answer a question with the live pipeline and return answer + sources.
+
+    For staff testing. 502 with the error text if anything in retrieval or
+    generation fails.
+    """
+    try:
+        # FIX: called with question=/top_n= against a signature of
+        # (session, query, top_k, ...) that was also missing @transactional.
+        # The whole chain now uses question/top_n end to end.
+        # FIX: was print("Payload", payload.history), which wrote every
+        # playground conversation to stdout.
+        log.debug("Playground query with %d history turns", len(payload.history))
+        result = funcs.run_playground(
+            question=payload.question,
+            history=[m.model_dump() for m in payload.history],
+            where=payload.where,
+            top_n=payload.top_n,
+        )
+
+    except Exception as exc:
+        log.exception("Playground query failed")
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, f"Query failed: {exc}") from exc
+    return result</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.sse" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">sse</span>
+
+
+<a href="#api.fast_api.sse" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">sse(event: str, data: dict) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Format one Server-Sent Event frame.</p>
+<p>Example: <code>sse("token", {"text": "Hi"})</code> -&gt;
+<code>'event: token\ndata: {"text": "Hi"}\n\n'</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">def sse(event:str, data: dict) -&gt; str:
+    """
+    Format one Server-Sent Event frame.
+
+    Example: ``sse("token", {"text": "Hi"})`` -&gt;
+    ``'event: token\\ndata: {"text": "Hi"}\\n\\n'``.
+    """
+    return f"event: {event}\ndata: {json.dumps(data)}\n\n"</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.playground_query_stream" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">playground_query_stream</span>
+
+
+<a href="#api.fast_api.playground_query_stream" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">playground_query_stream(payload: PlaygroundRequest)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Streamed version of <code>/playground/query</code> (<code>text/event-stream</code>).</p>
+<p>Retrieval runs BEFORE the stream opens, so a retrieval failure is a
+normal 502. After that, events are: <code>sources</code> (passages and the
+normalised question), <code>token</code> (one per generated piece), then <code>done</code>,
+or <code>error</code> if generation fails mid-way.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@play_router.post('/query/stream')
+def playground_query_stream(payload: models.PlaygroundRequest):
+    """
+    Streamed version of ``/playground/query`` (``text/event-stream``).
+
+    Retrieval runs BEFORE the stream opens, so a retrieval failure is a
+    normal 502. After that, events are: ``sources`` (passages and the
+    normalised question), ``token`` (one per generated piece), then ``done``,
+    or ``error`` if generation fails mid-way.
+    """
+    try:
+        prepared = funcs.prepare_playground(
+            question = payload.question,
+            history = [m.model_dump() for m in payload.history],
+            where = payload.where,
+            top_n = payload.top_n
+        )
+    except Exception as exc:
+        log.exception("Playground preparation failed")
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, f"Query failed: {exc}") from exc
+
+    def frames():
+        """Yield the SSE stream: the sources first, then answer tokens, then the end event."""
+        yield sse("sources", {
+            'sources': prepared['sources'],
+            'normalized_question': prepared['normalized_question']
+        })
+        try:
+            for delta in indexing.stream_answer(prepared):
+                yield sse('token', {'text': delta})
+        except Exception as exc:
+            log.exception("Playground generation failed mid-stream")
+            yield sse('error', {'detail': str(exc)})
+            return 
+        yield sse('done',{})
+
+    return StreamingResponse(
+        frames(), media_type='text/event-stream',
+        headers = {
+            "X-Accel-Buffering": "no",
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+        }
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api._acquire_slot" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_acquire_slot</span>
+
+
+<a href="#api.fast_api._acquire_slot" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_acquire_slot() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Take one generation slot without waiting.</p>
+<p>Raises 503 with <code>Retry-After: 15</code> when all slots are busy. The caller
+must release the slot (<code>_slots.release()</code>) when it is done.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _acquire_slot() -&gt; None:
+    """
+    Take one generation slot without waiting.
+
+    Raises 503 with ``Retry-After: 15`` when all slots are busy. The caller
+    must release the slot (``_slots.release()``) when it is done.
+    """
+    if not _slots.acquire(blocking=False):
+        log.warning("Public chat at capacity (%d in flight)", settings.PUBLIC_MAX_CONCURRENT)
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "Ο βοηθός εξυπηρετεί αυτή τη στιγμή πολλούς φοιτητές. "
+            "Δοκίμασε ξανά σε λίγο.",
+            headers={"Retry-After": "15"},
+        )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api._client_ip" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_client_ip</span>
+
+
+<a href="#api.fast_api._client_ip" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_client_ip(request: Request) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The caller's IP: first X-Forwarded-For entry if present, else the socket peer.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _client_ip(request: Request) -&gt; str:
+    """The caller's IP: first X-Forwarded-For entry if present, else the socket peer."""
+    # X-Forwarded-For is only trustworthy behind a proxy that sets it. If the
+    # app is ever exposed directly, a caller can forge this header and defeat
+    # the limit -- so terminate TLS behind nginx/Apache and let it rewrite the
+    # header.
+    forwarded = request.headers.get('x-forwarded-for')
+    if forwarded:
+        return forwarded.split(',')[0].strip()
+    return request.client.host if request.client else 'unknown'</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api._rate_limit" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_rate_limit</span>
+
+
+<a href="#api.fast_api._rate_limit" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_rate_limit(request: Request) -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Sliding-window rate limit per client IP.</p>
+<p>Allows <code>PUBLIC_RATE_LIMIT</code> requests per <code>PUBLIC_RATE_WINDOW_SECONDS</code>.
+Raises 429 with <code>Retry-After</code> (seconds until the oldest request leaves
+the window) when exceeded; otherwise records this request.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _rate_limit(request: Request) -&gt; None:
+    """
+    Sliding-window rate limit per client IP.
+
+    Allows ``PUBLIC_RATE_LIMIT`` requests per ``PUBLIC_RATE_WINDOW_SECONDS``.
+    Raises 429 with ``Retry-After`` (seconds until the oldest request leaves
+    the window) when exceeded; otherwise records this request.
+    """
+    now = time.monotonic()
+    window = settings.PUBLIC_RATE_WINDOW_SECONDS
+    limit = settings.PUBLIC_RATE_LIMIT
+
+    ip = _client_ip(request)
+    with _hits_lock:
+        bucket = _hits[ip]
+        while bucket and now - bucket[0] &gt; window:
+            bucket.popleft()
+        if len(bucket) &gt;= limit:
+            retry = int(window - (now - bucket[0])) + 1
+            log.warning("Rate limit hit for %s", ip)
+            raise HTTPException(
+                status.HTTP_429_TOO_MANY_REQUESTS,
+                f"Πολλά αιτήματα. Δοκίμασε ξανά σε {retry} δευτερόλεπτα.",
+                headers={"Retry-After": str(retry)},
+            )
+        bucket.append(now)
+
+        # Unbounded dict growth is a slow memory leak on a public endpoint.
+        # Swept here rather than on a timer so it needs no background task.
+        if len(_hits) &gt; 10_000:
+            stale = [k for k, v in _hits.items() if not v or now - v[-1] &gt; window * 4]
+            for k in stale:
+                del _hits[k]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api._public_source" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_public_source</span>
+
+
+<a href="#api.fast_api._public_source" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_public_source(source: dict) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Shape a source before it is sent to the public widget.</p>
+<p>Keeps only <code>_PUBLIC_SOURCE_FIELDS</code>. <code>source</code> (a server file path) is
+reduced to the bare file name, which the widget uses as a title fallback.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _public_source(source: dict) -&gt; dict:
+    """
+    Shape a source before it is sent to the public widget.
+
+    Keeps only ``_PUBLIC_SOURCE_FIELDS``. ``source`` (a server file path) is
+    reduced to the bare file name, which the widget uses as a title fallback.
+    """
+    shaped = {key: source.get(key) for key in _PUBLIC_SOURCE_FIELDS}
+    raw = source.get("source")
+    shaped["source"] = str(raw).replace("\\", "/").rsplit("/", 1)[-1] if raw else None
+    return shaped</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.public_chat_stream" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">public_chat_stream</span>
+
+
+<a href="#api.fast_api.public_chat_stream" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">public_chat_stream(payload: PublicQuery, request: Request)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Streamed answer for the website widget (<code>text/event-stream</code>).</p>
+<p>Rate limit and slot are checked first (429 / 503 as normal HTTP errors).
+Then the events are: <code>status</code> (sent immediately, before retrieval),
+<code>sources</code>, <code>token</code> per generated piece, and <code>done</code> -- or <code>error</code>
+with a Greek message if retrieval or generation fails. The slot is held
+until the stream ends or the visitor disconnects.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@public_router.post('/query/stream')
+def public_chat_stream(payload: models.PublicQuery, request: Request):
+    """
+    Streamed answer for the website widget (``text/event-stream``).
+
+    Rate limit and slot are checked first (429 / 503 as normal HTTP errors).
+    Then the events are: ``status`` (sent immediately, before retrieval),
+    ``sources``, ``token`` per generated piece, and ``done`` -- or ``error``
+    with a Greek message if retrieval or generation fails. The slot is held
+    until the stream ends or the visitor disconnects.
+    """
+    _rate_limit(request)
+    # Held until the stream finishes, not just until retrieval returns:
+    # generation is the part that occupies the model, and releasing early would
+    # let the cap count only retrieval.
+    _acquire_slot()
+
+    def frames():
+        """Yield the SSE stream for a public chat request and release the slot when it ends."""
+        try:
+            # Sent BEFORE retrieval, not after.
+            #
+            # Retrieval plus reranking can take half a minute, and until the
+            # first byte lands the client cannot distinguish "working" from
+            # "a proxy is buffering this stream". Ours concluded the latter,
+            # aborted, and retried against the non-streaming endpoint -- so
+            # every slow question ran the entire pipeline twice, concurrently,
+            # at double the cost.
+            #
+            # One frame up front removes the ambiguity: the connection is
+            # provably alive, so the client switches to its (much longer) idle
+            # timeout and waits.
+            yield sse("status", {"state": "searching"})
+
+            try:
+                prepared = funcs.prepare_playground(
+                    question=payload.question,
+                    history=[m.model_dump() for m in payload.history],
+                    where=None,
+                    top_n=settings.PUBLIC_TOP_K,
+                )
+            except Exception:
+                # Cannot be an HTTPException any more: the status line went out
+                # with the first frame, so failure has to travel as an event.
+                log.exception("Public chat preparation failed")
+                yield sse("error", {
+                    "detail": "Η υπηρεσία δεν είναι διαθέσιμη αυτή τη στιγμή.",
+                })
+                return
+
+            yield sse("sources", {
+                "sources": [_public_source(s) for s in prepared["sources"]],
+            })
+
+            try:
+                for delta in indexing.stream_answer(prepared):
+                    yield sse("token", {"text": delta})
+            except Exception:
+                log.exception("Public chat generation failed mid-stream")
+                yield sse("error", {"detail": "Η απάντηση διακόπηκε. Δοκίμασε ξανά."})
+                return
+
+            yield sse("done", {})
+        finally:
+            # finally, not a trailing release: if the visitor closes the tab
+            # mid-answer the generator is closed rather than exhausted, and a
+            # release placed after the last yield never runs. Leak one slot per
+            # abandoned request and the service stops accepting anyone.
+            _slots.release()
+
+    return StreamingResponse(
+        frames(),
+        media_type='text/event-stream',
+        headers={
+            "X-Accel-Buffering": "no",
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+        },
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="api.fast_api.public_chat" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">public_chat</span>
+
+
+<a href="#api.fast_api.public_chat" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">public_chat(payload: PublicQuery, request: Request)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Non-streaming fallback.</p>
+<p>Kept because some corporate proxies buffer text/event-stream into a single
+delivery, which makes the streaming endpoint look broken rather than slow.
+The widget falls back to this when no token arrives.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/api/fast_api.py</code></summary>
+              <pre class="highlight"><code class="language-python">@public_router.post('/query', response_model=models.PublicAnswer)
+def public_chat(payload: models.PublicQuery, request: Request):
+    """
+    Non-streaming fallback.
+
+    Kept because some corporate proxies buffer text/event-stream into a single
+    delivery, which makes the streaming endpoint look broken rather than slow.
+    The widget falls back to this when no token arrives.
+    """
+    _rate_limit(request)
+    _acquire_slot()
+
+    try:
+        result = funcs.run_playground(
+            question=payload.question,
+            history=[m.model_dump() for m in payload.history],
+            where=None,
+            top_n=settings.PUBLIC_TOP_K,
+        )
+    except Exception as exc:
+        log.exception("Public chat failed")
+        raise HTTPException(
+            status.HTTP_502_BAD_GATEWAY,
+            "Η υπηρεσία δεν είναι διαθέσιμη αυτή τη στιγμή.",
+        ) from exc
+    finally:
+        _slots.release()
+
+    result["sources"] = [_public_source(s) for s in result["sources"]]
+    return result</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../" class="btn btn-neutral float-left" title="Backend API Reference"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../models/" class="btn btn-neutral float-right" title="models">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../models/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/scrape_data/staff_data_scraping_new_website/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>staff_data_scraping_new_website - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "staff_data_scraping_new_website";
+        var mkdocs_page_input_path = "reference/backend/scrape_data/staff_data_scraping_new_website.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/scrape_data/staff_data_scraping_new_website/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >scrape_data</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">staff_data_scraping_new_website</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website.log">log</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website.TEACHING_URL">TEACHING_URL</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website.EMERITI_URL">EMERITI_URL</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website.ADMIN_URL">ADMIN_URL</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website.OUT_DIR">OUT_DIR</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website.BUNDLE_PATH">BUNDLE_PATH</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website.CATEGORIES">CATEGORIES</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website._LISTING_LABELS">_LISTING_LABELS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website._PLACEHOLDERS">_PLACEHOLDERS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website._BIO">_BIO</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website._EDUCATION">_EDUCATION</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website._HOURS">_HOURS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website._split_name">_split_name</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website._person">_person</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website._text">_text</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website.parse_profile">parse_profile</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website._profile_person">_profile_person</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website._scrape_teaching">_scrape_teaching</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website._scrape_emeriti">_scrape_emeriti</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website._scrape_admin">_scrape_admin</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website.scrape_staff">scrape_staff</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#scrape_data.staff_data_scraping_new_website.main">main</a>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">scrape_data</li>
+      <li class="breadcrumb-item active">staff_data_scraping_new_website</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/scrape_data/staff_data_scraping_new_website.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="scrape_datastaff_data_scraping_new_website"><code>scrape_data.staff_data_scraping_new_website</code><a class="headerlink" href="#scrape_datastaff_data_scraping_new_website" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Scrape the department's staff from the NEW website.</p>
+<p><code>scrape_staff(session)</code> is what the daily refresh (<code>funcs.source_refresh</code>)
+calls. It returns a <code>ScrapeResult</code> whose records are RAW person dicts
+(firstname, lastname, email, ... plus <code>staff_category</code>, <code>source</code> and a
+stable <code>key</code>); <code>process_staff_json_files.build_staff_result</code> turns them
+into the ingestion envelope.</p>
+<p>Groups scraped (<code>staff_category</code>):</p>
+<ul>
+<li>teaching staff listing (/didaktiko-prosopiko/): ΔΕΠ, ΕΔΙΠ and ΕΤΕΠ per
+  sector, plus the ΚΥΠΕΣ block at the end; each person has a profile page;</li>
+<li>emeritus professors (/omotimoi-kathigites/): a card grid, most without a
+  profile page (<code>href="#"</code>), in which case only the name is known;</li>
+<li>administrative staff (/dioikitiko-prosopiko/): cards on the listing itself.</li>
+</ul>
+<p>Failure handling: a profile that fails is reported in <code>failed_keys</code> and a
+listing that fails puts its categories in <code>failed_groups</code>, so the refresh
+keeps yesterday's version of them instead of deleting people.</p>
+<p>Run by hand from <code>backend/</code> to write one file per category::</p>
+<pre class="highlight"><code>python -m scrape_data.staff_data_scraping_new_website</code></pre>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.staff_data_scraping_new_website.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website.TEACHING_URL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">TEACHING_URL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.staff_data_scraping_new_website.TEACHING_URL" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">TEACHING_URL = f'https://{HOST}/didaktiko-prosopiko/'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website.EMERITI_URL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">EMERITI_URL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.staff_data_scraping_new_website.EMERITI_URL" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">EMERITI_URL = f'https://{HOST}/omotimoi-kathigites/'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website.ADMIN_URL" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ADMIN_URL</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.staff_data_scraping_new_website.ADMIN_URL" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">ADMIN_URL = f'https://{HOST}/dioikitiko-prosopiko/'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website.OUT_DIR" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">OUT_DIR</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.staff_data_scraping_new_website.OUT_DIR" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">OUT_DIR = './scrape_data/files/staff'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website.BUNDLE_PATH" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">BUNDLE_PATH</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.staff_data_scraping_new_website.BUNDLE_PATH" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">BUNDLE_PATH = os.path.join(OUT_DIR, 'ca_bundle_with_intermediate.pem')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website.CATEGORIES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">CATEGORIES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.staff_data_scraping_new_website.CATEGORIES" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">CATEGORIES = {'dep': 'Μέλη Διδακτικού Ερευνητικού Προσωπικού', 'edip': 'Μέλη Εργαστηριακού Διδακτικού Προσωπικού', 'etep': 'Μέλη Ειδικού Τεχνικού Εργαστηριακού Προσωπικού', 'kypes': 'Κέντρο Υπολογιστικών και Επικοινωνιακών Συστημάτων (ΚΥΠΕΣ)', 'omotimoi': 'Ομότιμοι Καθηγητές', 'administrative_staff': 'Διοικητικό Προσωπικό'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website._LISTING_LABELS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_LISTING_LABELS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.staff_data_scraping_new_website._LISTING_LABELS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_LISTING_LABELS = {'Μέλη ΔΕΠ': 'dep', 'Μέλη ΕΔΙΠ': 'edip', 'Μέλη ΕΤΕΠ': 'etep'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website._PLACEHOLDERS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_PLACEHOLDERS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.staff_data_scraping_new_website._PLACEHOLDERS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_PLACEHOLDERS = {'Πληροφορίες στο Πλήρες Βιογραφικό', 'Πληροφορίες στο CV'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website._BIO" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_BIO</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.staff_data_scraping_new_website._BIO" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_BIO = 'Βιογραφικό'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website._EDUCATION" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_EDUCATION</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.staff_data_scraping_new_website._EDUCATION" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_EDUCATION = 'Εκπαίδευση'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website._HOURS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_HOURS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#scrape_data.staff_data_scraping_new_website._HOURS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_HOURS = 'Ώρες γραφείου για φοιτητές'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website._split_name" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_split_name</span>
+
+
+<a href="#scrape_data.staff_data_scraping_new_website._split_name" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_split_name(name: str) -&gt; tuple[str | None, str | None]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The site prints "Surname Given-names": (firstname, lastname).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/staff_data_scraping_new_website.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _split_name(name: str) -&gt; tuple[str | None, str | None]:
+    """The site prints "Surname Given-names": (firstname, lastname)."""
+    parts = (name or "").split()
+    if not parts:
+        return None, None
+    return (" ".join(parts[1:]) or None), parts[0]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website._person" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_person</span>
+
+
+<a href="#scrape_data.staff_data_scraping_new_website._person" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_person(*, name: str, category_key: str, listing: str, link: str | None, **fields) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>A raw person dict in the shape process_staff_json_files expects.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/staff_data_scraping_new_website.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _person(*, name: str, category_key: str, listing: str, link: str | None,
+            **fields) -&gt; dict:
+    """A raw person dict in the shape process_staff_json_files expects."""
+    firstname, lastname = _split_name(name)
+    category = CATEGORIES[category_key]
+    person = {
+        "firstname": firstname,
+        "lastname": lastname,
+        "lab": None,
+        "google_scholar": None,
+        "email": None,
+        "telephone": None,
+        "contact_hours": None,
+        "description": None,
+        "office": None,
+        "personal_website": None,
+        "link": link or listing,
+        "member_title": None,
+        "courses": [],
+        "staff_category": category,
+        "source": listing,
+    }
+    person.update(fields)
+    person["key"] = staff_key(link=link, listing=listing, category=category,
+                              email=person.get("email"),
+                              name=f"{firstname or ''} {lastname or ''}")
+    return person</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website._text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_text</span>
+
+
+<a href="#scrape_data.staff_data_scraping_new_website._text" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_text(node) -&gt; str | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Cleaned text of a BeautifulSoup node, or None when the node is missing.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/staff_data_scraping_new_website.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _text(node) -&gt; str | None:
+    """Cleaned text of a BeautifulSoup node, or None when the node is missing."""
+    return clean_text(node.get_text(" ", strip=True)) if node is not None else None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website.parse_profile" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">parse_profile</span>
+
+
+<a href="#scrape_data.staff_data_scraping_new_website.parse_profile" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">parse_profile(html: str) -&gt; dict</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Fields of one /personnel/<slug>/ page.</p>
+<p>Sections are found by their headings rather than by element position, so
+a profile with an extra or missing block does not shift every field.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="ValueError">ValueError</span></code>
+              –
+              <div class="doc-md-description">
+                <p>the page has no name heading (not a profile page).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/staff_data_scraping_new_website.py</code></summary>
+              <pre class="highlight"><code class="language-python">def parse_profile(html: str) -&gt; dict:
+    """
+    Fields of one /personnel/&lt;slug&gt;/ page.
+
+    Sections are found by their headings rather than by element position, so
+    a profile with an extra or missing block does not shift every field.
+
+    Raises:
+        ValueError: the page has no name heading (not a profile page).
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    elements = soup.find_all("div", class_="gdlr-core-pbf-element")
+
+    def heading(el):
+        """Section title of a page element, or None if it has no title."""
+        h = el.find("h3", class_="gdlr-core-title-item-title")
+        return _text(h) if h is not None else None
+
+    name_at = next((i for i, el in enumerate(elements) if heading(el)), None)
+    if name_at is None:
+        raise ValueError("no name heading on the profile page")
+    name = heading(elements[name_at])
+    rank = _text(elements[name_at].find("span", class_="gdlr-core-title-item-caption"))
+
+    def after(i: int) -&gt; str | None:
+        """Text of the first non-empty, non-heading element after index i."""
+        for el in elements[i + 1:]:
+            if heading(el):
+                return None
+            text = _text(el)
+            if text:
+                return None if text in _PLACEHOLDERS else text
+        return None
+
+    sections = {heading(el): after(i) for i, el in enumerate(elements)
+                if i != name_at and heading(el)}
+    intro = after(name_at)
+
+    description_parts = [intro, sections.get(_BIO)]
+    if sections.get(_EDUCATION):
+        description_parts.append(f"{_EDUCATION}: {sections[_EDUCATION]}")
+    description = "\n".join(p for p in description_parts if p) or None
+
+    scholar = soup.select_one("div.ece-scholar-header a[href]")
+    return {
+        "name": name,
+        "member_title": rank,
+        "email": _text(soup.find("div", class_="kingster-type-email")),
+        "telephone": _text(soup.find("div", class_="kingster-type-phone")),
+        "location": _text(soup.find("div", class_="kingster-type-location")),
+        "contact_hours": sections.get(_HOURS),
+        "description": description,
+        "google_scholar": scholar["href"] if scholar else None,
+    }</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website._profile_person" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_profile_person</span>
+
+
+<a href="#scrape_data.staff_data_scraping_new_website._profile_person" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_profile_person(session, result: ScrapeResult, link: str, category_key: str, listing: str, lab: str | None, fallback_name: str | None = None) -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Fetch one profile and append the person; on failure mark its key.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/staff_data_scraping_new_website.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _profile_person(session, result: ScrapeResult, link: str, category_key: str,
+                    listing: str, lab: str | None, fallback_name: str | None = None) -&gt; None:
+    """Fetch one profile and append the person; on failure mark its key."""
+    category = CATEGORIES[category_key]
+    try:
+        info = parse_profile(fetch(session, link, log=log.warning).text)
+    except Exception as exc:
+        log.warning("Profile %s failed: %s", link, exc)
+        key = staff_key(link=link, listing=listing, category=category,
+                        email=None, name=fallback_name)
+        if key:
+            result.failed_keys.add(key)
+        return
+    finally:
+        time.sleep(POLITE_PAUSE)
+    result.records.append(_person(
+        name=info["name"] or fallback_name or "",
+        category_key=category_key, listing=listing, link=link,
+        lab=lab or info["location"],
+        google_scholar=info["google_scholar"],
+        email=info["email"],
+        telephone=info["telephone"],
+        contact_hours=info["contact_hours"],
+        description=info["description"],
+        member_title=info["member_title"],
+    ))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website._scrape_teaching" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_scrape_teaching</span>
+
+
+<a href="#scrape_data.staff_data_scraping_new_website._scrape_teaching" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_scrape_teaching(session, result: ScrapeResult) -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>ΔΕΠ / ΕΔΙΠ / ΕΤΕΠ by sector, then the ΚΥΠΕΣ block.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/staff_data_scraping_new_website.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _scrape_teaching(session, result: ScrapeResult) -&gt; None:
+    """ΔΕΠ / ΕΔΙΠ / ΕΤΕΠ by sector, then the ΚΥΠΕΣ block."""
+    groups = [CATEGORIES[k] for k in ("dep", "edip", "etep", "kypes")]
+    try:
+        soup = BeautifulSoup(fetch(session, TEACHING_URL, log=log.warning).text, "html.parser")
+        container = soup.find("div", class_="gdlr-core-text-box-item-content").find("div")
+        sectors = container.find("div", class_="ece-sectors").find_all("div", recursive=False)
+        kypes_block = container.find_all("div", recursive=False)[-1]
+        if not sectors:
+            raise RuntimeError("no sectors on the listing")
+    except Exception as exc:
+        log.warning("Teaching staff listing failed: %s", exc)
+        result.failed_groups.update(groups)
+        return
+
+    seen: set[str] = set()
+    for sector in sectors:
+        lab = _text(sector.find("h3"))
+        label_key = None
+        for p in sector.find_all("p"):
+            if p.has_attr("style"):
+                label = _text(p) or ""
+                label_key = _LISTING_LABELS.get(label)
+                if label_key is None:
+                    log.warning("Unknown staff sub-heading %r under %r; skipped", label, lab)
+                continue
+            if label_key is None:
+                continue
+            for a in p.find_all("a", href=True):
+                link = absolute_url(TEACHING_URL, a["href"])
+                if link in seen:
+                    continue
+                seen.add(link)
+                _profile_person(session, result, link, label_key, TEACHING_URL, lab,
+                                fallback_name=_text(a))
+
+    if kypes_block is not None and kypes_block not in sectors:
+        for a in kypes_block.find_all("a", href=True):
+            link = absolute_url(TEACHING_URL, a["href"])
+            if link in seen:
+                continue
+            seen.add(link)
+            _profile_person(session, result, link, "kypes", TEACHING_URL, None,
+                            fallback_name=_text(a))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website._scrape_emeriti" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_scrape_emeriti</span>
+
+
+<a href="#scrape_data.staff_data_scraping_new_website._scrape_emeriti" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_scrape_emeriti(session, result: ScrapeResult) -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Emeritus professors: profile when linked, otherwise name only.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/staff_data_scraping_new_website.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _scrape_emeriti(session, result: ScrapeResult) -&gt; None:
+    """Emeritus professors: profile when linked, otherwise name only."""
+    try:
+        soup = BeautifulSoup(fetch(session, EMERITI_URL, log=log.warning).text, "html.parser")
+        cards = soup.find("div", class_="gdlr-core-text-box-item-content").find_all("a", href=True)
+        if not cards:
+            raise RuntimeError("no cards on the listing")
+    except Exception as exc:
+        log.warning("Emeritus listing failed: %s", exc)
+        result.failed_groups.add(CATEGORIES["omotimoi"])
+        return
+
+    for card in cards:
+        name = _text(card.find("span")) or _text(card)
+        href = card["href"].strip()
+        if href and href != "#":
+            _profile_person(session, result, absolute_url(EMERITI_URL, href),
+                            "omotimoi", EMERITI_URL, None, fallback_name=name)
+        elif name:
+            result.records.append(_person(name=name, category_key="omotimoi",
+                                          listing=EMERITI_URL, link=None))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website._scrape_admin" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_scrape_admin</span>
+
+
+<a href="#scrape_data.staff_data_scraping_new_website._scrape_admin" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_scrape_admin(session, result: ScrapeResult) -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Administrative staff: everything is on the listing page.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/staff_data_scraping_new_website.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _scrape_admin(session, result: ScrapeResult) -&gt; None:
+    """Administrative staff: everything is on the listing page."""
+    try:
+        soup = BeautifulSoup(fetch(session, ADMIN_URL, log=log.warning).text, "html.parser")
+        cards = soup.find_all("div", style=lambda s: s and "background: white" in s)
+        if not cards:
+            raise RuntimeError("no cards on the listing")
+    except Exception as exc:
+        log.warning("Administrative staff listing failed: %s", exc)
+        result.failed_groups.add(CATEGORIES["administrative_staff"])
+        return
+
+    for card in cards:
+        name = _text(card.find(["h3", "h4"]))
+        if not name:
+            continue
+        email = phone = None
+        for a in card.find_all("a", href=True):
+            href = a["href"].strip()
+            if href.startswith("mailto:"):
+                email = href.removeprefix("mailto:").strip() or None
+            elif href.startswith("tel:"):
+                phone = clean_text(a.get_text(" ", strip=True).replace("📞", ""))
+        # The role is a caption div with no links, above the name.
+        title = next((_text(d) for d in card.find_all("div", recursive=False)
+                      if not d.find("a") and _text(d)), None)
+        result.records.append(_person(
+            name=name, category_key="administrative_staff", listing=ADMIN_URL,
+            link=None, email=email, telephone=phone, member_title=title, courses=None,
+        ))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website.scrape_staff" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">scrape_staff</span>
+
+
+<a href="#scrape_data.staff_data_scraping_new_website.scrape_staff" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">scrape_staff(session) -&gt; ScrapeResult</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Scrape every staff group.</p>
+<p>Returns raw person dicts (see the module docstring); pass the result to
+<code>process_staff_json_files.build_staff_result</code> for envelope records.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/staff_data_scraping_new_website.py</code></summary>
+              <pre class="highlight"><code class="language-python">def scrape_staff(session) -&gt; ScrapeResult:
+    """
+    Scrape every staff group.
+
+    Returns raw person dicts (see the module docstring); pass the result to
+    ``process_staff_json_files.build_staff_result`` for envelope records.
+    """
+    result = ScrapeResult()
+    _scrape_teaching(session, result)
+    _scrape_emeriti(session, result)
+    _scrape_admin(session, result)
+    log.info("Staff scrape: %d people, %d failed profiles, failed groups %s",
+             len(result.records), len(result.failed_keys), sorted(result.failed_groups))
+    return result</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="scrape_data.staff_data_scraping_new_website.main" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">main</span>
+
+
+<a href="#scrape_data.staff_data_scraping_new_website.main" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">main() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Scrape and write one <code>&lt;prefix&gt;_academic_staff.json</code> per category.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/scrape_data/staff_data_scraping_new_website.py</code></summary>
+              <pre class="highlight"><code class="language-python">def main() -&gt; None:
+    """Scrape and write one ``&lt;prefix&gt;_academic_staff.json`` per category."""
+    logging.basicConfig(level=logging.INFO)
+    result = scrape_staff(make_session(BUNDLE_PATH))
+    os.makedirs(OUT_DIR, exist_ok=True)
+    for prefix, category in CATEGORIES.items():
+        people = [p for p in result.records if p["staff_category"] == category]
+        if category in result.failed_groups:
+            print(f"{prefix}: listing failed, file not rewritten")
+            continue
+        with open(os.path.join(OUT_DIR, f"{prefix}_academic_staff.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump(people, f, ensure_ascii=False, indent=2)
+        print(f"{prefix}: {len(people)} people")
+    if result.failed_keys:
+        print(f"Failed profiles: {sorted(result.failed_keys)}")</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../scrape_common/" class="btn btn-neutral float-left" title="scrape_common"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../../../frontend/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../scrape_common/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../../../frontend/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/chat_frontend/Types/" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Types - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Types";
+        var mkdocs_page_input_path = "reference/chat_frontend/Types.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/chat_frontend/Types/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../backend/">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../backend/core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >doc_parsing</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/doc_parsing/greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/doc_parsing/grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/doc_parsing/line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/doc_parsing/loader/">loader</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/doc_parsing/parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/doc_parsing/records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/doc_parsing/registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../backend/funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../backend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../backend/scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference: chat widget</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mount/">mount</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Types</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#interfaces">Interfaces</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#chatmessage">ChatMessage</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#extended-by">Extended by</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#properties">Properties</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#role">role</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#text">text</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#errorframe">ErrorFrame</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#properties_1">Properties</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#detail">detail</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#publicsource">PublicSource</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#properties_2">Properties</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#course_code">course_code</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#document_id">document_id</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#document_name">document_name</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#kind">kind</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#node_id">node_id</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#pages">pages</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#score">score</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#section">section</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#source">source</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#text_1">text</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#title">title</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#url">url</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#sourcesframe">SourcesFrame</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#properties_3">Properties</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#sources">sources</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#tokenframe">TokenFrame</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#properties_4">Properties</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#text_2">text</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#turn">Turn</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#extends">Extends</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#properties_5">Properties</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#error">error?</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#id">id?</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#role_1">role</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#sources_1">sources?</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#streaming">streaming?</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#text_3">text</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#widgetconfig">WidgetConfig</a>
+        <ul>
+    <li class="toctree-l5"><a class="reference internal" href="#properties_6">Properties</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#api">api</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#firsttokentimeoutms">firstTokenTimeoutMs</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#greeting">greeting</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#idletimeoutms">idleTimeoutMs</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#maxhistory">maxHistory</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#maxsources">maxSources</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#placeholder">placeholder</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#storagekey">storageKey</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#subtitle">subtitle</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#title_1">title</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Frontend TypeScript Documentation</li>
+          <li class="breadcrumb-item">API Reference: chat widget</li>
+      <li class="breadcrumb-item active">Types</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/reference/chat_frontend/Types.md">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="types">Types<a class="headerlink" href="#types" title="Permanent link">&para;</a></h1>
+<h2 id="interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Permanent link">&para;</a></h2>
+<p><a id="chatmessage"></a></p>
+<h3 id="chatmessage">ChatMessage<a class="headerlink" href="#chatmessage" title="Permanent link">&para;</a></h3>
+<p>One message of the conversation, in the exact shape the backend accepts as a
+history item (<code>PublicMessage</code>: <code>role</code> plus <code>text</code>, at most 4000 characters).</p>
+<h4 id="extended-by">Extended by<a class="headerlink" href="#extended-by" title="Permanent link">&para;</a></h4>
+<ul>
+<li><a href="#turn"><code>Turn</code></a></li>
+</ul>
+<h4 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">&para;</a></h4>
+<p><a id="role"></a></p>
+<h5 id="role">role<a class="headerlink" href="#role" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>role</strong>: <code>"user"</code> | <code>"assistant"</code></p>
+</blockquote>
+<p>Who wrote the message: the visitor (<code>user</code>) or the chatbot (<code>assistant</code>).</p>
+<p><a id="text"></a></p>
+<h5 id="text">text<a class="headerlink" href="#text" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>text</strong>: <code>string</code></p>
+</blockquote>
+<p>The message text. For an assistant turn this grows token by token while streaming.</p>
+<hr />
+<p><a id="errorframe"></a></p>
+<h3 id="errorframe">ErrorFrame<a class="headerlink" href="#errorframe" title="Permanent link">&para;</a></h3>
+<p>Payload of the <code>error</code> frame, which replaces <code>done</code> on mid-stream failure.</p>
+<h4 id="properties_1">Properties<a class="headerlink" href="#properties_1" title="Permanent link">&para;</a></h4>
+<p><a id="detail"></a></p>
+<h5 id="detail">detail<a class="headerlink" href="#detail" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>detail</strong>: <code>string</code></p>
+</blockquote>
+<p>Greek, visitor-facing error message written by the server; shown as is.</p>
+<hr />
+<p><a id="publicsource"></a></p>
+<h3 id="publicsource">PublicSource<a class="headerlink" href="#publicsource" title="Permanent link">&para;</a></h3>
+<p>What a visitor is allowed to see about a retrieved passage.</p>
+<p>The same shape the admin playground receives.</p>
+<p>Deliberately identical: a reduced public variant meant every field the
+dashboard renders had to be re-derived server-side, and a field missed
+there surfaced as a placeholder in the UI that looked like a bug.</p>
+<p>Mirrors the backend's <code>PublicSourceOut</code> model. Sent in the <code>sources</code> SSE frame
+and in the <code>sources</code> array of the non-streaming <code>POST /chat/query</code> answer.</p>
+<h4 id="properties_2">Properties<a class="headerlink" href="#properties_2" title="Permanent link">&para;</a></h4>
+<p><a id="course_code"></a></p>
+<h5 id="course_code">course_code<a class="headerlink" href="#course_code" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>course_code</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Course code the passage refers to, shown as a small tag.</p>
+<p><a id="document_id"></a></p>
+<h5 id="document_id">document_id<a class="headerlink" href="#document_id" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>document_id</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Id of the uploaded document the chunk belongs to; not rendered by the widget.</p>
+<p><a id="document_name"></a></p>
+<h5 id="document_name">document_name<a class="headerlink" href="#document_name" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>document_name</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>File / display name of that document; label of the row when there is no title.</p>
+<p><a id="kind"></a></p>
+<h5 id="kind">kind<a class="headerlink" href="#kind" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>kind</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Kind of passage as classified by the backend; not rendered by the widget.</p>
+<p><a id="node_id"></a></p>
+<h5 id="node_id">node_id<a class="headerlink" href="#node_id" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>node_id</strong>: <code>string</code></p>
+</blockquote>
+<p>Id of the indexed chunk. Unique within one answer, so it is used as the React key.</p>
+<p><a id="pages"></a></p>
+<h5 id="pages">pages<a class="headerlink" href="#pages" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>pages</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Page or page range as a string (e.g. <code>"12-13"</code>), shown as "σελ. …".</p>
+<p><a id="score"></a></p>
+<h5 id="score">score<a class="headerlink" href="#score" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>score</strong>: <code>number</code> | <code>null</code></p>
+</blockquote>
+<p>Reranker score of the passage; not rendered by the widget.</p>
+<p><a id="section"></a></p>
+<h5 id="section">section<a class="headerlink" href="#section" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>section</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Section heading inside the document, shown after the label.</p>
+<p><a id="source"></a></p>
+<h5 id="source">source<a class="headerlink" href="#source" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>source</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Index / source collection the passage came from; last fallback for the row label.</p>
+<p><a id="text-1"></a></p>
+<h5 id="text_1">text<a class="headerlink" href="#text_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>text</strong>: <code>string</code></p>
+</blockquote>
+<p>Full chunk text, revealed when the visitor expands the row.</p>
+<p><a id="title"></a></p>
+<h5 id="title">title<a class="headerlink" href="#title" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>title</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Human-readable title of the passage; preferred label of the source row.</p>
+<p><a id="url"></a></p>
+<h5 id="url">url<a class="headerlink" href="#url" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>url</strong>: <code>string</code> | <code>null</code></p>
+</blockquote>
+<p>Link to the original document; rendered as "Άνοιγμα πηγής" when set.</p>
+<hr />
+<p><a id="sourcesframe"></a></p>
+<h3 id="sourcesframe">SourcesFrame<a class="headerlink" href="#sourcesframe" title="Permanent link">&para;</a></h3>
+<p>Payload of the <code>sources</code> SSE frame, sent once before generation.</p>
+<h4 id="properties_3">Properties<a class="headerlink" href="#properties_3" title="Permanent link">&para;</a></h4>
+<p><a id="sources"></a></p>
+<h5 id="sources">sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>sources</strong>: <a href="#publicsource"><code>PublicSource</code></a>[]</p>
+</blockquote>
+<p>Every passage handed to the model, in the server's ranking order.</p>
+<hr />
+<p><a id="tokenframe"></a></p>
+<h3 id="tokenframe">TokenFrame<a class="headerlink" href="#tokenframe" title="Permanent link">&para;</a></h3>
+<p>Payload of each <code>token</code> frame.</p>
+<h4 id="properties_4">Properties<a class="headerlink" href="#properties_4" title="Permanent link">&para;</a></h4>
+<p><a id="text-2"></a></p>
+<h5 id="text_2">text<a class="headerlink" href="#text_2" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>text</strong>: <code>string</code></p>
+</blockquote>
+<p>The next piece of the answer, to be appended to what has arrived so far.</p>
+<hr />
+<p><a id="turn"></a></p>
+<h3 id="turn">Turn<a class="headerlink" href="#turn" title="Permanent link">&para;</a></h3>
+<p>A message as the widget holds it in state: a <a href="#chatmessage">ChatMessage</a> plus the
+UI-only fields needed while it streams and when it is rendered.</p>
+<p>Only <code>role</code>, <code>text</code> and <code>sources</code> are written to sessionStorage (see
+<code>saveHistory</code> in useChat.ts).</p>
+<h4 id="extends">Extends<a class="headerlink" href="#extends" title="Permanent link">&para;</a></h4>
+<ul>
+<li><a href="#chatmessage"><code>ChatMessage</code></a></li>
+</ul>
+<h4 id="properties_5">Properties<a class="headerlink" href="#properties_5" title="Permanent link">&para;</a></h4>
+<p><a id="error"></a></p>
+<h5 id="error">error?<a class="headerlink" href="#error" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>error?</strong>: <code>boolean</code></p>
+</blockquote>
+<p>Rendered as an inline error rather than a message bubble.</p>
+<p><a id="id"></a></p>
+<h5 id="id">id?<a class="headerlink" href="#id" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>id?</strong>: <code>string</code></p>
+</blockquote>
+<p>Identity for in-place updates while streaming.</p>
+<p>Not persisted: restored turns have none, and nothing patches them.</p>
+<p><a id="role-1"></a></p>
+<h5 id="role_1">role<a class="headerlink" href="#role_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>role</strong>: <code>"user"</code> | <code>"assistant"</code></p>
+</blockquote>
+<p>Who wrote the message: the visitor (<code>user</code>) or the chatbot (<code>assistant</code>).</p>
+<h6 id="inherited-from">Inherited from<a class="headerlink" href="#inherited-from" title="Permanent link">&para;</a></h6>
+<p><a href="#chatmessage"><code>ChatMessage</code></a>.<a href="#role"><code>role</code></a></p>
+<p><a id="sources-1"></a></p>
+<h5 id="sources_1">sources?<a class="headerlink" href="#sources_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>sources?</strong>: <a href="#publicsource"><code>PublicSource</code></a>[]</p>
+</blockquote>
+<p>Passages the answer was generated from; only set on assistant turns.</p>
+<p><a id="streaming"></a></p>
+<h5 id="streaming">streaming?<a class="headerlink" href="#streaming" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><code>optional</code> <strong>streaming?</strong>: <code>boolean</code></p>
+</blockquote>
+<p>True while tokens are still arriving, so the bubble can show a caret.</p>
+<p><a id="text-3"></a></p>
+<h5 id="text_3">text<a class="headerlink" href="#text_3" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>text</strong>: <code>string</code></p>
+</blockquote>
+<p>The message text. For an assistant turn this grows token by token while streaming.</p>
+<h6 id="inherited-from_1">Inherited from<a class="headerlink" href="#inherited-from_1" title="Permanent link">&para;</a></h6>
+<p><a href="#chatmessage"><code>ChatMessage</code></a>.<a href="#text"><code>text</code></a></p>
+<hr />
+<p><a id="widgetconfig"></a></p>
+<h3 id="widgetconfig">WidgetConfig<a class="headerlink" href="#widgetconfig" title="Permanent link">&para;</a></h3>
+<p>Static configuration of the widget. The single instance is <code>CONFIG</code> in api.ts;
+only <code>api</code> comes from the host page, everything else is fixed at build time.</p>
+<h4 id="properties_6">Properties<a class="headerlink" href="#properties_6" title="Permanent link">&para;</a></h4>
+<p><a id="api"></a></p>
+<h5 id="api">api<a class="headerlink" href="#api" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>api</strong>: <code>string</code></p>
+</blockquote>
+<p>API origin, no trailing slash. Set via window.ECE_CHAT_API.</p>
+<p><a id="firsttokentimeoutms"></a></p>
+<h5 id="firsttokentimeoutms">firstTokenTimeoutMs<a class="headerlink" href="#firsttokentimeoutms" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>firstTokenTimeoutMs</strong>: <code>number</code></p>
+</blockquote>
+<p>No first token by now means a buffering proxy -- fall back to POST.</p>
+<p><a id="greeting"></a></p>
+<h5 id="greeting">greeting<a class="headerlink" href="#greeting" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>greeting</strong>: <code>string</code></p>
+</blockquote>
+<p>Welcome text shown as the first assistant bubble. Never sent to the server or stored.</p>
+<p><a id="idletimeoutms"></a></p>
+<h5 id="idletimeoutms">idleTimeoutMs<a class="headerlink" href="#idletimeoutms" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>idleTimeoutMs</strong>: <code>number</code></p>
+</blockquote>
+<p>Silence this long mid-stream counts as a dropped connection.</p>
+<p><a id="maxhistory"></a></p>
+<h5 id="maxhistory">maxHistory<a class="headerlink" href="#maxhistory" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>maxHistory</strong>: <code>number</code></p>
+</blockquote>
+<p>Turns sent back to the server; the condense step reads the last four.</p>
+<p>Also the number of turns kept in sessionStorage. Must stay at or below the
+backend's limit of 10 history messages, or every request is rejected (422).</p>
+<p><a id="maxsources"></a></p>
+<h5 id="maxsources">maxSources<a class="headerlink" href="#maxsources" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>maxSources</strong>: <code>number</code></p>
+</blockquote>
+<p>Source rows rendered under an answer.</p>
+<p>The server sends the whole reranked pool (20). A visitor does not
+read twenty footnotes, and a wall of them buries the one or two the
+answer actually rests on. Truncation only -- the order is the
+server's ranking, so the first rows are the best ones.</p>
+<p><a id="placeholder"></a></p>
+<h5 id="placeholder">placeholder<a class="headerlink" href="#placeholder" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>placeholder</strong>: <code>string</code></p>
+</blockquote>
+<p>Placeholder text of the question box.</p>
+<p><a id="storagekey"></a></p>
+<h5 id="storagekey">storageKey<a class="headerlink" href="#storagekey" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>storageKey</strong>: <code>string</code></p>
+</blockquote>
+<p>sessionStorage key the transcript is saved under.</p>
+<p><a id="subtitle"></a></p>
+<h5 id="subtitle">subtitle<a class="headerlink" href="#subtitle" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>subtitle</strong>: <code>string</code></p>
+</blockquote>
+<p>Smaller line under the title (department and university).</p>
+<p><a id="title-1"></a></p>
+<h5 id="title_1">title<a class="headerlink" href="#title_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p><strong>title</strong>: <code>string</code></p>
+</blockquote>
+<p>Heading of the chat panel; also its accessible name (<code>aria-label</code>).</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../mount/" class="btn btn-neutral float-left" title="mount"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../useChat/" class="btn btn-neutral float-right" title="useChat">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../mount/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../useChat/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../js/mermaid-init.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

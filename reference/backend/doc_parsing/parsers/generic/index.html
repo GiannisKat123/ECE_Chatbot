@@ -1,0 +1,3317 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/doc_parsing/parsers/generic/" />
+      <link rel="shortcut icon" href="../../../../../img/favicon.ico" />
+    <title>generic - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "generic";
+        var mkdocs_page_input_path = "reference/backend/doc_parsing/parsers/generic.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/doc_parsing/parsers/generic/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >doc_parsing</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../../greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../loader/">loader</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" >parsers</a>
+    <ul class="current">
+                <li class="toctree-l4"><a class="reference internal" href="../course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4 current"><a class="reference internal current" href="#">generic</a>
+    <ul class="current">
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic.log">log</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic.KIND">KIND</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic.EXPECTED">EXPECTED</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._HEADING_LABELS">_HEADING_LABELS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._TEXT_LABELS">_TEXT_LABELS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._TABLE_LABELS">_TABLE_LABELS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._ACADEMIC_YEAR">_ACADEMIC_YEAR</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._PDF_EDGE_TOLERANCE">_PDF_EDGE_TOLERANCE</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._KEY_TOKEN">_KEY_TOKEN</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._BOOL_WORDS">_BOOL_WORDS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._EXCEL_SUFFIXES">_EXCEL_SUFFIXES</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._JSON_SUFFIXES">_JSON_SUFFIXES</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._HEADER_MAX_CHARS">_HEADER_MAX_CHARS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._HEADER_SEARCH_ROWS">_HEADER_SEARCH_ROWS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._JSON_MAX_DEPTH">_JSON_MAX_DEPTH</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._JSON_MAX_VALUE_CHARS">_JSON_MAX_VALUE_CHARS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._JSON_DROP">_JSON_DROP</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._JSON_TITLE_KEYS">_JSON_TITLE_KEYS</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._TableMatrix">_TableMatrix</a>
+        <ul>
+    <li class="toctree-l6"><a class="reference internal" href="#doc_parsing.parsers.generic._TableMatrix.headers">headers</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#doc_parsing.parsers.generic._TableMatrix.rows">rows</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#doc_parsing.parsers.generic._TableMatrix.origins">origins</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#doc_parsing.parsers.generic._TableMatrix.page_start">page_start</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#doc_parsing.parsers.generic._TableMatrix.page_end">page_end</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#doc_parsing.parsers.generic._TableMatrix.explicit_header">explicit_header</a>
+    </li>
+    <li class="toctree-l6"><a class="reference internal" href="#doc_parsing.parsers.generic._TableMatrix.ncols">ncols</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic.score">score</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._clean">_clean</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._label">_label</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._page_of">_page_of</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._text_of">_text_of</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._section_title">_section_title</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._join_distinct">_join_distinct</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._span">_span</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._matrix_from_cells">_matrix_from_cells</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._matrix_from_grid">_matrix_from_grid</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._table_matrix">_table_matrix</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._box_area">_box_area</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._contains_box">_contains_box</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._cluster_edges">_cluster_edges</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._pdf_text">_pdf_text</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._merge_wrapped_key_rows">_merge_wrapped_key_rows</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._matrix_from_pdf_table">_matrix_from_pdf_table</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._pdf_table_matrices">_pdf_table_matrices</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._continuation_text">_continuation_text</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._is_continuation">_is_continuation</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._append_continuation">_append_continuation</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._expand_stacked_row">_expand_stacked_row</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._logical_fields">_logical_fields</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._row_key">_row_key</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._excel_cell">_excel_cell</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._excel_header_at">_excel_header_at</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._excel_span_headers">_excel_span_headers</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._excel_fill_merges">_excel_fill_merges</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._excel_matrices">_excel_matrices</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic.describe">describe</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._excel_records">_excel_records</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._json_value">_json_value</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._json_fields">_json_fields</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._json_objects">_json_objects</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._json_records">_json_records</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._table_row_records">_table_row_records</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._table_records">_table_records</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic._section_record">_section_record</a>
+    </li>
+    <li class="toctree-l5"><a class="reference internal" href="#doc_parsing.parsers.generic.parse">parse</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../../funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">doc_parsing</li>
+          <li class="breadcrumb-item">parsers</li>
+      <li class="breadcrumb-item active">generic</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/doc_parsing/parsers/generic.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="doc_parsingparsersgeneric"><code>doc_parsing.parsers.generic</code><a class="headerlink" href="#doc_parsingparsersgeneric" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>Docling-backed fallback for documents without a specialised parser.</p>
+<p>The fallback preserves document structure without pretending to understand a
+domain-specific schema. Prose is grouped under headings. Tables receive extra
+care: Docling cell spans are reconstructed, continuation fragments are joined,
+and one Record is emitted per logical data row instead of per whole table.</p>
+<p>Final size/overlap chunking remains the responsibility of funcs.ingestion.
+If Docling or this parser fails, ingestion.generic_chunks is still the final
+safety net.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic.KIND" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">KIND</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic.KIND" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">KIND = 'generic_docling'</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic.EXPECTED" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">EXPECTED</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic.EXPECTED" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">EXPECTED: dict[str, tuple[int, int]] = {}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._HEADING_LABELS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_HEADING_LABELS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._HEADING_LABELS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_HEADING_LABELS = {'section_header', 'title'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._TEXT_LABELS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_TEXT_LABELS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._TEXT_LABELS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_TEXT_LABELS = {'text', 'paragraph', 'list_item', 'caption', 'footnote', 'code', 'formula'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._TABLE_LABELS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_TABLE_LABELS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._TABLE_LABELS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_TABLE_LABELS = {'table', 'document_index'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._ACADEMIC_YEAR" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_ACADEMIC_YEAR</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._ACADEMIC_YEAR" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_ACADEMIC_YEAR = re.compile('\\b(?:19|20)\\d{2}\\s*[-\\u2013\\u2014]\\s*(?:19|20)\\d{2}\\b')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._PDF_EDGE_TOLERANCE" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_PDF_EDGE_TOLERANCE</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._PDF_EDGE_TOLERANCE" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_PDF_EDGE_TOLERANCE = 8.0</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._KEY_TOKEN" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_KEY_TOKEN</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._KEY_TOKEN" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_KEY_TOKEN = re.compile('\\b(?:19|20)\\d{2}\\s*[-\\u2013\\u2014]\\s*(?:19|20)\\d{2}\\b|\\b\\d{4}-\\d{2}-\\d{2}\\b|\\b\\d{1,2}[/.]\\d{1,2}[/.]\\d{2,4}\\b|\\b[A-ZΑ-Ω][A-ZΑ-Ω0-9_.\\-]{2,15}\\d\\b|\\b(?:19|20)\\d{2}\\b')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._BOOL_WORDS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_BOOL_WORDS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._BOOL_WORDS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_BOOL_WORDS = ('ναι', 'όχι')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._EXCEL_SUFFIXES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_EXCEL_SUFFIXES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._EXCEL_SUFFIXES" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_EXCEL_SUFFIXES = {'.xlsx', '.xlsm', '.xltx'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._JSON_SUFFIXES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_JSON_SUFFIXES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._JSON_SUFFIXES" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_JSON_SUFFIXES = {'.json', '.jsonl', '.ndjson'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._HEADER_MAX_CHARS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_HEADER_MAX_CHARS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._HEADER_MAX_CHARS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_HEADER_MAX_CHARS = 40</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._HEADER_SEARCH_ROWS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_HEADER_SEARCH_ROWS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._HEADER_SEARCH_ROWS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_HEADER_SEARCH_ROWS = 8</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._JSON_MAX_DEPTH" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_JSON_MAX_DEPTH</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._JSON_MAX_DEPTH" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_JSON_MAX_DEPTH = 6</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._JSON_MAX_VALUE_CHARS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_JSON_MAX_VALUE_CHARS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._JSON_MAX_VALUE_CHARS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_JSON_MAX_VALUE_CHARS = 400</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._JSON_DROP" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_JSON_DROP</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._JSON_DROP" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_JSON_DROP = {'id', 'uuid', '_id', 'raw', 'html'}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.parsers.generic._JSON_TITLE_KEYS" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_JSON_TITLE_KEYS</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._JSON_TITLE_KEYS" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_JSON_TITLE_KEYS = ('page_title', 'title', 'name', 'fullname', 'course', 'heading', 'subject')</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="doc_parsing.parsers.generic._TableMatrix" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">_TableMatrix</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._TableMatrix" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_TableMatrix(headers: list[str], rows: list[list[str]], origins: list[list[int | None]], page_start: int | None, page_end: int | None, explicit_header: bool)</code></pre>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>A table as a rectangular grid of cell texts.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Attributes:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>headers</code></b>
+                  (<code><span title="list">list</span>[<span title="str">str</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Column headers.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>rows</code></b>
+                  (<code><span title="list">list</span>[<span title="list">list</span>[<span title="str">str</span>]]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Body rows, one list of cell texts per row.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>origins</code></b>
+                  (<code><span title="list">list</span>[<span title="list">list</span>[<span title="int">int</span> | None]]</code>)
+              –
+              <div class="doc-md-description">
+                <p>For each cell, the index of the source row it came from
+        (cells spanning several rows share one origin), or None.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>page_start</code></b>
+                  (<code>/ page_end</code>)
+              –
+              <div class="doc-md-description">
+                <p>Pages the table covers.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="doc_parsing.parsers.generic._TableMatrix.headers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">headers</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._TableMatrix.headers" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">headers: list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="doc_parsing.parsers.generic._TableMatrix.rows" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">rows</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._TableMatrix.rows" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">rows: list[list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="doc_parsing.parsers.generic._TableMatrix.origins" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">origins</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._TableMatrix.origins" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">origins: list[list[int | None]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="doc_parsing.parsers.generic._TableMatrix.page_start" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">page_start</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._TableMatrix.page_start" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">page_start: int | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="doc_parsing.parsers.generic._TableMatrix.page_end" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">page_end</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._TableMatrix.page_end" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">page_end: int | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="doc_parsing.parsers.generic._TableMatrix.explicit_header" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">explicit_header</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._TableMatrix.explicit_header" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">explicit_header: bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="doc_parsing.parsers.generic._TableMatrix.ncols" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ncols</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#doc_parsing.parsers.generic._TableMatrix.ncols" class="headerlink" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-python doc-signature">ncols: int</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Number of columns: the widest of the header and the rows.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic.score" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">score</span>
+
+
+<a href="#doc_parsing.parsers.generic.score" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">score(_probe) -&gt; float</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Never compete with specialised parsers; registry selects us directly.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def score(_probe) -&gt; float:
+    """Never compete with specialised parsers; registry selects us directly."""
+    return 0.0</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._clean" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_clean</span>
+
+
+<a href="#doc_parsing.parsers.generic._clean" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_clean(value) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Cell or text value as one clean line ('' for None).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _clean(value) -&gt; str:
+    """Cell or text value as one clean line ('' for None)."""
+    return grids.flatten(value or "")</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._label" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_label</span>
+
+
+<a href="#doc_parsing.parsers.generic._label" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_label(item) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Lower-case docling label of an item (e.g. 'section_header', 'table').</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _label(item) -&gt; str:
+    """Lower-case docling label of an item (e.g. 'section_header', 'table')."""
+    value = getattr(item, "label", "") or ""
+    return str(getattr(value, "value", value)).lower()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._page_of" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_page_of</span>
+
+
+<a href="#doc_parsing.parsers.generic._page_of" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_page_of(item) -&gt; int | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Page number an item starts on, from its provenance; None if unknown.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _page_of(item) -&gt; int | None:
+    """Page number an item starts on, from its provenance; None if unknown."""
+    provenance = getattr(item, "prov", None) or []
+    return getattr(provenance[0], "page_no", None) if provenance else None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._text_of" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_text_of</span>
+
+
+<a href="#doc_parsing.parsers.generic._text_of" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_text_of(item) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Clean text of a docling item.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _text_of(item) -&gt; str:
+    """Clean text of a docling item."""
+    return _clean(getattr(item, "text", "") or "")</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._section_title" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_section_title</span>
+
+
+<a href="#doc_parsing.parsers.generic._section_title" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_section_title(stack: list[str], fallback: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Section label from the last three open headings, or <code>fallback</code> when none is open.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _section_title(stack: list[str], fallback: str) -&gt; str:
+    """
+    Section label from the last three open headings, or ``fallback`` when none is open.
+    """
+    return " &gt; ".join(stack[-3:]) if stack else fallback</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._join_distinct" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_join_distinct</span>
+
+
+<a href="#doc_parsing.parsers.generic._join_distinct" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_join_distinct(left: str, right: str) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Join two texts, skipping the second when it is empty or already contained in the first.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _join_distinct(left: str, right: str) -&gt; str:
+    """
+    Join two texts, skipping the second when it is empty or already contained in the first.
+    """
+    left, right = _clean(left), _clean(right)
+    if not left:
+        return right
+    if not right or right == left or right in left:
+        return left
+    if left in right:
+        return right
+    return f"{left} {right}"</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._span" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_span</span>
+
+
+<a href="#doc_parsing.parsers.generic._span" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_span(cell, start: str, end: str, fallback_span: str) -&gt; tuple[int, int]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Start and end index of a cell along one axis (rows or columns), at least one wide.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _span(cell, start: str, end: str, fallback_span: str) -&gt; tuple[int, int]:
+    """Start and end index of a cell along one axis (rows or columns), at least one wide."""
+    first = int(getattr(cell, start, 0) or 0)
+    last = getattr(cell, end, None)
+    if last is None:
+        last = first + int(getattr(cell, fallback_span, 1) or 1)
+    return first, max(first + 1, int(last))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._matrix_from_cells" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_matrix_from_cells</span>
+
+
+<a href="#doc_parsing.parsers.generic._matrix_from_cells" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_matrix_from_cells(table) -&gt; _TableMatrix | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Reconstruct a rectangular grid while retaining merged-cell identity.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _matrix_from_cells(table) -&gt; _TableMatrix | None:
+    """Reconstruct a rectangular grid while retaining merged-cell identity."""
+    data = getattr(table, "data", None)
+    cells = list(getattr(data, "table_cells", []) or [])
+    if not cells:
+        return None
+
+    row_spans = [_span(cell, "start_row_offset_idx", "end_row_offset_idx", "row_span")
+                 for cell in cells]
+    col_spans = [_span(cell, "start_col_offset_idx", "end_col_offset_idx", "col_span")
+                 for cell in cells]
+    nrows = int(getattr(data, "num_rows", 0) or 0)
+    ncols = int(getattr(data, "num_cols", 0) or 0)
+    nrows = max([nrows, *(end for _start, end in row_spans)], default=0)
+    ncols = max([ncols, *(end for _start, end in col_spans)], default=0)
+    if not nrows or not ncols:
+        return None
+
+    values = [["" for _ in range(ncols)] for _ in range(nrows)]
+    origins: list[list[int | None]] = [
+        [None for _ in range(ncols)] for _ in range(nrows)
+    ]
+
+    header_cells = [
+        (index, cell) for index, cell in enumerate(cells)
+        if bool(getattr(cell, "column_header", False))
+    ]
+    header_end = max(
+        (row_spans[index][1] for index, _cell in header_cells),
+        default=0,
+    )
+
+    for index, cell in enumerate(cells):
+        text = _clean(getattr(cell, "text", "") or "")
+        row_start, row_end = row_spans[index]
+        col_start, col_end = col_spans[index]
+        for row in range(row_start, min(row_end, nrows)):
+            for column in range(col_start, min(col_end, ncols)):
+                values[row][column] = _join_distinct(values[row][column], text)
+                origins[row][column] = index
+
+    # Some backends do not set column_header. A multi-column table with more
+    # than one row still needs a usable header, so use its first row. A 1x1
+    # page continuation must not be promoted to a header.
+    explicit_header = bool(header_cells)
+    if header_end == 0 and ncols &gt; 1 and nrows &gt; 1:
+        header_end = 1
+
+    headers: list[str] = []
+    for column in range(ncols):
+        parts: list[str] = []
+        for row in range(header_end):
+            value = values[row][column]
+            if value and value not in parts:
+                parts.append(value)
+        headers.append(" / ".join(parts))
+
+    body = [row[:] for row in values[header_end:]]
+    body_origins = [row[:] for row in origins[header_end:]]
+    keep = [index for index, row in enumerate(body) if any(_clean(v) for v in row)]
+
+    page = _page_of(table)
+    return _TableMatrix(
+        headers=headers,
+        rows=[body[index] for index in keep],
+        origins=[body_origins[index] for index in keep],
+        page_start=page,
+        page_end=page,
+        explicit_header=explicit_header,
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._matrix_from_grid" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_matrix_from_grid</span>
+
+
+<a href="#doc_parsing.parsers.generic._matrix_from_grid" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_matrix_from_grid(table) -&gt; _TableMatrix</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Compatibility path for cached Docling objects without table_cells.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _matrix_from_grid(table) -&gt; _TableMatrix:
+    """Compatibility path for cached Docling objects without table_cells."""
+    raw = grids.table_grid(table)
+    rows = [[_clean(cell) for cell in row] for row in raw if any(_clean(c) for c in row)]
+    ncols = max((len(row) for row in rows), default=0)
+    rows = [row + [""] * (ncols - len(row)) for row in rows]
+    header_end = 1 if len(rows) &gt; 1 and ncols &gt; 1 else 0
+    headers = rows[0] if header_end else ["" for _ in range(ncols)]
+    body = rows[header_end:]
+    origins = [
+        [row_index * max(1, ncols) + column for column in range(ncols)]
+        for row_index in range(len(body))
+    ]
+    page = _page_of(table)
+    return _TableMatrix(
+        headers=headers,
+        rows=body,
+        origins=origins,
+        page_start=page,
+        page_end=page,
+        explicit_header=False,
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._table_matrix" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_table_matrix</span>
+
+
+<a href="#doc_parsing.parsers.generic._table_matrix" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_table_matrix(table) -&gt; _TableMatrix</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Build the grid of a docling table from its cells, falling back to its exported grid.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _table_matrix(table) -&gt; _TableMatrix:
+    """
+    Build the grid of a docling table from its cells, falling back to its exported grid.
+    """
+    return _matrix_from_cells(table) or _matrix_from_grid(table)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._box_area" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_box_area</span>
+
+
+<a href="#doc_parsing.parsers.generic._box_area" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_box_area(box) -&gt; float</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Area of an (x0, y0, x1, y1) box (0 for inverted boxes).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _box_area(box) -&gt; float:
+    """Area of an (x0, y0, x1, y1) box (0 for inverted boxes)."""
+    return max(0.0, box[2] - box[0]) * max(0.0, box[3] - box[1])</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._contains_box" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_contains_box</span>
+
+
+<a href="#doc_parsing.parsers.generic._contains_box" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_contains_box(outer, inner, tolerance: float = 0.75) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>True if <code>outer</code> contains <code>inner</code>, allowing a small tolerance.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _contains_box(outer, inner, tolerance: float = 0.75) -&gt; bool:
+    """True if ``outer`` contains ``inner``, allowing a small tolerance."""
+    return (
+        outer[0] - tolerance &lt;= inner[0]
+        and outer[1] - tolerance &lt;= inner[1]
+        and outer[2] + tolerance &gt;= inner[2]
+        and outer[3] + tolerance &gt;= inner[3]
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._cluster_edges" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_cluster_edges</span>
+
+
+<a href="#doc_parsing.parsers.generic._cluster_edges" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_cluster_edges(values: list[float]) -&gt; list[float]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Merge coordinate values closer than the PDF edge tolerance into one edge each.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _cluster_edges(values: list[float]) -&gt; list[float]:
+    """Merge coordinate values closer than the PDF edge tolerance into one edge each."""
+    groups: list[list[float]] = []
+    for value in sorted(values):
+        if groups and value - groups[-1][-1] &lt;= _PDF_EDGE_TOLERANCE:
+            groups[-1].append(value)
+        else:
+            groups.append([value])
+    return [sum(group) / len(group) for group in groups]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._pdf_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_pdf_text</span>
+
+
+<a href="#doc_parsing.parsers.generic._pdf_text" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_pdf_text(page, box) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Text inside a geometric cell, inset to avoid adjacent-border bleed.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _pdf_text(page, box) -&gt; str:
+    """Text inside a geometric cell, inset to avoid adjacent-border bleed."""
+    x0, top, x1, bottom = box
+    inset = (x0 + 0.7, top + 0.2, x1 - 0.7, bottom - 0.2)
+    try:
+        return _clean(page.crop(inset, strict=False).extract_text() or "")
+    except Exception:
+        return ""</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._merge_wrapped_key_rows" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_merge_wrapped_key_rows</span>
+
+
+<a href="#doc_parsing.parsers.generic._merge_wrapped_key_rows" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_merge_wrapped_key_rows(rows: list[list[str]], origins: list[list[int | None]]) -&gt; tuple[list[list[str]], list[list[int | None]]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Rejoin a wrapped non-year key such as 'Όλα τα προηγούμενα ακαδ. έτη'.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _merge_wrapped_key_rows(
+    rows: list[list[str]],
+    origins: list[list[int | None]],
+) -&gt; tuple[list[list[str]], list[list[int | None]]]:
+    """Rejoin a wrapped non-year key such as 'Όλα τα προηγούμενα ακαδ. έτη'."""
+    out_rows: list[list[str]] = []
+    out_origins: list[list[int | None]] = []
+    for row, row_origins in zip(rows, origins):
+        first = row[0] if row else ""
+        previous = out_rows[-1] if out_rows else None
+        if (previous
+                and not _ACADEMIC_YEAR.search(first)
+                and not _ACADEMIC_YEAR.search(previous[0])
+                and row[1:] == previous[1:]):
+            previous[0] = _join_distinct(previous[0], first)
+            continue
+        out_rows.append(row[:])
+        out_origins.append(row_origins[:])
+    return out_rows, out_origins</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._matrix_from_pdf_table" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_matrix_from_pdf_table</span>
+
+
+<a href="#doc_parsing.parsers.generic._matrix_from_pdf_table" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_matrix_from_pdf_table(page, table, page_no: int) -&gt; _TableMatrix | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Reconstruct a ruled PDF table from one geometric coordinate system.</p>
+<p>Docling split vertically merged cells at unrelated row boundaries in the
+duration table.  The legal basis became three fragments and the fourth row
+lost it entirely.  pdfplumber exposes the actual spanning rectangles, so a
+cell is assigned to every logical key row its rectangle covers.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _matrix_from_pdf_table(page, table, page_no: int) -&gt; _TableMatrix | None:
+    """
+    Reconstruct a ruled PDF table from one geometric coordinate system.
+
+    Docling split vertically merged cells at unrelated row boundaries in the
+    duration table.  The legal basis became three fragments and the fourth row
+    lost it entirely.  pdfplumber exposes the actual spanning rectangles, so a
+    cell is assigned to every logical key row its rectangle covers.
+    """
+    boxes = list(dict.fromkeys(getattr(table, "cells", []) or []))
+    if not boxes:
+        return None
+
+    x_edges = _cluster_edges([edge for box in boxes for edge in (box[0], box[2])])
+    if len(x_edges) &lt; 2:
+        return None
+
+    mapped: list[dict] = []
+    for source_index, box in enumerate(boxes):
+        col_start = min(range(len(x_edges)), key=lambda i: abs(x_edges[i] - box[0]))
+        col_end = min(range(len(x_edges)), key=lambda i: abs(x_edges[i] - box[2]))
+        if col_end &lt;= col_start:
+            continue
+        mapped.append({
+            "source": source_index,
+            "box": box,
+            "col_start": col_start,
+            "col_end": col_end,
+            "text": _pdf_text(page, box),
+        })
+
+    # Remove text-line rectangles nested inside a proper table cell with the
+    # same logical column span.  Keeping both makes the selected value depend
+    # on which line happens to cross a row's midpoint.
+    cells: list[dict] = []
+    for cell in mapped:
+        nested = any(
+            other is not cell
+            and cell["col_start"] == other["col_start"]
+            and cell["col_end"] == other["col_end"]
+            and _contains_box(other["box"], cell["box"])
+            and _box_area(other["box"]) &gt; _box_area(cell["box"]) * 1.05
+            for other in mapped
+        )
+        if not nested:
+            cells.append(cell)
+    if not cells:
+        return None
+
+    ncols = len(x_edges) - 1
+    single_column = {
+        column: [cell for cell in cells
+                 if cell["col_start"] == column
+                 and cell["col_end"] == column + 1]
+        for column in range(ncols)
+    }
+    candidates = {column: found for column, found in single_column.items() if found}
+    if not candidates:
+        return None
+
+    # The most segmented physical column supplies logical row bands.  In a
+    # record table this is normally the key column; vertically merged context
+    # columns intentionally contain fewer cells.
+    anchor_column = max(candidates, key=lambda c: (len(candidates[c]), -c))
+    bands = sorted(candidates[anchor_column], key=lambda cell: cell["box"][1])
+    if not bands:
+        return None
+
+    values: list[list[str]] = []
+    value_origins: list[list[int | None]] = []
+    for row_index, band in enumerate(bands):
+        top, bottom = band["box"][1], band["box"][3]
+        middle = (top + bottom) / 2
+        row: list[str] = []
+        origins: list[int | None] = []
+        for column in range(ncols):
+            covering = [
+                cell for cell in cells
+                if cell["col_start"] &lt;= column &lt; cell["col_end"]
+                and cell["box"][1] - 0.75 &lt;= middle &lt;= cell["box"][3] + 0.75
+            ]
+
+            # The first band is the header.  A multi-column source rectangle
+            # is a true colspan and its full text belongs to every covered
+            # logical column.  Otherwise crop the whole header band so a
+            # multiline heading is not reduced to its middle printed line.
+            if row_index == 0:
+                spanning = [cell for cell in covering
+                            if cell["col_end"] - cell["col_start"] &gt; 1]
+                if spanning:
+                    chosen = max(spanning, key=lambda cell: _box_area(cell["box"]))
+                    row.append(chosen["text"])
+                    origins.append(chosen["source"])
+                else:
+                    header_box = (x_edges[column], top,
+                                  x_edges[column + 1], bottom)
+                    row.append(_pdf_text(page, header_box))
+                    origins.append(None)
+                continue
+
+            if not covering:
+                row.append("")
+                origins.append(None)
+                continue
+            # Prefer the most column-specific cell; among equals prefer the
+            # tallest because it is the vertically merged source context.
+            chosen = min(
+                covering,
+                key=lambda cell: (
+                    cell["col_end"] - cell["col_start"],
+                    -(cell["box"][3] - cell["box"][1]),
+                    -len(cell["text"]),
+                ),
+            )
+            row.append(chosen["text"])
+            origins.append(chosen["source"])
+        values.append(row)
+        value_origins.append(origins)
+
+    explicit_header = len(values) &gt; 1 and ncols &gt; 1
+    if explicit_header:
+        headers = values[0]
+        body, body_origins = _merge_wrapped_key_rows(
+            values[1:], value_origins[1:])
+    else:
+        headers = ["" for _ in range(ncols)]
+        body, body_origins = values, value_origins
+
+    return _TableMatrix(
+        headers=headers,
+        rows=body,
+        origins=body_origins,
+        page_start=page_no,
+        page_end=page_no,
+        explicit_header=explicit_header,
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._pdf_table_matrices" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_pdf_table_matrices</span>
+
+
+<a href="#doc_parsing.parsers.generic._pdf_table_matrices" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_pdf_table_matrices(path: Path) -&gt; dict[int, list[_TableMatrix]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Page-numbered native matrices; empty when PDF geometry is unavailable.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _pdf_table_matrices(path: Path) -&gt; dict[int, list[_TableMatrix]]:
+    """Page-numbered native matrices; empty when PDF geometry is unavailable."""
+    if path.suffix.lower() != ".pdf":
+        return {}
+    try:
+        import pdfplumber
+    except ImportError:
+        return {}
+
+    out: dict[int, list[_TableMatrix]] = {}
+    try:
+        with pdfplumber.open(str(path)) as pdf:
+            for page_no, page in enumerate(pdf.pages, start=1):
+                tables = list(page.find_tables() or [])
+                # PowerPoint/Word exports sometimes expose small text tables
+                # wholly inside the real ruled table.  They are detector
+                # artifacts, not independent logical tables.
+                tables = [
+                    table for table in tables
+                    if not any(
+                        other is not table
+                        and _contains_box(other.bbox, table.bbox)
+                        and _box_area(other.bbox) &gt; _box_area(table.bbox) * 1.2
+                        for other in tables
+                    )
+                ]
+                matrices = [
+                    matrix for table in tables
+                    if (matrix := _matrix_from_pdf_table(page, table, page_no))
+                    is not None
+                ]
+                if matrices:
+                    out[page_no] = matrices
+    except Exception:
+        log.warning("Could not reconstruct native PDF tables from %s",
+                    path.name, exc_info=True)
+        return {}
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._continuation_text" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_continuation_text</span>
+
+
+<a href="#doc_parsing.parsers.generic._continuation_text" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_continuation_text(matrix: _TableMatrix) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>All distinct cell texts of a table, used when a table continues on the next page without a header.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _continuation_text(matrix: _TableMatrix) -&gt; str:
+    """
+    All distinct cell texts of a table, used when a table continues on the next page without a header.
+    """
+    values: list[str] = []
+    for row in matrix.rows:
+        for value in row:
+            value = _clean(value)
+            if value and value not in values:
+                values.append(value)
+    return " ".join(values)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._is_continuation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_is_continuation</span>
+
+
+<a href="#doc_parsing.parsers.generic._is_continuation" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_is_continuation(matrix: _TableMatrix, previous: _TableMatrix) -&gt; bool</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>A narrow continuation test for a table split across adjacent pages.</p>
+<p>The old rule treated every headerless table without an academic-year key
+as a continuation. That was specific to the duration-regulation PDF and
+swallowed weekly timetable matrices, whose first columns contain time
+slots rather than years. A continuation must now be shape-compatible and
+page-adjacent to the table before it.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _is_continuation(
+    matrix: _TableMatrix,
+    previous: _TableMatrix,
+) -&gt; bool:
+    """
+    A narrow continuation test for a table split across adjacent pages.
+
+    The old rule treated every headerless table without an academic-year key
+    as a continuation. That was specific to the duration-regulation PDF and
+    swallowed weekly timetable matrices, whose first columns contain time
+    slots rather than years. A continuation must now be shape-compatible and
+    page-adjacent to the table before it.
+    """
+    if matrix.explicit_header or not matrix.rows or not previous.rows:
+        return False
+
+    if (matrix.page_start is not None and previous.page_end is not None
+            and matrix.page_start not in (previous.page_end,
+                                          previous.page_end + 1)):
+        return False
+
+    # The known page-overflow shape: one prose cell continuing the final wide
+    # cell of a multi-column table.
+    if matrix.ncols == 1 and previous.ncols &gt; 1 and len(matrix.rows) &lt;= 3:
+        return True
+
+    # A renderer may preserve the original width and leave every column except
+    # the final prose column blank. This is also a continuation. A populated
+    # time/day matrix is not.
+    if matrix.ncols == previous.ncols:
+        return all(
+            not any(_clean(value) for value in row[:-1])
+            and bool(_clean(row[-1]))
+            for row in matrix.rows
+        )
+    return False</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._append_continuation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_append_continuation</span>
+
+
+<a href="#doc_parsing.parsers.generic._append_continuation" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_append_continuation(matrix: _TableMatrix, text: str, page_end: int | None) -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Append a continued table's text to the last row (or rows sharing its last cell) of the previous table.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _append_continuation(
+    matrix: _TableMatrix,
+    text: str,
+    page_end: int | None,
+) -&gt; None:
+    """
+    Append a continued table's text to the last row (or rows sharing its last cell) of the previous table.
+    """
+    if not text or not matrix.rows:
+        return
+    last_column = matrix.ncols - 1
+    final_origin = matrix.origins[-1][last_column]
+    targets = [len(matrix.rows) - 1]
+    final_value = _clean(matrix.rows[-1][last_column])
+    if final_origin is not None:
+        targets = [
+            index for index, origins in enumerate(matrix.origins)
+            if origins[last_column] == final_origin
+        ]
+    # Some converters duplicate a vertically merged cell instead of retaining
+    # one shared origin.  Equal terminal values are the same printed cell and
+    # must all receive a continuation on the next page.
+    if final_value:
+        targets = sorted(set(targets) | {
+            index for index, row in enumerate(matrix.rows)
+            if _clean(row[last_column]) == final_value
+        })
+    for index in targets:
+        matrix.rows[index][last_column] = _join_distinct(
+            matrix.rows[index][last_column],
+            text,
+        )
+    if page_end is not None:
+        matrix.page_end = max(matrix.page_end or page_end, page_end)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._expand_stacked_row" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_expand_stacked_row</span>
+
+
+<a href="#doc_parsing.parsers.generic._expand_stacked_row" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_expand_stacked_row(row: list[str], origins: list[int | None]) -&gt; list[tuple[list[str], list[int | None]]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Split stacked academic-year keys while carrying merged context down.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _expand_stacked_row(
+    row: list[str],
+    origins: list[int | None],
+) -&gt; list[tuple[list[str], list[int | None]]]:
+    """Split stacked academic-year keys while carrying merged context down."""
+    candidate_column = None
+    matches: list[str] = []
+    for column, value in enumerate(row[:2]):
+        found = [_clean(match) for match in _ACADEMIC_YEAR.findall(value)]
+        if len(found) &gt; len(matches):
+            candidate_column, matches = column, found
+
+    if candidate_column is None or len(matches) &lt; 2:
+        return [(row, origins)]
+
+    out: list[tuple[list[str], list[int | None]]] = []
+    for match in matches:
+        expanded = row[:]
+        expanded[candidate_column] = match
+        out.append((expanded, origins[:]))
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._logical_fields" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_logical_fields</span>
+
+
+<a href="#doc_parsing.parsers.generic._logical_fields" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_logical_fields(headers: list[str], row: list[str]) -&gt; list[tuple[str, str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Preserve physical columns even when one printed header spans several.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _logical_fields(headers: list[str], row: list[str]) -&gt; list[tuple[str, str]]:
+    """Preserve physical columns even when one printed header spans several."""
+    fields: list[tuple[str, str]] = []
+    totals: dict[str, int] = {}
+    for header in headers:
+        key = _clean(header).casefold()
+        if key:
+            totals[key] = totals.get(key, 0) + 1
+    for column, value in enumerate(row):
+        value = _clean(value)
+        if not value:
+            continue
+        header = _clean(headers[column] if column &lt; len(headers) else "")
+        header = header or f"Column {column + 1}"
+        key = header.casefold()
+        if totals.get(key, 0) &gt; 1:
+            header = f"{header} [column {column + 1}]"
+        fields.append((header, value))
+    return fields</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._row_key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_row_key</span>
+
+
+<a href="#doc_parsing.parsers.generic._row_key" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_row_key(fields: list[tuple[str, str]]) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>A short label for the row, taken from its leading fields.</p>
+<p>Used for metadata only, so a miss costs a less useful label rather than a
+lost row.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _row_key(fields: list[tuple[str, str]]) -&gt; str:
+    """
+    A short label for the row, taken from its leading fields.
+
+    Used for metadata only, so a miss costs a less useful label rather than a
+    lost row.
+    """
+    for _header, value in fields[:2]:
+        match = _KEY_TOKEN.search(value)
+        if match:
+            return _clean(match.group(0))
+    for _header, value in fields[:2]:
+        if len(value) &lt;= 60:
+            return value
+    return fields[0][1][:160] if fields else ""</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._excel_cell" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_excel_cell</span>
+
+
+<a href="#doc_parsing.parsers.generic._excel_cell" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_excel_cell(value) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One cell as text.</p>
+<p>openpyxl returns datetimes, and floats that are really integers. Left
+alone a semester of 2 becomes '2.0' and stops matching any filter, and a
+date becomes '2026-04-23 00:00:00'.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _excel_cell(value) -&gt; str:
+    """
+    One cell as text.
+
+    openpyxl returns datetimes, and floats that are really integers. Left
+    alone a semester of 2 becomes '2.0' and stops matching any filter, and a
+    date becomes '2026-04-23 00:00:00'.
+    """
+    if value is None:
+        return ""
+    if isinstance(value, datetime):
+        if value.hour or value.minute or value.second:
+            return value.isoformat(sep=" ", timespec="minutes")
+        return value.date().isoformat()
+    if isinstance(value, dt_date):
+        return value.isoformat()
+    if isinstance(value, dt_time):
+        return value.strftime("%H:%M")
+    if isinstance(value, bool):
+        # Before the numeric branches: bool is a subclass of int. And NOT via
+        # _clean, which is grids.flatten -- `str(value or "")` turns False into
+        # an empty string, so a 'Paid: False' cell disappeared from the row
+        # entirely and the record silently claimed nothing about it. Zero was
+        # lost the same way.
+        return _BOOL_WORDS[0] if value else _BOOL_WORDS[1]
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    if isinstance(value, (int, float)):
+        return str(value)
+    return _clean(value)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._excel_header_at" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_excel_header_at</span>
+
+
+<a href="#doc_parsing.parsers.generic._excel_header_at" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_excel_header_at(rows: list[list[str]]) -&gt; int | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Index of the row naming the columns, or None if the sheet is not a grid.</p>
+<p>FIX: this required the header row to fill 60% of the sheet's width. A
+timetable merges 'ΔΕΥΤΕΡΑ' across four columns, so openpyxl reports the day
+once and four blanks -- a header row filling six cells of twenty. Every
+such sheet failed the test, fell into the not-a-grid branch, and became ONE
+record for the whole sheet: four sheets, four chunks, each an unsearchable
+wall of text.</p>
+<p>A header is now recognised by what it is rather than how much of the row it
+covers: at least two short cells, no cell long enough to be prose, and real
+rows underneath it.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _excel_header_at(rows: list[list[str]]) -&gt; int | None:
+    """
+    Index of the row naming the columns, or None if the sheet is not a grid.
+
+    FIX: this required the header row to fill 60% of the sheet's width. A
+    timetable merges 'ΔΕΥΤΕΡΑ' across four columns, so openpyxl reports the day
+    once and four blanks -- a header row filling six cells of twenty. Every
+    such sheet failed the test, fell into the not-a-grid branch, and became ONE
+    record for the whole sheet: four sheets, four chunks, each an unsearchable
+    wall of text.
+
+    A header is now recognised by what it is rather than how much of the row it
+    covers: at least two short cells, no cell long enough to be prose, and real
+    rows underneath it.
+    """
+    if not rows:
+        return None
+    for index, row in enumerate(rows[:_HEADER_SEARCH_ROWS]):
+        filled = [cell for cell in row if cell.strip()]
+        # One filled cell is a title, not a header.
+        if len(filled) &lt; 2:
+            continue
+        if any(len(cell) &gt; _HEADER_MAX_CHARS for cell in filled):
+            continue
+        # Something has to be underneath, or this row IS the data.
+        following = rows[index + 1:]
+        if any(sum(1 for c in r if c.strip()) &gt;= 2 for r in following):
+            return index
+    return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._excel_span_headers" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_excel_span_headers</span>
+
+
+<a href="#doc_parsing.parsers.generic._excel_span_headers" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_excel_span_headers(header: list[str]) -&gt; list[str]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Carry a merged header rightwards over the columns it spans.</p>
+<p>'ΔΕΥΤΕΡΑ' merged across the course and room columns is stored once, so the
+room column had no name and its rows came out as 'Column 3'. Inheriting the
+span means the room is at least labelled with its day; _logical_fields then
+numbers the repeats so the two do not collapse into one field.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _excel_span_headers(header: list[str]) -&gt; list[str]:
+    """
+    Carry a merged header rightwards over the columns it spans.
+
+    'ΔΕΥΤΕΡΑ' merged across the course and room columns is stored once, so the
+    room column had no name and its rows came out as 'Column 3'. Inheriting the
+    span means the room is at least labelled with its day; _logical_fields then
+    numbers the repeats so the two do not collapse into one field.
+    """
+    out = list(header)
+    for index in range(1, len(out)):
+        if not out[index].strip():
+            out[index] = out[index - 1]
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._excel_fill_merges" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_excel_fill_merges</span>
+
+
+<a href="#doc_parsing.parsers.generic._excel_fill_merges" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_excel_fill_merges(rows: list[list[str]]) -&gt; list[list[str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Carry a value down into the blanks beneath it.</p>
+<p>A merged cell is returned by openpyxl as its value in the top-left and
+None everywhere else, with no marker on the blanks. In a spreadsheet that
+is how 'same semester as the row above' is written, so a blank under a
+value inherits it.</p>
+<p>LEADING blanks only. Filling every blank invented data on a timetable: an
+empty 10-11 slot under an 11-12 class is 'no class', not 'the same class
+again', and the reader was scheduling lectures that do not happen. A merged
+key sits at the START of a row -- semester, sheet, date -- so filling stops
+at the first cell that has a value of its own.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _excel_fill_merges(rows: list[list[str]]) -&gt; list[list[str]]:
+    """
+    Carry a value down into the blanks beneath it.
+
+    A merged cell is returned by openpyxl as its value in the top-left and
+    None everywhere else, with no marker on the blanks. In a spreadsheet that
+    is how 'same semester as the row above' is written, so a blank under a
+    value inherits it.
+
+    LEADING blanks only. Filling every blank invented data on a timetable: an
+    empty 10-11 slot under an 11-12 class is 'no class', not 'the same class
+    again', and the reader was scheduling lectures that do not happen. A merged
+    key sits at the START of a row -- semester, sheet, date -- so filling stops
+    at the first cell that has a value of its own.
+    """
+    out: list[list[str]] = []
+    for row in rows:
+        row = list(row)
+        if out:
+            for column in range(len(row)):
+                if row[column].strip():
+                    break
+                if column &lt; len(out[-1]):
+                    row[column] = out[-1][column]
+        out.append(row)
+    return out</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._excel_matrices" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_excel_matrices</span>
+
+
+<a href="#doc_parsing.parsers.generic._excel_matrices" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_excel_matrices(path: Path) -&gt; Iterator[tuple[str, _TableMatrix]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One (sheet name, matrix) per visible, tabular sheet.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _excel_matrices(path: Path) -&gt; Iterator[tuple[str, _TableMatrix]]:
+    """One (sheet name, matrix) per visible, tabular sheet."""
+    try:
+        from openpyxl import load_workbook
+    except ImportError:
+        log.warning("openpyxl is not installed; %s falls back to Docling",
+                    path.name)
+        return
+
+    workbook = load_workbook(path, read_only=True, data_only=True)
+    try:
+        for sheet in workbook.worksheets:
+            # A hidden sheet is working scratch -- a lookup list, a pivot
+            # cache. It answers nothing and its columns are not fields.
+            if getattr(sheet, "sheet_state", "visible") != "visible":
+                continue
+
+            rows = [[_excel_cell(cell) for cell in row]
+                    for row in sheet.iter_rows(values_only=True)]
+            rows = [row for row in rows if any(cell.strip() for cell in row)]
+            if not rows:
+                continue
+
+            width = max(len(row) for row in rows)
+            rows = [row + [""] * (width - len(row)) for row in rows]
+            keep = [c for c in range(width) if any(row[c].strip() for row in rows)]
+            rows = [[row[c] for c in keep] for row in rows]
+            if not rows:
+                continue
+
+            at = _excel_header_at(rows)
+            if at is None or len(rows) - at &lt; 2:
+                # Not a grid: a notes sheet, a single value, a pivot. Yielding
+                # a header here would put a VALUE in the column-name position
+                # and every row would inherit it as a field name.
+                yield sheet.title, _TableMatrix(
+                    headers=[], rows=rows, origins=[[None] * len(rows[0])
+                                                    for _ in rows],
+                    page_start=None, page_end=None, explicit_header=False,
+                )
+                continue
+
+            body = _excel_fill_merges(rows[at + 1:])
+            yield sheet.title, _TableMatrix(
+                headers=_excel_span_headers(rows[at]),
+                rows=body,
+                origins=[[None] * len(rows[at]) for _ in body],
+                page_start=None,
+                page_end=None,
+                explicit_header=True,
+            )
+    finally:
+        workbook.close()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic.describe" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">describe</span>
+
+
+<a href="#doc_parsing.parsers.generic.describe" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">describe(path: str | Path) -&gt; list[dict]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>What this parser decides about a file, without producing records.</p>
+<p>A diagnostic, not part of the pipeline. When a workbook yields far fewer
+records than it has rows, the question is always the same -- which sheets
+were recognised as grids, where each header was found, and how many body
+rows survived -- and answering it by reading logs means reproducing the
+ingest. Call it directly:</p>
+<pre class="highlight"><code>from doc_parsing.generic_docling import describe
+for row in describe("programma.xlsx"):
+    print(row)</code></pre>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def describe(path: str | Path) -&gt; list[dict]:
+    """
+    What this parser decides about a file, without producing records.
+
+    A diagnostic, not part of the pipeline. When a workbook yields far fewer
+    records than it has rows, the question is always the same -- which sheets
+    were recognised as grids, where each header was found, and how many body
+    rows survived -- and answering it by reading logs means reproducing the
+    ingest. Call it directly:
+
+        from doc_parsing.generic_docling import describe
+        for row in describe("programma.xlsx"):
+            print(row)
+    """
+    path = Path(path)
+    suffix = path.suffix.lower()
+
+    if suffix in _EXCEL_SUFFIXES:
+        out = []
+        for name, matrix in _excel_matrices(path):
+            out.append({
+                "sheet": name,
+                "grid": matrix.explicit_header,
+                "headers": matrix.headers[:8],
+                "rows": len(matrix.rows),
+                "columns": matrix.ncols,
+            })
+        return out
+
+    if suffix in _JSON_SUFFIXES:
+        objects = _json_objects(path)
+        return [{
+            "objects": len(objects),
+            "collections": sorted({o.get("_collection") for o in objects
+                                   if o.get("_collection")}),
+            "first_fields": [key for key, _v in _json_fields(dict(objects[0]))][:10]
+            if objects else [],
+        }]
+
+    return [{"format": suffix, "handled_by": "docling"}]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._excel_records" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_excel_records</span>
+
+
+<a href="#doc_parsing.parsers.generic._excel_records" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_excel_records(path: Path, document_title: str) -&gt; Iterator[Record]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One record per spreadsheet row, tagged with the sheet it came from.</p>
+<p>The sheet name becomes the section, which is what puts '3ο εξάμηνο' in
+front of a row whose own cells never mention a semester.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _excel_records(path: Path, document_title: str) -&gt; Iterator[Record]:
+    """
+    One record per spreadsheet row, tagged with the sheet it came from.
+
+    The sheet name becomes the section, which is what puts '3ο εξάμηνο' in
+    front of a row whose own cells never mention a semester.
+    """
+    emitted = 0
+    for index, (sheet_name, matrix) in enumerate(_excel_matrices(path), start=1):
+        if not matrix.explicit_header:
+            text = "\n".join(" ".join(c for c in row if c) for row in matrix.rows)
+            if not text.strip():
+                continue
+            emitted += 1
+            yield Record(
+                kind="generic_section",
+                text=f"{sheet_name}\n{text}",
+                metadata={
+                    "kind": "generic_section",
+                    "content_type": "section",
+                    "title": sheet_name,
+                    "section": sheet_name,
+                    "sheet": sheet_name,
+                    "source_file": path.name,
+                },
+            )
+            continue
+
+        for record in _table_row_records(
+            matrix,
+            path=path,
+            stack=[sheet_name],
+            document_title=document_title,
+            table_index=index,
+            extra={"sheet": sheet_name},
+        ):
+            emitted += 1
+            yield record
+
+    log.info("%s: %d spreadsheet record(s)", path.name, emitted)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._json_value" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_json_value</span>
+
+
+<a href="#doc_parsing.parsers.generic._json_value" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_json_value(value, depth: int = 0) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Any JSON value as readable text.</p>
+<p>A nested list of objects rendered with str() puts a Python repr in the
+chunk -- "{'kind': 'Διάλεξη', 'slots': [{'day': 'Δευτέρα', ...}]}" -- which
+matches a question about "Δευτέρα 9-11" only by accident. Rendered as
+'key: value' pairs, the words a student types are present as words.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _json_value(value, depth: int = 0) -&gt; str:
+    """
+    Any JSON value as readable text.
+
+    A nested list of objects rendered with str() puts a Python repr in the
+    chunk -- "{'kind': 'Διάλεξη', 'slots': [{'day': 'Δευτέρα', ...}]}" -- which
+    matches a question about "Δευτέρα 9-11" only by accident. Rendered as
+    'key: value' pairs, the words a student types are present as words.
+    """
+    if value is None or depth &gt; _JSON_MAX_DEPTH:
+        return ""
+    if isinstance(value, bool):
+        # Words, not True/False: the answer model reads these as text. Change
+        # the pair for a corpus in another language.
+        return _BOOL_WORDS[0] if value else _BOOL_WORDS[1]
+    if isinstance(value, dict):
+        parts = []
+        for key, item in value.items():
+            if key in _JSON_DROP:
+                continue
+            # 'day_en' beside 'day': the same fact in a language this corpus
+            # does not answer in, at twice the length.
+            if key.endswith("_en") and key[:-3] in value:
+                continue
+            text = _json_value(item, depth + 1)
+            if text:
+                parts.append(f"{key}: {text}")
+        return ", ".join(parts)
+    if isinstance(value, (list, tuple)):
+        parts = [t for t in (_json_value(v, depth + 1) for v in value) if t]
+        if not parts:
+            return ""
+        nested = any(isinstance(v, (dict, list, tuple)) for v in value)
+        return ("; " if nested else ", ").join(parts)
+    return _clean(value)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._json_fields" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_json_fields</span>
+
+
+<a href="#doc_parsing.parsers.generic._json_fields" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_json_fields(record: dict) -&gt; list[tuple[str, str]]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>(key, value) pairs of a JSON record to show as text, dropping internal keys and flattening nested values.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _json_fields(record: dict) -&gt; list[tuple[str, str]]:
+    """
+    (key, value) pairs of a JSON record to show as text, dropping internal keys and flattening nested values.
+    """
+    fields: list[tuple[str, str]] = []
+    for key, value in record.items():
+        if key in _JSON_DROP:
+            continue
+        if isinstance(value, dict) and not any(
+            isinstance(v, (dict, list, tuple)) for v in value.values()
+        ):
+            # A flat sub-object is one layer of bookkeeping around fields that
+            # belong to the record. A structured one is a value in its own
+            # right and keeps its name.
+            fields.extend(_json_fields(value))
+            continue
+        text = _json_value(value)
+        if not text:
+            continue
+        if len(text) &gt; _JSON_MAX_VALUE_CHARS:
+            text = text[:_JSON_MAX_VALUE_CHARS].rsplit(" ", 1)[0] + "…"
+        fields.append((str(key), text))
+    return fields</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._json_objects" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_json_objects</span>
+
+
+<a href="#doc_parsing.parsers.generic._json_objects" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_json_objects(path: Path) -&gt; list[dict]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Every object in the file, whatever container it arrived in.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _json_objects(path: Path) -&gt; list[dict]:
+    """Every object in the file, whatever container it arrived in."""
+    raw = path.read_text(encoding="utf-8-sig", errors="replace")
+
+    if path.suffix.lower() in (".jsonl", ".ndjson"):
+        out = []
+        for line in raw.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                parsed = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(parsed, dict):
+                out.append(parsed)
+        return out
+
+    data = json.loads(raw)
+    if isinstance(data, list):
+        return [item for item in data if isinstance(item, dict)]
+    if not isinstance(data, dict):
+        return []
+
+    # {"courses": [...], "staff": [...]}: take the objects from EVERY list and
+    # tag each with the key it came from. Using only a single list meant a file
+    # with two collections collapsed into one record holding both, and taking
+    # the first would have silently dropped the second.
+    out: list[dict] = []
+    for key, value in data.items():
+        if isinstance(value, list):
+            for item in value:
+                if isinstance(item, dict):
+                    out.append({"_collection": key, **item})
+    if out:
+        return out
+    # No lists at all: a single object document, e.g. a config or one record.
+    return [data]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._json_records" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_json_records</span>
+
+
+<a href="#doc_parsing.parsers.generic._json_records" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_json_records(path: Path, document_title: str) -&gt; Iterator[Record]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One record per JSON object, fields labelled and flattened.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _json_records(path: Path, document_title: str) -&gt; Iterator[Record]:
+    """One record per JSON object, fields labelled and flattened."""
+    objects = _json_objects(path)
+    emitted = 0
+
+    for index, obj in enumerate(objects, start=1):
+        # Which top-level list this object came from. Metadata, not a field:
+        # printing '_collection: staff' in the passage body would read as one
+        # more fact about the person.
+        collection = obj.pop("_collection", None) if isinstance(obj, dict) else None
+        fields = _json_fields(obj)
+        if not fields:
+            continue
+        lookup = {key.casefold(): value for key, value in fields}
+        title = next((lookup[k] for k in _JSON_TITLE_KEYS if lookup.get(k)), "")
+        if not title:
+            # A record with no identifying field still needs a name: an empty
+            # section reaches the prompt as a passage about nothing.
+            title = next((value for _key, value in fields if len(value) &lt;= 80),
+                         document_title)
+
+        emitted += 1
+        yield Record(
+            kind="generic_table_row",
+            text="\n".join([title, *(f"{key}: {value}" for key, value in fields)]),
+            metadata={
+                "kind": "generic_table_row",
+                "content_type": "json_record",
+                "title": title,
+                "section": title,
+                "source_file": path.name,
+                "row_index": index,
+                "table_headers": [key for key, _value in fields],
+                "table_columns": len(fields),
+                **({"collection": collection} if collection else {}),
+            },
+        )
+
+    log.info("%s: %d JSON record(s)", path.name, emitted)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._table_row_records" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_table_row_records</span>
+
+
+<a href="#doc_parsing.parsers.generic._table_row_records" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_table_row_records(matrix: _TableMatrix, *, path: Path, stack: list[str], document_title: str, table_index: int, extra: dict | None = None) -&gt; Iterator[Record]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One Record per logical data row.</p>
+<p><code>extra</code> is merged into every row's metadata. The spreadsheet reader uses it
+to stamp the sheet name onto each row: which sheet a row came from is the
+context a timetable row needs ('3ο εξάμηνο') and it cannot be recovered
+once the rows are separated from the workbook.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _table_row_records(
+    matrix: _TableMatrix,
+    *,
+    path: Path,
+    stack: list[str],
+    document_title: str,
+    table_index: int,
+    extra: dict | None = None,
+) -&gt; Iterator[Record]:
+    """
+    One Record per logical data row.
+
+    `extra` is merged into every row's metadata. The spreadsheet reader uses it
+    to stamp the sheet name onto each row: which sheet a row came from is the
+    context a timetable row needs ('3ο εξάμηνο') and it cannot be recovered
+    once the rows are separated from the workbook.
+    """
+    section = _section_title(stack, document_title)
+    logical_index = 0
+
+    for row, origins in zip(matrix.rows, matrix.origins):
+        for expanded, _expanded_origins in _expand_stacked_row(row, origins):
+            fields = _logical_fields(matrix.headers, expanded)
+            if not fields:
+                continue
+            logical_index += 1
+            key = _row_key(fields)
+            lines = [section, "Table row:"] if section else ["Table row:"]
+            lines.extend(f"{header}: {value}" for header, value in fields)
+
+            metadata = {
+                "kind": "generic_table_row",
+                "content_type": "table_row",
+                "title": stack[-1] if stack else document_title,
+                "section": section,
+                "source_file": path.name,
+                "table_index": table_index,
+                "row_index": logical_index,
+                "row_key": key,
+                "table_headers": [header for header, _value in fields],
+                "table_columns": len(fields),
+            }
+            if matrix.page_start is not None:
+                metadata["page_start"] = matrix.page_start
+            if matrix.page_end is not None:
+                metadata["page_end"] = matrix.page_end
+            if extra:
+                metadata.update(extra)
+
+            yield Record(
+                kind="generic_table_row",
+                text="\n".join(line for line in lines if line),
+                metadata=metadata,
+                page=matrix.page_start,
+            )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._table_records" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_table_records</span>
+
+
+<a href="#doc_parsing.parsers.generic._table_records" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_table_records(tables: list, *, path: Path, stack: list[str], document_title: str, native_pdf: dict[int, list[_TableMatrix]] | None = None, native_used: dict[int, int] | None = None) -&gt; Iterator[Record]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Join page continuations and emit row-level records.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _table_records(
+    tables: list,
+    *,
+    path: Path,
+    stack: list[str],
+    document_title: str,
+    native_pdf: dict[int, list[_TableMatrix]] | None = None,
+    native_used: dict[int, int] | None = None,
+) -&gt; Iterator[Record]:
+    """Join page continuations and emit row-level records."""
+    logical_tables: list[_TableMatrix] = []
+    for table in tables:
+        page = _page_of(table)
+        matrix = None
+        if native_pdf and native_used is not None and page is not None:
+            position = native_used.get(page, 0)
+            candidates = native_pdf.get(page, [])
+            if position &lt; len(candidates):
+                matrix = candidates[position]
+                native_used[page] = position + 1
+        matrix = matrix or _table_matrix(table)
+        if logical_tables and _is_continuation(matrix, logical_tables[-1]):
+            _append_continuation(
+                logical_tables[-1],
+                _continuation_text(matrix),
+                matrix.page_end,
+            )
+            continue
+        logical_tables.append(matrix)
+
+    for table_index, matrix in enumerate(logical_tables, start=1):
+        yield from _table_row_records(
+            matrix,
+            path=path,
+            stack=stack,
+            document_title=document_title,
+            table_index=table_index,
+        )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic._section_record" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_section_record</span>
+
+
+<a href="#doc_parsing.parsers.generic._section_record" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_section_record(*, path: Path, stack: list[str], document_title: str, body: list[str], first_page: int | None, last_page: int | None) -&gt; Record | None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>One Record for a document section (its heading path and body text); None if the body is empty.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _section_record(
+    *,
+    path: Path,
+    stack: list[str],
+    document_title: str,
+    body: list[str],
+    first_page: int | None,
+    last_page: int | None,
+) -&gt; Record | None:
+    """
+    One Record for a document section (its heading path and body text); None if the body is empty.
+    """
+    text = "\n".join(part for part in body if part).strip()
+    if not text:
+        return None
+
+    section = _section_title(stack, document_title)
+    metadata = {
+        "kind": "generic_section",
+        "content_type": "section",
+        "title": stack[-1] if stack else document_title,
+        "section": section,
+        "source_file": path.name,
+    }
+    if first_page is not None:
+        metadata["page_start"] = first_page
+    if last_page is not None:
+        metadata["page_end"] = last_page
+
+    rendered = f"{section}\n{text}" if section else text
+    return Record(
+        kind="generic_section",
+        text=rendered,
+        metadata=metadata,
+        page=first_page,
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.parsers.generic.parse" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">parse</span>
+
+
+<a href="#doc_parsing.parsers.generic.parse" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">parse(path: str | Path) -&gt; Iterator[Record]</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Yield structural fallback records from a Docling-supported document.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/parsers/generic.py</code></summary>
+              <pre class="highlight"><code class="language-python">def parse(path: str | Path) -&gt; Iterator[Record]:
+    """Yield structural fallback records from a Docling-supported document."""
+    path = Path(path)
+
+    # Read these two here rather than through Docling.
+    #
+    # .json is not a Docling format at all: loader.load raises, build_chunks
+    # catches it, and the document falls through to the size-based chunker --
+    # so a scraped directory is split by character budget and one person's
+    # contact hours land in the middle of another person's biography.
+    #
+    # .xlsx IS a Docling format, but a workbook arrives as an unlabelled run of
+    # tables. Which sheet a row came from is exactly the context that row needs,
+    # and it is not recoverable once the rows are separated from the workbook.
+    suffix = path.suffix.lower()
+    if suffix in _EXCEL_SUFFIXES:
+        yield from _excel_records(path, _clean(path.stem))
+        return
+    if suffix in _JSON_SUFFIXES:
+        yield from _json_records(path, _clean(path.stem))
+        return
+
+    document = loader.load(path)
+    document_title = _clean(getattr(document, "name", "") or path.stem)
+
+    stack: list[str] = []
+    body: list[str] = []
+    first_page: int | None = None
+    last_page: int | None = None
+    pending_tables: list = []
+    pending_stack: list[str] = []
+    emitted = 0
+    native_pdf = _pdf_table_matrices(path)
+    native_used: dict[int, int] = {}
+
+    def flush_section() -&gt; Record | None:
+        """Emit the section collected so far as a Record and start a new one."""
+        nonlocal body, first_page, last_page
+        record = _section_record(
+            path=path,
+            stack=stack,
+            document_title=document_title,
+            body=body,
+            first_page=first_page,
+            last_page=last_page,
+        )
+        body = []
+        first_page = None
+        last_page = None
+        return record
+
+    def flush_tables() -&gt; list[Record]:
+        """Emit the tables collected so far as Records under their section."""
+        nonlocal pending_tables, pending_stack
+        records = list(_table_records(
+            pending_tables,
+            path=path,
+            stack=pending_stack,
+            document_title=document_title,
+            native_pdf=native_pdf,
+            native_used=native_used,
+        )) if pending_tables else []
+        pending_tables = []
+        pending_stack = []
+        return records
+
+    for item, level in document.iterate_items():
+        label = _label(item)
+        page = _page_of(item)
+
+        if label in _TABLE_LABELS:
+            record = flush_section()
+            if record is not None:
+                emitted += 1
+                yield record
+            if not pending_tables:
+                pending_stack = stack[:]
+            pending_tables.append(item)
+            continue
+
+        for record in flush_tables():
+            emitted += 1
+            yield record
+
+        if label in _HEADING_LABELS:
+            record = flush_section()
+            if record is not None:
+                emitted += 1
+                yield record
+            heading = _text_of(item)
+            if heading:
+                depth = max(0, int(level or 0))
+                del stack[depth:]
+                stack.append(heading)
+            continue
+
+        if label not in _TEXT_LABELS:
+            continue
+
+        text = _text_of(item)
+        if not text:
+            continue
+        body.append(text)
+        if page is not None:
+            first_page = page if first_page is None else first_page
+            last_page = page
+
+    for record in flush_tables():
+        emitted += 1
+        yield record
+
+    record = flush_section()
+    if record is not None:
+        emitted += 1
+        yield record
+
+    if emitted == 0:
+        markdown = (document.export_to_markdown() or "").strip()
+        if markdown:
+            yield Record(
+                kind="generic_section",
+                text=markdown,
+                metadata={
+                    "kind": "generic_section",
+                    "content_type": "document",
+                    "title": document_title,
+                    "section": document_title,
+                    "source_file": path.name,
+                },
+            )
+            emitted = 1
+
+    log.info("%s: %d generic Docling record(s)", path.name, emitted)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../exam_schedule/" class="btn btn-neutral float-left" title="exam_schedule"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../json_sources/" class="btn btn-neutral float-right" title="json_sources">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../exam_schedule/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../json_sources/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../../..";</script>
+    <script src="../../../../../js/theme_extra.js"></script>
+    <script src="../../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../../js/mermaid-init.js"></script>
+      <script src="../../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

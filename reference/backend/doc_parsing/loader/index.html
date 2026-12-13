@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://gianniskat123.github.io/ECE_Chatbot/reference/backend/doc_parsing/loader/" />
+      <link rel="shortcut icon" href="../../../../img/favicon.ico" />
+    <title>loader - ECE Chatbot</title>
+    <link rel="stylesheet" href="../../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../../../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "loader";
+        var mkdocs_page_input_path = "reference/backend/doc_parsing/loader.md";
+        var mkdocs_page_url = "/ECE_Chatbot/reference/backend/doc_parsing/loader/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/typescript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/ini.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/sql.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../../.." class="icon icon-home"> ECE Chatbot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/">Getting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../configuration/">Configuration</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../deployment/">Deployment</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Backend (FastAPI) Documentation</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../backend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../architecture/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../ingestion/">Document ingestion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../answering/">Answering a question</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../source-refresh/">Daily source refresh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../api/">HTTP endpoints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../evaluation/">Evaluation</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >API Reference</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../../">Backend API Reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/fast_api/">fast_api</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../api/models/">models</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../core/">core</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/multi_query_rag_architecture/">multi_query_rag_architecture</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../core/rag_architecture/">rag_architecture</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >database</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/config/">config</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/config/">config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/config/connection_engine/">connection_engine</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/crypt/">crypt</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/crypt/encrypt_decrypt/">encrypt_decrypt</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/daos/">daos</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/chunking_config_dao/">chunking_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_chunk_dao/">document_chunk_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/document_dao/">document_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/prompt_dao/">prompt_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/retrieval_config_dao/">retrieval_config_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/session_dao/">session_dao</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/daos/user_dao/">user_dao</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/entities/">entities</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunk/">chunk</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/chunking_config/">chunking_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/document/">document</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/retrieval_config/">retrieval_config</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/session/">session</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/entities/user/">user</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../database/helpers/">helpers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../database/helpers/transaction_management/">transaction_management</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" >doc_parsing</a>
+    <ul class="current">
+                <li class="toctree-l3"><a class="reference internal" href="../greek_stopwords/">greek_stopwords</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../grids/">grids</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../line_repair/">line_repair</a>
+                </li>
+                <li class="toctree-l3 current"><a class="reference internal current" href="#">loader</a>
+    <ul class="current">
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader--why-a-cache-is-not-optional-here">WHY A CACHE IS NOT OPTIONAL HERE</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader--offline-operation">OFFLINE OPERATION</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader.log">log</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader.DOCLING_SUFFIXES">DOCLING_SUFFIXES</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader._convert_lock">_convert_lock</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader._memory">_memory</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader._settings">_settings</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader.cache_dir">cache_dir</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader.digest">digest</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader.converter">converter</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader._cache_path">_cache_path</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader._load_cached">_load_cached</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader._store">_store</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader.load">load</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader.warm">warm</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#doc_parsing.loader.clear">clear</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >parsers</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/course_timetable/">course_timetable</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/exam_schedule/">exam_schedule</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/generic/">generic</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/json_sources/">json_sources</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/navigation_json/">navigation_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/regulation_table/">regulation_table</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/staff_json/">staff_json</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/study_guide/">study_guide</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../parsers/weekly_timetable/">weekly_timetable</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../records/">records</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../registry/">registry</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >funcs</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/aggregation/">aggregation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/chunk_creation/">chunk_creation</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/conflicts/">conflicts</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/doc_router/">doc_router</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/extract_file_contents/">extract_file_contents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/funcs/">funcs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/identifiers/">identifiers</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/indexing/">indexing</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/ingestion/">ingestion</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/metadata_schema/">metadata_schema</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/missing_entity/">missing_entity</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/privacy/">privacy</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >rag</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/load_models/">load_models</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/normalize/">normalize</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/rule_engine/">rule_engine</a>
+                </li>
+                <li class="toctree-l4"><a class="reference internal" href="../../funcs/rag/store/">store</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/rules/">rules</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/source_refresh/">source_refresh</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/storage/">storage</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/structured/">structured</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/table_fields/">table_fields</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/text_tokenize/">text_tokenize</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/utils/">utils</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../funcs/warmup/">warmup</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >scrape_data</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/parse_website_data/">parse_website_data</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/process_staff_json_files/">process_staff_json_files</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/scrape_common/">scrape_common</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../scrape_data/staff_data_scraping_new_website/">staff_data_scraping_new_website</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Frontend TypeScript Documentation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../frontend/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../admin-dashboard/">Admin dashboard</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../../chat-widget/">Chat widget</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: admin dashboard</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/">Admin dashboard</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >api</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/client/">client</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/api/endpoints/">endpoints</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/App/">App</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >components</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/layout/">layout</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/new_tabs/">new_tabs</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/protected_route/">protected_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/role_route/">role_route</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_footer/">template_footer</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/template_header/">template_header</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" >ui</a>
+    <ul>
+                <li class="toctree-l4"><a class="reference internal" href="../../../admin_frontend/components/ui/primitives/">primitives</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/components/unprotected_layout/">unprotected_layout</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >context</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/context/auth_context/">auth_context</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../admin_frontend/main/">main</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >models</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/models/Type/">Type</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >pages</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/admins/">admins</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/chunking/">chunking</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/documents/">documents</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/login/">login</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/playground/">playground</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/prompt/">prompt</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/pages/retrieval/">retrieval</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >utilities</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/admin_utilities/">admin_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/config_utilities/">config_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/document_utilities/">document_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/login_utilities/">login_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/playground_utilities/">playground_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/prompt_utilities/">prompt_utilities</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../../admin_frontend/utilities/retrieval_utilities/">retrieval_utilities</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >API Reference: chat widget</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/">Chat widget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/api/">api</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/ChatWidget/">ChatWidget</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/mount/">mount</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/Types/">Types</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../chat_frontend/useChat/">useChat</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../../maintenance/">Maintenance and known gaps</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../..">ECE Chatbot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Backend (FastAPI) Documentation</li>
+          <li class="breadcrumb-item">API Reference</li>
+          <li class="breadcrumb-item">doc_parsing</li>
+      <li class="breadcrumb-item active">loader</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot/edit/main/backend/doc_parsing/loader.py">Edit on ECE_Chatbot</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="doc_parsingloader"><code>doc_parsing.loader</code><a class="headerlink" href="#doc_parsingloader" title="Permanent link">&para;</a></h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+
+    <div class="doc doc-contents first">
+
+        <p>One docling conversion per file, shared by routing and parsing.</p>
+<h3 id="doc_parsing.loader--why-a-cache-is-not-optional-here">WHY A CACHE IS NOT OPTIONAL HERE<a class="headerlink" href="#doc_parsing.loader--why-a-cache-is-not-optional-here" title="Permanent link">&para;</a></h3>
+<p>Routing has to look INSIDE a document to decide what it is -- see registry.py,
+which scores parsers on the document's own headers rather than on its filename,
+because the department renames these files every term. That means <code>pick_route</code>
+and the parser it picks both need the converted document.</p>
+<p>A docling conversion of the 133-page study guide is a layout model and a table
+model over every page. Doing it twice per ingest is minutes of GPU or tens of
+minutes of CPU, and <code>funcs.create_doc_chunks</code> runs inside a BackgroundTask
+where nobody sees it happen. So: converted once, memoised in-process, and
+written to disk as docling's own JSON so a restart or a re-index does not pay
+for it again.</p>
+<p>The cache key is the file's SHA-256, not its path or mtime. Re-uploading the
+same timetable under a new name is the common case and should be free; a
+genuinely edited document has a different digest and converts again.</p>
+<h3 id="doc_parsing.loader--offline-operation">OFFLINE OPERATION<a class="headerlink" href="#doc_parsing.loader--offline-operation" title="Permanent link">&para;</a></h3>
+<p>Docling downloads its layout and TableFormer weights from Hugging Face on first
+use. A self-hosted deployment behind a firewall (which is what this is) will
+fail at that download with a message about huggingface.co rather than about
+docling. Set DOCLING_ARTIFACTS_PATH to a directory pre-populated with</p>
+<pre class="highlight"><code>docling-tools models download</code></pre>
+<p>and the converter loads from disk instead. <code>warm()</code> exists so this failure
+happens at startup, next to the embedding-model warmup, rather than during the
+first ingest.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.loader.log" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">log</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.loader.log" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">log = logging.getLogger(__name__)</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.loader.DOCLING_SUFFIXES" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">DOCLING_SUFFIXES</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.loader.DOCLING_SUFFIXES" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">DOCLING_SUFFIXES = frozenset({'.pdf', '.docx', '.pptx', '.xlsx', '.html', '.htm', '.md', '.adoc'})</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.loader._convert_lock" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_convert_lock</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.loader._convert_lock" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_convert_lock = threading.Lock()</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="doc_parsing.loader._memory" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">_memory</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#doc_parsing.loader._memory" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_memory: dict[str, Any] = {}</code></pre>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.loader._settings" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_settings</span>
+
+
+<a href="#doc_parsing.loader._settings" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_settings(name: str, default: Any = None) -&gt; Any</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Read a setting from <code>settings</code>, falling back to the environment and then <code>default</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/loader.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _settings(name: str, default: Any = None) -&gt; Any:
+    """
+    Read a setting from ``settings``, falling back to the environment and then ``default``.
+    """
+    try:
+        from database.config.config import settings
+    except Exception:
+        return os.environ.get(name, default)
+    return getattr(settings, name, os.environ.get(name, default))</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.loader.cache_dir" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">cache_dir</span>
+
+
+<a href="#doc_parsing.loader.cache_dir" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">cache_dir() -&gt; Path</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Directory where converted docling documents are cached (created if missing).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/loader.py</code></summary>
+              <pre class="highlight"><code class="language-python">def cache_dir() -&gt; Path:
+    """Directory where converted docling documents are cached (created if missing)."""
+    path = Path(_settings("DOCLING_CACHE_DIR", "/tmp/docling-cache"))
+    path.mkdir(parents=True, exist_ok=True)
+    return path</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.loader.digest" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">digest</span>
+
+
+<a href="#doc_parsing.loader.digest" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">digest(path: Path) -&gt; str</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>SHA-256 of a file's contents, read in 1 MB blocks; used as the cache key.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/loader.py</code></summary>
+              <pre class="highlight"><code class="language-python">def digest(path: Path) -&gt; str:
+    """SHA-256 of a file's contents, read in 1 MB blocks; used as the cache key."""
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.loader.converter" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">converter</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-cached"><code>cached</code></small>
+  </span>
+
+<a href="#doc_parsing.loader.converter" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">converter()</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The process-wide DocumentConverter.</p>
+<p>One instance, because constructing it loads the layout and table models.
+Cached the same way and for the same reason as load_models.embed_model.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/loader.py</code></summary>
+              <pre class="highlight"><code class="language-python">@lru_cache(maxsize=1)
+def converter():
+    """
+    The process-wide DocumentConverter.
+
+    One instance, because constructing it loads the layout and table models.
+    Cached the same way and for the same reason as load_models.embed_model.
+    """
+    from docling.datamodel.base_models import InputFormat
+    from docling.datamodel.pipeline_options import (
+        PdfPipelineOptions,
+        TableFormerMode,
+    )
+    from docling.document_converter import DocumentConverter, PdfFormatOption
+
+    options = PdfPipelineOptions()
+
+    # OCR off by default. Every document in this corpus has a text layer --
+    # `storage.verify_extractable` rejects PDFs that do not at upload time --
+    # and OCR is the single most expensive stage in the pipeline. Turn it on
+    # per deployment if scanned material starts arriving.
+    options.do_ocr = bool(_settings("DOCLING_OCR", False))
+
+    # Table structure is the entire reason for using docling on this corpus.
+    # The exam schedules and the weekly timetable ARE tables; a text-layer
+    # extraction of them is a column-order jumble.
+    options.do_table_structure = True
+
+    # ACCURATE over FAST. The exam schedules have merged date cells spanning
+    # several exam rows, and FAST mode resolves those by dropping the spans --
+    # which silently reassigns every stacked row to the wrong date. That is
+    # the failure ingestion._health cannot catch, because the record COUNT is
+    # unchanged.
+    options.table_structure_options.mode = TableFormerMode.ACCURATE
+    options.table_structure_options.do_cell_matching = True
+
+    artifacts = _settings("DOCLING_ARTIFACTS_PATH")
+    if artifacts:
+        options.artifacts_path = str(artifacts)
+        log.info("docling loading models from %s", artifacts)
+
+    return DocumentConverter(
+        format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=options)}
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.loader._cache_path" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_cache_path</span>
+
+
+<a href="#doc_parsing.loader._cache_path" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_cache_path(sha: str) -&gt; Path</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Cache file path for a document digest.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/loader.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _cache_path(sha: str) -&gt; Path:
+    """Cache file path for a document digest."""
+    return cache_dir() / f"{sha}.docling.json"</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.loader._load_cached" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_load_cached</span>
+
+
+<a href="#doc_parsing.loader._load_cached" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_load_cached(sha: str)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Load a cached docling conversion; None if there is none or it cannot be read.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/loader.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _load_cached(sha: str):
+    """Load a cached docling conversion; None if there is none or it cannot be read."""
+    path = _cache_path(sha)
+    if not path.exists():
+        return None
+    try:
+        from docling_core.types.doc import DoclingDocument
+        return DoclingDocument.load_from_json(path)
+    except Exception:
+        # A truncated cache entry from an interrupted write is worse than no
+        # entry: it fails every ingest of that document and nothing repairs it.
+        log.warning("Discarding unreadable docling cache entry %s", path,
+                    exc_info=True)
+        path.unlink(missing_ok=True)
+        return None</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.loader._store" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_store</span>
+
+
+<a href="#doc_parsing.loader._store" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">_store(sha: str, document) -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Save a docling conversion to the cache atomically; failures are only logged.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/loader.py</code></summary>
+              <pre class="highlight"><code class="language-python">def _store(sha: str, document) -&gt; None:
+    """Save a docling conversion to the cache atomically; failures are only logged."""
+    path = _cache_path(sha)
+    temporary = path.with_suffix(".partial")
+    try:
+        document.save_as_json(temporary)
+        temporary.replace(path)          # atomic, so a crash cannot half-write
+    except Exception:
+        log.warning("Could not cache docling output for %s", sha, exc_info=True)
+        temporary.unlink(missing_ok=True)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.loader.load" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">load</span>
+
+
+<a href="#doc_parsing.loader.load" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">load(path: str | Path)</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>The DoclingDocument for <code>path</code>, converting only if it is not already cached.</p>
+<p>Raises on conversion failure. Callers that must degrade rather than fail --
+<code>registry.pick_route</code> is one -- catch it themselves; <code>funcs.ingestion</code>
+already falls back to the general chunker on any parser exception.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/loader.py</code></summary>
+              <pre class="highlight"><code class="language-python">def load(path: str | Path):
+    """
+    The DoclingDocument for `path`, converting only if it is not already cached.
+
+    Raises on conversion failure. Callers that must degrade rather than fail --
+    `registry.pick_route` is one -- catch it themselves; `funcs.ingestion`
+    already falls back to the general chunker on any parser exception.
+    """
+    path = Path(path)
+    if path.suffix.lower() not in DOCLING_SUFFIXES:
+        raise ValueError(f"{path.suffix!r} is not a docling input format")
+
+    sha = digest(path)
+    if sha in _memory:
+        return _memory[sha]
+
+    cached = _load_cached(sha)
+    if cached is not None:
+        _memory[sha] = cached
+        log.info("docling cache hit for %s", path.name)
+        return cached
+
+    # Serialised: the models are not cheap to run concurrently and ingestion
+    # can overlap a query-time routing call.
+    with _convert_lock:
+        if sha in _memory:
+            return _memory[sha]
+
+        log.info("Converting %s with docling (this is the slow path)", path.name)
+        result = converter().convert(str(path))
+
+        from docling.datamodel.base_models import ConversionStatus
+        if result.status not in (ConversionStatus.SUCCESS,
+                                 ConversionStatus.PARTIAL_SUCCESS):
+            raise RuntimeError(
+                f"docling could not convert {path.name}: {result.status}"
+            )
+        if result.status is ConversionStatus.PARTIAL_SUCCESS:
+            # Worth an error-level line: a partially converted timetable looks
+            # exactly like a correctly converted one with fewer rows, which is
+            # the failure ingestion._health was written to catch downstream.
+            log.error("docling PARTIAL_SUCCESS on %s -- some pages did not "
+                      "convert; record counts will be short", path.name)
+
+        document = result.document
+        _memory[sha] = document
+
+    _store(sha, document)
+    return document</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.loader.warm" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">warm</span>
+
+
+<a href="#doc_parsing.loader.warm" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">warm() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Force the docling models to load.</p>
+<p>Called from the warmup stage list so that a missing DOCLING_ARTIFACTS_PATH
+fails at startup with a readable message, rather than during the first
+upload with a Hugging Face traceback nobody can act on.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/loader.py</code></summary>
+              <pre class="highlight"><code class="language-python">def warm() -&gt; None:
+    """
+    Force the docling models to load.
+
+    Called from the warmup stage list so that a missing DOCLING_ARTIFACTS_PATH
+    fails at startup with a readable message, rather than during the first
+    upload with a Hugging Face traceback nobody can act on.
+    """
+    converter()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="doc_parsing.loader.clear" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">clear</span>
+
+
+<a href="#doc_parsing.loader.clear" class="headerlink" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-python doc-signature">clear() -&gt; None</code></pre>
+
+    <div class="doc doc-contents ">
+
+        <p>Drop the in-process cache. Used by tests.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>backend/doc_parsing/loader.py</code></summary>
+              <pre class="highlight"><code class="language-python">def clear() -&gt; None:
+    """Drop the in-process cache. Used by tests."""
+    _memory.clear()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../line_repair/" class="btn btn-neutral float-left" title="line_repair"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../parsers/course_timetable/" class="btn btn-neutral float-right" title="course_timetable">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/GiannisKat123/ECE_Chatbot" class="fa fa-code-fork" style="color: #fcfcfc"> ECE_Chatbot</a>
+        </span>
+    
+    
+      <span><a href="../line_repair/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../parsers/course_timetable/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../../..";</script>
+    <script src="../../../../js/theme_extra.js"></script>
+    <script src="../../../../js/theme.js"></script>
+      <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      <script src="../../../../js/mermaid-init.js"></script>
+      <script src="../../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
