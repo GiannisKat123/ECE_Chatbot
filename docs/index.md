@@ -37,6 +37,19 @@ flowchart LR
 - **Production**: [Deployment](deployment.md)
 - **What is missing or fragile**: [Maintenance and known gaps](maintenance.md)
 
+### Backend (FastAPI)
+
+- **What the backend does and how its packages fit together**: [Backend overview](backend.md)
+- **Layers, data model and module guide**: [Architecture](architecture.md)
+- **Every route and who may call it**: [HTTP endpoints](api.md)
+- **Every module, class and function**: [Backend API Reference](reference/backend/index.md)
+
+### Frontend (TypeScript)
+
+- **The two apps and how their code is organised**: [Frontend overview](frontend.md)
+- **The admin dashboard's pages and code**: [Admin dashboard](admin-dashboard.md) · [API Reference](reference/admin_frontend/index.md)
+- **The chat widget on the department website**: [Chat widget](chat-widget.md) · [API Reference](reference/chat_frontend/index.md)
+
 ## Building these docs
 
 ```bash

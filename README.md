@@ -5,7 +5,7 @@ Engineering, University of Patras. It answers questions in Greek about the
 curriculum, courses, exam schedules, timetables, staff and department procedures,
 using only the department's own documents, and cites the passages it used.
 
-📖 **Documentation:** <https://gianniskat123.github.io/ECE_Chatbot/>
+📖 **Documentation:** <https://gianniskat123.github.io/ECE_Chatbot/getting-started/>
 
 ## Where it runs
 
