@@ -332,7 +332,7 @@ const Searching = () => (
  * tall; nearly full-screen below Tailwind's `sm` breakpoint of 640px) with
  * - a header with title, subtitle, clear and close buttons,
  * - the transcript (`role="log"`): the greeting, every turn, and the
- *   {@link Searching} indicator while waiting for the first token,
+ *   `Searching` indicator while waiting for the first token,
  * - a footer with an auto-growing textarea, a send button (a stop button while busy)
  *   and a disclaimer that answers may contain errors.
  *

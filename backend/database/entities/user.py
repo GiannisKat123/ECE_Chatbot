@@ -61,4 +61,5 @@ class User(declarativeBase):
         self.created_on = datetime.fromisoformat(created_on) if isinstance(created_on, str) else created_on
 
     def __str__(self):
+        """Short readable description, for logs and debugging."""
         return f"Admin -> id:{self.id}, Username: {self.user_name} Email: {self.email}"

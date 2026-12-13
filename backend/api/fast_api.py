@@ -596,6 +596,7 @@ def playground_query_stream(payload: models.PlaygroundRequest):
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, f"Query failed: {exc}") from exc
     
     def frames():
+        """Yield the SSE stream: the sources first, then answer tokens, then the end event."""
         yield sse("sources", {
             'sources': prepared['sources'],
             'normalized_question': prepared['normalized_question']
@@ -733,6 +734,7 @@ def public_chat_stream(payload: models.PublicQuery, request: Request):
     _acquire_slot()
  
     def frames():
+        """Yield the SSE stream for a public chat request and release the slot when it ends."""
         try:
             # Sent BEFORE retrieval, not after.
             #

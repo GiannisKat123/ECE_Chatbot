@@ -11,8 +11,8 @@ import type { UserDetails } from "../models/Type";
 import { auth } from "../api/endpoints";
 
 
-/** Value exposed by {@link AuthContext}. */
-interface AuthValue {
+/** Value exposed by the auth context (read it with {@link useAuth}). */
+export interface AuthValue {
     /** The signed-in user, or null when signed out (or not yet known, see `checking`). */
     user: UserDetails | null
     /** True until the initial session check has finished; guards should wait for it. */

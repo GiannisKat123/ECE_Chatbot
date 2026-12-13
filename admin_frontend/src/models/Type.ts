@@ -48,17 +48,23 @@ export type CastKind = 'int' | 'str'
 
 /** The signed-in user, as returned by `GET /auth/me` and `POST /auth/login`. */
 export interface UserDetails{
+  /** Login name. */
   username:string
+  /** Role, which decides the pages and actions available. */
   role: Role
+  /** Contact email of the account. */
   email:string
 }
 
 /** Body of the "create administrator" request (admins page). */
 export interface AdminCreateFields{
+  /** Login name of the new account. */
   username:string
+  /** Contact email of the new account. */
   email:string
   /** Plain-text password; hashed by the backend, never stored client-side. */
   password:string
+  /** Role of the new account. */
   role: 'admin' | 'editor'
 }
 
@@ -68,6 +74,7 @@ export interface AdminCreateFields{
 
 /** A source document known to the knowledge base (one row of the documents table). */
 export interface Doc{
+  /** Primary key (UUID). */
   id: string
   /** Display name of the document. */
   name: string
@@ -77,9 +84,11 @@ export interface Doc{
   type:string
   /** Optional public URL of the original, shown to users as a citation link. */
   link:string | null
+  /** Description of the contents, used by the document router to pick the document for a question. */
   description:string | null
   /** Whether the document is active, i.e. its chunks take part in retrieval. */
   selected: boolean
+  /** Ingestion status; see {@link DocStatus}. */
   status: DocStatus
   /** Backend error text when `status === 'failed'`. */
   error_message:string |null
@@ -89,28 +98,37 @@ export interface Doc{
   size_bytes: number | null
   /** ISO-8601 timestamps. */
   created_on: string
+  /** When the document was last changed (ISO-8601). */
   updated_on: string
 }
 
 /** Partial update of a {@link Doc}: only the fields that are present are changed. */
 export interface DocUpdate{
+  /** New display name. */
   name?:string
+  /** New index / source group. */
   index_name?:string
+  /** New public URL; null clears it. */
   link?:string | null
+  /** New description; null clears it. */
   description?:string | null
+  /** Whether the document takes part in retrieval. */
   selected?:boolean
 }
 
 /** One stored chunk of a document, as shown in the chunk viewer. */
 export interface Chunk{
+  /** Primary key of the chunk row. */
   id: string
   /** Stable chunk identifier produced by the chunker. */
   chunk_id:string
   /** Node id of the chunk in the vector store (LlamaIndex node). */
   node_id:string
+  /** The chunk text. */
   text:string
   /** Free-form metadata attached during chunking (section, pages, course code, ...). */
   chunk_metadata: Record<string, unknown>
+  /** When the chunk was stored (ISO-8601). */
   created_on: string
 }
 
@@ -120,11 +138,15 @@ export interface Chunk{
 
 /** A stored prompt template; there is one active row per {@link PromptKind}. */
 export interface Prompt{
+  /** Primary key. */
   id: string
+  /** Which template this is. */
   type: PromptKind
   /** The template text itself. */
   context:string
+  /** When the row was created (ISO-8601). */
   created_on:string
+  /** When the template was last saved (ISO-8601). */
   updated_on:string
 }
 
@@ -134,6 +156,7 @@ export interface Prompt{
 
 /** Chunker settings, as stored by the backend. */
 export interface ChunkingConfig{
+  /** Primary key. */
   id:string
   /** Maximum chunk size (in characters or tokens, see `strategy`). */
   max_num: number
@@ -141,7 +164,9 @@ export interface ChunkingConfig{
   min_num:number
   /** How much consecutive chunks overlap (same unit as the sizes). */
   overlap: number
+  /** Unit of `max_num`, `min_num` and `overlap`. */
   strategy: ChunkStrategy
+  /** When the settings were last saved (ISO-8601). */
   updated_on:string
 }
 
@@ -154,22 +179,31 @@ export type ConfigDraft = Omit<ChunkingConfig, 'id' | 'updated_on'>
 
 /** One turn of a playground conversation. */
 export interface ChatMessage{
+  /** Who wrote the message. */
   role: 'user' | 'assistant'
+  /** Message text. */
   text:string
 }
 
 /** A retrieved chunk that was used as context for an answer (a citation). */
 export interface Source{
+  /** Node id of the chunk in the vector store. */
   node_id:string
   /** Retrieval / rerank score, if the backend provides one. */
   score:number | null
   /** Source / index name the chunk came from. */
   source:string | null
+  /** Id of the document the chunk belongs to. */
   document_id:string | null
+  /** Display name of that document. */
   document_name:string | null
+  /** Section heading the chunk was taken from. */
   section:string | null
+  /** Page range of the chunk in the original, e.g. `12-13`. */
   pages:string | null
+  /** Public URL of the original document. */
   url:string | null
+  /** Course code, for chunks about a single course. */
   course_code:string | null
   /** The chunk text. */
   text:string
@@ -177,14 +211,17 @@ export interface Source{
 
 /** Non-streaming answer of the playground endpoint. */
 export interface PlaygroundAnswer{
+  /** The generated answer. */
   answer:string
   /** The question after the condense step rewrote it (null when unchanged / not run). */
   normalized_question: string | null
+  /** Passages the answer was built from, in citation order. */
   sources: Source[]
 }
 
 /** Request body of a playground question. (Sic: "Playgroung" is the existing exported name.) */
 export interface PlaygroungQuery{
+  /** The question to answer. */
   question:string
   /** Previous turns, sent so the backend can condense follow-up questions. */
   history: ChatMessage[]
@@ -204,9 +241,13 @@ export interface PlaygroungQuery{
  * `metadata[metadata_key]` equals it are forced into the results.
  */
 export interface IdentifierBoost{
+  /** Label of the rule, shown in the editor and in error messages. */
   name:string
+  /** Regular expression that finds the identifier in the question. */
   pattern:string
+  /** Chunk metadata field the identifier is compared with. */
   metadata_key:string
+  /** Normalisation applied before comparing (default `none`). */
   normalise?:Normalise
   /** Strength of the boost (default 1 when added from the UI; not editable there). */
   weight?:number
@@ -218,11 +259,15 @@ export interface IdentifierBoost{
  * `metadata[metadata_key]` equals it are ranked higher. Soft: it reorders, never removes.
  */
 export interface FacetBoost{
+  /** Label of the rule, shown in the editor and in error messages. */
   name:string
+  /** Regular expression whose first capture group is the facet value. */
   pattern:string
+  /** Chunk metadata field the value is compared with. */
   metadata_key:string
   /** Score added on a match (default 0.02 when added from the UI; not editable there). */
   weight?:number
+  /** Type the captured value is cast to (default `int`). */
   cast?:CastKind
 }
 
@@ -232,16 +277,23 @@ export interface FacetBoost{
  * metadata matches, and capped at `max_siblings`.
  */
 export interface SiblingGroup{
+  /** Metadata field whose value the siblings share. */
   group_by: string
+  /** Only apply when the retrieved chunk's metadata matches all of these values. */
   when?: Record<string, string | number | boolean>
+  /** Upper limit on the siblings added per chunk. */
   max_siblings?: number
 }
 
 /** Full rule set of the retrieval rule engine. Every section is optional. */
 export interface RuleSet{
+  /** Language mode; see {@link RuleLanguage}. */
   language?: RuleLanguage
+  /** Exact-identifier rules. */
   identifier_boosts?: IdentifierBoost[]
+  /** Soft facet rules. */
   facet_boosts?: FacetBoost[]
+  /** Sibling expansion rules. */
   sibling_groups?: SiblingGroup[]
   /**
    * Citation template per source name, e.g. `{document_name}, σελ. {pages}`. Braced
@@ -252,9 +304,13 @@ export interface RuleSet{
 
 /** Stored retrieval configuration: a named preset plus its rule set. */
 export interface RetrievalConfig{
+  /** Primary key. */
   id:string
+  /** Name of the preset the rules came from, or `custom`. */
   preset:string
+  /** The rule set in use. */
   rules:RuleSet
+  /** When the configuration was last saved (ISO-8601). */
   updated_on:string
 }
 
@@ -264,11 +320,17 @@ export interface RetrievalConfig{
 
 /** Fields of the document upload form; sent as multipart/form-data. */
 export interface UploadFields{
+  /** The file to upload. */
   file:File
+  /** Display name; defaults to the file name on the server. */
   name?:string
+  /** Index / source group (default `default`). */
   index_name?:string
+  /** Public URL of the original. */
   link?:string
+  /** Description used by the document router. */
   description?:string
+  /** Whether the document takes part in retrieval (default true). */
   selected?:boolean
 }
 
@@ -278,16 +340,20 @@ export interface UploadFields{
 
 /** Payload of the `sources` event, sent once before the answer tokens. */
 export interface StreamSources{
+  /** Passages the answer will be built from. */
   sources: Source[],
+  /** The question after the condense step, or null when unchanged. */
   normalized_question: string | null
 }
 
 /** Payload of a `token` event: the next piece of answer text. */
 export interface StreamToken{
+  /** The next piece of answer text. */
   text:string
 }
 
 /** Payload of an `error` event: the stream failed server-side. */
 export interface StreamError{
+  /** Readable error message. */
   detail:string
 }

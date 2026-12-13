@@ -101,11 +101,26 @@ const useLoginLogic = () => {
     }
 
     return {
-        username, setUsername,
-        password, setPassword,
-        errorMsg, setErrorMsg,
-        isLoading, setIsLoading,
-        userRef, errRef,
+        /** Username field. */
+        username,
+        /** Setter of `username`. */
+        setUsername,
+        /** Password field. */
+        password,
+        /** Setter of `password`. */
+        setPassword,
+        /** Sign-in error message; empty when there is none. */
+        errorMsg,
+        /** Setter of `errorMsg`. */
+        setErrorMsg,
+        /** True while the sign-in request runs. */
+        isLoading,
+        /** Setter of `isLoading`. */
+        setIsLoading,
+        /** Username input, focused on mount. */
+        userRef,
+        /** Error message element, focused when an error appears so screen readers announce it. */
+        errRef,
         handleSubmit
     }
 }

@@ -133,21 +133,46 @@ const useConfigLogic = () =>{
     }
 
     return {
-        draft, setDraft,
-        saved, setSaved,
-        reindex, setReindex,
-        isLoading, setIsLoading,
-        isSaving, setIsSaving,
-        errorMsg, setErrorMsg,
-        notice, setNotice,
-        save, setField,
+        /** Form values being edited. */
+        draft,
+        /** Setter of `draft`. */
+        setDraft,
+        /** Values as last loaded from or saved to the server. */
+        saved,
+        /** Setter of `saved`. */
+        setSaved,
+        /** Whether saving also re-chunks every document (default true). */
+        reindex,
+        /** Setter of `reindex`. */
+        setReindex,
+        /** True while the stored settings load. */
+        isLoading,
+        /** Setter of `isLoading`. */
+        setIsLoading,
+        /** True while the settings are being saved. */
+        isSaving,
+        /** Setter of `isSaving`. */
+        setIsSaving,
+        /** Error message shown on the page; empty when there is none. */
+        errorMsg,
+        /** Setter of `errorMsg`. */
+        setErrorMsg,
+        /** Success message shown on the page; empty when there is none. */
+        notice,
+        /** Setter of `notice`. */
+        setNotice,
+        save,
+        setField,
+        /** True when the draft differs from the saved values. */
         isDirty,
+        /** Discards unsaved edits and clears the messages. */
         // Discard unsaved edits.
         reset: () => {
             setDraft(saved)
             setNotice('')
             setErrorMsg('')
         },
+        /** First problem with the draft, or an empty string when it is valid. */
         validationError
     }
 }

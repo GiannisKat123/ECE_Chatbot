@@ -61,4 +61,5 @@ class ChunkingConfig(declarativeBase):
         self.updated_on = self.created_on
         
     def __str__(self):
+        """Short readable description, for logs and debugging."""
         return (f" ChunkingConfig -> id:{self.id}, Max_Num: {self.max_num} Min_Num:{self.min_num} Strategy: {self.strategy} Overlap: {self.overlap} ")

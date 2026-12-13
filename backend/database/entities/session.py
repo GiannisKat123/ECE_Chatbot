@@ -56,7 +56,15 @@ class Session(declarativeBase):
         self.created_on = datetime.fromisoformat(created_on) if isinstance(created_on, str) else created_on
 
     def __str__(self):
-        return f"Session -> id:{self.id}, Session Token: {self.session_token}"
+        """
+        Short readable description, for logs and debugging.
+
+        Leaves out ``session_token`` on purpose: it is a valid bearer credential
+        until it expires, so printing it would let anyone who can read the logs
+        sign in as this user.
+        """
+        return (f"Session -> id:{self.id}, user_id:{self.user_id}, "
+                f"revoked:{self.revoked}, expires_at:{self.expires_at}")
 
     @property
     def is_active(self) -> bool:

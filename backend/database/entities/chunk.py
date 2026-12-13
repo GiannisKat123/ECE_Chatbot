@@ -67,6 +67,7 @@ class DocumentChunk(declarativeBase):
         self.created_on = datetime.fromisoformat(created_on) if isinstance(created_on, str) else created_on
 
     def __str__(self):
+        """Short readable description, for logs and debugging."""
         # FIX: referenced self.metadata, which does not exist on this class --
         # the column is chunk_metadata. (`metadata` on a declarative class is
         # SQLAlchemy's MetaData object, so this printed something baffling

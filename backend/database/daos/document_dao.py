@@ -75,7 +75,9 @@ class DocumentDao:
 
         Args:
             document_id: Primary key of the document.
-            **fields:    Columns to change (see signature).
+
+        The remaining keyword arguments are the columns to change (see the
+        signature).
 
         Returns:
             The updated ``Document``, or None if the id does not exist.

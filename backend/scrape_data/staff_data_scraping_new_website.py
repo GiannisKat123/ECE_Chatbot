@@ -107,6 +107,7 @@ def _person(*, name: str, category_key: str, listing: str, link: str | None,
 
 
 def _text(node) -> str | None:
+    """Cleaned text of a BeautifulSoup node, or None when the node is missing."""
     return clean_text(node.get_text(" ", strip=True)) if node is not None else None
 
 
@@ -124,6 +125,7 @@ def parse_profile(html: str) -> dict:
     elements = soup.find_all("div", class_="gdlr-core-pbf-element")
 
     def heading(el):
+        """Section title of a page element, or None if it has no title."""
         h = el.find("h3", class_="gdlr-core-title-item-title")
         return _text(h) if h is not None else None
 

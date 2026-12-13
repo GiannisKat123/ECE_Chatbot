@@ -26,6 +26,7 @@ const DEFAULT_TIMEOUT_MS = 120_000
  * timeout, cancellation). `message` is already human-readable and safe to show.
  */
 export class ApiError extends Error{
+    /** HTTP status, or 0 when no response was received. */
     status: number
     constructor(status:number, message:string){
         super(message)
@@ -115,18 +116,26 @@ const json = (body: unknown): RequestInit => ({
  * function. A body is only sent (with a JSON content type) when one is given.
  */
 export const api = {
+    /** GET `path`. */
     get: <T,>(path:string) => request<T>(path),
+    /** POST `body` as JSON (no body when omitted). */
     post: <T,>(path:string, body?:unknown) => request<T>(path, {method: 'POST', ...(body === undefined ? {} : json(body))}),
+    /** PUT `body` as JSON (no body when omitted). */
     put: <T,>(path:string, body?:unknown) => request<T>(path, {method: 'PUT', ...(body === undefined ? {} : json(body))}),
+    /** PATCH `body` as JSON (no body when omitted). */
     patch: <T,>(path:string, body?:unknown) => request<T>(path, {method: 'PATCH', ...(body === undefined ? {} : json(body))}),
+    /** DELETE `path`. */
     del: <T,>(path:string) => request<T>(path, {method: 'DELETE'}),
+    /** POST a multipart form, without the request timeout. */
     // Uploads opt out of the timeout: a large PDF over a slow link is not a stall.
     upload: <T,>(path:string, form: FormData) => request<T>(path, {method:'POST', body: form, timeoutMs: 0}),
 }
 
 /** One parsed server-sent event: its `event:` name (default `message`) and JSON-decoded `data:`. */
 export interface SseFrame{
+    /** Value of the `event:` line; `message` when the frame has none. */
     event:string
+    /** JSON-decoded `data:` payload. */
     data:unknown
 }
 

@@ -179,28 +179,42 @@ const useRetrievalLogic = () =>{
     }
 
     return {
+        /** Rule set being edited. */
         rules,
+        /** Setter of `rules`. */
         setRules,
+        /** Stored configuration as last loaded or saved; null before the first load. */
         config,
+        /** Built-in rule sets, by preset name. */
         presets,
+        /** True while the configuration loads. */
         isLoading,
+        /** True while the rules are being saved. */
         isSaving,
+        /** True when the rules differ from the saved ones. */
         isDirty,
+        /** Invalid patterns in the rule set, one message each (see {@link badPatterns}). */
         problems,
+        /** Error message shown on the page; empty when there is none. */
         errorMsg,
+        /** Success message shown on the page; empty when there is none. */
         notice,
+        /** Sets the language mode of the rule set. */
         setLanguage,
         addIdentifier,
         addFacet,
         addSibling,
         updateIdentifier,
+        /** Merges `next` into the i-th facet rule. */
         updateFacet,
+        /** Merges `next` into the i-th sibling group. */
         updateSibling,
         removeAt,
         setLabel,
         removeLabel,
         applyPreset,
         save,
+        /** Discards edits, back to the last saved rules. */
         // Discard edits, back to the last saved rules.
         reset: () => {
             setRules(saved)

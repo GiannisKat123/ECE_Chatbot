@@ -103,5 +103,6 @@ class Record:
         return out
 
     def __repr__(self) -> str:  # pragma: no cover - diagnostics only
+        """Kind, page and the start of the text, for debugging."""
         head = " ".join((self.text or "").split())[:60]
         return f"<Record {self.kind} p{self.page} {head!r}>"

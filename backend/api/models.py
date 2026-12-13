@@ -219,8 +219,8 @@ class ConfigUpdate(BaseModel):
         Check the values are consistent and return self.
 
         Raises:
-            ValueError: with a readable message if any rule fails (the route turns
-            it into a 422).
+            ValueError: With a readable message if any rule fails (the route
+                turns it into a 422).
         """
         # FIX: the frontend validates all four of these; the API accepted
         # negatives and zero, which produce either an empty index or an

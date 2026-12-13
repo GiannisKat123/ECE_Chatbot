@@ -1549,6 +1549,7 @@ class _Staff:
                                     if p.variants else "") + "."]
 
             def said(label, value):
+                """Append one ``label: value.`` sentence to the record text."""
                 bits.append(f"{label}: {str(value).rstrip(' .')}.")
 
             if p.position:

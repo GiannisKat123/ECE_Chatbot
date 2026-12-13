@@ -378,16 +378,24 @@ export function useChat() {
     }, [])
 
     return {
+        /** The conversation, restored from sessionStorage when the page loads. */
         turns,
+        /** Whether the chat panel is open. */
         isOpen,
+        /** Setter of `isOpen`. */
         setIsOpen,
+        /** True while an answer is in progress. */
         busy,
+        /** Text in the input box. */
         draft,
+        /** Setter of `draft`. */
         setDraft,
         ask,
         stop,
         clear,
+        /** Element at the end of the conversation, scrolled into view on new turns. */
         endRef,
+        /** The question text area. */
         inputRef,
     }
 }

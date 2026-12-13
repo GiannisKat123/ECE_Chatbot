@@ -61,6 +61,7 @@ def transactional(func):
 
     @wraps(func)
     def wrap_func(*args, **kwargs):
+        """Run ``func`` in the caller's, the enclosing, or a new session."""
         # Three cases, in order:
         #   1. the caller passed session=... explicitly -> use it untouched;
         #   2. an outer @transactional is running       -> join its session;

@@ -187,6 +187,7 @@ class MultiQueryRetriever:
                  where: dict | None = None) -> list[list[NodeWithScore]]:
         """One retrieval per variant, in parallel, all sharing hints and scope."""
         def run(q: str) -> list[NodeWithScore]:
+            """Retrieve for one query variant, with the shared hints and scope."""
             # Folded per variant, not once on the original. The expander
             # generates new Greek text, so a paraphrase can reintroduce a
             # course code in Greek capitals that the caller already folded out

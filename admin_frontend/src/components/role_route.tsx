@@ -17,8 +17,8 @@ import { Spinner } from "./ui/primitives";
  * The API refuses an editor independently — see `require_admin`. This exists so
  * they get sent somewhere useful instead of a screen of failed requests.
  *
- * @param role       - Role the user must have, e.g. `'admin'`.
- * @param redirectTo - Where to send anyone else (default `/documents`).
+ * @param props - `role`, the role the user must have (e.g. `'admin'`), and
+ *                `redirectTo`, where to send anyone else (default `/documents`).
  */
 export const RoleRoute = ({ role, redirectTo = '/documents' }: {
     /** Required role. */

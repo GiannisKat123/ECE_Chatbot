@@ -12,12 +12,15 @@ import { ApiError } from "../api/client"
 
 /** One message of the playground transcript (richer than the {@link ChatMessage} sent as history). */
 export interface Turn {
+    /** Who wrote the turn. */
     role: 'user' | 'assistant'
+    /** Turn text; grows while an answer streams. */
     text: string
     /** Passages the answer was built from (assistant turns only). */
     sources?: Source[]
     /** The standalone question produced by the condense step, if it changed the question. */
     normalised?: string | null
+    /** True while the answer is still arriving. */
     // True while tokens are still arriving for this turn. Lets the transcript
     // show a caret on the growing answer instead of a spinner below it.
     streaming?: boolean
@@ -25,7 +28,9 @@ export interface Turn {
 
 /** One metadata filter row of the form (`key = value`), turned into the request's `where`. */
 export interface FilterPair {
+    /** Metadata field name. */
     key: string
+    /** Value it must equal. */
     value: string
 }
 
@@ -243,29 +248,45 @@ const usePlaygroundLogic = () => {
     )
 
     return {
+        /** Question being typed. */
         question,
+        /** Setter of `question`. */
         setQuestion,
+        /** Transcript of this session. */
         turns,
+        /** True while an answer is being generated. */
         isAsking,
+        /** Error message shown on the page; empty when there is none. */
         errorMsg,
+        /** Chunk counts per source, for the source filter. */
         counts,
+        /** Sources the question is restricted to; empty means all. */
         scope,
         toggleSource,
+        /** Clears the source selection. */
         clearScope: () => setScope([]),
+        /** True when more than one source is selected: the filter can express only one, so none is sent. */
         multiSourceUnsupported,
+        /** Metadata filter rows of the form. */
         filters,
+        /** Setter of `filters`. */
         setFilters,
+        /** Number of passages to retrieve. */
         topN,
+        /** Setter of `topN`. */
         setTopN,
         ask,
         stop,
+        /** Clears the transcript, cancelling any answer in progress. */
         // Clear the transcript (cancelling any running answer).
         clear: () => {
             abortRef.current?.abort()
             setTurns([])
             setErrorMsg('')
         },
+        /** Element at the end of the transcript, scrolled into view as it grows. */
         endRef,
+        /** The question text area. */
         inputRef
     }
 }

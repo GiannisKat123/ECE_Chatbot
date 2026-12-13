@@ -1,0 +1,20 @@
+{
+  "$schema": "https://typedoc-plugin-markdown.org/schema.json",
+  "entryPoints": ["src"],
+  "entryPointStrategy": "expand",
+  "exclude": ["**/*.d.ts", "**/*.js", "**/*.css", "src/assets/**"],
+  "tsconfig": "tsconfig.app.json",
+  "plugin": ["typedoc-plugin-markdown"],
+  "out": "../docs/reference/chat_frontend",
+  "cleanOutputDir": true,
+  "readme": "none",
+  "entryFileName": "index.md",
+  "router": "module",
+  "hidePageHeader": true,
+  "hideBreadcrumbs": true,
+  "useHTMLAnchors": true,
+  "disableSources": true,
+  "excludePrivate": true,
+  "excludeExternals": true,
+  "validation": { "notExported": false, "notDocumented": true, "invalidLink": true }
+}

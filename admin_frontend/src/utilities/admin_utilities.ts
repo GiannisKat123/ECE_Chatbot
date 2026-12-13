@@ -187,22 +187,52 @@ const useAdminLogic = () => {
     }
 
     return {
+        /** Administrator accounts, as listed by the server. */
         accounts,
-        username, setUsername,
-        role, setRole,
+        /** Username field of the create form. */
+        username,
+        /** Setter of `username`. */
+        setUsername,
+        /** Role picked for the new account (default `editor`). */
+        role,
+        /** Setter of `role`. */
+        setRole,
+        /** Username of the account being deleted, or null. */
         busy,
-        pendingDelete, setPendingDelete,
+        /** Account whose delete confirmation is showing, or null. */
+        pendingDelete,
+        /** Setter of `pendingDelete`. */
+        setPendingDelete,
         remove,
-        email, setEmail,
-        password, setPassword,
-        confirm, setConfirm,
-        isLoading, isSaving,
-        errorMsg, setErrorMsg,
+        /** Email field of the create form. */
+        email,
+        /** Setter of `email`. */
+        setEmail,
+        /** Password field of the create form. */
+        password,
+        /** Setter of `password`. */
+        setPassword,
+        /** Password confirmation field. */
+        confirm,
+        /** Setter of `confirm`. */
+        setConfirm,
+        /** True while the account list loads. */
+        isLoading,
+        /** True while a new account is being created. */
+        isSaving,
+        /** Error message shown on the page; empty when there is none. */
+        errorMsg,
+        /** Setter of `errorMsg`. */
+        setErrorMsg,
+        /** Success message shown on the page; empty when there is none. */
         notice,
+        /** Username input; focused on mount and after a create. */
         userRef,
+        /** First problem with the form, or an empty string when it can be submitted. */
         validationError,
         create,
         reset,
+        /** Reloads the account list. */
         reload: load,
     }
 }

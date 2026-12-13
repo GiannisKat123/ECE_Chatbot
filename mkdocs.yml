@@ -1,8 +1,14 @@
 site_name: ECE Chatbot
 site_description: Developer documentation for the ECE (University of Patras) department chatbot
 repo_name: ECE_Chatbot
+repo_url: https://github.com/GiannisKat123/ECE_Chatbot
+edit_uri: edit/main/
+site_url: https://gianniskat123.github.io/ECE_Chatbot/
 docs_dir: docs
 strict: true
+exclude_docs: |
+  gen_ref_pages.py
+  requirements.txt
 
 theme:
   name: material
@@ -61,6 +67,35 @@ nav:
   - Deployment: deployment.md
   - Evaluation: evaluation.md
   - Maintenance and known gaps: maintenance.md
+  - Code reference: reference/
+
+plugins:
+  - search
+  - gen-files:
+      scripts:
+        - docs/gen_ref_pages.py
+  - literate-nav:
+      nav_file: SUMMARY.md
+  - section-index
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [backend]
+          options:
+            docstring_style: google
+            docstring_options:
+              warn_missing_types: false
+            show_source: true
+            show_root_heading: false
+            show_root_toc_entry: false
+            show_submodules: false
+            members_order: source
+            filters: []
+            show_if_no_docstring: true
+            separate_signature: true
+            show_signature_annotations: true
+            merge_init_into_class: true
+            heading_level: 2
 
 validation:
   links:

@@ -298,7 +298,9 @@ class _HTMLText(HTMLParser):
         """Keep text unless inside a dropped tag."""
         if not self._muted: self._parts.append(data)
 
-    def result(self) -> str: return _tidy("".join(self._parts))
+    def result(self) -> str:
+        """The collected text, tidied."""
+        return _tidy("".join(self._parts))
 
 def _html_to_text(raw: bytes | str) -> str:
     """Visible text of an HTML document (bytes are decoded first)."""
@@ -312,7 +314,9 @@ def _slide_sort_key(name:str) -> tuple[int,str]:
     m = re.search(r"(\d+)", Path(name).stem)
     return (int(m.group(1)) if m else 0, name)
 
-def _read_plain(path: Path) -> str: return _decode(path.read_bytes())
+def _read_plain(path: Path) -> str:
+    """Text of a plain-text file, with its encoding detected."""
+    return _decode(path.read_bytes())
 
 def _read_delimited(path: Path, delimiter: str = ',') -> str:
     """Text of a CSV-like file: one line per non-empty row, cells joined by tabs."""
@@ -320,10 +324,14 @@ def _read_delimited(path: Path, delimiter: str = ',') -> str:
     rows = csv.reader(io.StringIO(text), delimiter=delimiter)
     return '\n'.join('\t'.join(c.strip() for c in row) for row in rows if any(row))
 
-def _read_tsv(path: Path) -> str: return _read_delimited(path, '\t')
+def _read_tsv(path: Path) -> str:
+    """Text of a tab-separated file."""
+    return _read_delimited(path, '\t')
 
 
-def _read_html(path:Path) -> str: return _html_to_text(path.read_bytes())
+def _read_html(path:Path) -> str:
+    """Visible text of an HTML file."""
+    return _html_to_text(path.read_bytes())
 
 def _read_xml(path:Path) -> str:
     """
@@ -571,7 +579,7 @@ def _words_in(words, bbox, pad: float = 1.0) -> list[dict]:
 
 
 def _row_line_cells(words, cells, y_tol: float = 3.0) -> list[list[list[str]]]:
-    """[visual line][column] -> list of word strings."""
+    """Words grouped by visual line, then by cell: ``result[line][column]`` is a list of word strings."""
     lefts = sorted(c[0] for c in cells)
     lines: list[dict] = []
     for w in sorted(words, key=lambda w: (round(w['top'], 1), w['x0'])):
@@ -1148,9 +1156,13 @@ def pdf_needs_ocr(path, sample: int = 3) -> bool:
         except Exception: continue
     return True
 
-def _read_pdf(path: Path) -> str: return extract_pdf(path)
+def _read_pdf(path: Path) -> str:
+    """Text of a PDF file (see ``extract_pdf``)."""
+    return extract_pdf(path)
 
-def _read_rtf(path: Path) -> str: return _tidy(_require('striprtf.striprtf', 'striprtf').rtf_to_text(_decode(path.read_bytes()), errors = 'ignore'))
+def _read_rtf(path: Path) -> str:
+    """Plain text of an RTF file."""
+    return _tidy(_require('striprtf.striprtf', 'striprtf').rtf_to_text(_decode(path.read_bytes()), errors = 'ignore'))
 
 def _read_epub(path: Path) -> str:
     """Text of an EPUB: its HTML content files in reading (spine) order."""

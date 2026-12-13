@@ -40,4 +40,5 @@ class RetrievalConfig(declarativeBase):
         # reads stored.updated_on.isoformat(), which is why this matters.
         
     def __str__(self):
+        """Short readable description, for logs and debugging."""
         return (f"Retrieval Configuration: {self.id} Rules: {self.rules}, Preset: {self.preset}")

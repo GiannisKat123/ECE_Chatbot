@@ -28,7 +28,7 @@ const message = (err:unknown, fallback:string) => err instanceof ApiError ? err.
  * - `fileRef`                 the hidden file input, cleared after each upload attempt.
  *
  * While any document is pending/processing, the list is re-fetched quietly every
- * {@link POLL_MS} ms so status changes appear without a reload.
+ * `POLL_MS` (4000) ms so status changes appear without a reload.
  *
  * @returns The state above, `selectedCount` (active and ready documents), and the
  *          actions `upload`, `toggleSelected`, `reindex`, `remove`, `openChunks`, `reload`.
@@ -248,24 +248,38 @@ const useDocumentsLogic = () =>{
     const selectedCount = documents.filter((d) => d.selected && d.status === 'ready').length
 
     return {
+        /** Documents in the knowledge base. */
         documents,
+        /** True while the document list loads. */
         isLoading,
+        /** Error message shown on the page; empty when there is none. */
         errorMsg,
+        /** Setter of `errorMsg`. */
         setErrorMsg,
+        /** Success message shown on the page; empty when there is none. */
         notice,
+        /** Setter of `notice`. */
         setNotice,
+        /** True while a file is uploading. */
         isUploading,
+        /** Ids of documents with a reindex or delete request in flight. */
         busyIds,
+        /** The file input of the upload form. */
         fileRef,
+        /** Id of the document whose chunk panel is open, or null. */
         openId,
+        /** Chunks of the open document. */
         chunks,
+        /** True while those chunks load. */
         chunksLoading,
+        /** Number of documents that are ready and take part in retrieval. */
         selectedCount,
         upload,
         toggleSelected,
         reindex,
         remove,
         openChunks,
+        /** Reloads the document list. */
         reload: load
     }
 }

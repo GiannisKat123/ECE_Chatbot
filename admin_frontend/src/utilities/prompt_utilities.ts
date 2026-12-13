@@ -39,7 +39,14 @@ export const OPTIONAL: Record<PromptKind, string[]> = {
  * Tabs of the prompt editor, in display order: kind, Greek label and a help text.
  * Every {@link PromptKind} has a tab, so every stored prompt can be edited from the UI.
  */
-export const PROMPT_KINDS: { key: PromptKind; el: string; hint: string }[] = [
+export const PROMPT_KINDS: {
+    /** The prompt kind the tab edits. */
+    key: PromptKind
+    /** Greek tab label. */
+    el: string
+    /** Help text shown with the editor. */
+    hint: string
+}[] = [
     {
         key: 'system',
         el: 'Βασικές οδηγίες',
@@ -185,18 +192,30 @@ const usePromptLogic = () =>{
     }
 
     return {
+        /** Prompt kind of the open tab. */
         kind,
+        /** Setter of `kind`. */
         setKind,
+        /** Template text being edited. */
         text,
+        /** Setter of `text`. */
         setText,
+        /** True when the text differs from the saved version. */
         isDirty: text !== saved,
+        /** Required placeholders the text does not contain. */
         missing,
+        /** True while the template loads. */
         isLoading,
+        /** True while the template is being saved. */
         isSaving,
+        /** Error message shown on the page; empty when there is none. */
         errorMsg,
+        /** Success message shown on the page; empty when there is none. */
         notice,
+        /** When the stored template was last saved (ISO-8601), or null. */
         updatedOn,
         save,
+        /** Discards edits, back to the last saved text. */
         // Discard edits, back to the last saved text.
         reset: () => {
             setText(saved)

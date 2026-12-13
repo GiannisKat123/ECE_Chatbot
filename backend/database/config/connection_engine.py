@@ -39,7 +39,11 @@ connection_engine = create_engine(
     pool_size = settings.DB_POOL_SIZE,          # connections kept open
     max_overflow = settings.DB_MAX_OVERFLOW,    # extra connections allowed under load
     pool_recycle=1800,       # replace connections older than 30 minutes
-    pool_timeout = 30        # seconds to wait for a free connection
+    pool_timeout = 30,       # seconds to wait for a free connection
+    # Keep bound values out of error messages. Without this, a failed query
+    # logs "[parameters: ...]", which for the session lookups is the user's
+    # JWT, and elsewhere can be emails or password hashes.
+    hide_parameters = True,
 )
 
 """ Metadata object: Stores schema-level information about tables, constraints, indexes, etc. Shared across all models. """

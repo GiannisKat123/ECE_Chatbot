@@ -246,7 +246,12 @@ export async function* streamChat(
 export async function postChat(
     body: unknown,
     signal: AbortSignal,
-): Promise<{ answer: string; sources: unknown[] }> {
+): Promise<{
+    /** The complete answer. */
+    answer: string
+    /** Passages the answer was built from, in citation order. */
+    sources: unknown[]
+}> {
     const res = await fetch(`${CONFIG.api}/chat/query`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

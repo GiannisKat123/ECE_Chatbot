@@ -107,4 +107,5 @@ class Document(declarativeBase):
         self.description = description
 
     def __repr__(self) -> str:
+        """Id, name and status, for logs and debugging."""
         return f"<Document id={self.id} name={self.name} status={self.status}>"

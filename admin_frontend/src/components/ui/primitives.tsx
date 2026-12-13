@@ -15,9 +15,10 @@ export const Eyebrow = ({children, className = ''}: {children: ReactNode; classN
 
 /**
  * Card container that every page section is placed in.
- * @param children  - Card content.
- * @param className - Extra classes added to the global `.sheet` class.
- * @param accent    - Draw the 3px crimson strip on top (default true).
+ * @param props           - Card props.
+ * @param props.children  - Card content.
+ * @param props.className - Extra classes added to the global `.sheet` class.
+ * @param props.accent    - Draw the 3px crimson strip on top (default true).
  */
 export const Sheet = ({children, className='', accent = true}:{
     children: ReactNode

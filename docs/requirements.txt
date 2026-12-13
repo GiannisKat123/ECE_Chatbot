@@ -1,6 +1,17 @@
 # Tooling for building this documentation site (not needed by the app).
+#
 #   pip install -r docs/requirements.txt
+#   (cd admin_frontend && npm ci && npm run docs)   # TypeScript reference (optional)
+#   (cd chat_frontend && npm ci && npm run docs)
 #   mkdocs serve        # live preview on http://127.0.0.1:8000
 #   mkdocs build        # static site in ./site
-mkdocs>=1.6
+#
+# The Python reference is generated from the docstrings on every build
+# (docs/gen_ref_pages.py). Without the npm step the two frontend reference
+# sections show a placeholder page.
+mkdocs>=1.6,<2
 mkdocs-material>=9.5
+mkdocstrings[python]>=0.29
+mkdocs-gen-files>=0.5
+mkdocs-literate-nav>=0.6
+mkdocs-section-index>=0.3

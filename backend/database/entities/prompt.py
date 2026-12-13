@@ -47,4 +47,5 @@ class Prompt(declarativeBase):
         self.updated_on = self.created_on
         
     def __str__(self):
+        """Short readable description, for logs and debugging."""
         return (f" Prompt -> id:{self.id}, Type: {self.type} Context: {self.context}")

@@ -2,7 +2,15 @@ name: docs
 on:
   push:
     branches: [main]
-    paths: ["mkdocs/**"]
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "backend/**/*.py"
+      - "admin_frontend/src/**"
+      - "admin_frontend/typedoc.json"
+      - "chat_frontend/src/**"
+      - "chat_frontend/typedoc.json"
+      - ".github/workflows/docs.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,9 +19,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: TypeScript reference (admin dashboard)
+        working-directory: admin_frontend
+        run: npm ci && npm run docs
+      - name: TypeScript reference (chat widget)
+        working-directory: chat_frontend
+        run: npm ci && npm run docs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install mkdocs-material
+      - run: pip install -r docs/requirements.txt
       - run: mkdocs gh-deploy --force
-        working-directory: mkdocs
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+          DISABLE_MKDOCS_2_WARNING: "true"

@@ -20,7 +20,9 @@ export const auth = {
 
 /** Administrator management (admin role only on the server). */
 export const admins = {
+    /** Lists every administrator account. */
     list: () => api.get<UserDetails[]>('/admins/'),
+    /** Creates an account and returns it. */
     // Posted without the trailing slash: the API registers both, but a 307 on a
     // POST drops the body on some clients, so match the shape docs.upload uses.
     create: ({username, email, password, role}: AdminCreateFields) =>
@@ -33,6 +35,7 @@ export const admins = {
 export const docs = {
     /** Lists documents, optionally only those of one index. */
     list: (indexName?: string) => api.get<Doc[]>(`/documents/${indexName ? `?index_name=${encodeURIComponent(indexName)}`: ""}`),
+    /** Fetches one document by id. */
     get: (id:string) => api.get<Doc>(`/documents/${id}`),
     /**
      * Uploads a file as multipart/form-data. `index_name` defaults to `'default'` and
@@ -65,7 +68,9 @@ export const docs = {
 
 /** Prompt templates, one per {@link PromptKind}. */
 export const prompts = {
+    /** Lists the stored templates. */
     list: () => api.get<Prompt[]>('/prompts'),
+    /** Fetches the template of one kind. */
     get: (type: PromptKind) => api.get<Prompt>(`/prompts/${type}`),
     /** Creates or replaces the template of the given kind. */
     save: (type:PromptKind, context:string) => api.put<Prompt>('/prompts', {type, context})
@@ -73,6 +78,7 @@ export const prompts = {
 
 /** Chunking configuration. */
 export const configuration = {
+    /** Fetches the stored chunking settings. */
     get: () => api.get<ChunkingConfig>('/config'),
     /** Saves the chunking settings; with `reindex=true` the backend also re-chunks all documents. */
     save: (draft: ConfigDraft, reindex: boolean) => api.put<ChunkingConfig>(`/config?reindex=${reindex}`, draft)
@@ -80,6 +86,7 @@ export const configuration = {
 
 /** Retrieval rule-engine configuration. */
 export const retrieval = {
+    /** Fetches the stored retrieval configuration. */
     get: () => api.get<RetrievalConfig>('/config/retrieval'),
     /** Built-in rule sets, keyed by preset name. */
     presets: () => api.get<Record<string,RuleSet>>('/config/retrieval/presets'),
