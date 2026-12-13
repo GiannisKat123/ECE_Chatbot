@@ -41,6 +41,11 @@ flowchart LR
 
 ```bash
 pip install -r docs/requirements.txt
+(cd admin_frontend && npm ci && npm run docs)   # TypeScript API reference
+(cd chat_frontend && npm ci && npm run docs)
 mkdocs serve      # preview at http://127.0.0.1:8000
 mkdocs build      # static HTML in ./site
 ```
+
+The Python API reference is generated from the docstrings on every build. Skip
+the two `npm` lines and the frontend API reference shows a placeholder page.

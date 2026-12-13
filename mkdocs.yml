@@ -10,28 +10,32 @@ exclude_docs: |
   gen_ref_pages.py
   requirements.txt
 
+copyright: "&copy; 2026 ECE Chatbot, Department of Electrical and Computer Engineering, University of Patras"
+
 theme:
-  name: material
-  language: en
-  features:
-    - navigation.sections
-    - navigation.top
-    - navigation.indexes
-    - content.code.copy
-    - search.highlight
-  palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: indigo
-      toggle:
-        icon: material/weather-night
-        name: Dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: indigo
-      toggle:
-        icon: material/weather-sunny
-        name: Light mode
+  name: readthedocs
+  locale: en
+  navigation_depth: 6
+  collapse_navigation: true
+  sticky_navigation: true
+  titles_only: false
+  prev_next_buttons_location: bottom
+  highlightjs: true
+  hljs_languages:
+    - yaml
+    - typescript
+    - bash
+    - python
+    - json
+    - ini
+    - sql
+
+extra_css:
+  - css/extra.css
+
+extra_javascript:
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
+  - js/mermaid-init.js
 
 markdown_extensions:
   - admonition
@@ -42,32 +46,35 @@ markdown_extensions:
       permalink: true
   - pymdownx.details
   - pymdownx.inlinehilite
-  - pymdownx.highlight
-  - pymdownx.tabbed:
-      alternate_style: true
+  - pymdownx.highlight:
+      use_pygments: false
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+          format: !!python/name:pymdownx.superfences.fence_div_format
 
 nav:
   - Home: index.md
   - Getting started: getting-started.md
   - Configuration: configuration.md
-  - Architecture:
-      - Overview: architecture.md
+  - Deployment: deployment.md
+  - Backend (FastAPI) Documentation:
+      - Overview: backend.md
+      - Architecture: architecture.md
       - Document ingestion: ingestion.md
       - Answering a question: answering.md
       - Daily source refresh: source-refresh.md
-  - Interfaces:
-      - HTTP API: api.md
+      - HTTP endpoints: api.md
+      - Evaluation: evaluation.md
+      - API Reference: reference/backend/
+  - Frontend TypeScript Documentation:
+      - Overview: frontend.md
       - Admin dashboard: admin-dashboard.md
       - Chat widget: chat-widget.md
-  - Deployment: deployment.md
-  - Evaluation: evaluation.md
+      - "API Reference: admin dashboard": reference/admin_frontend/
+      - "API Reference: chat widget": reference/chat_frontend/
   - Maintenance and known gaps: maintenance.md
-  - Code reference: reference/
 
 plugins:
   - search

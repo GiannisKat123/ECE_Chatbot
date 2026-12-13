@@ -1,5 +1,6 @@
 {
   "$schema": "https://typedoc-plugin-markdown.org/schema.json",
+  "name": "Admin dashboard",
   "entryPoints": ["src"],
   "entryPointStrategy": "expand",
   "exclude": ["**/*.d.ts", "**/*.js", "**/*.css", "src/assets/**"],
