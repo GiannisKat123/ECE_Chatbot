@@ -91,6 +91,7 @@ class Probe:
 
     @cached_property
     def suffix(self) -> str:
+        """File extension, lower case."""
         return self.path.suffix.lower()
 
     @cached_property
@@ -106,12 +107,14 @@ class Probe:
 
     @cached_property
     def n_pages(self) -> int:
+        """Number of pages in the converted document (0 if not converted)."""
         if self.document is None:
             return 0
         return len(getattr(self.document, "pages", {}) or {})
 
     @cached_property
     def tables(self) -> list:
+        """Tables of the converted document ([] if not converted)."""
         if self.document is None:
             return []
         return list(getattr(self.document, "tables", []) or [])
@@ -131,6 +134,7 @@ class Probe:
 
     @cached_property
     def json(self) -> Any:
+        """The file parsed as JSON if it is a .json file, else None."""
         if self.suffix != ".json":
             return None
         try:
@@ -139,18 +143,35 @@ class Probe:
             return None
 
     def has_all(self, *needles: str) -> bool:
+        """
+        True if every phrase appears in the document text (accent- and case-insensitive).
+        """
         return all(grids.strip_accents(n).upper() in self.text for n in needles)
 
     def has_any(self, *needles: str) -> bool:
+        """
+        True if at least one phrase appears in the document text (accent- and case-insensitive).
+        """
         return any(grids.strip_accents(n).upper() in self.text for n in needles)
 
     def tables_with_roles(self, *roles: str) -> int:
+        """Number of tables whose header contains all the given column roles."""
         wanted = set(roles)
         return sum(1 for found in self.header_roles if wanted <= found)
 
 
 @dataclass
 class Route:
+    """
+    The parser chosen for a document.
+
+    Attributes:
+        tier:   1 for a specialised parser, 2 for the generic fallback.
+        name:   Parser name.
+        parser: The parse function, or None for the generic path.
+        score:  Confidence of the winning parser.
+        scores: Every parser's score, for diagnostics.
+    """
     tier: int
     name: str
     parser: Callable | None = None
@@ -206,6 +227,9 @@ def _generic_parser() -> Callable | None:
 
 
 def build_probe(path: Path) -> Probe:
+    """
+    Build a Probe for a file, converting it with docling when the format supports it; conversion errors are not fatal.
+    """
     if path.suffix.lower() not in loader.DOCLING_SUFFIXES:
         return Probe(path=path)
     try:

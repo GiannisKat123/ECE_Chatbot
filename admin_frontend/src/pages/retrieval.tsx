@@ -1,13 +1,25 @@
+/**
+ * @file retrieval.tsx
+ * @description Retrieval page (`/retrieval`): configure the rule engine that adjusts
+ * hybrid search for this document collection: language handling, identifier rules,
+ * facet boosts, grouped (sibling) chunks and per-source citation formats. Presets can
+ * be loaded as a starting point. Logic lives in {@link useRetrievalLogic}.
+ */
 import useRetrievalLogic from '../utilities/retrieval_utilities'
 import { Eyebrow, Loading, Notice, Rule, SectionHead, Sheet, Spinner } from '../components/ui/primitives'
 import type { RuleLanguage } from '../models/Type'
 
+/** Language options of the rule engine, shown as radio cards. */
 const LANGUAGES: { key: RuleLanguage; label: string; hint: string }[] = [
     { key: 'auto', label: 'Auto', hint: 'Detected from the corpus itself.' },
     { key: 'greek', label: 'Greek', hint: 'Greek stemming and accent folding.' },
     { key: 'generic', label: 'Generic', hint: 'Accent folding only, no stemming, any script.' }
 ]
 
+/**
+ * Section wrapper for one rule list: title, explanatory hint, an "+ Add" button and the list itself.
+ * @param onAdd - Appends a new empty rule to the list.
+ */
 const RowShell = ({
     title,
     hint,
@@ -33,6 +45,10 @@ const RowShell = ({
     </div>
 )
 
+/**
+ * Small labelled text input used inside rule rows.
+ * @param mono - Use a monospace font (for regexes and metadata keys).
+ */
 const Field = ({
     label,
     value,
@@ -59,6 +75,7 @@ const Field = ({
     </label>
 )
 
+/** Retrieval rules page component. */
 const Retrieval = () => {
     const {
         rules,
@@ -93,6 +110,7 @@ const Retrieval = () => {
         )
     }
 
+    // Every section is optional in RuleSet; default to empty lists for rendering.
     const identifiers = rules.identifier_boosts ?? []
     const facets = rules.facet_boosts ?? []
     const siblings = rules.sibling_groups ?? []
@@ -208,6 +226,7 @@ const Retrieval = () => {
                         about your documents.
                     </p>
 
+                    {/* Preset buttons: load a preset into the editor (not saved until Save). */}
                     {Object.keys(presets).length > 0 && (
                         <div className='mt-5 flex flex-wrap items-center gap-2'>
                             <span className='eyebrow'>Start from</span>
@@ -272,6 +291,7 @@ const Retrieval = () => {
                             <li className='text-[12px] text-muted'>None. Ranking decides on its own.</li>
                         )}
                         {identifiers.map((r, i) => (
+                            // Index keys: rows have no stable id. Fine for append/remove-at-end editing.
                             <li key={i} className='border border-rule bg-neutral-50/60 p-3'>
                                 <div className='grid gap-2 sm:grid-cols-[1fr_2fr_1fr_auto]'>
                                     <Field label='Name' value={r.name} onChange={(v) => updateIdentifier(i, { name: v })} placeholder='course_code' />
@@ -287,7 +307,7 @@ const Retrieval = () => {
                                     </span>
                                     <select
                                         value={r.normalise ?? 'none'}
-                                        onChange={(e) => updateIdentifier(i, { normalise: e.target.value as never })}
+                                        onChange={(e) => updateIdentifier(i, { normalise: e.target.value as never })} // option values are exactly the Normalise union
                                         className='field w-auto px-2 py-1 font-mono text-[11px]'
                                     >
                                         <option value='none'>none</option>
@@ -354,6 +374,8 @@ const Retrieval = () => {
                                 <Field label='Group by' value={r.group_by} onChange={(v) => updateSibling(i, { group_by: v })} placeholder='course_code' mono />
                                 <Field
                                     label='Only when (key=value, comma separated)'
+                                    // `when` is edited as text "k=v, k2=v2" and parsed back to an object on every keystroke;
+                                    // only complete key=value pairs survive the parse.
                                     value={Object.entries(r.when ?? {}).map(([k, v]) => `${k}=${v}`).join(', ')}
                                     onChange={(v) =>
                                         updateSibling(i, {
@@ -380,7 +402,7 @@ const Retrieval = () => {
                 <RowShell
                     title='Citations'
                     hint='How a passage from each source describes itself in the prompt. Placeholders in braces are filled from the chunk metadata; an empty bracketed group is dropped. Leave a source out and it cites itself from its document name, section and pages.'
-                    onAdd={() => setLabel('', '')}
+                    onAdd={() => setLabel('', '')} // adds a row with an empty source name
                 >
                     <ul className='mt-4 grid gap-2'>
                         {labels.length === 0 && <li className='text-[12px] text-muted'>None.</li>}
@@ -388,6 +410,7 @@ const Retrieval = () => {
                             <li key={i} className='grid grid-cols-[1fr_2fr_auto] gap-2'>
                                 <input
                                     value={source}
+                                    // Renaming a source = delete the old key and add the new one with the same template.
                                     onChange={(e) => {
                                         removeLabel(source)
                                         setLabel(e.target.value, template)
@@ -411,6 +434,7 @@ const Retrieval = () => {
                     </ul>
                 </RowShell>
 
+                {/* Pattern problems: show the first, with a count when there are several. */}
                 {problems.length > 0 && (
                     <div className='px-6 pb-5'>
                         <Notice>
@@ -421,6 +445,7 @@ const Retrieval = () => {
 
                 <Rule />
 
+                {/* Actions: Discard (only with edits) and Save (disabled until dirty and valid). */}
                 <div className='flex flex-wrap items-center justify-end gap-2 px-6 py-4'>
                     {isDirty && (
                         <button

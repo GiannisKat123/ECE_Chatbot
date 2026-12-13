@@ -104,12 +104,14 @@ def _split_part(course: str) -> tuple[str, list[str], list[str]]:
     notes: list[str] = []
 
     def take_part(match):
+        """Regex callback: collect a matched part label and remove it from the text."""
         text = match.group(0).strip(" -\u2013,")
         if text:
             parts.append(text)
         return " "
 
     def take_note(match):
+        """Regex callback: collect a matched note and remove it from the text."""
         text = match.group(0).strip(" -\u2013,")
         if text:
             notes.append(text)
@@ -166,11 +168,15 @@ def _note_in_row(raw, roles: dict[str, int]) -> str | None:
 
 
 def _note_in(value: str) -> str | None:
+    """The value if it contains a note word (e.g. a remark), else None."""
     folded = grids.strip_accents(value).upper()
     return value if any(w in folded for w in _NOTE_WORDS) else None
 
 
 def parse(path: str | Path) -> Iterator[Record]:
+    """
+    Parse an exam-schedule PDF into one 'exam' Record per sitting (course, date, time, room, period).
+    """
     from funcs import table_fields
 
     path = Path(path)
@@ -375,6 +381,7 @@ def _flush_group(pending: list[dict]):
 
 
 def _exam_period(caption: str) -> str | None:
+    """Exam period named in a table caption, e.g. 'Ιουνιου 2025', or None."""
     folded = grids.strip_accents(caption).upper()
     for month in ("ΙΑΝΟΥΑΡΙΟΥ", "ΦΕΒΡΟΥΑΡΙΟΥ", "ΙΟΥΝΙΟΥ", "ΣΕΠΤΕΜΒΡΙΟΥ"):
         if month in folded:

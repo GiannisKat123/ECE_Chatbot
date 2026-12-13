@@ -1,3 +1,12 @@
+"""
+Tokenisers for the BM25 (lexical) index.
+
+``greek_tokenize`` lower-cases, removes accents, folds final sigma, trims and
+lightly stems Greek words. ``generic_tokenize`` does the same without
+stemming. ``get_tokenizer`` wraps either one so identifiers declared in the
+retrieval rules (e.g. course codes) are normalised first and survive as one
+token.
+"""
 from __future__ import annotations
 import re
 import unicodedata
@@ -28,6 +37,7 @@ _GREEK_WORD_RE = re.compile(r"[a-zα-ω0-9_@.]{2,}")
 _GREEK_CHARS = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]")
  
 def deaccent(s:str) -> str:
+    """Lower-case and remove accents."""
     return "".join(
         c for c in unicodedata.normalize("NFD", s.lower())
         if unicodedata.category(c) != "Mn"
@@ -47,12 +57,18 @@ def _trim(token:str) -> str:
     return token.strip('.')
 
 def _greek_stem(token:str) -> str:
+    """
+    Strip one common Greek inflection suffix from words longer than 4 letters, keeping a stem of at least 4.
+    """
     if len(token) > 4 and re.search(r"[α-ω]", token):
         for suf in GREEK_SUFFIXES:
             if token.endswith(suf) and len(token) - len(suf) >= 4: return token[: -len(suf)]
     return token
 
 def greek_tokenize(text:str) -> list[str]:
+    """
+    Tokens of Greek text: deaccented, final sigma folded, trimmed, stemmed; tokens shorter than 2 dropped.
+    """
     text = deaccent(text).replace("ς","σ")
     out = []
     for raw in _GREEK_WORD_RE.findall(text):
@@ -61,6 +77,7 @@ def greek_tokenize(text:str) -> list[str]:
     return out
 
 def generic_tokenize(text:str) -> list[str]:
+    """Tokens of any text: deaccented and trimmed; tokens shorter than 2 dropped."""
     return [t for t in (_trim(m) for m in _WORD_RE.findall(deaccent(text))) if len(t) >= 2]
 
 def detect_language(samples: list[str], threshold: float = 0.15) -> str:
@@ -99,6 +116,7 @@ def get_tokenizer(language:str, samples:list[str] | None = None, identifier_rule
     if not identifier_rules: return base
     
     def tokenize(text:str) -> list[str]:
+        """Normalise rule identifiers in the text, then tokenise with the base tokenizer."""
         for rule in identifier_rules:
             text = rule.regex.sub(lambda m, r=rule: _apply_norm(m.group(0), r.normalise), text)
         return base(text)
@@ -106,6 +124,7 @@ def get_tokenizer(language:str, samples:list[str] | None = None, identifier_rule
     return tokenize
 
 def _apply_norm(value:str, how:str) -> str:
+    """Apply an identifier normalisation ('greek_upper', 'upper', 'lower', or none)."""
     if how == 'greek_upper': return value.upper().translate(GREEK_TO_LATIN)
     if how == 'upper': return value.upper()
     if how == 'lower': return value.lower()

@@ -1,4 +1,23 @@
-from jose import jwt, JWTError, ExpiredSignatureError
+"""
+Authentication helpers: JWT creation and checking, and the FastAPI
+dependencies that guard routes.
+
+* ``create_access_token`` -- sign a JWT and return it with its expiry.
+* ``current_user``        -- dependency: user from the auth cookie, or 401.
+* ``require_staff``       -- dependency: admin or editor, else 403.
+* ``require_admin``       -- dependency: admin only, else 403.
+
+The token travels in an HttpOnly cookie named ``COOKIE_NAME``. A token is
+accepted only if its signature and expiry are valid AND its session row is
+still active, so logout takes effect immediately.
+"""
+# FIX: was `from jose import jwt, JWTError, ExpiredSignatureError`.
+# python-jose has had no release since 2021 and carries CVE-2024-33663
+# (algorithm confusion) and CVE-2024-33664 (JWT bomb). PyJWT (`pyjwt[crypto]`)
+# is maintained and produces identical HS256 tokens, so existing sessions
+# stay valid across the switch.
+import jwt
+from jwt import ExpiredSignatureError, PyJWTError as JWTError
 from database.config.config import settings
 from datetime import datetime, timedelta, timezone
 from api.models import UserDetails
@@ -31,6 +50,7 @@ def create_access_token(data: dict, option: str = 'cookie'):
 
 
 def verify_token(token: str):
+    """Decode and verify a JWT; return its claims, or None if it is invalid or expired."""
     try:
         return jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
     except ExpiredSignatureError:
@@ -50,6 +70,12 @@ STAFF_ROLES = frozenset({ROLE_ADMIN, ROLE_EDITOR})
 
 
 def current_user(token: str | None = Cookie(default=None, alias=COOKIE_NAME)) -> UserDetails:
+    """
+    FastAPI dependency: the signed-in user, read from the auth cookie.
+
+    Raises 401 when the cookie is missing, the token is invalid or expired, or
+    its session was revoked.
+    """
     if not token:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Missing authentication token")
     claims = verify_token(token)

@@ -35,6 +35,12 @@ _ABSENCE_FALLBACK = (
 
 
 def _absence_significant() -> tuple[str, ...]:
+    """
+    Metadata keys whose empty value is meaningful and must be kept.
+
+    Read from ``metadata_schema.ABSENCE_SIGNIFICANT``; falls back to a built-in
+    list if that import fails.
+    """
     try:
         from funcs.metadata_schema import ABSENCE_SIGNIFICANT
         return tuple(ABSENCE_SIGNIFICANT)
@@ -44,6 +50,16 @@ def _absence_significant() -> tuple[str, ...]:
 
 @dataclass
 class Record:
+    """
+    One parsed unit of a document, before it becomes an index node.
+
+    Attributes:
+        kind:       Record type, e.g. 'exam', 'staff', 'webpage', 'table_row'.
+        text:       Text to index.
+        metadata:   Extra fields (course, semester, date, section, ...).
+        page:       Source page number, if any.
+        source_url: Where the content came from, if any.
+    """
     kind: str
     text: str
     metadata: dict[str, Any] = field(default_factory=dict)

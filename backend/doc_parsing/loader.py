@@ -55,6 +55,9 @@ _convert_lock = threading.Lock()
 
 
 def _settings(name: str, default: Any = None) -> Any:
+    """
+    Read a setting from ``settings``, falling back to the environment and then ``default``.
+    """
     try:
         from database.config.config import settings
     except Exception:
@@ -63,12 +66,14 @@ def _settings(name: str, default: Any = None) -> Any:
 
 
 def cache_dir() -> Path:
+    """Directory where converted docling documents are cached (created if missing)."""
     path = Path(_settings("DOCLING_CACHE_DIR", "/tmp/docling-cache"))
     path.mkdir(parents=True, exist_ok=True)
     return path
 
 
 def digest(path: Path) -> str:
+    """SHA-256 of a file's contents, read in 1 MB blocks; used as the cache key."""
     h = hashlib.sha256()
     with open(path, "rb") as fh:
         for block in iter(lambda: fh.read(1024 * 1024), b""):
@@ -123,10 +128,12 @@ def converter():
 
 
 def _cache_path(sha: str) -> Path:
+    """Cache file path for a document digest."""
     return cache_dir() / f"{sha}.docling.json"
 
 
 def _load_cached(sha: str):
+    """Load a cached docling conversion; None if there is none or it cannot be read."""
     path = _cache_path(sha)
     if not path.exists():
         return None
@@ -143,6 +150,7 @@ def _load_cached(sha: str):
 
 
 def _store(sha: str, document) -> None:
+    """Save a docling conversion to the cache atomically; failures are only logged."""
     path = _cache_path(sha)
     temporary = path.with_suffix(".partial")
     try:

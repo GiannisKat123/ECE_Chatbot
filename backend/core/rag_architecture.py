@@ -1,3 +1,32 @@
+"""
+Hybrid retrieval for the department corpus (single query).
+
+Given a question, this module finds the passages most likely to answer it by
+combining three retrieval "legs" and fusing their rankings:
+
+1. **Dense**  -- vector similarity over the embedding index.
+2. **Sparse** -- BM25 with a Greek Snowball stemmer and Greek stopwords, run
+   separately for each document in scope so a large document cannot take
+   every slot.
+3. **Kind pools** -- extra BM25 rankings over only the nodes of the record
+   kinds the question seems to be about (exam, staff, syllabus, ...).
+
+The rankings are merged with weighted Reciprocal Rank Fusion, then:
+
+* nodes tagged with a semester the question did not ask for are dropped
+  (untagged nodes are kept);
+* past exams are demoted (not removed) unless the question is about the past;
+* the admin's retrieval rules (``RuleEngine``) pin, nudge or complete results;
+* the list is cut to ``settings.POOL_SIZE`` and handed to the reranker.
+
+Main entry points: ``HybridRetriever.retrieve_with_hints`` and
+``RetrievalPipeline`` (retrieve + rerank). Multi-query retrieval builds on
+this module in ``multi_query_rag_architecture.py``.
+
+Hints such as semester and date are inferred from the question text by
+``QueryHints.infer``. Keyword lists below are upper-case, accent-free Greek,
+because questions are normalised with ``norm_text`` before matching.
+"""
 import logging
 import re
 import threading
@@ -23,10 +52,14 @@ import time
 
 log = logging.getLogger(__name__)
 
+# Optional ordinal suffix after a number: "7ο", "7ου", "3η", "3ης" (Greek or
+# look-alike Latin letters), e.g. in "7ο ΕΞΑΜΗΝΟ" or "3ο ΕΤΟΣ".
 _ORDINAL = r"\s*(?:[ΟO][ΥY]?|[ΗH][ΣS]?)?\s*"
 _SEMESTER_RE = re.compile(r"(\d{1,2})" + _ORDINAL + r"ΕΞΑΜΗΝ")
 _YEAR_RE = re.compile(r"(\d{1,2})" + _ORDINAL + r"ΕΤ(?:ΟΣ|ΟΥΣ|ΗΣ|Η)")
 
+# Record kind -> words that, if present in the normalised question, suggest
+# the question is about that kind. Each matched kind gets its own BM25 pool.
 _KIND_HINTS = {
     "exam": ("ΕΞΕΤΑΣ", "ΠΟΤΕ", "ΗΜΕΡΟΜΗΝΙΑ", "ΑΙΘΟΥΣΑ", "ΩΡΑ", "ΠΡΟΓΡΑΜΜΑ ΕΞΕΤΑΣ"),
     "staff": ("ΚΑΘΗΓΗΤ", "ΔΙΔΑΣΚ", "EMAIL", "ΤΗΛΕΦΩΝΟ", "ΓΡΑΦΕΙΟ", "ΩΡΕΣ ΣΥΝΕΡΓΑΣΙΑΣ"),
@@ -48,6 +81,8 @@ _KIND_HINTS = {
                 "ΠΡΟΣΦΑΤ", "ΤΕΛΕΥΤΑΙ", "ΕΝΗΜΕΡΩΣ"),
 }
 
+# Words that point to upcoming events ("next", "remaining", "from today")
+# and to past ones ("last year", "previous"). Matched as substrings.
 _FUTURE_WORDS = ("ΕΠΟΜΕΝ", "ΥΠΟΛΟΙΠ", "ΑΠΟ ΣΗΜΕΡΑ", "ΜΕΤΑ ΤΙΣ", "ΕΠΕΡΧΟΜΕΝ")
 _PAST_WORDS = ("ΠΕΡΣΙ", "ΠΕΡΥΣΙ", "ΠΑΛΑΙΟΤΕΡ", "ΠΡΟΗΓΟΥΜΕΝ", "ΠΕΡΑΣΜΕΝ")
 
@@ -59,6 +94,18 @@ _YEAR_IN_QUERY = re.compile(r"\b(20\d{2})\b")
 
 @dataclass(frozen=True)
 class QueryHints:
+    """
+    What the question text says about where its answer is likely to be.
+
+    Attributes:
+        semesters:  Semesters mentioned (1-12). A study year expands to its two
+                    semesters, e.g. "3ο έτος" -> (5, 6).
+        kinds:      Record kinds the wording points at (keys of _KIND_HINTS).
+        after_date: Today, when the question asks about upcoming events and not
+                    about the past; otherwise None.
+        wants_past: True when the question asks about past events (past words or
+                    an explicit past year). Turns off the demotion of past exams.
+    """
     semesters: tuple[int, ...] = ()
     kinds: tuple[str, ...] = ()
     after_date: date | None = None
@@ -66,6 +113,13 @@ class QueryHints:
 
     @classmethod
     def infer(cls, query: str, today: date | None = None) -> "QueryHints":
+        """
+        Build hints from a question.
+
+        Args:
+            query: The question as typed.
+            today: Reference date (defaults to today); injectable for tests.
+        """
         upper = norm_text(query)
         today = today or date.today()
         semesters: set[int] = {int(m.group(1)) for m in _SEMESTER_RE.finditer(upper)}
@@ -115,12 +169,32 @@ class QueryHints:
         return MetadataFilters(filters=parts, condition=FilterCondition.AND)
 
     def filter_key(self) -> str:
+        """Cache key for the parts of the hints that change vector-store retrieval."""
         return f"{self.semesters}|{self.after_date}"
 
 
 def reciprocal_rank_fusion(rankings: Sequence[Sequence[NodeWithScore]],
                            weights: Sequence[float] | None = None,
                            k: int = 60) -> list[NodeWithScore]:
+    """
+    Merge several ranked lists with weighted Reciprocal Rank Fusion.
+
+    Each node scores ``sum(weight / (k + rank))`` over the lists it appears
+    in (rank starting at 1). Only positions matter, not the original scores,
+    which is what makes rankings from different retrievers comparable.
+
+    Args:
+        rankings: Ranked lists, best first.
+        weights:  One weight per list (default 1.0 each).
+        k:        Damping constant; 60 is the value from the original paper.
+
+    Returns:
+        Unique nodes, best fused score first, with ``score`` set to the
+        fused score.
+
+    Raises:
+        ValueError: if ``weights`` and ``rankings`` differ in length.
+    """
     weights = list(weights or [1.0] * len(rankings))
     if len(weights) != len(rankings):
         raise ValueError('weights and rankings must be the same length')
@@ -138,6 +212,9 @@ def reciprocal_rank_fusion(rankings: Sequence[Sequence[NodeWithScore]],
 
 
 def node_date(nws: NodeWithScore) -> date | None:
+    """
+    The node's ``date`` metadata as a ``date``, or None if missing or not ISO formatted.
+    """
     raw = (nws.node.metadata or {}).get('date')
     if not raw:
         return None
@@ -148,6 +225,14 @@ def node_date(nws: NodeWithScore) -> date | None:
 
 
 class DateAwarePostProcessor(BaseNodePostprocessor):
+    """
+    Push exams that already took place below upcoming ones.
+
+    A node counts as past when its ``kind`` is 'exam' and its ``date`` is more
+    than ``grace_days`` before ``today``. Its score is multiplied by
+    ``past_penalty``. Does nothing when ``keep_past`` is True (the question asks
+    about the past).
+    """
     today: date = Field(default_factory=date.today)
     keep_past: bool = False
     grace_days: int = 1
@@ -337,11 +422,31 @@ def scope_nodes(nodes: Sequence, doc_ids: Sequence[str] | None,
 
 
 class HybridRetriever(BaseRetriever):
+    """
+    Dense + per-document BM25 + kind-pool retrieval, fused with RRF.
+
+    Every leg is restricted to the same scope (selected ``doc_ids`` and an
+    exact-match ``where`` filter) BEFORE retrieving. BM25 indexes, kind pools
+    and vector retrievers are cached per scope and guarded by a lock, because
+    multi-query retrieval calls one instance from several threads.
+    """
     def __init__(self, index: VectorStoreIndex, nodes: list,
                  today: date | None = None,
                  weights: tuple[float, float, float] = (1., 1., 0.5),
                  callback_manager: CallbackManager | None = None,
                  rules=None):
+        """
+        Args:
+            index:            Vector index over the corpus (dense leg).
+            nodes:            Every corpus node; BM25 and kind pools are
+                              built from these.
+            today:            Reference date for date handling.
+            weights:          RRF weights (vector, bm25, kind pool). The bm25
+                              weight applies to each per-document list.
+            callback_manager: LlamaIndex callbacks (tracing).
+            rules:            Stored RetrievalConfig rules, compiled into a
+                              RuleEngine against ``nodes``.
+        """
         super().__init__(callback_manager=callback_manager)
         self.index = index
         self.all_nodes = nodes
@@ -385,6 +490,11 @@ class HybridRetriever(BaseRetriever):
 
     def bm25_for(self, doc_ids: Sequence[str] | None = None,
                  where: dict | None = None) -> BM25Retriever | None:
+        """
+        The (cached) BM25 retriever for one scope.
+
+        Returns None when no indexed node falls inside the scope.
+        """
         key = scope_key(doc_ids, where)
         with self._cache_lock:
             if key not in self.bm25_cache:
@@ -401,6 +511,12 @@ class HybridRetriever(BaseRetriever):
 
     def kind_pool(self, kind: str, doc_ids: Sequence[str] | None = None,
                   where: dict | None = None) -> BM25Retriever | None:
+        """
+        The (cached) BM25 retriever over nodes of one ``kind`` in a scope.
+
+        Returns None when fewer than 5 such nodes exist: a pool that small
+        adds noise rather than recall.
+        """
         key = f"{kind}|{scope_key(doc_ids, where)}"
         with self._cache_lock:
             if key not in self.kind_pools:
@@ -575,16 +691,34 @@ class HybridRetriever(BaseRetriever):
 
 
 class RetrievalPipeline:
+    """Hybrid retrieval followed by reranking: the single-query pipeline."""
     def __init__(self, retriever: HybridRetriever,
                  rerank_fn: Callable[[Sequence[NodeWithScore], str, int],
                                      list[NodeWithScore]],
                  top_n: int = 10):
+        """
+        Args:
+            retriever: The HybridRetriever to use.
+            rerank_fn: ``(nodes, query, top_n) -> nodes``, e.g. a cross-encoder.
+            top_n:     Passages to keep after reranking.
+        """
         self.retriever = retriever
         self.rerank_fn = rerank_fn
         self.top_n = top_n
 
     def retrieve(self, query: str, doc_ids: Sequence[str] | None = None,
                  where: dict | None = None) -> list[NodeWithScore]:
+        """
+        Retrieve and rerank for ``query`` inside a scope.
+
+        Args:
+            query:   The question.
+            doc_ids: Documents allowed (None = all).
+            where:   Exact-match metadata filter (None = none).
+
+        Returns:
+            The ``top_n`` best passages, best first.
+        """
         started = time.perf_counter()
         bundle = QueryBundle(query)
         hints = QueryHints.infer(query, self.retriever.today)
@@ -599,6 +733,13 @@ class RetrievalPipeline:
 
     def retrieve_staged(self, query: str, doc_ids: Sequence[str] | None = None,
                         where: dict | None = None) -> dict[str, list[NodeWithScore]]:
+        """
+        Like ``retrieve`` but also returns the pool before reranking.
+
+        Returns:
+            ``{"fused": <pool sent to the reranker>, "reranked": <final>}``,
+            useful to see what the reranker changed.
+        """
         bundle = QueryBundle(query)
         hints = QueryHints.infer(query, self.retriever.today)
         fused = self.retriever.retrieve_with_hints(bundle, hints,
@@ -608,5 +749,14 @@ class RetrievalPipeline:
 
 
 def build_pipeline(index: VectorStoreIndex, nodes: list, rerank_fn,
-                   today: date | None = None, top_n: int = 10) -> RetrievalPipeline:
-    return RetrievalPipeline(HybridRetriever(index, nodes, today), rerank_fn, top_n)
+                   today: date | None = None, top_n: int = 10,
+                   rules=None) -> RetrievalPipeline:
+    """
+    Convenience constructor for a RetrievalPipeline.
+
+    ``rules`` (a RuleSet, optional) is passed to the HybridRetriever so its
+    RuleEngine applies the stored retrieval rules. FIX: it used to be dropped,
+    so a pipeline built here ignored every admin-configured rule.
+    """
+    return RetrievalPipeline(HybridRetriever(index, nodes, today, rules=rules),
+                             rerank_fn, top_n)

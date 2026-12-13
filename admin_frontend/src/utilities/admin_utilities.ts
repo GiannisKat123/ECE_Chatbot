@@ -1,18 +1,31 @@
+/**
+ * @file admin_utilities.ts
+ * @description State and behaviour of the administrator-accounts page
+ * ({@link useAdminLogic}), plus the client-side validators used by its form.
+ */
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import type { UserDetails } from "../models/Type";
 import { admins } from "../api/endpoints";
 import { ApiError } from "../api/client";
 
+/** The ApiError's message when there is one, otherwise `fallback` (for unexpected errors). */
 const message = (err: unknown, fallback: string) =>
     err instanceof ApiError ? err.message : fallback
 
 // Mirrors api/models.py AdminCreate. Kept here as well as on the server so the
 // person gets told before a round trip, not because the client is trusted --
 // the server rejects the same cases regardless.
+/** Minimum password length for new accounts. */
 export const MIN_PASSWORD = 12
 
+/**
+ * Validates a new password: at least {@link MIN_PASSWORD} characters and at least three
+ * of the four classes lowercase, uppercase, digit, symbol (Latin or Greek letters).
+ * @returns A Greek error message, or `''` when the password is acceptable.
+ */
 export const passwordProblem = (value: string): string => {
     if (value.length < MIN_PASSWORD) return `Ο κωδικός χρειάζεται τουλάχιστον ${MIN_PASSWORD} χαρακτήρες`
+    // Count how many character classes appear (true values survive the filter).
     const classes = [
         /[a-zα-ω]/.test(value),
         /[A-ZΑ-Ω]/.test(value),
@@ -24,6 +37,10 @@ export const passwordProblem = (value: string): string => {
     return ''
 }
 
+/**
+ * Validates a username: at least 3 characters after trimming, Latin letters, digits and `. _ -` only.
+ * @returns A Greek error message, or `''` when the username is acceptable.
+ */
 export const usernameProblem = (value: string): string => {
     const name = value.trim()
     if (name.length < 3) return 'Το όνομα χρήστη χρειάζεται τουλάχιστον 3 χαρακτήρες'
@@ -31,6 +48,22 @@ export const usernameProblem = (value: string): string => {
     return ''
 }
 
+/**
+ * Logic of the Admins page: loads the account list, drives the "create account" form
+ * and the two-step delete confirmation.
+ *
+ * State overview:
+ * - `accounts`      current list, kept sorted by username after a create.
+ * - form fields     `username`, `email`, `password`, `confirm`, `role`.
+ * - `isLoading`     list is loading; `isSaving` create request in flight.
+ * - `busy`          username of the account currently being deleted (or null).
+ * - `pendingDelete` account whose row shows the "Delete? Yes / Cancel" prompt.
+ * - `errorMsg` / `notice`  error and success messages shown above the buttons.
+ *
+ * @returns The state above with setters, `validationError` (first problem of the
+ *          form, or ''), the `create` / `remove` / `reset` actions, `reload`, and
+ *          `userRef` (the username input, focused on mount and after a create).
+ */
 const useAdminLogic = () => {
     const [accounts, setAccounts] = useState<UserDetails[]>([])
     const [username, setUsername] = useState('')
@@ -59,6 +92,7 @@ const useAdminLogic = () => {
 
     useEffect(() => { userRef.current?.focus() }, [])
 
+    /** Fetches the account list. Stable identity, so it can be an effect dependency. */
     const load = useCallback(async () => {
         setIsLoading(true)
         try {
@@ -79,12 +113,14 @@ const useAdminLogic = () => {
         || passwordProblem(password)
         || (password !== confirm ? 'Οι δύο κωδικοί δεν ταιριάζουν' : '')
 
+    /** Clears the form back to its initial state, including messages. */
     const reset = () => {
         setUsername(''); setEmail(''); setPassword(''); setConfirm('')
         setRole('editor')
         setErrorMsg(''); setNotice('')
     }
 
+    /** Deletes an account (called from the confirmation prompt) and drops it from the list. */
     const remove = async (account: UserDetails) => {
         setBusy(account.username)
         setErrorMsg(''); setNotice('')
@@ -105,6 +141,10 @@ const useAdminLogic = () => {
         }
     }
 
+    /**
+     * Creates an account from the form. Validates first, then posts; on success the
+     * returned account is added to the list and the form is reset.
+     */
     const create = async (event?: FormEvent) => {
         event?.preventDefault()
         if (isSaving) return

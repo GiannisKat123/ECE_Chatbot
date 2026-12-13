@@ -1,10 +1,22 @@
+/**
+ * @file config_utilities.ts
+ * @description State and behaviour of the Chunking page ({@link useConfigLogic}):
+ * loads the chunking configuration, edits it as a draft, validates and saves it.
+ */
 import type { ChunkStrategy, ConfigDraft } from "../models/Type";
 import { useCallback, useEffect, useState } from "react";
 import {configuration} from '../api/endpoints'
 import { ApiError } from "../api/client";
 
+/** Placeholder values shown until the stored configuration has loaded. */
 const BLANK: ConfigDraft = {max_num: 512, min_num: 32, overlap: 64, strategy: 'token'};
 
+/**
+ * Checks a chunking draft for values the backend would reject or that make no sense
+ * (non-numeric, negative, min >= max, overlap >= max).
+ * @param d - The draft to check.
+ * @returns The first problem as an English message, or `''` when the draft is valid.
+ */
 export const validateDraft = (d: ConfigDraft) =>{
     if (!Number.isFinite(d.max_num) || d.max_num <= 0) return "Chunk size must be a positive number";
     if (!Number.isFinite(d.min_num) || d.min_num < 0) return "Minimum size cannot be negative";
@@ -17,6 +29,16 @@ export const validateDraft = (d: ConfigDraft) =>{
     return ''
 }
 
+/**
+ * Chunking page logic.
+ *
+ * Keeps two copies of the settings: `saved` (what the server holds) and `draft`
+ * (what the form shows). `isDirty` compares them to enable Save / Discard.
+ *
+ * @returns The draft and saved values, the `reindex` flag (re-chunk all documents on
+ *          save), loading / saving flags, messages, `setField`, `save`, `reset`
+ *          (discard edits), `isDirty` and `validationError`.
+ */
 const useConfigLogic = () =>{
     const [draft, setDraft] = useState<ConfigDraft>(BLANK);
     const [saved, setSaved] = useState<ConfigDraft>(BLANK);
@@ -26,6 +48,7 @@ const useConfigLogic = () =>{
     const [errorMsg, setErrorMsg] = useState('');
     const [notice, setNotice] = useState('');
 
+    /** Fetches the stored configuration and uses it as both draft and saved state. */
     const load = useCallback(async() => {
         setIsLoading(true);
         try{
@@ -48,6 +71,11 @@ const useConfigLogic = () =>{
         void load()
     }, [load])
 
+    /**
+     * Updates one draft field from an input's string value: `strategy` is kept as a
+     * string, every other field is converted with Number() (an empty input becomes 0,
+     * non-numeric text becomes NaN and is caught by validateDraft).
+     */
     const setField = (key: keyof ConfigDraft, value:string) => {
         setNotice('')
         // FIX: a stale error stayed on screen while the user was already correcting
@@ -59,9 +87,11 @@ const useConfigLogic = () =>{
         }))
     }
 
+    // True when any field differs from the stored configuration.
     const isDirty = (Object.keys(draft) as (keyof ConfigDraft)[]).some((k) => draft[k] !== saved[k]);
     const validationError = validateDraft(draft);
 
+    /** Validates and saves the draft (optionally triggering a full re-chunk). */
     const save = async() => {
         if (validationError){
             setErrorMsg(validationError)
@@ -112,6 +142,7 @@ const useConfigLogic = () =>{
         notice, setNotice,
         save, setField,
         isDirty,
+        // Discard unsaved edits.
         reset: () => {
             setDraft(saved)
             setNotice('')

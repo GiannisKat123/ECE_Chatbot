@@ -84,6 +84,12 @@ class RuleEngine:
     """
 
     def __init__(self, rules: RuleSet | None, nodes: Sequence):
+        """
+        Compile ``rules`` against the corpus ``nodes``.
+
+        Builds lookup tables once (identifier value -> nodes, group value -> nodes)
+        so applying the rules per query needs no scan of the corpus.
+        """
         self.rules = rules
         self.nodes = list(nodes or ())
 
@@ -109,6 +115,7 @@ class RuleEngine:
     # -- construction -------------------------------------------------------
 
     def _build_identifier_index(self) -> None:
+        """Index nodes by the normalised value of each identifier rule's metadata key."""
         from funcs.rules import _normalise  # same folding the rule declares
 
         for rule in self.rules.identifier_boosts:
@@ -124,6 +131,9 @@ class RuleEngine:
                       rule.name, len(bucket))
 
     def _build_sibling_index(self) -> None:
+        """
+        Index nodes by their ``group_by`` value for each sibling group they participate in.
+        """
         for group in self.rules.sibling_groups:
             bucket: dict[str, list] = {}
             for node in self.nodes:
@@ -149,6 +159,9 @@ class RuleEngine:
         return hits
 
     def _nudge(self, query: str, hits: list[NodeWithScore]) -> list[NodeWithScore]:
+        """
+        Raise the score of hits whose metadata matches a facet (e.g. semester) named in the query.
+        """
         wanted: list[tuple[str, object, float]] = []
         for rule in self.rules.facet_boosts:
             value = rule.value_in(query)
@@ -175,6 +188,10 @@ class RuleEngine:
         return hits
 
     def _pin(self, query: str, hits: list[NodeWithScore]) -> list[NodeWithScore]:
+        """
+        Add the nodes carrying an identifier named in the query (e.g. a course
+        code) to the hits, if retrieval missed them, so they cannot be lost.
+        """
         present = {h.node.node_id for h in hits}
         pinned: list[NodeWithScore] = []
 
@@ -205,6 +222,7 @@ class RuleEngine:
 
     def _raise_existing(self, query: str,
                         hits: list[NodeWithScore]) -> list[NodeWithScore]:
+        """Move hits that match an identifier named in the query to the top of the list."""
         from funcs.rules import _normalise
 
         targets: list[tuple] = []
@@ -216,6 +234,9 @@ class RuleEngine:
             return hits
 
         def is_match(hit: NodeWithScore) -> bool:
+            """
+            True if the hit's metadata carries one of the identifiers found in the query.
+            """
             metadata = hit.node.metadata or {}
             return any(rule.matches(metadata, values) for rule, values in targets)
 
@@ -226,6 +247,10 @@ class RuleEngine:
         return matched + rest
 
     def _complete(self, hits: list[NodeWithScore]) -> list[NodeWithScore]:
+        """
+        Add the missing siblings of each hit (nodes sharing its group, e.g. the
+        other parts of the same table), scored just below the hit that pulled them in.
+        """
         if not self.rules.sibling_groups:
             return hits
 

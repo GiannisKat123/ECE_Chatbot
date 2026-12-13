@@ -108,6 +108,12 @@ def _router_prompts() -> tuple[str, str] | None:
 
 
 def _catalogue(documents: list[dict]) -> str:
+    """
+    Format the candidate documents as a numbered list for the routing prompt.
+
+    Each line holds the document name and its description, cut to
+    ``MAX_DESCRIPTION_CHARS`` at a word boundary.
+    """
     lines = []
     for i, doc in enumerate(documents, start=1):
         description = (doc.get("description") or "").strip()
@@ -223,6 +229,7 @@ def choose(session, question: str, allowed: dict[str, str],
 
 
 def _uuid(value: str):
+    """Parse a string as a UUID; return the input unchanged if it is not one."""
     from uuid import UUID
     try:
         return UUID(value)

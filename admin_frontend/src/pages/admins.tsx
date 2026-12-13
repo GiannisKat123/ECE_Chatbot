@@ -1,12 +1,21 @@
+/**
+ * @file admins.tsx
+ * @description Admins page (`/admins`): create administrator / editor accounts and
+ * delete existing ones. Logic lives in {@link useAdminLogic}; this file is markup.
+ * The tab is only shown to the `admin` role, and the API enforces the same rule.
+ */
 import { Eyebrow, EmptyState, Loading, Notice, SectionHead, Sheet, Spinner } from "../components/ui/primitives";
 import useAdminLogic, { MIN_PASSWORD } from "../utilities/admin_utilities";
 import { useAuth } from "../context/auth_context";
 
+/** Shared Tailwind classes: text input, label wrapper, label text. */
 const field = 'w-full border border-rule bg-white px-3 py-2 text-[13px] text-ink outline-none transition-colors focus:border-crimson'
 const label = 'grid gap-1.5'
 const labelText = 'font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted'
 
+/** The Admins page component. Two cards: the "new account" form and the account list. */
 export const Admins = () => {
+    // The signed-in user, to mark their own row and hide its delete button.
     const { user } = useAuth()
     const {
         accounts, username, setUsername, email, setEmail,
@@ -90,6 +99,7 @@ export const Admins = () => {
                         </label>
                     </div>
 
+                    {/* Role picker: two radio cards, the selected one outlined in crimson. */}
                     <fieldset className='grid gap-2'>
                         <legend className={labelText}>Ρόλος</legend>
                         <div className='grid gap-2 sm:grid-cols-2'>
@@ -132,6 +142,7 @@ export const Admins = () => {
                         δημιουργία — δώσ&apos; τον στο άτομο με ασφαλή τρόπο.
                     </p>
 
+                    {/* Result of the last action. */}
                     {errorMsg && <Notice tone='error'>{errorMsg}</Notice>}
                     {notice && <Notice tone='info'>{notice}</Notice>}
 
@@ -163,6 +174,7 @@ export const Admins = () => {
 
             <Sheet accent={false}>
                 <SectionHead label='Accounts' title='Υπάρχοντες λογαριασμοί' />
+                {/* Loading -> empty state -> list. */}
                 {isLoading ? (
                     <Loading label='Φόρτωση λογαριασμών' />
                 ) : accounts.length === 0 ? (
@@ -195,6 +207,7 @@ export const Admins = () => {
                                         anyway, but offering an action that always fails is worse
                                         than not offering it. */}
                                     {a.username !== user?.username && (
+                                        // Two-step delete: the first click turns the button into an inline "Delete? Yes / Cancel" prompt.
                                         pendingDelete?.username === a.username ? (
                                             <span className='flex items-center gap-2'>
                                                 <span className='text-[11.5px] text-muted'>Διαγραφή;</span>

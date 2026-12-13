@@ -1,3 +1,11 @@
+/**
+ * @file playground.tsx
+ * @description Playground page (`/playground`): ask the live chatbot questions and see
+ * the streamed answer together with the exact passages it was built from, to check
+ * documents, prompts and retrieval rules end to end. A side panel scopes retrieval to a
+ * source, adds metadata filters and sets how many passages reach the model.
+ * Logic lives in {@link usePlaygroundLogic}.
+ */
 import { useEffect, useState, type ReactNode } from 'react'
 import usePlaygroundLogic, { type Turn } from '../utilities/playground_utilities'
 import {
@@ -15,8 +23,14 @@ import type { Source } from '../models/Type'
  * Retrieved passages appear as numbered footnotes under the answer. The system
  * prompt asks the model to cite as [1], [2] — so this numbering is the same
  * numbering the answer refers to, and carries meaning rather than decorating.
+ *
+ * Clicking a footnote expands the passage text and its link. With no sources at all,
+ * a prominent "not grounded" warning is shown instead.
+ *
+ * @param sources - Passages returned with the answer, in citation order.
  */
 const Footnotes = ({ sources }: { sources: Source[] }) => {
+    // Index of the footnote whose full passage text is expanded (one at a time).
     const [openIdx, setOpenIdx] = useState<number | null>(null)
 
     if (sources.length === 0) {
@@ -100,8 +114,14 @@ const Footnotes = ({ sources }: { sources: Source[] }) => {
  * Only http(s) is linked. A model that emits `javascript:` or `data:` -- from
  * a prompt-injected document, say -- must not get a clickable one.
  */
+// Group 1+2: markdown link [label](url). Group 3: bare http(s) URL.
 const LINK_RE = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>"')\]]+)/g
 
+/**
+ * Splits answer text into plain strings and <a> elements (see the comment above).
+ * @param text - The (possibly partial) answer text.
+ * @returns Nodes to render inside the answer paragraph.
+ */
 const linkify = (text: string): ReactNode[] => {
     const out: ReactNode[] = []
     let last = 0
@@ -144,6 +164,11 @@ const linkify = (text: string): ReactNode[] => {
 }
 
 
+/**
+ * Renders one transcript entry: a user question (crimson left rule), or an assistant
+ * answer card with the rewritten search query (if any), linkified text, a blinking
+ * caret while streaming, and the source footnotes.
+ */
 const TurnBlock = ({ turn }: { turn: Turn }) => {
     if (turn.role === 'user') {
         return (
@@ -189,6 +214,7 @@ const TurnBlock = ({ turn }: { turn: Turn }) => {
     )
 }
 
+/** Playground page component: transcript + question form on the left, scope panel on the right. */
 const Playground = () => {
     const {
         question,
@@ -212,6 +238,7 @@ const Playground = () => {
         inputRef
     } = usePlaygroundLogic()
 
+    // Source names for the scope checkboxes.
     const sourceNames = Object.keys(counts)
 
     // True once the first token has been received for the turn in progress.
@@ -424,6 +451,7 @@ const Playground = () => {
                         />
                     ) : (
                         <div className='grid gap-6'>
+                            {/* Index keys are fine: turns are only appended, or all cleared. */}
                             {turns.map((turn, i) => (
                                 <TurnBlock key={i} turn={turn} />
                             ))}
@@ -440,6 +468,7 @@ const Playground = () => {
                                     </span>
                                 </div>
                             )}
+                            {/* Scroll anchor for auto-scrolling to the newest message. */}
                             <div ref={endRef} />
                         </div>
                     )}
@@ -462,6 +491,7 @@ const Playground = () => {
                         ref={inputRef}
                         value={question}
                         onChange={(e) => setQuestion(e.target.value)}
+                        // Cmd/Ctrl+Enter sends; plain Enter inserts a newline.
                         onKeyDown={(e) => {
                             if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) void ask()
                         }}
@@ -521,6 +551,7 @@ const Playground = () => {
                     >
                         Scope
                     </span>
+                    {/* Reset clears both the source scope and the metadata filters. */}
                     {(scope.length > 0 || filters.length > 0) && (
                         <button
                             type='button'
@@ -537,6 +568,7 @@ const Playground = () => {
                 <Rule />
 
                 <div className='px-6 py-5'>
+                    {/* Source checkboxes with their chunk counts. */}
                     <Eyebrow>Sources</Eyebrow>
                     <ul className='mt-2 grid gap-2'>
                         {sourceNames.length === 0 && (
@@ -589,6 +621,7 @@ const Playground = () => {
                         while the pool fills, so it narrows rather than trims.
                     </p>
                     <ul className='mt-2 grid gap-2'>
+                        {/* Key/value filter rows; incomplete rows are ignored when the question is sent. Values are sent as strings. */}
                         {filters.map((f, i) => (
                             <li key={i} className='grid grid-cols-[1fr_1fr_auto] gap-1.5'>
                                 <input
@@ -642,7 +675,7 @@ const Playground = () => {
                             min={1}
                             max={50}
                             value={topN}
-                            onChange={(e) => setTopN(Number(e.target.value))}
+                            onChange={(e) => setTopN(Number(e.target.value))} // clamped to 1-50 when sent
                             className='field ui-num w-full min-w-0 font-mono'
                         />
                         <p className='text-[11.5px] leading-relaxed text-muted'>

@@ -1,3 +1,18 @@
+"""
+Data access for login sessions.
+
+A row is written at every successful login and holds the issued JWT in
+``session_token`` together with ``expires_at`` and a ``revoked`` flag. The
+auth layer checks this row on each request, which is what makes logout
+effective server-side: a revoked token is refused even if its signature and
+expiry are still valid.
+
+Every method takes the caller's SQLAlchemy ``session`` as its first argument
+and only ever ``flush()``es: committing and rolling back belong to the
+``@transactional`` function that owns the session (see
+transaction_management.py). Errors are logged with their traceback and
+re-raised.
+"""
 from sqlalchemy.orm import Session
 from sqlalchemy import desc
 from database.entities.session import Session as SessionModel
@@ -8,7 +23,14 @@ log = logging.getLogger(__name__)
 
 
 class SessionDao:
+    """Reads and writes ``Session`` (login session) rows."""
     def create(self, session: Session, ses: SessionModel) -> bool:
+        """
+        Insert a new login session row.
+
+        Returns:
+            True once the row is flushed.
+        """
         try:
             session.add(ses)
             session.flush()
@@ -32,6 +54,15 @@ class SessionDao:
     # Also: it did not handle a missing row, so `session_token.revoked` was an
     # AttributeError on None.
     def revokeToken(self, session: Session, token: str) -> bool:
+        """
+        Mark the session holding ``token`` as revoked (used by logout).
+
+        Args:
+            token: The JWT string, as stored in ``session_token``.
+
+        Returns:
+            True if a session was found and revoked, False if none matched.
+        """
         try:
             row = (
                 session.query(SessionModel)
@@ -48,6 +79,12 @@ class SessionDao:
             raise
 
     def fetchByToken(self, session: Session, token: str) -> SessionModel | None:
+        """
+        Find the session row for a JWT string.
+
+        Returns:
+            The matching row, or None.
+        """
         # FIX: same id-vs-token confusion as revokeToken. current_user() calls
         # session_is_active(token=<jwt string>) on every authenticated request,
         # so this returned None every time and every request was rejected with
@@ -63,6 +100,7 @@ class SessionDao:
             raise
 
     def fetchSessionsByUserId(self, session: Session, user_id: UUID) -> list[SessionModel]:
+        """Every session row (active, expired or revoked) of one user."""
         # FIX: was named fetchSessionByUsedId ("Used" for "User").
         try:
             return session.query(SessionModel).filter(SessionModel.user_id == user_id).all()
@@ -71,6 +109,7 @@ class SessionDao:
             raise
 
     def fetchAll(self, session: Session) -> list[SessionModel]:
+        """Every session row in the table."""
         try:
             return session.query(SessionModel).all()
         except Exception as e:
@@ -78,6 +117,12 @@ class SessionDao:
             raise
 
     def fetchByUserIdLastOne(self, session: Session, user_id: UUID) -> SessionModel | None:
+        """
+        The most recently created session of a user.
+
+        Returns:
+            The newest row by ``created_on``, or None if the user has none.
+        """
         try:
             # FIX: the method promises the *last* session but ordered ascending,
             # so it returned the oldest. And `.one()` raises when a user has

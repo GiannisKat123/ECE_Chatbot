@@ -1,3 +1,4 @@
+"""ORM entity for admin/editor accounts (``User`` table)."""
 from ..config.connection_engine import declarativeBase
 from sqlalchemy.dialects.postgresql import UUID as pgUUID
 from sqlalchemy import TEXT, UniqueConstraint
@@ -8,6 +9,16 @@ from sqlalchemy import DateTime
 
 
 class User(declarativeBase):
+    """
+    An account that can sign in to the admin dashboard.
+
+    Columns:
+        user_name: Unique login name.
+        password:  bcrypt hash (hashed by UserDao.create, never plain text once stored).
+        role:      'admin' or 'editor'.
+        email:     Contact address.
+        sessions:  Related Session rows.
+    """
     __tablename__ = 'User'
     # FIX: fetchUser looks users up by user_name and login must not depend on
     # which duplicate it happens to find.
@@ -39,6 +50,9 @@ class User(declarativeBase):
         # without inventing a timestamp the column already defaults.
         created_on: datetime | str | None = None
     ):
+        """
+        Create a user; ``password`` is the plain text here and is hashed by UserDao.create.
+        """
         self.id = uuid4()
         self.user_name = user_name
         self.password = password

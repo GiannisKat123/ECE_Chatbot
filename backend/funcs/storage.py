@@ -1,3 +1,11 @@
+"""
+Storage of uploaded files on disk.
+
+Files are written to ``settings.UPLOAD_DIR`` under the document's id,
+checked for type and size, and verified to contain extractable text before
+the document is accepted. Any problem raises ``UploadRejected``, which the
+API turns into a 422.
+"""
 import hashlib
 import shutil
 from pathlib import Path
@@ -12,6 +20,7 @@ class UploadRejected(Exception):
 
 
 def _target_dir() -> Path:
+    """The upload directory, created if missing."""
     settings.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     return settings.UPLOAD_DIR
 
@@ -80,9 +89,11 @@ def verify_extractable(path: str) -> None:
 
 
 def delete_file(path: str | None) -> None:
+    """Delete a stored file if it exists; does nothing for None."""
     if path:
         Path(path).unlink(missing_ok=True)
 
 
 def purge_all() -> None:
+    """Delete the whole upload directory and everything in it."""
     shutil.rmtree(settings.UPLOAD_DIR, ignore_errors=True)

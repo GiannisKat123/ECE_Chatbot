@@ -2,7 +2,8 @@
 # API service
 # ─────────────────────────────────────────────────────────────────────────
 fastapi>=0.115
-uvicorn[standard]>=0.30
+gunicorn==23.0.0
+uvicorn[standard]==0.32.1
 pydantic>=2.7
 pydantic-settings>=2.3
 python-multipart>=0.0.9
@@ -18,12 +19,10 @@ pgvector>=0.2.5
 # Auth
 # ─────────────────────────────────────────────────────────────────────────
 bcrypt>=4.1
-python-jose[cryptography]>=3.3
-# NOTE: python-jose' last release was 2021 and it carries open CVEs
-# (CVE-2024-33663 algorithm confusion, CVE-2024-33664 JWT bomb). If you are
-# only signing and verifying your own tokens, `pyjwt[crypto]>=2.9` covers
-# that use and is actively maintained. Left as-is here because swapping an
-# auth library is your call, not a requirements-file decision.
+# Replaces python-jose, which has had no release since 2021 and carries
+# CVE-2024-33663 (algorithm confusion) and CVE-2024-33664 (JWT bomb).
+# funcs/utils.py imports `jwt` (PyJWT); HS256 tokens are unchanged.
+pyjwt[crypto]>=2.9
 
 # ─────────────────────────────────────────────────────────────────────────
 # LLM / embeddings
@@ -46,9 +45,9 @@ sentence-transformers>=3.0
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
 torch>=2.2
 
-# config.py defaults to ECE_LLM_PROVIDER=anthropic. Either set it to
-# "openai" to use the packages above, or uncomment this:
-# llama-index-llms-anthropic>=0.7
+# The provider is chosen by LLM_PROVIDER (openai | ollama | vllm, default
+# openai). The packages above and llama-index-llms-openai-like (vLLM, at the
+# end of this file) cover all three.
 
 # ─────────────────────────────────────────────────────────────────────────
 # Vector store — PICK ONE
@@ -94,12 +93,26 @@ pandas>=2.2           # .xlsx / .csv table extraction
 beautifulsoup4>=4.12  # .html
 chardet>=5.2          # encoding detection; Greek scrapes are often cp1253
 
+# ADDED — the daily website/staff refresh (funcs/source_refresh.py and
+# scripts/). requests and certifi usually arrive transitively, but the
+# scrapers import them directly, so they are pinned here rather than relied on.
+# cryptography reads the site's certificate to fetch the missing intermediate.
+# tzdata gives zoneinfo the Europe/Athens rules even on a slim image without
+# the OS time-zone database.
+requests>=2.31
+certifi>=2024.2.2
+cryptography>=42
+tzdata>=2024.1
+
 
 ollama
 
 # ─────────────────────────────────────────────────────────────────────────
 # Optional
 # ─────────────────────────────────────────────────────────────────────────
+# Only needed for RETRIEVAL_MODE=graph (core/multi_query_rag_architecture.py
+# build_graph). Without it that mode fails at startup.
+langgraph>=0.2
 # PyYAML>=6.0         # only if you keep the eval set as .yaml; .json needs nothing
 
 # ─────────────────────────────────────────────────────────────────────────
@@ -115,3 +128,4 @@ ollama
 #   macOS:          brew install poppler
 pydantic[email]
 docling
+llama-index-llms-openai-like

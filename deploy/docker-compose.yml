@@ -1,0 +1,173 @@
+# docker-compose.yml -- production deployment of the ECE chatbot.
+#
+# Two services, both built from deploy/Dockerfile (different targets):
+#
+#   web     FastAPI backend (gunicorn + one uvicorn worker), internal port 8000.
+#           Not published on the host: only nginx can reach it.
+#   nginx   Serves the admin dashboard SPA and the chat widget bundle, and
+#           reverse-proxies /api/* to `web`. The only service with host ports.
+#
+# Things that live OUTSIDE this file and must exist first:
+#
+#   - PostgreSQL, running on the Docker HOST (not in a container); reached
+#     through host.docker.internal below.
+#   - The vLLM container serving Qwen, attached to the external `llm` network
+#     (create it once with `docker network create llm`).
+#   - A `.env` file at the REPOSITORY ROOT (one level above this file) with
+#     the backend settings (see the Configuration page of the docs).
+#
+# Typical use, from the repository root:
+#
+#   docker compose -f deploy/docker_compose.yml up -d --build
+#   docker compose -f deploy/docker_compose.yml logs -f web
+#
+# or, from inside deploy/, `docker compose -f docker_compose.yml up -d --build`
+# (the underscore in the name means Compose does not find it without -f).
+# Relative paths
+# in this file resolve against the folder the file is in (deploy/), so the
+# build context is `..` -- the repository root -- which lets the Dockerfile
+# reach backend/, admin_frontend/, chat_frontend/ and deploy/nginx/. Do not
+# also pass `--project-directory .`: that would move `..` above the repository.
+#
+# What the build context may send to Docker is limited by .dockerignore at the
+# repository root (no .env, virtualenvs, node_modules or runtime data).
+
+services:
+  # ------------------------------------------------------------------ backend
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: backend
+    container_name: ece_api
+    restart: unless-stopped
+    # Hands every host GPU to the container (embedding model and
+    # cross-encoder run on CUDA when available). Needs the NVIDIA Container
+    # Toolkit on the host and a Docker Compose recent enough to support the
+    # service-level `gpus` key. On a CPU-only host remove this line, or
+    # `up` fails with "could not select device driver".
+    gpus: all
+
+    # .env supplies the app settings (DB credentials, API keys, CORS_ORIGIN,
+    # rate limits...), including the daily website/staff refresh, which runs
+    # INSIDE this container (funcs/source_refresh.py) because this process
+    # owns the in-memory vector index -- a separate cron container could not
+    # update it. Set these in .env, not below, so they stay changeable:
+    #   SOURCE_REFRESH_ENABLED=true        false turns the daily run off
+    #   SOURCE_REFRESH_TIME=03:00          HH:MM, 24h
+    #   SOURCE_REFRESH_TIMEZONE=Europe/Athens
+    #   SOURCE_REFRESH_ON_START=false      true also runs once after warm-up
+    # Its scratch folder (SCRAPE_DIR, /app/scrape_data) needs no volume: it
+    # only holds a CA bundle and a copy of the last merged files. The data
+    # that matters goes to the `uploads` and `indexes` volumes as usual. The `environment` block below is applied AFTER it and
+    # wins for any key set in both, so these four values cannot be changed
+    # from .env.
+    # The repository-root .env (paths here are relative to deploy/). It is
+    # passed in as environment variables at run time and is NOT copied into
+    # the image -- .dockerignore excludes every .env from the build context.
+    env_file:
+      - ../.env
+    environment:
+      # PostgreSQL runs on the host. host.docker.internal is mapped to the
+      # host's gateway address by `extra_hosts` below (it does not exist on
+      # Linux by default). Postgres must listen on that interface
+      # (listen_addresses) and pg_hba.conf must allow the Docker subnet,
+      # otherwise the app fails at its first query, not at startup.
+      DB_HOST: host.docker.internal
+      DB_PORT: 5432
+      # The port opens only after the models are loaded, so /health/ready
+      # and the healthcheck below see a fully warm app or nothing at all.
+      # This is why start_period (and gunicorn's --timeout) are so long.
+      WARMUP_BLOCKING: "true"
+      # qwen runs in its own container on the external `llm` network.
+      # Container name + INTERNAL port: 8010 is a host-side publish and is
+      # not reachable from here.
+      VLLM_BASE_URL: http://qwen:8000/v1
+
+    # `default` is the project network shared with nginx; `llm` is the
+    # external network the qwen container lives on.
+    networks: [default, llm]
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    # Named volumes, so state survives `docker compose down` and image
+    # rebuilds (only `down -v` deletes them):
+    #   models   HuggingFace cache (HF_HOME in the Dockerfile): embedding
+    #            model + ~2GB reranker, downloaded on first boot only.
+    #   indexes  the persisted vector index.
+    #   uploads  the original files uploaded through the dashboard.
+    volumes:
+      - models:/models
+      - indexes:/app/vector_indexes
+      - uploads:/app/storage/uploads
+
+    # `expose`, not `ports`: 8000 is reachable from other containers on the
+    # same network but NOT from the host or the internet. Gunicorn's
+    # `--forwarded-allow-ips "*"` (Dockerfile) is only safe because of this --
+    # do not change it to `ports` without tightening that flag.
+    expose:
+      - "8000"
+
+    # /health/ready returns 503 until every warm-up stage succeeded. curl is
+    # installed in the backend image for this check.
+    #
+    # start_period 600s covers the first boot, when the reranker is
+    # downloaded; failures during it do not count. After it, 5 failures 15s
+    # apart mark the container unhealthy. Note that plain Docker does NOT
+    # restart an unhealthy container (restart: only reacts to the process
+    # exiting); the health status only gates nginx's start below.
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health/ready || exit 1"]
+      interval: 15s
+      timeout: 10s
+      start_period: 600s
+      retries: 5
+
+  # -------------------------------------------------------------------- proxy
+  nginx:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: proxy
+    container_name: ece_proxy
+    restart: unless-stopped
+
+    # nginx listens on 80 inside the container; the host side is 8090
+    # because 80/443 are taken on this machine. Bound to two specific host
+    # addresses instead of 0.0.0.0:
+    #   172.19.0.1        a host address on a Docker bridge network (by its
+    #                     look, a gateway), so local services and containers
+    #                     -- e.g. the web server fronting the department
+    #                     site -- can reach the proxy.
+    #   150.140.186.244   the server's public address.
+    # If the host's IPs change, `up` fails with "cannot assign requested
+    # address" until these are updated.
+    ports:
+      - "172.19.0.1:8090:80"
+      - "150.140.186.244:8090:80"
+
+    # nginx starts only once `web` reports healthy. On a first boot that can
+    # take up to start_period (10 min): until then port 8090 refuses
+    # connections, which is expected, not a crash.
+    #
+    # nginx resolves `web` to an IP once, at its own startup. If `web` alone
+    # is recreated (e.g. `docker compose up -d --build web`) and gets a new
+    # address, restart nginx too, or every /api request returns 502.
+    depends_on:
+      web:
+        condition: service_healthy
+
+    # nginx does not need the `llm` network: it only talks to `web`.
+    networks: [default]
+
+networks:
+  # Created outside this project (shared with the qwen/vLLM container), so
+  # compose neither creates nor deletes it. `up` fails if it does not exist.
+  llm:
+    external: true
+
+volumes:
+  models:
+  indexes:
+  uploads:

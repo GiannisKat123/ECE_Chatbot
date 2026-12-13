@@ -1,4 +1,7 @@
 .env
+nginx
+test.py
+.pyc
 __pycache__/
 *.py[cod]
 .venv/
@@ -6,4 +9,35 @@ venv/
 storage/
 *.sqlite3
 .pytest_cache/
-ECE_Chatbot.code-workspace
+*.log
+**/dist
+**/node_modules
+myenv
+.git
+
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# MkDocs build output
+site/

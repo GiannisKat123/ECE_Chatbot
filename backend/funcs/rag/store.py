@@ -49,12 +49,16 @@ _retriever_key: str | None = None
 
 
 def _persist_dir() -> Path:
+    """
+    Directory where the vector index is persisted (``settings.INDEX_DIR``), created if missing.
+    """
     path = Path(settings.INDEX_DIR)
     path.mkdir(parents=True, exist_ok=True)
     return path
 
 
 def _has_persisted_index() -> bool:
+    """True if a persisted index exists (its docstore.json is present)."""
     # load_index_from_storage raises on an empty directory rather than
     # returning None, so check for the docstore it writes.
     return (_persist_dir() / "docstore.json").exists()
@@ -101,6 +105,7 @@ def vector_index() -> VectorStoreIndex:
 
 
 def _persist() -> None:
+    """Write the current vector index to the persist directory."""
     vector_index().storage_context.persist(persist_dir=str(_persist_dir()))
 
 

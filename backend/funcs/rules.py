@@ -1,3 +1,22 @@
+"""
+Admin-editable retrieval rules: their schema, validation and presets.
+
+A rule set (stored as JSON in RetrievalConfig) describes what the corpus
+looks like, so retrieval can use it without code changes:
+
+* ``identifier_boosts`` -- a regex for identifiers (e.g. course codes) and the
+  metadata key holding them; a node whose identifier is named in the question
+  is pinned into the results.
+* ``facet_boosts``      -- a regex capturing a value from the question (e.g. a
+  semester) and the metadata key to favour nodes with that value.
+* ``sibling_groups``    -- a metadata key that groups nodes belonging together;
+  when one is retrieved, the rest of its group is added.
+
+``parse()`` validates raw JSON into a ``RuleSet`` and raises ``RuleError``
+with a readable message (shown as a 422 by the API). ``PRESETS`` holds the
+starting points offered in the UI. Patterns are length-limited and compiled
+case-insensitively.
+"""
 from __future__ import annotations
 import re
 import unicodedata
@@ -27,6 +46,9 @@ class RuleError(ValueError):
 
 
 def _normalise(value: str, how: str) -> str:
+    """
+    Apply a rule's normalisation: 'upper', 'lower', 'greek_upper' (upper case + Greek look-alikes to Latin), or none.
+    """
     if how == 'upper':
         return value.upper()
     elif how == 'lower':
@@ -37,6 +59,7 @@ def _normalise(value: str, how: str) -> str:
 
 
 def _compile(pattern: str, label: str) -> re.Pattern:
+    """Compile a rule's regex case-insensitively; RuleError if it is too long or invalid."""
     if len(pattern) > MAX_PATTERN_LEN:
         raise RuleError(f"{label}: pattern is too long")
     try:
@@ -73,9 +96,11 @@ class IdentifierBoost:
     regex: re.Pattern = field(default=None, repr=False, compare=False)
 
     def found_in(self, query: str) -> set[str]:
+        """Normalised identifiers matched in the query."""
         return {_normalise(m.group(0), self.normalise) for m in self.regex.finditer(query)}
 
     def matches(self, metadata: dict, values: set[str]) -> bool:
+        """True if the node's identifier metadata, normalised, is one of ``values``."""
         raw = metadata.get(self.metadata_key)
         return raw is not None and _normalise(str(raw), self.normalise) in values
 
@@ -96,6 +121,9 @@ class FacetBoost:
     regex: re.Pattern = field(default=None, repr=False, compare=False)
 
     def value_in(self, query: str) -> Any | None:
+        """
+        The facet value captured from the query (accents ignored), cast if configured; None if absent.
+        """
         # Deaccented before matching. Every other component in the stack folds
         # accents first (greek_tokenize, query_keys, the greek_unaccent text
         # search config); this one did not, so a pattern written with a bare
@@ -129,6 +157,7 @@ class SiblingGroup:
     max_siblings: int = 12
 
     def participates(self, metadata: dict) -> bool:
+        """True if the node's metadata satisfies every ``when`` condition of this group."""
         return all(metadata.get(k) == v for k, v in self.when.items())
 
 
@@ -138,6 +167,15 @@ SiblingsGroup = SiblingGroup
 
 @dataclass(frozen=True)
 class RuleSet:
+    """
+    A parsed, validated set of retrieval rules (see the module docstring).
+
+    Attributes:
+        language:          Tokeniser language, 'auto' by default.
+        identifier_boosts: Rules that pin nodes by identifier.
+        facet_boosts:      Rules that nudge nodes by a facet value.
+        sibling_groups:    Rules that add the rest of a hit's group.
+    """
     language: str = 'auto'
     identifier_boosts: tuple[IdentifierBoost, ...] = ()
     facet_boosts: tuple[FacetBoost, ...] = ()
@@ -155,6 +193,7 @@ class RuleSet:
 
     @property
     def is_empty(self) -> bool:
+        """True when the set has no rules of any type."""
         # FIX: this was
         #     not(self.identifier_boosts or self.facet_boosts, self.siblings_groups)
         # The closing paren is misplaced, so `not` was applied to the TUPLE
@@ -244,6 +283,9 @@ def parse(raw: dict | None) -> RuleSet:
 
 
 def _require(item: Any, keys: tuple[str, ...], label: str) -> None:
+    """
+    Check a rule is an object with every key in ``keys``; RuleError naming the missing ones otherwise.
+    """
     if not isinstance(item, dict):
         raise RuleError(f"{label}: must be an object")
     missing = [k for k in keys if not item.get(k)]

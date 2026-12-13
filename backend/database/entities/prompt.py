@@ -1,3 +1,4 @@
+"""ORM entity for prompt templates (``Prompt`` table)."""
 from ..config.connection_engine import declarativeBase
 from sqlalchemy.dialects.postgresql import UUID as pgUUID
 from sqlalchemy import TEXT, UniqueConstraint
@@ -7,6 +8,14 @@ from datetime import datetime, timezone
 from sqlalchemy import DateTime
 
 class Prompt(declarativeBase):
+    """
+    A prompt template, one row per ``type`` (unique).
+
+    Columns:
+        type:       Which prompt this is (e.g. the answering system prompt).
+        context:    The template text, with its placeholders.
+        created_on / updated_on: Timestamps; ``updated_on`` moves on every update.
+    """
     __tablename__ = 'Prompt'
     # FIX: fetchPrompt() uses one_or_none(), which raises if two rows share a
     # type -- and upsert() has no protection against creating a second one.
@@ -30,6 +39,7 @@ class Prompt(declarativeBase):
         # a default; the constructor was the only thing preventing it applying.
         created_on:datetime | str | None = None
     ):
+        """Create a prompt row; ``updated_on`` starts equal to ``created_on``."""
         self.id = uuid4()
         self.type = type
         self.context = context

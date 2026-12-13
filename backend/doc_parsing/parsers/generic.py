@@ -58,6 +58,16 @@ _PDF_EDGE_TOLERANCE = 8.0
 
 @dataclass
 class _TableMatrix:
+    """
+    A table as a rectangular grid of cell texts.
+
+    Attributes:
+        headers:    Column headers.
+        rows:       Body rows, one list of cell texts per row.
+        origins:    For each cell, the index of the source row it came from
+                    (cells spanning several rows share one origin), or None.
+        page_start / page_end: Pages the table covers.
+    """
     headers: list[str]
     rows: list[list[str]]
     origins: list[list[int | None]]
@@ -67,6 +77,7 @@ class _TableMatrix:
 
     @property
     def ncols(self) -> int:
+        """Number of columns: the widest of the header and the rows."""
         return max(
             [len(self.headers), *(len(row) for row in self.rows)],
             default=0,
@@ -79,28 +90,38 @@ def score(_probe) -> float:
 
 
 def _clean(value) -> str:
+    """Cell or text value as one clean line ('' for None)."""
     return grids.flatten(value or "")
 
 
 def _label(item) -> str:
+    """Lower-case docling label of an item (e.g. 'section_header', 'table')."""
     value = getattr(item, "label", "") or ""
     return str(getattr(value, "value", value)).lower()
 
 
 def _page_of(item) -> int | None:
+    """Page number an item starts on, from its provenance; None if unknown."""
     provenance = getattr(item, "prov", None) or []
     return getattr(provenance[0], "page_no", None) if provenance else None
 
 
 def _text_of(item) -> str:
+    """Clean text of a docling item."""
     return _clean(getattr(item, "text", "") or "")
 
 
 def _section_title(stack: list[str], fallback: str) -> str:
+    """
+    Section label from the last three open headings, or ``fallback`` when none is open.
+    """
     return " > ".join(stack[-3:]) if stack else fallback
 
 
 def _join_distinct(left: str, right: str) -> str:
+    """
+    Join two texts, skipping the second when it is empty or already contained in the first.
+    """
     left, right = _clean(left), _clean(right)
     if not left:
         return right
@@ -112,6 +133,7 @@ def _join_distinct(left: str, right: str) -> str:
 
 
 def _span(cell, start: str, end: str, fallback_span: str) -> tuple[int, int]:
+    """Start and end index of a cell along one axis (rows or columns), at least one wide."""
     first = int(getattr(cell, start, 0) or 0)
     last = getattr(cell, end, None)
     if last is None:
@@ -216,14 +238,19 @@ def _matrix_from_grid(table) -> _TableMatrix:
 
 
 def _table_matrix(table) -> _TableMatrix:
+    """
+    Build the grid of a docling table from its cells, falling back to its exported grid.
+    """
     return _matrix_from_cells(table) or _matrix_from_grid(table)
 
 
 def _box_area(box) -> float:
+    """Area of an (x0, y0, x1, y1) box (0 for inverted boxes)."""
     return max(0.0, box[2] - box[0]) * max(0.0, box[3] - box[1])
 
 
 def _contains_box(outer, inner, tolerance: float = 0.75) -> bool:
+    """True if ``outer`` contains ``inner``, allowing a small tolerance."""
     return (
         outer[0] - tolerance <= inner[0]
         and outer[1] - tolerance <= inner[1]
@@ -233,6 +260,7 @@ def _contains_box(outer, inner, tolerance: float = 0.75) -> bool:
 
 
 def _cluster_edges(values: list[float]) -> list[float]:
+    """Merge coordinate values closer than the PDF edge tolerance into one edge each."""
     groups: list[list[float]] = []
     for value in sorted(values):
         if groups and value - groups[-1][-1] <= _PDF_EDGE_TOLERANCE:
@@ -452,6 +480,9 @@ def _pdf_table_matrices(path: Path) -> dict[int, list[_TableMatrix]]:
 
 
 def _continuation_text(matrix: _TableMatrix) -> str:
+    """
+    All distinct cell texts of a table, used when a table continues on the next page without a header.
+    """
     values: list[str] = []
     for row in matrix.rows:
         for value in row:
@@ -504,6 +535,9 @@ def _append_continuation(
     text: str,
     page_end: int | None,
 ) -> None:
+    """
+    Append a continued table's text to the last row (or rows sharing its last cell) of the previous table.
+    """
     if not text or not matrix.rows:
         return
     last_column = matrix.ncols - 1
@@ -935,6 +969,9 @@ def _json_value(value, depth: int = 0) -> str:
 
 
 def _json_fields(record: dict) -> list[tuple[str, str]]:
+    """
+    (key, value) pairs of a JSON record to show as text, dropping internal keys and flattening nested values.
+    """
     fields: list[tuple[str, str]] = []
     for key, value in record.items():
         if key in _JSON_DROP:
@@ -1143,6 +1180,9 @@ def _section_record(
     first_page: int | None,
     last_page: int | None,
 ) -> Record | None:
+    """
+    One Record for a document section (its heading path and body text); None if the body is empty.
+    """
     text = "\n".join(part for part in body if part).strip()
     if not text:
         return None
@@ -1205,6 +1245,7 @@ def parse(path: str | Path) -> Iterator[Record]:
     native_used: dict[int, int] = {}
 
     def flush_section() -> Record | None:
+        """Emit the section collected so far as a Record and start a new one."""
         nonlocal body, first_page, last_page
         record = _section_record(
             path=path,
@@ -1220,6 +1261,7 @@ def parse(path: str | Path) -> Iterator[Record]:
         return record
 
     def flush_tables() -> list[Record]:
+        """Emit the tables collected so far as Records under their section."""
         nonlocal pending_tables, pending_stack
         records = list(_table_records(
             pending_tables,

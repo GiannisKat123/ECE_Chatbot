@@ -1,0 +1,6 @@
+# Tooling for building this documentation site (not needed by the app).
+#   pip install -r docs/requirements.txt
+#   mkdocs serve        # live preview on http://127.0.0.1:8000
+#   mkdocs build        # static site in ./site
+mkdocs>=1.6
+mkdocs-material>=9.5

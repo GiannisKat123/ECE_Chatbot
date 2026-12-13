@@ -1,3 +1,4 @@
+"""ORM entity for indexed document chunks (``DocumentChunk`` table)."""
 from ..config.connection_engine import declarativeBase
 from sqlalchemy.dialects.postgresql import UUID as pgUUID
 from sqlalchemy import TEXT, ForeignKey, Integer, UniqueConstraint
@@ -9,6 +10,20 @@ from sqlalchemy import DateTime
 
 
 class DocumentChunk(declarativeBase):
+    """
+    One indexed piece of a document.
+
+    Columns:
+        id:             Primary key (UUID).
+        document_id:    Owning Document; rows are deleted with it (CASCADE).
+        chunk_id:       Position of the chunk inside its document (unique per
+                        document).
+        node_id:        Id of the matching node in the vector store, used to
+                        remove the vector when the chunk goes away.
+        text:           Chunk text as indexed.
+        chunk_metadata: Metadata dict stored as JSONB (kind, pages, section, ...).
+        created_on:     Insert time (UTC).
+    """
     __tablename__ = 'DocumentChunk'
     __table_args__ = (UniqueConstraint('document_id', 'chunk_id', name='uq_chunk_per_document'),)
     id: Mapped[UUID] = mapped_column(pgUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -40,6 +55,7 @@ class DocumentChunk(declarativeBase):
         chunk_metadata: dict | None = None,
         created_on: datetime | str | None = None
     ):
+        """Create a chunk row; ``created_on`` may be a datetime, an ISO string or None."""
         self.id = uuid4()
         self.document_id = document_id
         self.chunk_id = chunk_id

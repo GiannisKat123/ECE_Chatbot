@@ -34,6 +34,7 @@ from llama_index.core.schema import NodeWithScore, QueryBundle
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from llama_index.embeddings.openai import OpenAIEmbedding
 from llama_index.llms.openai import OpenAI
+from llama_index.llms.openai_like import OpenAILike
 
 from database.config.config import settings
 
@@ -57,6 +58,7 @@ _E5_TEXT_PREFIX = "passage: "
 
 
 def _is_e5(model_name: str) -> bool:
+    """True for E5 embedding models, which need 'query: ' / 'passage: ' prefixes."""
     return "e5" in model_name.lower()
 
 
@@ -130,18 +132,73 @@ def llm(temperature: float = 0.0):
             max_retries=3,
         )
     if provider == "ollama":
-        return Ollama(
-            model = settings.LLM_MODEL,
-            base_url = settings.OLLAMA_BASE_URL,
-            temperature = temperature,
-            request_timeout = settings.OLLAMA_TIMEOUT
-        )
+        return _ollama(temperature, json_mode= False)
+    if provider == 'vllm':
+        return _vllm(temperature, json_mode = False)
         
     raise ValueError(
         f"Unknown LLM_PROVIDER: {settings.LLM_PROVIDER!r} "
         "(expected 'openai' or 'ollama')"
     )
+    
+def _ollama(temperature: float, json_mode: bool):
+    """
+    Build the Ollama LLM client from settings (model, URL, timeout, context window, keep-alive).
+    """
+    kwargs: dict = {
+        'model': settings.LLM_MODEL,
+        'base_url': settings.OLLAMA_BASE_URL,
+        'temperature': temperature,
+        'request_timeout': settings.OLLAMA_TIMEOUT,
+        'context_window': int(getattr(settings, "OLLAMA_CONTEXT_WINDOW", 8192)),
+        'keep_alive': int(getattr(settings, "OLLAMA_KEEP_ALIVE", '30m')),
+    }
+    
+    if json_mode: kwargs['json_mode'] = True
+    
+    thinking = getattr(settings, "OLLAMA_THINKING", None)
+    if thinking is not None: kwargs['thinking'] = bool(thinking)
 
+    return Ollama(**kwargs)
+
+def _vllm_base_url():
+    """The vLLM base URL from settings, normalised to end in '/v1'."""
+    url = str(getattr(settings, "VLLM_BASE_URL", "http://127.0.0.1:8010/v1"))
+    url = url.rstrip('/')
+    return url if url.endswith('/v1') else url + '/v1'
+
+def _vllm(temperature: float, json_mode: bool):
+    """Build the client for a vLLM server (OpenAI-compatible API) from settings."""
+    context_window = int(getattr(settings, "VLLM_CONTEXT_WINDOW", 32768))
+    max_tokens = int(getattr(settings, "VLLM_MAX_TOKENS", 2048))
+    additional: dict = {}
+    
+    extra_body: dict = {}
+ 
+    if json_mode:
+        additional["response_format"] = {"type": "json_object"}
+ 
+    if not bool(getattr(settings, "VLLM_THINKING", False)):
+        extra_body["chat_template_kwargs"] = {"enable_thinking": False}
+ 
+    if extra_body:
+        additional["extra_body"] = extra_body
+ 
+    return OpenAILike(
+        model=settings.LLM_MODEL,
+        api_base=_vllm_base_url(),
+        # vLLM requires a bearer token only when it was started with one. The
+        # OpenAI client refuses to send no key at all, so an unauthenticated
+        # server gets the conventional placeholder.
+        api_key=str(getattr(settings, "VLLM_API_KEY", "") or "EMPTY"),
+        is_chat_model=True,
+        context_window=context_window,
+        max_tokens=max_tokens,
+        temperature=temperature,
+        timeout=float(getattr(settings, "VLLM_TIMEOUT", 300.0)),
+        max_retries=int(getattr(settings, "VLLM_MAX_RETRIES", 2)),
+        additional_kwargs=additional,
+    )
 
 def configure() -> None:
     """
@@ -189,6 +246,8 @@ def rerank(
     limit = top_n or settings.TOP_K
     bundle = query if isinstance(query, QueryBundle) else QueryBundle(query)
     model = reranker()
+    # FIX: these were print() calls on every rerank.
+    log.debug("reranker device: %s", getattr(model, "device", "?"))
 
     with _rerank_lock:
         # top_n is a truncation applied after scoring, so raising it here costs
@@ -307,6 +366,17 @@ def stream_complete(
     system: str | None = None,
     temperature: float = 0.0
 ) -> Iterator[str]:
+    """
+    Stream a completion from the configured LLM.
+
+    Args:
+        prompt:      User message.
+        system:      Optional system message.
+        temperature: Sampling temperature (0 = deterministic).
+
+    Yields:
+        Pieces of the answer text as they arrive.
+    """
     
     messages = []
     # FIX: this said `roel=`. ChatMessage would have raised TypeError on the

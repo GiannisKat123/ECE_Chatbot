@@ -1,3 +1,4 @@
+"""ORM entity for the single-row chunking configuration (``Chunking_Config`` table)."""
 from ..config.connection_engine import declarativeBase
 from sqlalchemy.dialects.postgresql import UUID as pgUUID
 from sqlalchemy import TEXT, ForeignKey, DateTime, Integer, CheckConstraint
@@ -8,10 +9,22 @@ from sqlalchemy import DateTime
 from enum import Enum
 
 class ChunkStrategy(str, Enum):
+    """Unit chunk sizes are measured in: characters or tokens."""
     CHAR = 'char'
     TOKEN = 'token'
 
 class ChunkingConfig(declarativeBase):
+    """
+    How documents are split into chunks.
+
+    Columns:
+        max_num / min_num: Upper and lower bound of a chunk's size.
+        overlap:           Size shared between neighbouring chunks.
+        strategy:          Unit of the three numbers: 'char' or 'token'.
+
+    Database CHECK constraints enforce ``max_num > min_num``,
+    ``0 <= overlap < max_num`` and a valid strategy.
+    """
     __tablename__ = 'Chunking_Config'
     __table_args__ = (
         CheckConstraint("max_num > min_num", name="ck_config_max_gt_min"),
@@ -38,6 +51,7 @@ class ChunkingConfig(declarativeBase):
         strategy: str = 'token',
         created_on:datetime | str | None = None
     ):
+        """Create a config row; ``updated_on`` starts equal to ``created_on``."""
         self.id = uuid4()
         self.max_num = max_num
         self.min_num = min_num

@@ -1,3 +1,19 @@
+/**
+ * @file ChatWidget.tsx
+ * @description The widget's UI: a round launcher button in the bottom-right corner
+ * that opens a chat panel (header, transcript, question box).
+ *
+ * All state and behaviour come from {@link useChat}; this file only renders it. It also
+ * publishes `window.ECEChat` so the host page can open the widget or ask a question
+ * from its own buttons, and closes the panel on Escape.
+ *
+ * Contents, top to bottom: inline SVG icons, `linkify` (safe link rendering of answer
+ * text), `Sources` (numbered footnotes under an answer), `Bubble` (one turn),
+ * `Searching` (wait indicator) and the default-exported `ChatWidget`.
+ *
+ * Styling is Tailwind (see index.css); `navy` and `maroon` are the department colours
+ * defined there. Visible copy is Greek.
+ */
 import { useEffect, useState, type ReactNode } from 'react'
 import { CONFIG } from './api'
 import { useChat } from './useChat'
@@ -5,6 +21,13 @@ import type { PublicSource, Turn } from './Types'
 
 /* ------------------------------------------------------------------ icons */
 
+/**
+ * A single-path, stroked 24×24 icon that takes the current text colour.
+ * Decorative only (`aria-hidden`): the button around it carries the `aria-label`.
+ *
+ * @param d - SVG path data, one of {@link D}.
+ * @param className - Size classes; defaults to 16px.
+ */
 const Icon = ({ d, className = 'h-4 w-4' }: { d: string; className?: string }) => (
     <svg
         aria-hidden
@@ -20,6 +43,10 @@ const Icon = ({ d, className = 'h-4 w-4' }: { d: string; className?: string }) =
     </svg>
 )
 
+/**
+ * Path data of the icons used by the widget, inlined so the bundle needs no icon
+ * library or extra requests: chat (launcher), close, trash (clear), send, stop.
+ */
 const D = {
     chat: 'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z',
     close: 'M18 6 6 18M6 6l12 12',
@@ -44,11 +71,22 @@ const D = {
  *
  * Only http(s) is linked, so `javascript:` stays inert text.
  */
+// Two alternatives, so each match fills either groups 1+2 or group 3:
+//   1, 2: markdown link `[label](https://…)`
+//   3:    bare `https://…` URL, stopping at whitespace, quotes, `<>`, `)` or `]`.
 const LINK_RE = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>"')\]]+)/g
 
+/**
+ * Splits answer text into plain strings and `<a>` elements.
+ *
+ * @param text - Answer text, possibly incomplete while streaming.
+ * @returns Nodes to render in order; links open in a new tab with `noopener`.
+ */
 function linkify(text: string): ReactNode[] {
     const out: ReactNode[] = []
+    /** End of the previous match; text between it and the next match is plain. */
     let last = 0
+    // Plain strings in the array need no key; only the anchors do.
     let key = 0
 
     for (const m of text.matchAll(LINK_RE)) {
@@ -94,8 +132,17 @@ function linkify(text: string): ReactNode[] {
  * Retrieved passages as numbered footnotes, the same way the admin playground
  * shows them. The numbering matches the [1] [2] the prompt cites with, so it
  * carries meaning rather than decorating.
+ *
+ * Each row shows title (or document name / source), section, pages and course code,
+ * and expands on click to the passage text and a link to the original document. An
+ * empty list renders a warning that the answer is not backed by the department's
+ * documents.
+ *
+ * @param sources - The answer's sources in server order; only the first
+ *   {@link WidgetConfig.maxSources} are shown.
  */
 const Sources = ({ sources }: { sources: PublicSource[] }) => {
+    // Index of the expanded row; one at a time, so opening a row closes the other.
     const [openIdx, setOpenIdx] = useState<number | null>(null)
 
     if (sources.length === 0) {
@@ -107,13 +154,26 @@ const Sources = ({ sources }: { sources: PublicSource[] }) => {
         )
     }
 
+    // Truncate, never reorder or de-duplicate.
+    //
+    // The numbering below is positional: [2] under the answer means "the second
+    // passage the model was given", which is what the model cites with. Dropping
+    // an entry from the middle would shift every row after it and quietly point
+    // each citation at the wrong passage. Taking a prefix leaves the surviving
+    // indices exactly where they were.
+    //
+    // A citation past the cut simply has no visible row. That is the honest
+    // trade for a readable footnote list, and it is rare: the server ranks the
+    // pool, so the passages an answer rests on are almost always the first few.
+    const shown = sources.slice(0, CONFIG.maxSources)
+
     return (
         <div className="mt-3 border-t border-neutral-200 pt-2.5">
             <span className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
                 Πηγές
             </span>
             <ol className="mt-1.5 grid gap-1.5">
-                {sources.map((s, i) => {
+                {shown.map((s, i) => {
                     const open = openIdx === i
                     return (
                         <li
@@ -131,7 +191,7 @@ const Sources = ({ sources }: { sources: PublicSource[] }) => {
                                     className="text-left leading-relaxed text-neutral-700 hover:text-maroon"
                                 >
                                     <span className="text-neutral-800">
-                                        {s.title ?? s.document_name ?? s.source ?? 'Untitled'}
+                                        {s.title ?? s.document_name ?? s.source ?? 'Χωρίς τίτλο'}
                                     </span>
                                     {s.section && (
                                         <span className="text-neutral-400"> · {s.section}</span>
@@ -171,6 +231,19 @@ const Sources = ({ sources }: { sources: PublicSource[] }) => {
     )
 }
 
+/**
+ * One turn of the transcript.
+ *
+ * - Error turns: a full-width alert box (`role="alert"`, so screen readers announce it).
+ * - User turns: navy bubble on the right, plain text.
+ * - Assistant turns: white bubble on the left, with links rendered by {@link linkify},
+ *   a blinking caret while streaming, and the {@link Sources} list once complete.
+ *
+ * Text is rendered as React text (never as HTML), with line breaks kept by
+ * `whitespace-pre-wrap`.
+ *
+ * @param turn - The turn to render.
+ */
 const Bubble = ({ turn }: { turn: Turn }) => {
     if (turn.error) {
         return (
@@ -203,6 +276,9 @@ const Bubble = ({ turn }: { turn: Turn }) => {
                     className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[0.16em] bg-navy-light motion-safe:animate-blink"
                 />
             )}
+            {/* Sources only once the answer is complete, so the list does not sit
+                between the growing text and the reader. `sources` is undefined (no
+                list, no warning) when the answer had no `sources` frame. */}
             {!turn.streaming && turn.sources && <Sources sources={turn.sources} />}
         </div>
     )
@@ -216,6 +292,8 @@ const Bubble = ({ turn }: { turn: Turn }) => {
  * bouncing dots imply "typing", which sets an expectation of a second or two
  * and reads as broken once it lasts half a minute. A spinner with a label
  * says what is happening and carries a long wait.
+ *
+ * `role="status"` makes screen readers announce the label politely.
  */
 const Searching = () => (
     <div className="flex items-center gap-2 self-start px-1 py-1" role="status">
@@ -247,6 +325,19 @@ const Searching = () => (
 
 /* ---------------------------------------------------------------- widget */
 
+/**
+ * Root component of the widget, rendered by mount.tsx inside the shadow root.
+ *
+ * Closed: a 56px round launcher button. Open: a dialog panel (390px wide, up to 620px
+ * tall; nearly full-screen below Tailwind's `sm` breakpoint of 640px) with
+ * - a header with title, subtitle, clear and close buttons,
+ * - the transcript (`role="log"`): the greeting, every turn, and the
+ *   {@link Searching} indicator while waiting for the first token,
+ * - a footer with an auto-growing textarea, a send button (a stop button while busy)
+ *   and a disclaimer that answers may contain errors.
+ *
+ * Enter sends on desktop, Shift+Enter inserts a newline; Escape closes the panel.
+ */
 export default function ChatWidget() {
     const { turns, isOpen, setIsOpen, busy, draft, setDraft, ask, stop, clear, endRef, inputRef } =
         useChat()
@@ -268,6 +359,8 @@ export default function ChatWidget() {
         }
     }, [ask, clear, setIsOpen])
 
+    // Listener on `document`, not on the panel: Escape should close the widget even
+    // when focus is on the host page. Key events cross the shadow boundary.
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
             if (e.key === 'Escape' && isOpen) setIsOpen(false)
@@ -276,15 +369,23 @@ export default function ChatWidget() {
         return () => document.removeEventListener('keydown', onKey)
     }, [isOpen, setIsOpen])
 
+    // Focus the question box on open. Deferred a little so the panel (and the
+    // textarea in it) has been rendered by the time focus is requested.
     useEffect(() => {
         if (isOpen) setTimeout(() => inputRef.current?.focus(), 40)
     }, [isOpen, inputRef])
 
+    /**
+     * Resizes the textarea to its content, up to 110px (then it scrolls).
+     * Resetting to `auto` first lets the height shrink when text is deleted.
+     */
     const grow = (el: HTMLTextAreaElement) => {
         el.style.height = 'auto'
         el.style.height = `${Math.min(el.scrollHeight, 110)}px`
     }
 
+    // True once the answer's bubble exists (caret shown); until then a busy
+    // widget shows the Searching indicator instead.
     const streaming = turns.some((t) => t.streaming)
 
     return (
@@ -331,16 +432,21 @@ export default function ChatWidget() {
                         role="log"
                         className="flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-neutral-50 p-3.5"
                     >
+                        {/* Greeting: always first, styled like an assistant bubble,
+                            but not part of `turns`, so it is never sent or stored. */}
                         <div className="max-w-[88%] self-start rounded-xl rounded-bl-sm border border-neutral-200 bg-white px-3 py-2 text-[14px] text-neutral-800">
                             {CONFIG.greeting}
                         </div>
 
+                        {/* Restored turns carry no id, so the index is the
+                            fallback; live turns always have one. */}
                         {turns.map((t, i) => (
-                            <Bubble key={i} turn={t} />
+                            <Bubble key={t.id ?? `h${i}`} turn={t} />
                         ))}
 
                         {busy && !streaming && <Searching />}
 
+                        {/* Scroll anchor: useChat scrolls this into view on new turns. */}
                         <div ref={endRef} />
                     </div>
 
@@ -368,6 +474,7 @@ export default function ChatWidget() {
                                 }}
                                 className="max-h-[110px] min-h-[38px] flex-1 resize-none rounded-lg border border-neutral-300 px-2.5 py-2 text-[14px] text-neutral-900 outline-none focus:border-navy focus:ring-1 focus:ring-navy"
                             />
+                            {/* One slot: stop while an answer is in progress, send otherwise. */}
                             {busy ? (
                                 <button
                                     type="button"

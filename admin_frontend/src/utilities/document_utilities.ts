@@ -1,11 +1,38 @@
+/**
+ * @file document_utilities.ts
+ * @description State and behaviour of the Documents page ({@link useDocumentsLogic}):
+ * listing, uploading, activating/deactivating, reindexing and deleting documents,
+ * polling while ingestion runs, and loading a document's chunks for inspection.
+ */
 import { ApiError } from "../api/client";
 import type { Doc, Chunk } from "../models/Type";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {docs} from '../api/endpoints'
 
+/** Refresh interval (ms) of the document list while any document is still being ingested. */
 const POLL_MS = 4000
+/** True while a document is queued or being chunked / indexed. */
 const isBusy = (d: Doc) => d.status === 'pending' || d.status === 'processing';
+/** The ApiError's message when there is one, otherwise `fallback`. */
 const message = (err:unknown, fallback:string) => err instanceof ApiError ? err.message : fallback
+
+/**
+ * Documents page logic.
+ *
+ * State overview:
+ * - `documents`               the list (newest uploads are prepended locally).
+ * - `isLoading` / `isUploading`  list load / upload in flight.
+ * - `busyIds`                 ids with a reindex or delete request in flight (disables their buttons).
+ * - `openId`, `chunks`, `chunksLoading`  the document whose chunk panel is open and its chunks.
+ * - `errorMsg` / `notice`     error and success messages.
+ * - `fileRef`                 the hidden file input, cleared after each upload attempt.
+ *
+ * While any document is pending/processing, the list is re-fetched quietly every
+ * {@link POLL_MS} ms so status changes appear without a reload.
+ *
+ * @returns The state above, `selectedCount` (active and ready documents), and the
+ *          actions `upload`, `toggleSelected`, `reindex`, `remove`, `openChunks`, `reload`.
+ */
 const useDocumentsLogic = () =>{
     const [documents, setDocuments] = useState<Doc[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -22,6 +49,7 @@ const useDocumentsLogic = () =>{
     // cannot land after the user has already opened document B.
     const chunkReq = useRef(0);
 
+    /** Adds or removes a document id from `busyIds` (immutably, so React sees a new Set). */
     const markBusy = (id: string, busy: boolean) =>{
         setBusyIds((prev) => {
             const next = new Set(prev)
@@ -34,6 +62,10 @@ const useDocumentsLogic = () =>{
         })
     }
 
+    /**
+     * Fetches the document list.
+     * @param quiet - Background poll: no spinner and no error banner.
+     */
     const load = useCallback(async(quiet = false) => {
         if (!quiet) setIsLoading(true);
         try{
@@ -68,6 +100,11 @@ const useDocumentsLogic = () =>{
     // Index name and link are both required now. The `|| 'default'` fallback is
     // deliberately gone: silently substituting a value the person did not type
     // is how documents end up in the wrong index.
+    /**
+     * Uploads a file with its index name, source link (both required) and an optional
+     * description. The created document is added to the top of the list; ingestion
+     * then runs server-side and the poller picks up its progress.
+     */
     const upload = async(file:File, indexName:string, link:string, description:string) =>{
         const index = indexName.trim();
         const url = link.trim();
@@ -98,6 +135,10 @@ const useDocumentsLogic = () =>{
         }
     }
 
+    /**
+     * Activates / deactivates a document for retrieval. Optimistic: the row flips
+     * immediately, is replaced by the server's copy on success, and is reverted on failure.
+     */
     const toggleSelected = async(doc: Doc) =>{
         const next = !doc.selected;
         setDocuments((prev) => prev.map((d) => (d.id === doc.id ? {...d, selected:next}: d)))
@@ -115,6 +156,7 @@ const useDocumentsLogic = () =>{
         }
     }
 
+    /** Re-chunks and re-indexes one document with the current chunking settings. */
     const reindex = async(doc:Doc) =>{ 
         markBusy(doc.id, true)
         setNotice('');
@@ -153,6 +195,7 @@ const useDocumentsLogic = () =>{
         finally{markBusy(doc.id, false)}
     }
 
+    /** Deletes a document (and its chunks); closes its chunk panel if it was open. */
     const remove = async(doc:Doc) =>{
         markBusy(doc.id, true);
         setNotice('');
@@ -172,6 +215,10 @@ const useDocumentsLogic = () =>{
         finally{markBusy(doc.id, false)}
     }
 
+    /**
+     * Toggles the chunk panel of a document: closes it if already open, otherwise
+     * opens it and loads the chunks. Bumping `chunkReq` invalidates older responses.
+     */
     const openChunks = async(doc:Doc) => {
         if (openId === doc.id){
             setOpenId(null)
@@ -197,6 +244,7 @@ const useDocumentsLogic = () =>{
         }
     }
 
+    // Documents the chatbot actually answers from: active AND finished ingesting.
     const selectedCount = documents.filter((d) => d.selected && d.status === 'ready').length
 
     return {

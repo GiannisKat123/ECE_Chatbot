@@ -1,3 +1,24 @@
+"""
+Plain-text extraction for every supported upload format.
+
+``extract(path)`` picks a reader from ``REGISTRY`` by file extension and
+returns the file's text, tidied (normalised newlines and spaces, at most one
+blank line in a row). ``SUPPORTED`` is the set of extensions with a reader;
+``register()`` adds one.
+
+Formats: plain text and code, CSV/TSV, JSON/JSONL (record lists rendered as
+"key: value" blocks), HTML/XML, DOCX, PPTX (slides + notes), XLSX, PDF,
+RTF, EPUB and Jupyter notebooks.
+
+PDF extraction (``extract_pdf``) is layout-aware: it uses pdfplumber word
+coordinates to find tables and text columns, keeps table rows together,
+splits rows that were merged visually, and can mark page boundaries. A
+simpler pypdf path is used when layout is off.
+
+Optional libraries are imported only when their format is read; a missing
+one raises ``MissingDependency`` naming the package to install. Unreadable
+files raise ``ExtractionError``.
+"""
 from __future__ import annotations
 import csv
 import io
@@ -62,6 +83,9 @@ _JSON_MAX_VALUE_CHARS = 200
 
 
 def _is_record_shaped(rows: list[dict]) -> bool:
+    """
+    True if a JSON list looks like records with short field values (median length under the limit), not long prose.
+    """
     for key in {k for r in rows for k in r}:
         values = sorted(len(r[key]) for r in rows if r.get(key))
         if values and values[len(values) // 2] > _JSON_MAX_VALUE_CHARS:
@@ -158,6 +182,9 @@ def render_json_records(data) -> str:
 
 
 def _read_json(path: Path) -> str:
+    """
+    Text of a JSON file: record lists rendered as readable blocks, otherwise the raw text.
+    """
     raw = _decode(path.read_bytes())
     try:
         data = json.loads(raw)
@@ -170,6 +197,9 @@ def _read_json(path: Path) -> str:
 
 
 def _read_jsonl(path: Path) -> str:
+    """
+    Text of a JSON Lines file: valid lines rendered as records, invalid lines kept as text.
+    """
     records, lines = [], []
     for line in _decode(path.read_bytes()).splitlines():
         line = line.strip()
@@ -190,6 +220,10 @@ def _read_jsonl(path: Path) -> str:
     return "\n".join(lines)
 
 def _decode(raw:bytes) -> str:
+    """
+    Decode bytes trying each encoding in ``_ENCODINGS`` in order; UTF-8 with
+    replacement characters as the last resort.
+    """
     for enc in _ENCODINGS:
         try:
             return raw.decode(enc)
@@ -197,6 +231,9 @@ def _decode(raw:bytes) -> str:
     return raw.decode('utf-8', errors = 'replace')
 
 def _tidy(text:str) -> str:
+    """
+    Normalise newlines and spaces, strip each line, and collapse 3+ newlines into one blank line.
+    """
     text = text.replace('\r\n', '\n').replace('\r','\n')
     text = re.sub(r"[ \t\f\v\u00a0]+", " ", text)
     text = '\n'.join(line.strip() for line in text.split('\n'))
@@ -204,6 +241,7 @@ def _tidy(text:str) -> str:
     return text.strip()
 
 def _localname(tag:str) -> str:
+    """XML tag name without its '{namespace}' prefix."""
     return tag.rpartition("}")[2]
 
 def _ooxml_text(xml_bytes: bytes) -> str:
@@ -227,6 +265,9 @@ def _ooxml_text(xml_bytes: bytes) -> str:
     return _tidy("".join(out))
 
 class _HTMLText(HTMLParser):
+    """
+    HTMLParser that keeps visible text, drops script/style/head, and starts a new line at block elements.
+    """
     _DROP = {"script", "style", "head", "noscript", "svg", 'template'}
     _VOID = {'meta', 'link', 'br', 'hr', 'img', 'input', 'source', 'area', 'col'}
     _BLOCK = {"p", "br", "div", "li", "tr", "section", "article", "header",
@@ -234,39 +275,47 @@ class _HTMLText(HTMLParser):
               "h1", "h2", "h3", "h4", "h5", "h6"}
 
     def __init__(self) -> None:
+        """Start with no text collected and no muted (dropped) element open."""
         super().__init__(convert_charrefs=True)
         self._parts: list[str] = []
         self._muted = 0
 
     def handle_starttag(self, tag, attrs):
+        """Mute text inside dropped tags; break the line at block tags."""
         if tag in self._DROP: self._muted +=1
         elif tag in self._BLOCK: self._parts.append('\n')
 
     def handle_startendtag(self, tag, attrs):
+        """Break the line at self-closing block tags such as <br/>."""
         if tag in self._BLOCK: self._parts.append('\n')
 
     def handle_endtag(self, tag):
+        """Close a muted section, or break the line after a block tag."""
         if tag in self._DROP: self._muted = max(0, self._muted - 1)
         elif tag in self._BLOCK: self._parts.append('\n')
 
     def handle_data(self, data):
+        """Keep text unless inside a dropped tag."""
         if not self._muted: self._parts.append(data)
 
     def result(self) -> str: return _tidy("".join(self._parts))
 
 def _html_to_text(raw: bytes | str) -> str:
+    """Visible text of an HTML document (bytes are decoded first)."""
     parser = _HTMLText()
     parser.feed(raw if isinstance(raw, str) else _decode(raw))
     parser.close()
     return parser.result()
 
 def _slide_sort_key(name:str) -> tuple[int,str]:
+    """Sort key that orders slide files by their number (slide2 before slide10)."""
     m = re.search(r"(\d+)", Path(name).stem)
     return (int(m.group(1)) if m else 0, name)
 
 def _read_plain(path: Path) -> str: return _decode(path.read_bytes())
 
 def _read_delimited(path: Path, delimiter: str = ',') -> str:
+    """Text of a CSV-like file: one line per non-empty row, cells joined by tabs."""
     text = _decode(path.read_bytes())
     rows = csv.reader(io.StringIO(text), delimiter=delimiter)
     return '\n'.join('\t'.join(c.strip() for c in row) for row in rows if any(row))
@@ -277,6 +326,9 @@ def _read_tsv(path: Path) -> str: return _read_delimited(path, '\t')
 def _read_html(path:Path) -> str: return _html_to_text(path.read_bytes())
 
 def _read_xml(path:Path) -> str:
+    """
+    Text content of every XML element; falls back to HTML parsing if the XML is malformed.
+    """
     try:
         root = ET.fromstring(path.read_bytes())
     except ET.ParseError:
@@ -289,6 +341,7 @@ def _read_xml(path:Path) -> str:
     return _tidy('\n'.join(parts))
 
 def _read_docx(path:Path) -> str:
+    """Text of a .docx: the body followed by headers and footers."""
     with zipfile.ZipFile(path) as z:
         parts = ['word/document.xml']
         parts += sorted(n for n in z.namelist() if re.fullmatch(r'word/(header|footer)\d*\.xml', n))
@@ -296,6 +349,7 @@ def _read_docx(path:Path) -> str:
     return _tidy('\n\n'.join(c for c in chunks if c))
 
 def _read_pptx(path: Path) -> str:
+    """Text of a .pptx: each slide in order, with its speaker notes."""
     with zipfile.ZipFile(path) as z:
         slides = sorted((n for n in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)), key = _slide_sort_key)
         notes = {n for n in z.namelist() if re.fullmatch(r'ppt/notesSlides/notesSlide\d+\.xml', n)}
@@ -310,6 +364,9 @@ def _read_pptx(path: Path) -> str:
     return _tidy('\n\n'.join(out))
 
 def _require(module:str, package:str):
+    """
+    Import an optional dependency, or raise MissingDependency telling how to install it.
+    """
     try:
         return importlib.import_module(module)
     except ImportError as exc:
@@ -318,6 +375,9 @@ def _require(module:str, package:str):
         ) from exc
 
 def _read_xlsx(path: Path) -> str:
+    """
+    Text of an .xlsx: every sheet, one tab-separated line per non-empty row (cached values, not formulas).
+    """
     load_workbook = _require('openpyxl', 'openpyxl').load_workbook
     wb = load_workbook(path, read_only=True, data_only=True)
     try:
@@ -415,6 +475,9 @@ def _find_gutters(lines, page_width: float, bins: int = 240, straddle_ratio: flo
     return gutters
 
 def _columns_from_gutters(gutters, page_width) -> list[tuple[float, float]]:
+    """
+    Turn the empty vertical gutters of a page into (x0, x1) column ranges spanning the page width.
+    """
     cols, prev = [], 0.0
     for g0, g1 in gutters:
         cols.append((prev, g0))
@@ -496,6 +559,7 @@ _VALUE_CELL_RE = re.compile(
 )
 
 def _words_in(words, bbox, pad: float = 1.0) -> list[dict]:
+    """Words whose centre lies inside a bounding box (with a small padding)."""
     x0, top, x1, bottom = bbox
     out = []
     for w in words:
@@ -778,6 +842,9 @@ _SPACE_WIDTH = 3.0
 
 
 def _visual_lines(words, y_tol: float = 3.0) -> list[list[dict]]:
+    """
+    Group words into visual lines by their top coordinate (within ``y_tol``), left to right.
+    """
     lines: list[list[dict]] = []
     for w in sorted(words, key=lambda w: (round(w['top'], 1), w['x0'])):
         if lines and abs(w['top'] - lines[-1][0]['top']) <= y_tol:
@@ -835,6 +902,9 @@ def _mark_cell(words, text: str, box) -> str:
 
 
 def _mark_hard_breaks(words, table, kept, rows) -> list[list[str]]:
+    """
+    Mark the line breaks inside each table cell with HARD_BREAK, so merged rows can be split later.
+    """
     out: list[list[str]] = []
     for cells_text, index in zip(rows, kept):
         try:
@@ -853,6 +923,7 @@ def _mark_hard_breaks(words, table, kept, rows) -> list[list[str]]:
 
 
 def _flatten_cell(value: str) -> str:
+    """Single-line form of a cell: whitespace collapsed, hard breaks shown as ' / '."""
     pieces = [" ".join(p.split()) for p in str(value).split(HARD_BREAK)]
     return " / ".join(p for p in pieces if p)
 
@@ -908,6 +979,13 @@ def _table_is_plausible(rows) -> bool:
     return filled >= 0.5*len(cells)
 
 def _extract_page(page, table_strategy: str | None, split_merged_rows: bool = True) -> str:
+    """
+    Text of one PDF page, keeping its layout readable.
+
+    Tables (found with ``table_strategy``) are emitted as tab-separated rows in
+    position; the remaining words are grouped into lines and text columns, and
+    each column is emitted top to bottom.
+    """
     page_width = float(page.width or 0)
     elements: list[dict] = []
     table_boxes: list[tuple[float, float, float, float]] = []
@@ -949,6 +1027,7 @@ def _extract_page(page, table_strategy: str | None, split_merged_rows: bool = Tr
             if table_boxes and table_strategy == 'auto': break
 
     def _in_table(w) -> bool:
+        """True if the word's centre lies inside one of the page's tables."""
         cx, cy = (w['x0'] + w['x1']) /2, (w['top'] + w['bottom']) / 2
         return any(b[0] - 1 <= cx <= b[2] + 1 and b[1] - 1 <= cy <= b[3] + 1 for b in table_boxes)
 
@@ -975,11 +1054,13 @@ def _extract_page(page, table_strategy: str | None, split_merged_rows: bool = Tr
     span: list[str] = []
 
     def _flush_span() -> None:
+        """Emit the collected full-width lines as one block."""
         if span:
             out.append('\n'.join(span))
             span.clear()
 
     def _flush_zone() -> None:
+        """Emit the collected multi-column zone one column at a time."""
         if not zone: return
         for col in sorted({e['col'] for e in zone}):
             chunk = [e['text'] for e in sorted(
@@ -1005,6 +1086,17 @@ def _extract_page(page, table_strategy: str | None, split_merged_rows: bool = Tr
     return '\n\n'.join(out).strip()
 
 def extract_pdf(path, layout: bool = True, tables: str | None = 'lines', pages: slice | None = None, page_markers: bool = True, split_merged_rows: bool = True) -> str:
+    """
+    Layout-aware text of a PDF.
+
+    Args:
+        path:         The PDF.
+        layout:       False uses the simple pypdf reader instead.
+        tables:       pdfplumber table strategy ('lines', ...) or None for no
+                      table detection.
+        pages:        Optional slice of pages to read.
+        page_markers: Insert a marker line at the start of every page.
+    """
     p = Path(path)
     if not layout: return _read_pdf_simple(p, page_markers)
     chunks = []
@@ -1027,6 +1119,7 @@ def extract_pdf(path, layout: bool = True, tables: str | None = 'lines', pages: 
     return "\n\n".join(chunks)
 
 def _read_pdf_simple(path: Path, page_markers: bool = True) -> str:
+    """Plain text of a PDF with pypdf (tries an empty password on encrypted files)."""
     PdfReader = _require('pypdf', 'pypdf').PdfReader
     reader = PdfReader(str(path))
     if reader.is_encrypted:
@@ -1060,6 +1153,7 @@ def _read_pdf(path: Path) -> str: return extract_pdf(path)
 def _read_rtf(path: Path) -> str: return _tidy(_require('striprtf.striprtf', 'striprtf').rtf_to_text(_decode(path.read_bytes()), errors = 'ignore'))
 
 def _read_epub(path: Path) -> str:
+    """Text of an EPUB: its HTML content files in reading (spine) order."""
     with zipfile.ZipFile(path) as z:
         names = z.namelist()
         opf_path = None
@@ -1093,6 +1187,7 @@ def _read_epub(path: Path) -> str:
     return _tidy('\n\n'.join(c for c in chunks if c))
 
 def _read_ipynb(path:Path) -> str:
+    """Text of a notebook: markdown cells as is, code cells fenced."""
     nb = json.loads(_decode(path.read_bytes()))
     out = []
     for cell in nb.get('cells', []):
@@ -1133,11 +1228,24 @@ REGISTRY.update({ext: _read_plain for ext in _CODE_EXTS})
 SUPPORTED = frozenset(REGISTRY)
 
 def register(extension: str, reader: Callable[[Path], str]) -> None:
+    """Add or replace the reader for a file extension and update SUPPORTED."""
     ext = extension if extension.startswith('.') else '.' + extension
     REGISTRY[ext.lower()] = reader
     globals()["SUPPORTED"] = frozenset(REGISTRY)
 
 def extract(path, fmt: str | None = None, fallback_to_plain: bool = True) -> str:
+    """
+    Extract the text of a file.
+
+    Args:
+        path:              The file.
+        fmt:               Force a format (extension) instead of the file's own.
+        fallback_to_plain: Read unknown extensions as plain text instead of failing.
+
+    Raises:
+        ExtractionError: if the path is not a file, the format is unsupported,
+            or the reader fails.
+    """
     p = Path(path)
     if not p.is_file(): raise ExtractionError(f'not a file: {p}')
     key = (fmt if fmt else p.suffix).lower()
@@ -1155,6 +1263,9 @@ def extract(path, fmt: str | None = None, fallback_to_plain: bool = True) -> str
     except Exception as exc: raise ExtractionError(f"Failed to parse {p.name}: {exc}") from exc
 
 def extract_bytes(data: bytes, fmt:str | None = None, name:str = 'upload') -> str:
+    """
+    Extract text from in-memory bytes by writing them to a temporary file with the right extension.
+    """
     fmt = fmt or Path(name).suffix
     if not fmt:
         raise ExtractionError('cannot determine a format for %r' % name)

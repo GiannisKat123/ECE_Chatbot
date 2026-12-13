@@ -1,3 +1,11 @@
+"""
+Model warm-up at startup and the readiness state behind ``/health/ready``.
+
+``start()`` loads the global LlamaIndex settings, the embedding model, the
+reranker and the corpus index, one named stage at a time, and records the
+result of each stage in ``_state``. ``status()`` returns that state, which
+the readiness probe reports (503 until every stage succeeded).
+"""
 from __future__ import annotations
 
 import logging
@@ -38,6 +46,7 @@ def _stage(name: str, work: Callable[[], Any]) -> bool:
 
 
 def _warm() -> None:
+    """Run every warm-up stage in order and mark the service ready when all succeed."""
     from funcs.rag import store
     from funcs.rag import load_models as models
 

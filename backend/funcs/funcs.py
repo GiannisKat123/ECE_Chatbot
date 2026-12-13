@@ -1,3 +1,25 @@
+"""
+Business logic between the API routes and the data/RAG layers.
+
+Most functions here are wrapped in ``@transactional``: callers do NOT pass
+``session``; it is injected, and the function's work is committed (or rolled
+back) as one unit. Routes in ``api/fast_api.py`` call these functions and only
+translate their results into HTTP responses.
+
+Areas covered:
+
+* auth          -- login, session tokens (create / revoke / check);
+* documents     -- CRUD, status changes, chunk creation and deletion;
+* prompts       -- the 'system', 'condense' and 'guard' templates, their
+                   defaults (``PROMPT_DEFAULTS`` / presets) and the
+                   placeholders each type must contain (``REQUIRED_PLACEHOLDERS``);
+* configuration -- chunking and retrieval-rule settings;
+* playground    -- answering a question (``run_playground``) or preparing a
+                   streamed answer (``prepare_playground``) through ``indexing``.
+
+Changes that affect retrieval (new or edited documents, new rules) invalidate
+the cached document router / retriever so the next query sees them.
+"""
 import logging
 from uuid import UUID
 
@@ -73,6 +95,14 @@ REQUIRED_PLACEHOLDERS = {
 
 @transactional
 def login_user(session: Session, username: str, password: str) -> UserDetails | ErrorMessage:
+    """
+    Check a username and password.
+
+    Returns:
+        The user's details on success, or ``ErrorMessage`` with code 401 when
+        the user does not exist or the password is wrong (the two cases are
+        deliberately indistinguishable).
+    """
     user = user_dao.fetchUser(session, username)
     # FIX: the wrong-password branch returned error_code=402 (Payment Required).
     # Both branches are now 401 -- which is also the correct answer for user
@@ -218,6 +248,9 @@ def list_admins(session: Session) -> list[UserDetails]:
 
 @transactional
 def create_token(session: Session, username: str, token: str, expires_at) -> bool:
+    """
+    Store a login session for ``username`` with its JWT and expiry; False if the user does not exist.
+    """
     user = user_dao.fetchUser(session, username)
     if user is None:
         return False
@@ -230,11 +263,23 @@ def create_token(session: Session, username: str, token: str, expires_at) -> boo
 # call site look wrong when it was the signature that was.
 @transactional
 def revoke_token(session: Session, token: str) -> bool:
+    """Revoke the session holding this JWT (logout); False if none matched."""
     return session_dao.revokeToken(session, token)
 
 
 @transactional
+def purge_expired_sessions(session: Session) -> int:
+    """
+    Delete login sessions whose expiry has passed; returns how many.
+
+    Called once at startup from main.lifespan. Nothing else prunes the table.
+    """
+    return session_dao.deleteExpired(session)
+
+
+@transactional
 def session_is_active(session: Session, token: str) -> bool:
+    """True if this JWT has a session row that is not revoked and not expired."""
     row: SessionModel | None = session_dao.fetchByToken(session, token)
     return bool(row and row.is_active)
 
@@ -250,6 +295,7 @@ def _invalidate_doc_router() -> None:
 
 @transactional
 def get_docs(session: Session) -> list[Document]:
+    """All documents, newest first."""
     return document_dao.fetchAll(session)
 
 
@@ -259,11 +305,13 @@ def get_docs(session: Session) -> list[Document]:
 # That broke GET /documents, GET /documents/{id} and reindex.
 @transactional
 def get_doc(session: Session, document_id: UUID) -> Document | None:
+    """One document by id, or None."""
     return document_dao.fetchDocument(session, document_id)
 
 
 @transactional
 def get_doc_index(session: Session, index_name: str | None = None) -> list[Document]:
+    """Documents of one logical index; all documents when ``index_name`` is empty."""
     # FIX: the route passes index_name=None to mean "all documents", which was
     # being handed straight to fetchDocumentIndex as a filter value -- matching
     # zero rows instead of returning everything. (Confirmed against the DAO:
@@ -275,6 +323,7 @@ def get_doc_index(session: Session, index_name: str | None = None) -> list[Docum
 
 @transactional
 def create_doc(session: Session, document: Document) -> Document:
+    """Insert a new document and invalidate the document router's cache."""
     
     # The router caches its decisions against the document catalogue; a new
     # document changes it.
@@ -284,6 +333,9 @@ def create_doc(session: Session, document: Document) -> Document:
 
 @transactional
 def update_doc(session: Session, document_id: UUID, **fields) -> Document | None:
+    """
+    Partially update a document and invalidate the document router's cache; None if missing.
+    """
     # An edited description is exactly what the router reads.
     _invalidate_doc_router()
     return document_dao.updateDocument(session, document_id, **fields)
@@ -299,6 +351,12 @@ def set_doc_status(
     error_message: str | None = None,
     n_chunks: int | None = None,
 ) -> Document | None:
+    """
+    Change a document's ingestion status.
+
+    ``error_message`` is stored as '' when not given; ``n_chunks`` is only
+    written when given. Returns the updated document (or None if missing).
+    """
     # FIX: n_chunks is NOT NULL, and this used to pass n_chunks=None whenever
     # it was only changing the status -- an IntegrityError on the very first
     # write of every ingest. Omit the field entirely instead of sending None.
@@ -314,6 +372,12 @@ def set_doc_status(
 
 @transactional
 def delete_doc(session: Session, document_id: UUID) -> bool:
+    """
+    Delete a document, its chunks, its vectors and its stored file.
+
+    Vector removal failures are logged but do not stop the delete.
+    Returns False if the document does not exist.
+    """
     doc = document_dao.fetchDocument(session, document_id)
     if doc is None:
         return False
@@ -347,6 +411,9 @@ def delete_doc(session: Session, document_id: UUID) -> bool:
 
 @transactional
 def del_doc_chunks(session: Session, document_id: UUID) -> int:
+    """
+    Delete a document's chunks and their vectors; returns the number of chunk rows removed.
+    """
     node_ids = document_chunk_dao.fetchNodeIds(session, document_id)
     indexing.delete_document_nodes(document_id, node_ids)
     return document_chunk_dao.deleteChunks(session, document_id)
@@ -363,6 +430,13 @@ def del_doc_chunks(session: Session, document_id: UUID) -> int:
 # a short write transaction.
 @transactional
 def _ingest_inputs(session: Session, document_id: UUID) -> dict:
+    """
+    Everything ingestion needs for one document: its stored file path, the
+    chunking config and document details.
+
+    Raises:
+        ValueError: if the document does not exist or has no stored file.
+    """
     doc = document_dao.fetchDocument(session, document_id)
     if doc is None:
         raise ValueError(f"No document with id {document_id}")
@@ -388,6 +462,9 @@ def _write_chunks(
     chunks: list[Chunk],
     node_ids: list[str],
 ) -> int:
+    """
+    Replace a document's chunk rows with ``chunks`` (paired with their vector ``node_ids``); returns the count.
+    """
     document_chunk_dao.deleteChunks(session, document_id)
     rows = [
         DocumentChunk(
@@ -411,6 +488,19 @@ def _write_chunks(
 
 # Deliberately NOT @transactional -- see _ingest_inputs.
 def create_doc_chunks(document_id: UUID) -> int:
+    """
+    Ingest one document end to end: chunk the stored file, copy the
+    document's link onto every chunk, embed and index the chunks, then save the
+    chunk rows and mark the document READY with its chunk count.
+
+    Not transactional as a whole: the slow chunking/embedding runs outside a
+    database transaction, and each database step opens its own.
+
+    Raises:
+        ValueError: if chunking produces nothing, or if too many table rows
+            have a date in their text but no date field (table extraction
+            looks broken; see ``MAX_ORPHAN_DATES``).
+    """
     info = _ingest_inputs(document_id=document_id)
 
     chunks = build_chunks(info["storage_path"], info["config"])
@@ -451,16 +541,19 @@ def create_doc_chunks(document_id: UUID) -> int:
 
 @transactional
 def get_doc_chunks(session: Session, document_id: UUID) -> list[DocumentChunk]:
+    """A document's chunks in order."""
     return document_chunk_dao.fetchDocumentChunks(session, document_id)
 
 
 @transactional
 def set_doc_selected(session: Session, document_id: UUID, selected: bool) -> Document | None:
+    """Include or exclude a document from retrieval; None if missing."""
     return document_dao.updateDocument(session, document_id, selected=selected)
 
 
 @transactional
 def selected_document_ids(session: Session) -> list[UUID]:
+    """Ids of the documents selected for retrieval."""
     docs: list[Document] = document_dao.fetchAll(session)
     # FIX: returned the Document objects, not their ids, despite the name and
     # the return annotation both promising ids.
@@ -469,6 +562,7 @@ def selected_document_ids(session: Session) -> list[UUID]:
 
 @transactional
 def all_document_ids(session: Session) -> list[UUID]:
+    """Ids of every document (used to re-ingest after a chunking change)."""
     docs: list[Document] = document_dao.fetchAll(session)
     return [doc.id for doc in docs]
 
@@ -477,49 +571,72 @@ def all_document_ids(session: Session) -> list[UUID]:
 
 @transactional
 def create_prompt(session: Session, prompt: Prompt) -> Prompt:
+    """Insert a prompt row."""
     return prompt_dao.create(session, prompt)
 
 
 @transactional
 def get_prompts(session: Session) -> list[Prompt]:
+    """All prompt templates ([] if none)."""
     return prompt_dao.fetchPrompts(session) or []
 
 
 @transactional
 def get_prompt(session: Session, prompt_type: str) -> Prompt | None:
+    """The template of one prompt type, or None."""
     return prompt_dao.fetchPrompt(session, prompt_type=prompt_type)
+
+
+def _seed_text(prompt_type: str) -> str:
+    """
+    Context of a seeded default prompt row, or '' when the row is missing.
+
+    FIX: PRESETS called ``get_prompt(...).context`` directly at import time, so
+    a database without these seed rows (a fresh install) raised AttributeError
+    on ``None.context`` and the whole app failed to import. Now a missing row
+    logs a warning and its default is empty; the stored prompt of the same
+    type, saved from the dashboard, still takes precedence wherever it exists.
+    """
+    row = get_prompt(prompt_type=prompt_type)
+    if row is None:
+        log.warning("Default prompt row %r is missing; its default is empty", prompt_type)
+        return ""
+    return row.context
 
 
 PRESETS = {
     "generic": {
-        "system": get_prompt(prompt_type='generic_answer').context,
-        "condense": get_prompt(prompt_type='generic_normalize').context,
-        "refusal": get_prompt(prompt_type='generic_refusal').context,
-        "guard": get_prompt(prompt_type='generic_guard').context,
-        "off_topic": get_prompt(prompt_type='generic_off_topic').context,
+        "system": _seed_text('generic_answer'),
+        "condense": _seed_text('generic_normalize'),
+        "refusal": _seed_text('generic_refusal'),
+        "guard": _seed_text('generic_guard'),
+        "off_topic": _seed_text('generic_off_topic'),
     },
     "ece_upatras": {
-        "system": get_prompt(prompt_type='answer_prompt').context,
-        "condense": get_prompt(prompt_type='normalize_prompt').context,
-        "refusal": get_prompt(prompt_type='refusal_prompt').context,
-        "guard": get_prompt(prompt_type='guard_prompt').context,
-        "off_topic": get_prompt(prompt_type='off_topic_prompt').context,
+        "system": _seed_text('answer_prompt'),
+        "condense": _seed_text('normalize_prompt'),
+        "refusal": _seed_text('refusal_prompt'),
+        "guard": _seed_text('guard_prompt'),
+        "off_topic": _seed_text('off_topic_prompt'),
     },
 }
  
  
 def defaults(preset: str = "generic") -> dict[str, str]:
+    """Default prompt texts of a preset (falls back to 'generic')."""
     return PRESETS.get(preset, PRESETS["generic"])
  
 PROMPT_DEFAULTS = defaults('ece_upatras')
 
 @transactional
 def update_prompt(session: Session, prompt_id: UUID, prompt_type: str, text: str) -> Prompt | None:
+    """Overwrite a prompt by id; None if missing."""
     return prompt_dao.updatePrompt(session, prompt_id, prompt_type, text)
 
 
 @transactional
 def upsert_prompt(session: Session, prompt_type: str, context: str) -> Prompt:
+    """Create or replace the template of a prompt type."""
     return prompt_dao.upsert(session, prompt_type, context)
 
 
@@ -527,6 +644,7 @@ def upsert_prompt(session: Session, prompt_type: str, context: str) -> Prompt:
 
 @transactional
 def get_chunking_config(session: Session) -> ChunkingConfig:
+    """The chunking configuration (seeded with defaults if missing)."""
     return config_dao.fetchConfig(session)
 
 
@@ -540,6 +658,7 @@ def update_chunking_config(
     overlap: int,
     strategy: str,
 ) -> ChunkingConfig:
+    """Save new chunking settings and return the config row."""
     # CORRECTION: my previous pass called
     #     config_dao.updateConfig(session, current.id, max_num, min_num, overlap, strategy)
     # positionally. The DAO's parameters after `id` were keyword-only (`*`), so
@@ -571,6 +690,21 @@ def run_playground(
     history: list[dict] | None = None,
     where: dict | None = None,
 ) -> dict:
+    """
+    Answer a question with the full pipeline and return the answer and sources.
+
+    Loads the 'system' (answer), 'condense' (rewrite follow-up questions) and
+    'guard' prompts and passes them to ``indexing.answer``.
+
+    Args:
+        question: The question.
+        top_n:    Passages to use (None = default).
+        history:  Earlier chat turns, ``[{"role": ..., "text": ...}]``.
+        where:    Exact-match metadata filter.
+
+    Returns:
+        ``{"answer": str, "normalized_question": str | None, "sources": [...]}``.
+    """
     
     answer_template = get_prompt(prompt_type='system')
     normalize_template = get_prompt(prompt_type='condense')
@@ -605,6 +739,14 @@ def prepare_playground(
     history: list[dict] | None = None,
     where: dict | None = None,
 ) -> dict:
+    """
+    Run everything up to generation (rewrite, retrieval, prompt building) for a
+    streamed answer. Same arguments as ``run_playground``.
+
+    Returns:
+        A dict with ``sources``, ``normalized_question`` and what
+        ``indexing.stream_answer`` needs to generate the answer.
+    """
     
     
 
@@ -626,11 +768,15 @@ def prepare_playground(
 
 @transactional
 def get_retrieval_config(session: Session):
+    """The stored retrieval rules row."""
     return retrieval_config_dao.fetchConfig(session)
 
 
 @transactional
 def update_retrieval_config(session: Session, rules: dict, preset: str = 'custom'):
+    """
+    Save retrieval rules and invalidate the cached retriever so they apply to the next query.
+    """
     config = retrieval_config_dao.updateConfig(session, rules, preset)
     indexing.invalidate()
     return config
@@ -638,6 +784,9 @@ def update_retrieval_config(session: Session, rules: dict, preset: str = 'custom
 
 @transactional
 def retrieval_sources(session: Session) -> dict[str, int]:
+    """
+    Number of chunks per index name, over selected documents only (for the playground).
+    """
     # Was: build the whole in-memory retriever just to count its buckets.
     # There is no in-memory corpus any more, and this is a GROUP BY.
     from sqlalchemy import func as sa_func, select as sa_select

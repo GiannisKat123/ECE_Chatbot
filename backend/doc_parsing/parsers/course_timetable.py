@@ -147,10 +147,12 @@ _SESSION_TYPES = (
 
 
 def _folded(value: str) -> str:
+    """Flattened, accent-free, upper-case text for matching."""
     return grids.strip_accents(grids.flatten(value)).upper()
 
 
 def _blank(value: str) -> bool:
+    """True if a cell is empty or only dashes."""
     text = grids.flatten(value)
     return not text or bool(_DASH_ONLY_RE.match(text))
 
@@ -233,6 +235,7 @@ def _block_head(parts: list[str]) -> dict[str, str]:
     it.
     """
     def value(text: str) -> str:
+        """Cell text, or '' if the cell is blank."""
         # Blanked only now that position has been decided; the key survives in
         # the record so `fields_empty` can report it.
         return "" if _blank(text) else text
@@ -346,11 +349,13 @@ def _days(cell: str) -> list[str]:
 
 
 def _semester_in(caption: str) -> int | None:
+    """Semester number named in a caption, or None."""
     m = _SEMESTER_RE.search(_folded(caption))
     return int(m.group(1)) if m else None
 
 
 def _track_in(caption: str) -> str | None:
+    """The caption text if it names a study track (κατεύθυνση), else None."""
     text = grids.flatten(caption)
     return text if _TRACK_RE.search(_folded(text)) else None
 
@@ -362,6 +367,7 @@ def _says_nothing_else(caption: str) -> bool:
 
 
 def _academic_year(caption: str) -> str | None:
+    """Academic year in a caption as 'YYYY-YYYY', or None."""
     m = _YEAR_RE.search(grids.flatten(caption))
     return f"{m.group(1)}-{m.group(2)}" if m else None
 
@@ -418,6 +424,7 @@ def _pdf_native_records(path: Path) -> list[Record] | None:
     expect_track = False
 
     def flush() -> None:
+        """Finish the course block being collected and emit its Record."""
         nonlocal block
         pending, block = block, None
         if pending is None:
@@ -434,6 +441,7 @@ def _pdf_native_records(path: Path) -> list[Record] | None:
         ))
 
     def apply_caption(caption: str) -> None:
+        """Update the current semester, track, period and year from a caption line."""
         nonlocal semester, track, period, year, wrapping, expect_track
         caption = grids.flatten(caption)
         if not caption:
@@ -599,6 +607,7 @@ def _pdfplumber_records(path: Path) -> list[Record] | None:
     expect_track = False
 
     def flush() -> None:
+        """Finish the course block being collected and emit its Record."""
         nonlocal block
         pending, block = block, None
         if pending is None:
@@ -615,6 +624,7 @@ def _pdfplumber_records(path: Path) -> list[Record] | None:
         ))
 
     def apply_caption(caption: str) -> None:
+        """Update the current semester, track, period and year from a caption line."""
         nonlocal semester, track, period, year, wrapping, expect_track
         caption = grids.flatten(caption)
         if not caption:
@@ -648,6 +658,7 @@ def _pdfplumber_records(path: Path) -> list[Record] | None:
         year = year or _academic_year(caption)
 
     def text_lines_between(page, top: float, bottom: float) -> list[str]:
+        """Text lines of a page between two y coordinates, words joined left to right."""
         words = [w for w in (page.extract_words() or [])
                  if float(w.get("top", 0)) >= top - 1.0
                  and float(w.get("bottom", 0)) <= bottom + 1.0]
@@ -825,6 +836,7 @@ def parse(path: str | Path) -> Iterator[Record]:
     block: dict | None = None
 
     def flush() -> Iterator[Record]:
+        """Finish the course block being collected and yield its Record."""
         nonlocal block
         pending, block = block, None
         if pending is None:
@@ -951,6 +963,7 @@ def _column_names_only(row: list[str]) -> bool:
 def _is_session(row: list[str], columns: dict[str, int]) -> bool:
     """Whether this row names a weekday or an hour range in its own columns."""
     def cell(role: str) -> str:
+        """Text of the cell in the column with ``role``; '' if there is no such column."""
         index = columns.get(role)
         return (grids.flatten(row[index])
                 if index is not None and index < len(row) else "")
@@ -1058,6 +1071,7 @@ def _spans(rows: list[list[str]], columns: dict[str, int]) -> list[dict]:
     out: list[dict] = []
 
     def cell(row: list[str], role: str) -> str:
+        """Text of the cell in the column with ``role``; '' if there is no such column."""
         index = columns.get(role)
         return grids.flatten(row[index]) if index is not None and index < len(row) else ""
 
@@ -1131,6 +1145,10 @@ def _hours(span: dict) -> int:
 def _record(head: dict, spans: list[dict], path: Path, page: int | None,
             semester: int | None, track: str, period: str | None,
             year: str | None) -> Record:
+    """
+    Build the timetable Record of one course: its weekly sessions (day, time,
+    room, type) plus semester, track, period and academic year.
+    """
     course = head["course"]
     approximate = any(span["approximate"] for span in spans)
 

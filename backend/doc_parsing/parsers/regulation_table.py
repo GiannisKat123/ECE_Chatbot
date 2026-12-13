@@ -51,6 +51,10 @@ _ALL_PREVIOUS = re.compile(r"ΟΛΑ ΤΑ ΠΡΟΗΓΟΥΜΕΝΑ")
 
 
 def score(probe) -> float:
+    """
+    How confident this parser is that the probed document is the study-duration
+    regulation table (0.0 - 1.0), based on its key phrases and tables.
+    """
     if probe.document is None:
         return 0.0
 
@@ -75,6 +79,9 @@ def score(probe) -> float:
 
 
 def _entry_year(cell: str) -> str | None:
+    """
+    Entry-year label of a table cell: 'YYYY-YYYY', 'προηγούμενα' for 'all previous', or None.
+    """
     m = _YEAR_RANGE.search(cell)
     if m:
         return f"{m.group(1)}-{m.group(2)}"
@@ -84,6 +91,7 @@ def _entry_year(cell: str) -> str | None:
 
 
 def parse(path: str | Path) -> Iterator[Record]:
+    """Parse the regulation table into one Record per row."""
     path = Path(path)
     document = loader.load(path)
     seen = 0

@@ -189,6 +189,7 @@ def _key(text: str) -> str:
 
 
 def _flat(lines: Sequence[tuple[float, str]]) -> str:
+    """Join the texts of a group of lines and return their comparison key."""
     return _key(" ".join(t for _, t in lines))
 
 
@@ -332,6 +333,9 @@ def expand_row(raw: Sequence[str], lookup: dict[str, list]) -> list[list[str]]:
     bounds = [y - BAND_TOLERANCE for y in anchor_ys[1:]]
 
     def band_of(y: float) -> int:
+        """
+        Index of the band (between consecutive ``bounds``) that a y coordinate falls into.
+        """
         for index, bound in enumerate(bounds):
             if y < bound:
                 return index

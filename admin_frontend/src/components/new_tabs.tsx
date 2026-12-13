@@ -1,9 +1,15 @@
+/**
+ * @file new_tabs.tsx
+ * @description Horizontal section navigation shown under the header on every
+ * signed-in page. Each tab shows the Greek label with its English name underneath.
+ */
 import { NavLink } from "react-router-dom"
 import { useAuth } from "../context/auth_context"
 
 // `adminOnly` hides a tab from editors. Hiding is a courtesy, not the control:
 // the route guard and the API both refuse an editor independently, so typing
 // the URL still gets nowhere.
+/** Tab definitions: route path, Greek label (`el`), English label (`en`). */
 const TABS = [
     {to: '/documents', el: 'Έγγραφα', en: "Documents"},
     {to: '/chunking', el: 'Τεμαχισμός', en: "Chunking"},
@@ -13,6 +19,10 @@ const TABS = [
     {to: '/admins', el: 'Διαχειριστές', en: "Admins", adminOnly: true},
 ]
 
+/**
+ * Section tabs. Uses NavLink so the tab of the current route is highlighted
+ * (crimson underline); admin-only tabs are filtered out for other roles.
+ */
 export const NavTabs = () => {
     const {user} = useAuth()
     const visible = TABS.filter((tab) => !tab.adminOnly || user?.role === 'admin')
@@ -25,6 +35,7 @@ export const NavTabs = () => {
                     <NavLink to = {tab.to} className = {({isActive}) => [
                         'group flex flex-col gap-0.5 border-b-2 px-4 py-3 transition-colors', isActive ? 'border-crimson' : 'border-transparent hover:border-neutral-300'
                     ].join(' ')}>
+                        {/* NavLink also accepts a render function as children, giving access to isActive for the inner labels. */}
                         {({isActive}) => (
                             <>
                                 <span className = {`text-[13px] ${isActive ? 'text-ink' : 'text-muted group-hover:text-ink'}`}>{tab.el}</span>

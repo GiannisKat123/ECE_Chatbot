@@ -1,8 +1,29 @@
+"""
+Transaction management for the data layer.
+
+Provides ``@transactional``, the decorator that gives a function a SQLAlchemy
+session and owns commit / rollback / close for it. DAO methods only ever
+``flush()``; committing is always the job of the outermost ``@transactional``
+call, so a multi-step operation either fully succeeds or fully rolls back.
+
+The active session is stored in a ``ContextVar``, which is per thread and per
+asyncio task, so concurrent requests never share a session.
+
+Usage::
+
+    @transactional
+    def create_doc(*, session, document):
+        return DocumentDao().create(session, document)
+
+    create_doc(document=doc)   # session is injected, committed and closed
+"""
 from functools import wraps
 from sqlalchemy.orm.session import sessionmaker
 import contextvars
 from database.config.connection_engine import connection_engine
 
+# The session of the transaction currently running in this context, or None
+# when no @transactional function is on the stack.
 db_session_context = contextvars.ContextVar("db_session_context", default=None)
 
 # FIX (critical): expire_on_commit=False.
@@ -40,6 +61,10 @@ def transactional(func):
 
     @wraps(func)
     def wrap_func(*args, **kwargs):
+        # Three cases, in order:
+        #   1. the caller passed session=... explicitly -> use it untouched;
+        #   2. an outer @transactional is running       -> join its session;
+        #   3. otherwise                                -> open, commit, close.
         
         if kwargs.get('session') is not None:
             return func(*args, **kwargs)

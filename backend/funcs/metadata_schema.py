@@ -85,6 +85,7 @@ ABSENCE_SIGNIFICANT = (
 
 
 def _first(meta: dict, keys: Iterable[str]) -> Any | None:
+    """First non-empty value among ``keys`` in ``meta``, or None."""
     for key in keys:
         value = meta.get(key)
         if value not in (None, "", [], {}):
@@ -93,6 +94,7 @@ def _first(meta: dict, keys: Iterable[str]) -> Any | None:
 
 
 def _as_url(value: Any) -> str | None:
+    """The value as a string if it is an http(s) URL, else None."""
     text = str(value or "").strip()
     return text if text.startswith(("http://", "https://")) else None
 

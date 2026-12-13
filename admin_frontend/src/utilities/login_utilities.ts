@@ -1,10 +1,28 @@
+/**
+ * @file login_utilities.ts
+ * @description State and behaviour of the login page ({@link useLoginLogic}), kept
+ * separate from the markup in pages/login.tsx.
+ */
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from '../context/auth_context';
 import { ApiError } from "../api/client";
 
+/** Router state set by ProtectedRoute: the URL the user tried to open before being sent to /login. */
 interface LocationState{ from?: string};
 
+/**
+ * Login form logic.
+ *
+ * - Holds the controlled field values, the error message and the busy flag.
+ * - Focuses the username field on mount and moves focus to the error message when
+ *   one appears, so screen-reader and keyboard users notice it.
+ * - Redirects to the originally requested page (`state.from`, default /documents)
+ *   after a successful sign-in, and immediately if a session already exists.
+ *
+ * @returns Field values and setters, refs for the username input and the error
+ *          paragraph, and the form's submit handler.
+ */
 const useLoginLogic = () => {
     const {signIn, user} = useAuth();
     const navigate = useNavigate();
@@ -23,6 +41,7 @@ const useLoginLogic = () => {
     // already gone.
     const mounted = useRef(true);
 
+    // Where to go after signing in.
     const from = (location.state as LocationState | null)?.from ?? '/documents';
 
     useEffect(() => {
@@ -30,21 +49,29 @@ const useLoginLogic = () => {
         return () => { mounted.current = false }
     }, [])
 
+    // Autofocus the username field.
     useEffect(() => {
         userRef.current?.focus()
     }, [])
 
+    // Move focus to a new error message.
     useEffect(() => {
         if (errorMsg) errRef.current?.focus()
     }, [errorMsg])
 
+    // Already signed in (e.g. opened /login with a valid session): leave the page.
+    // `replace` keeps /login out of the history so Back doesn't return here.
     useEffect(() => {
         if (user) navigate(from, {replace:true})
     }, [user, from, navigate])
 
+    /**
+     * Submit handler: validates, signs in through the auth context and navigates.
+     * On failure shows the API's message and clears the password field.
+     */
     const handleSubmit = async(event: FormEvent<HTMLFormElement>) =>{
         event.preventDefault();
-        if (isLoading) return;
+        if (isLoading) return; // ignore double submits
 
         const name = username.trim();
         // CORRECTION: I previously said an empty form reached the API. It does not —

@@ -1,3 +1,7 @@
+/**
+ * @file role_route.tsx
+ * @description Role-based route guard ({@link RoleRoute}).
+ */
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../context/auth_context";
 import { Spinner } from "./ui/primitives";
@@ -12,13 +16,19 @@ import { Spinner } from "./ui/primitives";
  *
  * The API refuses an editor independently — see `require_admin`. This exists so
  * they get sent somewhere useful instead of a screen of failed requests.
+ *
+ * @param role       - Role the user must have, e.g. `'admin'`.
+ * @param redirectTo - Where to send anyone else (default `/documents`).
  */
 export const RoleRoute = ({ role, redirectTo = '/documents' }: {
+    /** Required role. */
     role: string
+    /** Redirect target for users without the role. */
     redirectTo?: string
 }) => {
     const { user, checking } = useAuth()
 
+    // Same reason as ProtectedRoute: don't decide until the session check is done.
     if (checking) {
         return (
             <div className='flex min-h-screen items-center justify-center gap-2 text-muted'>

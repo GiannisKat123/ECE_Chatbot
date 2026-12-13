@@ -1,8 +1,16 @@
+/**
+ * @file login.tsx
+ * @description Login page (`/login`): a sign-in card over an animated
+ * circuit-board background. All state and behaviour live in {@link useLoginLogic};
+ * this file is presentation only.
+ */
 import useLoginLogic from '../utilities/login_utilities'
 
+/** Shared Tailwind classes of the text inputs. */
 const fieldClass =
     'border border-rule bg-white px-3 py-2 text-[13px] text-neutral-800 outline-none transition-colors placeholder:text-neutral-400 focus:border-crimson focus:ring-1 focus:ring-crimson disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:text-muted'
 
+/** Shared Tailwind classes of the field labels. */
 const labelClass = 'font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted'
 
 /*
@@ -34,6 +42,11 @@ const PADS: [number, number][] = [
     [210, 260], [150, 580], [990, 300], [1050, 620],
 ]
 
+/**
+ * Decorative, non-interactive SVG background: static traces, a pulse running along
+ * each trace, and blinking pads. Hidden from assistive technology (`aria-hidden`).
+ * Animation classes are defined in the <style> block of {@link Login}.
+ */
 const CircuitField = () => (
     <div aria-hidden className='pointer-events-none absolute inset-0 overflow-hidden'>
         <svg
@@ -70,6 +83,7 @@ const CircuitField = () => (
                 />
             ))}
 
+            {/* Pads blink with staggered delays (7 different offsets) so they don't flash together. */}
             {PADS.map(([cx, cy], i) => (
                 <circle
                     key={`c${i}`}
@@ -85,6 +99,7 @@ const CircuitField = () => (
     </div>
 )
 
+/** The login page component (default export, routed at /login). */
 const Login = () => {
     const {
         username,
@@ -100,6 +115,7 @@ const Login = () => {
     } = useLoginLogic()
 
     return (
+        // Full-height backdrop with a faint 28px grid drawn by two linear gradients.
         <div
             className='relative flex min-h-screen items-center justify-center overflow-hidden bg-neutral-50 px-6 py-12'
             style={{
@@ -151,6 +167,7 @@ const Login = () => {
 
             <CircuitField />
 
+            {/* Sign-in card. */}
             <div className='card-enter relative w-full max-w-sm border border-rule bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_16px_32px_-20px_rgba(0,0,0,0.25)]'>
                 <div className='h-[3px] w-full bg-crimson' />
 
@@ -164,6 +181,7 @@ const Login = () => {
 
                     <div aria-hidden className='mt-6 h-px w-full bg-rule' />
 
+                    {/* Error message: tabIndex -1 lets the hook focus it programmatically. */}
                     {errorMsg && (
                         <p
                             ref={errRef}
@@ -193,6 +211,7 @@ const Login = () => {
                                 value={username}
                                 onChange={(e) => {
                                     setUsername(e.target.value)
+                                    // Typing again clears a stale error.
                                     if (errorMsg) setErrorMsg('')
                                 }}
                                 placeholder='Enter your username'

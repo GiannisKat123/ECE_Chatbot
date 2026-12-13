@@ -71,6 +71,9 @@ _ROOM_CANONICAL_TAIL = "\u039b"  # Greek capital lambda
 
 
 def _canonical(match: re.Match) -> str:
+    """
+    Canonical form of a matched course code: upper case, Greek look-alikes to Latin, '-' and ' ' to '_'.
+    """
     return (match.group(0).upper()
             .translate(GREEK_TO_LATIN)
             .replace("-", "_")
@@ -78,11 +81,13 @@ def _canonical(match: re.Match) -> str:
 
 
 def _canonical_room(match: re.Match) -> str:
+    """Canonical form of a matched room label: upper case, no spaces, fixed prefix."""
     text = match.group(0).upper().replace(" ", "")
     return _ROOM_CANONICAL_HEAD + _ROOM_CANONICAL_TAIL + text[2:]
 
 
 def _canonical_afe(match: re.Match) -> str:
+    """Canonical spelling of the 'Α.Φ.Ε.' abbreviation, whatever form was matched."""
     return "\u0391.\u03a6.\u0395."
 
 

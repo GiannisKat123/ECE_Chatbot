@@ -1,7 +1,14 @@
+/**
+ * @file chunking.tsx
+ * @description Chunking page (`/chunking`): edit how uploaded documents are split into
+ * retrievable chunks (strategy, chunk size, minimum size, overlap) and optionally
+ * rebuild every document after saving. Logic lives in {@link useConfigLogic}.
+ */
 import useConfigLogic from '../utilities/config_utilities'
 import { Loading, Notice, Rule, SectionHead, Sheet, Spinner } from '../components/ui/primitives'
 import type { ChunkStrategy } from '../models/Type'
 
+/** The two chunking strategies offered as radio cards, with the unit label shown in the size inputs. */
 const STRATEGIES: { key: ChunkStrategy; el: string; unit: string; hint: string }[] = [
     {
         key: 'token',
@@ -17,6 +24,10 @@ const STRATEGIES: { key: ChunkStrategy; el: string; unit: string; hint: string }
     }
 ]
 
+/**
+ * Chunking page component. Layout: the settings card on the left and a sticky
+ * "Reference" card explaining the trade-offs on the right (stacked on small screens).
+ */
 const Chunking = () => {
     const {
         draft,
@@ -33,6 +44,7 @@ const Chunking = () => {
         reset
     } = useConfigLogic()
 
+    // The selected strategy; its unit is shown inside the three number inputs.
     const active = STRATEGIES.find((s) => s.key === draft.strategy) ?? STRATEGIES[0]
 
     if (isLoading) {
@@ -165,6 +177,7 @@ const Chunking = () => {
 
                     <Rule className='my-6' />
 
+                    {/* The three numeric settings, rendered from a small field list. */}
                     <div className='grid gap-5 sm:grid-cols-3'>
                         {(
                             [
@@ -231,6 +244,7 @@ const Chunking = () => {
 
                 <Rule />
 
+                {/* Re-chunk-everything toggle, sent as ?reindex= on save. */}
                 <div className='px-6 py-5'>
                     <label className='flex cursor-pointer items-start gap-3'>
                         <input
@@ -255,6 +269,7 @@ const Chunking = () => {
 
                 <Rule />
 
+                {/* Actions: Discard appears only with unsaved edits; Save is disabled until there is a valid change. */}
                 <div className='flex flex-wrap items-center justify-end gap-2 px-6 py-4'>
                     {isDirty && (
                         <button
@@ -277,6 +292,7 @@ const Chunking = () => {
                     </button>
                 </div>
 
+                {/* Result of the last save / load; an error takes precedence over a success notice. */}
                 {(errorMsg || notice) && (
                     <>
                         <Rule />

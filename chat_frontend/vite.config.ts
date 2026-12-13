@@ -25,6 +25,6 @@ export default defineConfig({
         rollupOptions: { external: [] },
         cssCodeSplit: false,
         emptyOutDir: true,
+        target: 'es2023'
     },
-    
 })

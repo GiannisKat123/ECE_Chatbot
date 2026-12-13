@@ -1,23 +1,48 @@
+/**
+ * @file playground_utilities.ts
+ * @description State and behaviour of the Playground page ({@link usePlaygroundLogic}):
+ * a chat with the live RAG pipeline, streamed token by token, with optional source
+ * scoping, metadata filters and a top-N setting, so admins can test changes to
+ * documents, prompts and retrieval rules before students see them.
+ */
 import { type SourceCounts, type ChatMessage, type Source } from "../models/Type"
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { playground } from "../api/endpoints"
 import { ApiError } from "../api/client"
 
+/** One message of the playground transcript (richer than the {@link ChatMessage} sent as history). */
 export interface Turn {
     role: 'user' | 'assistant'
     text: string
+    /** Passages the answer was built from (assistant turns only). */
     sources?: Source[]
+    /** The standalone question produced by the condense step, if it changed the question. */
     normalised?: string | null
     // True while tokens are still arriving for this turn. Lets the transcript
     // show a caret on the growing answer instead of a spinner below it.
     streaming?: boolean
 }
 
+/** One metadata filter row of the form (`key = value`), turned into the request's `where`. */
 export interface FilterPair {
     key: string
     value: string
 }
 
+/**
+ * Playground page logic.
+ *
+ * State overview:
+ * - `question`  text of the input box; `turns` the transcript.
+ * - `isAsking`  an answer is streaming.
+ * - `counts`    chunks per source (for the source chips); `scope` selected sources.
+ * - `filters`   extra metadata filters; `topN` how many chunks to retrieve (clamped 1-50).
+ *
+ * @returns The state above with setters, `multiSourceUnsupported` (more than one source
+ *          selected, which the API cannot filter on), and the actions `ask`, `stop`,
+ *          `clear`, `toggleSource`, `clearScope`; plus `endRef` (scroll anchor at the end
+ *          of the transcript) and `inputRef` (the question textarea).
+ */
 const usePlaygroundLogic = () => {
     const [question, setQuestion] = useState('');
     const [turns, setTurns] = useState<Turn[]>([])
@@ -35,6 +60,7 @@ const usePlaygroundLogic = () => {
     // on an unmounted component.
     const abortRef = useRef<AbortController | null>(null)
 
+    // Load the per-source chunk counts once; on failure just show no source chips.
     useEffect(() => {
         let alive = true
         playground.sources()
@@ -43,8 +69,10 @@ const usePlaygroundLogic = () => {
         return () => { alive = false }
     }, [])
 
+    // Cancel a running stream on unmount.
     useEffect(() => () => abortRef.current?.abort(), [])
 
+    // Keep the newest message in view.
     useEffect(() => {
         endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
         // turns.length rather than turns: the object identity changes on every
@@ -52,9 +80,15 @@ const usePlaygroundLogic = () => {
         // dozens of times a second and fight the user trying to scroll up.
     }, [turns.length, isAsking])
 
+    /** Adds / removes a source from the scope selection. */
     const toggleSource = (name: string) =>
         setScope((prev) => prev.includes(name) ? prev.filter((s) => s !== name) : [...prev, name])
 
+    /**
+     * Builds the metadata filter sent with a question: `source` when exactly one source
+     * is selected, plus every complete key/value filter row (trimmed).
+     * @returns The filter object, or null when there is nothing to filter on.
+     */
     const buildWhere = useCallback((): Record<string, string> | null => {
         const where: Record<string, string> = {}
         if (scope.length === 1) where.source = scope[0]
@@ -64,16 +98,28 @@ const usePlaygroundLogic = () => {
         return Object.keys(where).length ? where : null
     }, [scope, filters])
 
+    // The `where` filter is an equality match, so it can express only one source;
+    // with several selected, no source filter is sent and the UI warns about it.
     const multiSourceUnsupported = scope.length > 1
 
+    /** Stops the answer that is streaming (keeps what has arrived). */
     const stop = useCallback(() => abortRef.current?.abort(), [])
 
+    /**
+     * Sends the current question and streams the answer into the transcript.
+     *
+     * Flow: append the user turn -> open the stream -> on `sources` append an empty
+     * assistant turn with its citations -> on each `token` append text to it -> on
+     * `error` show the message and stop. If the request fails before any text arrived,
+     * the question is put back in the input and the turn is removed.
+     */
     const ask = useCallback(
         async (event?: FormEvent) => {
             event?.preventDefault()
             const text = question.trim();
             if (!text || isAsking) return;
 
+            // Prior turns, as the API's ChatMessage shape (without sources).
             const history: ChatMessage[] = turns.map((t) => ({ role: t.role, text: t.text }))
             setTurns((prev) => [...prev, { role: 'user', text }])
             setQuestion('');
@@ -90,6 +136,7 @@ const usePlaygroundLogic = () => {
             let assistantIndex = -1
             let received = false
 
+            /** Merges `patch` into the assistant turn of this question, if it still exists. */
             const patchAssistant = (patch: Partial<Turn>) =>
                 setTurns((prev) => {
                     if (assistantIndex < 0 || assistantIndex >= prev.length) return prev
@@ -104,6 +151,7 @@ const usePlaygroundLogic = () => {
                         question: text,
                         history,
                         where: buildWhere(),
+                        // Clamp to 1-50; NaN/0 from an empty input falls back to 10.
                         top_n: Math.min(50, Math.max(1, Math.round(topN) || 10)),
                     },
                     controller.signal,
@@ -151,6 +199,7 @@ const usePlaygroundLogic = () => {
                 patchAssistant({ streaming: false })
             }
             catch (err) {
+                // A user-initiated stop is not an error worth showing.
                 const cancelled = err instanceof ApiError && err.message === 'Cancelled'
 
                 if (received) {
@@ -210,6 +259,7 @@ const usePlaygroundLogic = () => {
         setTopN,
         ask,
         stop,
+        // Clear the transcript (cancelling any running answer).
         clear: () => {
             abortRef.current?.abort()
             setTurns([])

@@ -1,3 +1,16 @@
+"""
+Data access for uploaded documents.
+
+A ``Document`` row describes one uploaded file: its name, logical index,
+storage location, checksum, whether it is selected for retrieval, and its
+ingestion ``status`` (pending -> processing -> ready | failed).
+
+Every method takes the caller's SQLAlchemy ``session`` as its first argument
+and only ever ``flush()``es: committing and rolling back belong to the
+``@transactional`` function that owns the session (see
+transaction_management.py). Errors are logged with their traceback and
+re-raised.
+"""
 from sqlalchemy.orm import Session
 from ..entities.document import Document
 from typing import Final, Any
@@ -6,11 +19,20 @@ import logging
 
 log = logging.getLogger(__name__)
 
+# Sentinel meaning "argument not given". Lets updateDocument tell "leave this
+# field alone" apart from an explicit None (which clears nullable fields).
 _UNSET: Final[Any] = object()
 
 
 class DocumentDao:
+    """Reads and writes ``Document`` rows."""
     def create(self, session: Session, document: Document) -> Document:
+        """
+        Insert a document and flush, so server defaults (timestamps) are filled.
+
+        Returns:
+            The same ``Document`` instance, now persisted.
+        """
         try:
             session.add(document)
             # FIX: no flush, so the caller got an object with no database
@@ -37,8 +59,27 @@ class DocumentDao:
         selected: bool = _UNSET,
         status: str = _UNSET,
         error_message: str = _UNSET,
-        n_chunks: int = _UNSET
+        n_chunks: int = _UNSET,
+        # FIX: DocUpdate accepts `description` and funcs.update_doc forwards it
+        # here, so PATCH /documents/{id} with a description raised TypeError (500).
+        description: str | None = _UNSET,
     ) -> Document | None:
+        """
+        Partially update a document.
+
+        Only the keyword arguments actually passed are written; anything left at
+        the ``_UNSET`` default is untouched. Passing None for a nullable field
+        (``link``, ``error_message``, ...) clears it; passing None for a NOT NULL
+        field (``n_chunks``, ``status``, ``name``, ``index_name``, ``type``,
+        ``selected``) is ignored.
+
+        Args:
+            document_id: Primary key of the document.
+            **fields:    Columns to change (see signature).
+
+        Returns:
+            The updated ``Document``, or None if the id does not exist.
+        """
         try:
             doc = session.query(Document).filter(Document.id == document_id).one_or_none()
             if doc is None:
@@ -55,6 +96,7 @@ class DocumentDao:
                 "status": status,
                 "error_message": error_message,
                 "n_chunks": n_chunks,
+                "description": description,
             }
 
             for field, value in changes.items():
@@ -79,6 +121,12 @@ class DocumentDao:
             raise
 
     def fetchDocument(self, session: Session, document_id: UUID) -> Document | None:
+        """
+        Fetch one document by id.
+
+        Returns:
+            The ``Document``, or None if it does not exist.
+        """
         # FIX: ended in `.all()`, returning a list. Callers do
         # `if doc is None: raise 404` -- a list is never None, so a missing
         # document produced [] which then failed response_model validation as a
@@ -91,6 +139,7 @@ class DocumentDao:
             raise
 
     def fetchDocumentIndex(self, session: Session, index_name: str) -> list[Document]:
+        """All documents that belong to the logical index ``index_name``."""
         # This one genuinely is a list -- the annotation said `Document`.
         try:
             return session.query(Document).filter(Document.index_name == index_name).all()
@@ -99,6 +148,7 @@ class DocumentDao:
             raise
 
     def fetchAll(self, session: Session) -> list[Document]:
+        """All documents, newest first."""
         try:
             return session.query(Document).order_by(Document.created_on.desc()).all()
         except Exception as e:
@@ -107,6 +157,15 @@ class DocumentDao:
             raise
 
     def deleteDocument(self, session: Session, document_id: UUID) -> bool:
+        """
+        Delete a document; its chunks go with it through the ORM cascade.
+
+        Vectors in the vector store are NOT removed here; the caller has to do
+        that (see DocumentChunkDao.fetchNodeIds).
+
+        Returns:
+            True if the document existed and was deleted, False otherwise.
+        """
         try:
             doc = session.query(Document).filter(Document.id == document_id).one_or_none()
             if doc is None:

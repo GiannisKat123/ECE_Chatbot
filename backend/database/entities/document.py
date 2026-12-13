@@ -1,3 +1,4 @@
+"""ORM entity for uploaded documents (``Document`` table) and their ingestion status."""
 from datetime import datetime, timezone
 from enum import Enum
 from uuid import UUID, uuid4
@@ -9,6 +10,12 @@ from ..config.connection_engine import declarativeBase
 
 
 class DocumentStatus(str, Enum):
+    """
+    Ingestion lifecycle of a document.
+
+    PENDING (uploaded, waiting) -> PROCESSING (being chunked and embedded) ->
+    READY (searchable) or FAILED (``error_message`` says why).
+    """
     PENDING = 'pending'
     PROCESSING = 'processing'
     READY = 'ready'
@@ -16,6 +23,20 @@ class DocumentStatus(str, Enum):
 
 
 class Document(declarativeBase):
+    """
+    One uploaded file and its indexing state.
+
+    Columns:
+        name / type:           Display name and file extension.
+        index_name:            Logical index the document belongs to.
+        link:                  Public URL of the original, cited in answers.
+        description:           Uploader's description of the document.
+        storage_path:          Where the file is stored on disk.
+        checksum / size_bytes: Of the stored file.
+        selected:              Whether retrieval may use this document.
+        status / error_message / n_chunks: Ingestion state and result.
+        chunks:                Related DocumentChunk rows (deleted with it).
+    """
     __tablename__ = 'Document'
 
     id: Mapped[UUID] = mapped_column(pgUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -40,7 +61,11 @@ class Document(declarativeBase):
         default=lambda: datetime.now(timezone.utc),
         onupdate=lambda: datetime.now(timezone.utc),
     )
-    description: Mapped[str] = mapped_column(TEXT, nullable=False)
+    # FIX: was nullable=False, but the upload route stores an empty description
+    # as None ("no description"), so every upload without one failed with an
+    # IntegrityError (503) and left the saved file on disk. Existing databases
+    # need: ALTER TABLE "Document" ALTER COLUMN description DROP NOT NULL;
+    description: Mapped[str | None] = mapped_column(TEXT, nullable=True)
 
     # back_populates names DocumentChunk.document -- the attribute, not the class.
     # That attribute did NOT exist until now; see the fix in chunk.py. Without it
@@ -54,7 +79,7 @@ class Document(declarativeBase):
         self,
         name: str,
         type: str,
-        description: str,
+        description: str | None = None,
         index_name: str = 'default',
         link: str | None = None,
         storage_path: str | None = None,
@@ -63,6 +88,7 @@ class Document(declarativeBase):
         selected: bool = True,
         created_on: datetime | str | None = None,
     ):
+        """Create a new document in PENDING state with zero chunks."""
         self.id = uuid4()
         self.name = name
         self.type = type

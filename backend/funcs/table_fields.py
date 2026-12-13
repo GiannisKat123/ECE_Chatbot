@@ -1,9 +1,3 @@
-from __future__ import annotations
-
-import re
-import unicodedata
-from typing import Any
-
 """
 Canonical fields for record-style table rows.
 
@@ -21,6 +15,14 @@ Deliberately not an LLM pass. On a 128-row corpus a confidently wrong filter
 returns zero rows, and the user cannot tell that from "no exam scheduled".
 Everything here either matches a pattern or leaves the field unset.
 """
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from typing import Any
+
+
 
 __all__ = [
     "canonical_fields",
@@ -93,6 +95,7 @@ def split_aliases(value: str) -> list[str]:
 
 
 def _strip_accents(value: str) -> str:
+    """Remove diacritics from a string."""
     return "".join(
         c for c in unicodedata.normalize("NFD", value)
         if unicodedata.category(c) != "Mn"

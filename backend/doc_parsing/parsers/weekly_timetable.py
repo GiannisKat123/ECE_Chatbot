@@ -137,6 +137,9 @@ _ALLCAPS_RE = re.compile(r"^[Α-ΩΆΈΉΊΌΎΏΪΫA-Z\s./&Μ.\-]+$")
 
 
 def score(probe) -> float:
+    """
+    How confident this parser is that the document is a weekly timetable (0.0 - 1.0), from its key phrases and tables.
+    """
     if probe.document is None:
         return 0.0
 
@@ -225,6 +228,9 @@ def _day_columns(header: list[str]) -> dict[int, str]:
 
 
 def _slot(value: str) -> tuple[str, str] | None:
+    """
+    Parse a time slot like '09:00-11:00' into (start, end); None if it is not a valid slot.
+    """
     m = _SLOT_RE.match(grids.flatten(value))
     if not m:
         return None
@@ -264,6 +270,9 @@ def _segments(cell: str) -> list[str]:
             return [raw_lines[0] + "\n" + line for line in grouped]
 
     def closes(line: str) -> bool:
+        """
+        True if a line ends a timetable entry (it ends with a room or a known tail marker).
+        """
         if _ROOM_TAIL_RE.search(line):
             return True
         return bool(_KYPES_TAIL_RE.search(line) or _TTP_TAIL_RE.search(line))
@@ -756,6 +765,7 @@ def _merge_spans(entries: list[dict]) -> list[dict]:
 
 def _render_course(course: str, spans: list[dict], meta: dict,
                    printed: list[str]) -> str:
+    """Greek text summary of one course: semester, track and every weekly session."""
     bits = [f"{course}."]
 
     if meta.get("semester"):
@@ -794,6 +804,7 @@ def _render_course(course: str, spans: list[dict], meta: dict,
 
 
 def _hours(span: dict) -> int:
+    """Length of a session in whole hours (0 if the times cannot be read)."""
     try:
         return int(span["end"][:2]) - int(span["start"][:2])
     except (ValueError, TypeError):
@@ -1188,6 +1199,7 @@ def _split_on_titles(parsed: dict, titles: dict[str, str]) -> list[dict]:
 
 
 def _period(caption: str) -> str | None:
+    """Teaching period in a caption: 'χειμερινό' (winter), 'εαρινό' (spring) or None."""
     folded = grids.strip_accents(caption).upper()
     if "ΧΕΙΜΕΡΙΝ" in folded:
         return "χειμερινό"
@@ -1198,6 +1210,7 @@ def _period(caption: str) -> str | None:
 
 def _render(day: str, start: str, end: str, parsed: dict,
             metadata: dict, raw: str) -> str:
+    """Greek text of one timetable slot: day, time, course, session type, room and more."""
     label = _DAY_LABEL.get(day, day.title())
     bits = [f"{label} {start}-{end}: {parsed.get('course', '')}."]
     if parsed.get("session_type") and parsed["session_type"] != "διάλεξη":

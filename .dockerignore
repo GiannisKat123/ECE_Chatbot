@@ -1,0 +1,51 @@
+# What `docker build` may NOT send from the repository root (the build context
+# of deploy/docker_compose.yml). deploy/Dockerfile relies on these exclusions.
+
+# --- Secrets -----------------------------------------------------------------
+# Settings reach the container as environment variables through compose's
+# env_file, never as a file baked into an image layer.
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+
+# --- Local environments and build output --------------------------------------
+# node_modules would also overwrite the alpine-built modules from `npm ci`
+# with binaries built for the host platform.
+**/.venv
+**/venv
+**/myenv
+**/node_modules
+**/dist
+**/dist-ssr
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ipynb_checkpoints
+
+# --- Runtime data -------------------------------------------------------------
+# Lives in the compose volumes (indexes, uploads, models), not in the image.
+backend/vector_indexes
+backend/storage
+backend/doc_conversions
+backend/scrape_data/files
+
+# --- Not used by the running app ----------------------------------------------
+backend/rag_eval
+backend/rag_eval_*.json
+backend/test*.py
+backend/*.ipynb
+backend/diagnose_aggregation.py
+docs
+site
+mkdocs.yml
+
+# --- Repository and editor files ----------------------------------------------
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+**/*.log
+**/.DS_Store

@@ -55,6 +55,7 @@ _WS = re.compile(r"[ \t\u00a0]+")
 
 
 def strip_accents(text: str) -> str:
+    """Remove diacritics from a string (None becomes '')."""
     return "".join(
         c for c in unicodedata.normalize("NFD", str(text or ""))
         if unicodedata.category(c) != "Mn"
@@ -177,6 +178,7 @@ def table_grid(table) -> list[list[str]]:
 
 
 def table_page(table) -> int | None:
+    """Page number a docling table starts on, or None."""
     prov = getattr(table, "prov", None) or []
     if not prov:
         return None
@@ -268,6 +270,7 @@ def split_stacked(row: Sequence[str]) -> list[list[str]]:
 # ---------------------------------------------------------------------------
 
 def _aliases() -> dict[str, str]:
+    """Header alias table from ``table_fields`` (imported lazily to avoid a cycle)."""
     from funcs.table_fields import _ALIASES
     return _ALIASES
 

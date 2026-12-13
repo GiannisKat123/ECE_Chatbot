@@ -60,7 +60,17 @@
         out with a console error if it is missing.
     -->
     <script>
-        window.ECE_CHAT_API = 'http://150.140.186.244:8090/api';
+        // RELATIVE, not absolute. The production page is served over https,
+        // so 'http://150.140.186.244:8090/api' is blocked as mixed content
+        // before CORS is even evaluated. A relative path goes through the
+        // site's own reverse proxy (Apache: ProxyPass /chatbot-api/api/ ->
+        // http://150.140.186.244:8090/api/), which makes every request
+        // same-origin: no preflight, no CORS headers, no certificate of our
+        // own to maintain.
+        //
+        // For local development against the backend directly, override it:
+        //     window.ECE_CHAT_API = 'http://localhost:8000/api'
+        window.ECE_CHAT_API = '/chatbot-api/api';
         document.getElementById('api-label').textContent = window.ECE_CHAT_API;
 
         var out = document.getElementById('log');

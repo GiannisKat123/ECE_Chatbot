@@ -33,6 +33,13 @@ EXPECTED = {"staff": (20, 500)}
 
 
 def score(probe) -> float:
+    """
+    How confident this parser is that a probed JSON file holds staff entries.
+
+    Returns 0 unless the file has the expected envelope and at least half of
+    its entries are staff kinds; otherwise the envelope score plus a bonus that
+    grows with the share of staff entries, capped at 1.0.
+    """
     base = json_sources.envelope_score(probe)
     if not base:
         return 0.0
@@ -43,4 +50,5 @@ def score(probe) -> float:
 
 
 def parse(path: str | Path) -> Iterator[Record]:
+    """Parse the file into Records (delegates to ``json_sources.parse``)."""
     return json_sources.parse(path)

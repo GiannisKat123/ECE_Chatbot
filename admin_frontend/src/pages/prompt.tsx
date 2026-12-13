@@ -1,6 +1,13 @@
-import usePromptLogic, { OPTIONAL, PROMPT_KINDS, REQUIRED } from '../utilities/pormpt_utilities'
+/**
+ * @file prompt.tsx
+ * @description Instructions page (`/prompt`): edit the prompt templates the chatbot
+ * uses, one tab per prompt kind, with a live check of the required placeholders.
+ * Logic lives in {@link usePromptLogic}.
+ */
+import usePromptLogic, { OPTIONAL, PROMPT_KINDS, REQUIRED } from '../utilities/prompt_utilities'
 import { Loading, Notice, Rule, SectionHead, Sheet, Spinner } from '../components/ui/primitives'
 
+/** Prompt editor page component: tab strip, placeholder chips, textarea and actions. */
 const Prompt = () => {
     const {
         kind,
@@ -18,6 +25,8 @@ const Prompt = () => {
         reset
     } = usePromptLogic()
 
+    // Tab metadata of the selected kind. The `!` assumes `kind` always has a tab,
+    // which holds because kind can only be set from PROMPT_KINDS.
     const active = PROMPT_KINDS.find((k) => k.key === kind)!
 
     return (
@@ -64,7 +73,7 @@ const Prompt = () => {
                 .ui-primary:not(:disabled):hover { filter: brightness(1.18); }
 
                 /*
-                 * The three prompt tabs. Each is a different job, not a
+                 * The prompt tabs (one per PromptKind). Each is a different job, not a
                  * variant, so the active one carries a solid crimson underline
                  * and the inactive ones get a hover underline -- enough to
                  * read as clickable before you click.
@@ -135,6 +144,7 @@ const Prompt = () => {
                 })}
             </div>
 
+            {/* Editor body: spinner while loading the selected prompt. */}
             {isLoading ? (
                 <Loading label='Φόρτωση' />
             ) : (
@@ -143,6 +153,7 @@ const Prompt = () => {
                         {active.hint}
                     </p>
 
+                    {/* Placeholder chips: required ones turn crimson while missing; optional ones are dashed. */}
                     {(REQUIRED[kind].length > 0 || OPTIONAL[kind].length > 0) && (
                         <div className='mt-4 flex flex-wrap items-center gap-1.5'>
                             <span className='eyebrow mr-1'>Placeholders</span>
@@ -185,6 +196,7 @@ const Prompt = () => {
                             placeholder='Γράψτε τις οδηγίες εδώ…'
                             className='field resize-y font-mono text-[12.5px] leading-relaxed'
                         />
+                        {/* Character count and unsaved-changes flag. */}
                         <div className='flex items-center justify-between'>
                             <span className='font-mono text-[10px] uppercase tracking-[0.08em] text-neutral-400'>
                                 {text.length} characters
@@ -210,6 +222,7 @@ const Prompt = () => {
 
             <Rule />
 
+            {/* Actions: Discard (only with edits) and Save (disabled until dirty and complete). */}
             <div className='flex flex-wrap items-center justify-end gap-2 px-6 py-4'>
                 {isDirty && (
                     <button

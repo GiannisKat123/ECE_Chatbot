@@ -1,3 +1,10 @@
+/**
+ * @file main.tsx
+ * @description Browser entry point of the admin frontend (Vite). Mounts the root
+ * {@link App} component into the `#root` element of `index.html` and loads the global
+ * Tailwind stylesheet. All providers (router, auth) live inside App, so this file stays
+ * a plain mount.
+ */
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import './index.css';
@@ -25,6 +32,9 @@ import App from './App';
 // keep this line and start migrating the hooks to it:
 //   import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
+// Mount the app. The `!` asserts that index.html always contains <div id="root">.
+// StrictMode double-invokes renders and effects in development only, to surface
+// impure components and missing effect cleanups; it has no effect in production.
 createRoot(document.getElementById('root')!).render(
     <React.StrictMode>
         <App/>

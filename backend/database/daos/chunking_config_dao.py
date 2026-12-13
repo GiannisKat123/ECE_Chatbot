@@ -1,3 +1,17 @@
+"""
+Data access for the chunking configuration.
+
+``ChunkingConfig`` is a single-row table holding how documents are split into
+chunks: ``max_num`` / ``min_num`` (chunk size bounds), ``overlap`` and
+``strategy`` ('char' or 'token'). The row is created with ``_DEFAULTS`` the
+first time it is read, so a fresh database always has one.
+
+Every method takes the caller's SQLAlchemy ``session`` as its first argument
+and only ever ``flush()``es: committing and rolling back belong to the
+``@transactional`` function that owns the session (see
+transaction_management.py). Errors are logged with their traceback and
+re-raised.
+"""
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from database.entities.chunking_config import ChunkingConfig
@@ -11,7 +25,9 @@ _DEFAULTS = dict(max_num=512, min_num=32, overlap=64, strategy='token')
 
 
 class ChunkingConfigDao:
+    """Reads and writes the single ``ChunkingConfig`` row."""
     def create(self, session: Session, config: ChunkingConfig) -> ChunkingConfig:
+        """Insert a config row explicitly (normally fetchConfig seeds it)."""
         try:
             session.add(config)
             session.flush()
@@ -21,6 +37,12 @@ class ChunkingConfigDao:
             raise
 
     def fetchConfig(self, session: Session) -> ChunkingConfig:
+        """
+        The current chunking config, creating it with defaults if missing.
+
+        If more than one row ever exists, the oldest one (by ``created_on``) is
+        the one used.
+        """
         # FIX (critical): this ended in `.all()`, returning a LIST.
         #
         # funcs.build_chunks then reads config.strategy / config.max_num
@@ -54,6 +76,15 @@ class ChunkingConfigDao:
         overlap: int | None = None,
         strategy: str | None = None,
     ) -> ChunkingConfig:
+        """
+        Change some or all chunking settings.
+
+        Fields passed as None are left as they are. Validation of the values is
+        done by the API model (``ConfigUpdate.validated``), not here.
+
+        Returns:
+            The updated config row.
+        """
         # FIX: the old signature was (session, id, *, max_num, ...) -- keyword
         # only after the id. My previous pass at funcs.update_chunking_config
         # called it positionally, which would have been a TypeError; that is

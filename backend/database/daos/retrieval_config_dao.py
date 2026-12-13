@@ -1,10 +1,28 @@
+"""
+Data access for the retrieval rules configuration.
+
+``RetrievalConfig`` is a single-row table holding the admin-editable retrieval
+``rules`` (JSONB; identifier pins, facet nudges, sibling completion) and the
+name of the ``preset`` they came from. The row is created on first read.
+
+Every method takes the caller's SQLAlchemy ``session`` as its first argument
+and only ever ``flush()``es: committing and rolling back belong to the
+``@transactional`` function that owns the session (see
+transaction_management.py).
+"""
 from datetime import datetime, timezone
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from ..entities.retrieval_config import RetrievalConfig
 
 class RetrievalConfigDao:
+    """Reads and writes the single ``RetrievalConfig`` row."""
     def fetchConfig(self, session: Session) -> RetrievalConfig:
+        """
+        The current retrieval config, created empty if missing.
+
+        If more than one row ever exists, the oldest one is used.
+        """
         config = session.execute(
             select(RetrievalConfig).order_by(RetrievalConfig.created_on).limit(1)
         ).scalar_one_or_none()
@@ -19,6 +37,17 @@ class RetrievalConfigDao:
         return config
     
     def updateConfig(self, session:Session, rules:dict, preset:str='custom') -> RetrievalConfig:
+        """
+        Replace the retrieval rules.
+
+        Args:
+            rules:  The full rules dict (already validated by the API).
+            preset: Name of the preset these rules started from; 'custom' when
+                    they were edited by hand.
+
+        Returns:
+            The updated config row.
+        """
         config = self.fetchConfig(session)
         config.rules = rules
         config.preset = preset

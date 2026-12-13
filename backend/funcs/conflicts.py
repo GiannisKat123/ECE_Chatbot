@@ -48,6 +48,7 @@ log = logging.getLogger(__name__)
 
 
 def _fold(text: str) -> str:
+    """Lower-case and strip accents, for accent-insensitive matching."""
     decomposed = unicodedata.normalize("NFD", (text or "").lower())
     return "".join(c for c in decomposed if unicodedata.category(c) != "Mn")
 
@@ -84,6 +85,9 @@ _ATTRIBUTE_WORDS = {
 
 
 def _asked_attributes(question: str) -> list[str]:
+    """
+    Attributes the question asks about (keys of ``_ATTRIBUTE_WORDS`` whose words appear in it).
+    """
     folded = _fold(question)
     return [key for key, needles in _ATTRIBUTE_WORDS.items()
             if any(n in folded for n in needles)]
@@ -111,6 +115,7 @@ _NOT_NAMES = frozenset({
 
 
 def _named_entities(question: str) -> list[str]:
+    """Capitalised names found in the question, minus common words that are not names."""
     out = []
     for m in _PROPER.finditer(question):
         entity = m.group(1).strip()

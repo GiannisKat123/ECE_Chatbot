@@ -99,6 +99,7 @@ class StructuredError(ValueError):
 
 
 def _validate(filters: dict[str, Any]) -> dict[str, Any]:
+    """Reject filter keys that are not in FILTERABLE and drop empty values."""
     unknown = sorted(set(filters) - FILTERABLE)
     if unknown:
         raise StructuredError(f"Not a filterable field: {', '.join(unknown)}")

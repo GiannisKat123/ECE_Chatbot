@@ -124,6 +124,15 @@ def score(probe) -> float:
 
 
 def parse(path: str | Path) -> Iterator[Record]:
+    """
+    Parse a scraped-site JSON file (a list of rows) into Records.
+
+    Each row becomes a 'staff' or 'webpage' Record depending on its
+    ``metadata.kind``; rows without usable content are skipped.
+
+    Raises:
+        ValueError: if the file does not contain a JSON list.
+    """
     path = Path(path)
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, list):
@@ -144,6 +153,9 @@ def parse(path: str | Path) -> Iterator[Record]:
 
 
 def _record(row: dict, filename: str) -> Record | None:
+    """
+    Turn one JSON row into a Record: staff rows via ``_staff``, everything else via ``_webpage``.
+    """
     metadata_in: dict[str, Any] = row.get("metadata") or {}
     context = grids.flatten(row.get("page_context") or "")
     kind = str(metadata_in.get("kind", "")).strip().lower()
@@ -154,6 +166,7 @@ def _record(row: dict, filename: str) -> Record | None:
 
 
 def _staff(metadata_in: dict, context: str, filename: str) -> Record | None:
+    """Build a 'staff' Record for one person; None if no name can be found."""
     name = grids.flatten(metadata_in.get("name") or "")
     if not name:
         # staff.json also splits the name in two on some rows.
@@ -212,6 +225,9 @@ def _staff(metadata_in: dict, context: str, filename: str) -> Record | None:
 
 
 def _webpage(metadata_in: dict, context: str, filename: str) -> Record | None:
+    """
+    Build a 'webpage' Record from a page's title, URL and text; None if the page has no text.
+    """
     if not context:
         return None
     title = grids.flatten(

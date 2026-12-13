@@ -1,3 +1,17 @@
+"""
+Pydantic models for the API: request bodies, response bodies and the SSE
+payload shapes.
+
+Naming convention:
+
+* ``Xxx``        -- a response model. Those that subclass ``ORMModel`` can be
+                    built straight from a SQLAlchemy entity.
+* ``XxxUpdate`` / ``XxxUpsert`` / ``XxxCreate`` -- request bodies.
+* ``Public*``    -- models of the unauthenticated /chat endpoints. They carry
+                    stricter size limits because anyone can call them.
+
+FastAPI shows these class docstrings in the OpenAPI schema (/docs).
+"""
 import re
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from uuid import UUID
@@ -5,13 +19,18 @@ from typing import Literal
 from datetime import datetime
 
 class ORMModel(BaseModel):
+    """
+    Base for response models that are read from ORM objects (``from_attributes=True``).
+    """
     model_config = ConfigDict(from_attributes=True)
 
 class UserCredentials(BaseModel):
+    """Body of ``POST /auth/login``."""
     username: str
     password: str
     
 class UserDetails(ORMModel):
+    """Public view of a user account: never includes the password hash."""
     username:str
     role:str
     email:str
@@ -41,6 +60,7 @@ class AdminCreate(BaseModel):
     @field_validator("password")
     @classmethod
     def _not_trivial(cls, value: str) -> str:
+        """Require at least three of: lower case, upper case, digits, symbols."""
         # Length alone lets through "aaaaaaaaaaaa". Requiring three character
         # classes is cheap and rules out the passwords people actually pick
         # when a form only checks length.
@@ -60,6 +80,7 @@ class AdminCreate(BaseModel):
     @field_validator("email")
     @classmethod
     def _looks_like_email(cls, value: str) -> str:
+        """Loose ``x@y.z`` check; returns the address trimmed and lower-cased."""
         value = value.strip()
         # Deliberately loose. Full RFC 5322 is not expressible in a readable
         # regex and rejecting a valid address is worse than accepting a typo:
@@ -72,14 +93,22 @@ class AdminCreate(BaseModel):
     @field_validator("username")
     @classmethod
     def _normalise(cls, value: str) -> str:
+        """Store usernames trimmed and lower-cased so logins are case-insensitive."""
         return value.strip().lower()
 
 
 class ErrorMessage(BaseModel):
+    """
+    Error result returned by ``funcs`` helpers instead of raising.
+
+    Routes turn it into ``HTTPException(status_code=error_code,
+    detail=error_message)``.
+    """
     error_message:str
     error_code:int = 400
     
 class Message(BaseModel):
+    """One turn of chat history sent with a playground question."""
     text:str
     role:Literal['user','assistant']
     
@@ -89,6 +118,12 @@ DocStatus = Literal['pending', 'processing', 'ready', 'failed']
 # use is DocumentStatus from database.entities.document.
     
 class Doc(ORMModel):
+    """
+    An uploaded document, as returned by every ``/documents`` route.
+
+    ``status`` follows the ingestion lifecycle:
+    pending -> processing -> ready | failed (``error_message`` says why).
+    """
     id: UUID
     name: str
     index_name:str
@@ -112,6 +147,7 @@ class Doc(ORMModel):
     updated_on: datetime
     
 class DocUpdate(BaseModel):
+    """Body of ``PATCH /documents/{id}``. Only the fields that are sent are changed."""
     # FIX: `name: str | None` with no default is a *required* field that happens
     # to accept null. The route uses exclude_unset=True for partial updates, so
     # it needs a default like its siblings.
@@ -122,11 +158,15 @@ class DocUpdate(BaseModel):
     selected: bool | None = None
     
 class DocSelect(BaseModel):
+    """
+    Body of ``PATCH /documents/{id}/selected``: include or exclude a document from retrieval.
+    """
     # FIX: was `select`. The frontend posts {"selected": true} (see
     # docs.setSelected in endpoints.ts), so every toggle returned 422.
     selected: bool
     
 class Chunk(ORMModel):
+    """One indexed chunk of a document, for the chunk viewer."""
     id: UUID
     chunk_id: int
     node_id: str
@@ -139,6 +179,7 @@ class Chunk(ORMModel):
 # response_model=models.Prompt, so without from_attributes=True pydantic could
 # not read it -> 500 on every prompt fetch.
 class Prompt(ORMModel):
+    """A stored prompt template, identified by its ``type``."""
     id: UUID
     type: str
     context: str
@@ -146,10 +187,18 @@ class Prompt(ORMModel):
     updated_on: datetime
     
 class PromptUpsert(BaseModel):
+    """Body of ``PUT /prompts``: create or replace the template of ``type``."""
     type: str
     context: str    
     
 class Config(ORMModel):
+    """
+    The chunking configuration.
+
+    ``max_num`` / ``min_num`` bound the chunk size and ``overlap`` is shared
+    between neighbouring chunks, all measured in units of ``strategy``
+    ('char' = characters, 'token' = tokens).
+    """
     id: UUID
     max_num: int
     min_num: int
@@ -159,12 +208,20 @@ class Config(ORMModel):
     updated_on: datetime
     
 class ConfigUpdate(BaseModel):
+    """Body of ``PUT /config``. Call ``validated()`` before saving."""
     max_num: int
     min_num: int
     overlap: int
     strategy: str
     
     def validated(self) -> "ConfigUpdate":
+        """
+        Check the values are consistent and return self.
+
+        Raises:
+            ValueError: with a readable message if any rule fails (the route turns
+            it into a 422).
+        """
         # FIX: the frontend validates all four of these; the API accepted
         # negatives and zero, which produce either an empty index or an
         # infinite chunking loop.
@@ -177,17 +234,31 @@ class ConfigUpdate(BaseModel):
         return self
     
 class RetrievalConfig(ORMModel):
+    """The stored retrieval rules and the preset they came from."""
     id:UUID
     preset: str
     rules:dict
     updated_on: datetime
     
 class RetrievalConfigUpdate(BaseModel):
+    """
+    Body of ``PUT /config/retrieval``. ``rules`` is validated by ``funcs.rules.parse``.
+    """
     rules:dict
     preset:str = 'custom'
     
     
 class PlaygroundRequest(BaseModel):
+    """
+    Body of the playground query endpoints.
+
+    Attributes:
+        question: The question to answer.
+        history:  Earlier turns of the conversation, oldest first.
+        where:    Optional exact-match metadata filter applied before retrieval,
+                  e.g. ``{"kind": "exam"}``.
+        top_n:    Passages to keep after reranking (None = server default).
+    """
     # FIX: was `query` / `top_k`. The frontend sends `question` / `top_n`
     # (see playground.ask in endpoints.ts), so every playground request was a
     # 422. Renamed here rather than in the client so the whole chain --
@@ -202,6 +273,7 @@ class PlaygroundRequest(BaseModel):
     top_n: int | None = None
     
 class Source(BaseModel):
+    """A passage used to answer, with where it came from (document, section, pages, url)."""
     node_id: str
     score:float | None = None
     source: str | None = None
@@ -214,6 +286,12 @@ class Source(BaseModel):
     text: str
     
 class PlaygroundResponse(BaseModel):
+    """
+    Answer of ``POST /playground/query``.
+
+    ``normalized_question`` is the question as it was actually searched (after
+    normalisation), shown in the UI as "Searched for ...".
+    """
     answer:str
     # FIX: was `normalized_query`, but indexing.answer returns the key
     # `normalized_question` and the frontend reads `normalized_question`. The
@@ -223,6 +301,7 @@ class PlaygroundResponse(BaseModel):
     
     
 class PublicMessage(BaseModel):
+    """One turn of chat history from the website widget (size-limited)."""
     role: str = Field(pattern='^(user|assistant)$')
     # Bounded so a caller cannot smuggle a large payload through the history
     # and have it forwarded to the LLM at your expense.
@@ -230,6 +309,7 @@ class PublicMessage(BaseModel):
  
  
 class PublicSourceOut(BaseModel):
+    """A source passage as returned to the public widget."""
     node_id: str
     score: float | None = None
     source: str | None = None
@@ -245,11 +325,18 @@ class PublicSourceOut(BaseModel):
  
  
 class PublicAnswer(BaseModel):
+    """Answer of the non-streaming ``POST /chat/query``."""
     answer: str
     normalized_question: str | None = None
     sources: list[PublicSourceOut] = Field(default_factory=list)
  
  
 class PublicQuery(BaseModel):
+    """
+    Body of the public ``/chat`` endpoints.
+
+    Limits: question 1-1000 characters, at most 10 history messages of at most
+    4000 characters each.
+    """
     question: str = Field(min_length=1, max_length=1000)
     history: list[PublicMessage] = Field(default_factory=list, max_length=10)

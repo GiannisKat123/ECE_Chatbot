@@ -183,6 +183,7 @@ def delete_document_nodes(
 
 
 def index_exists(document_id: UUID | str) -> bool:
+    """True if any indexed node belongs to the given document."""
     target = str(document_id)
     return any(
         (node.metadata or {}).get("document_id") == target
@@ -322,6 +323,7 @@ def retrieve(
       as slightly wrong Greek.
     """
     allowed = _allowed_documents(session)
+    log.debug("Selected documents in scope: %s", sorted(allowed))
     if not allowed:
         log.info("No selected, ready documents -- nothing to retrieve")
         return []
@@ -333,6 +335,7 @@ def retrieve(
         chosen = doc_router.choose(session, raw_question or question, allowed)
         if chosen:
             allowed = {k: v for k, v in allowed.items() if k in chosen}
+            log.debug("Doc router kept: %s", sorted(allowed))
  
     limit = top_n or settings.TOP_K
     target = raw_question or question
@@ -403,6 +406,7 @@ def retrieve(
             "doc_ids": doc_ids,
             "where": where or {},
         })
+        log.debug("graph: %d reranked", len(state.get("reranked") or []))
         return state.get("reranked") or []
  
     if mode == 'multi':
@@ -715,6 +719,7 @@ def node_title(metadata: dict) -> str | None:
 
 
 def _source(hit: NodeWithScore) -> dict:
+    """Convert a retrieved node into the source dict returned to the client."""
     metadata = hit.node.metadata or {}
     return {
         "title": node_title(metadata),
@@ -1154,14 +1159,41 @@ def _off_topic() -> str:
     a link invites the reader to believe the question could be answered
     somewhere on that site, which for a recipe or a football score it cannot.
     """
-    from funcs import DEFAULTS
+    from funcs.funcs import PROMPT_DEFAULTS
 
-    return DEFAULTS.get("off_topic") or DEFAULTS["refusal"]
+    # FIX: only the seeded default was read, so editing the off_topic prompt
+    # (now a dashboard tab) had no effect. The stored prompt wins when set.
+    return (_stored_prompt("off_topic") or PROMPT_DEFAULTS.get("off_topic")
+            or PROMPT_DEFAULTS["refusal"])
+
+
+def _stored_prompt(prompt_type: str) -> str | None:
+    """
+    The text of a prompt saved from the dashboard, or None if there is none.
+
+    Runs inside the caller's transaction (``get_prompt`` reuses the active
+    session). A failure falls back to the default rather than failing the
+    answer: these are the messages sent when nothing else can be.
+    """
+    from funcs.funcs import get_prompt
+
+    try:
+        row = get_prompt(prompt_type=prompt_type)
+    except Exception:
+        log.exception("Could not read the stored %r prompt; using the default", prompt_type)
+        return None
+    text = (row.context if row else "") or ""
+    return text.strip() or None
 
 
 def _refusal(department_url: str | None) -> str:
-    from funcs.prompts import DEFAULTS
+    """
+    The default 'not found' answer, followed by the department URL when one is configured.
+    """
+    from funcs.funcs import PROMPT_DEFAULTS
 
-    text = DEFAULTS["refusal"]
+    # FIX: the dashboard's "Απάντηση άγνοιας" tab saves the `refusal` prompt,
+    # but only the seeded default was ever read. The stored one wins when set.
+    text = _stored_prompt("refusal") or PROMPT_DEFAULTS["refusal"]
     url = department_url or getattr(settings, "DEPARTMENT_URL", "")
     return f"{text} {url}".strip() if url else text

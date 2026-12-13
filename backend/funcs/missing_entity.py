@@ -47,6 +47,7 @@ log = logging.getLogger(__name__)
 
 
 def _fold(text: str) -> str:
+    """Lower-case and strip accents, for accent-insensitive matching."""
     decomposed = unicodedata.normalize("NFD", (text or "").lower())
     return "".join(c for c in decomposed if unicodedata.category(c) != "Mn")
 
@@ -83,6 +84,9 @@ _ABOUT_PERSON = re.compile(
 
 
 def _names_in(question: str) -> list[str]:
+    """
+    Person-like names found in the question, without duplicates or common non-name words.
+    """
     out: list[str] = []
     for m in _PERSON.finditer(question):
         candidate = m.group(1).strip()

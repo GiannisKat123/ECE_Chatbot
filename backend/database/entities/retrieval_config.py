@@ -1,3 +1,6 @@
+"""
+ORM entity for the single-row retrieval rules configuration (``Retrieval_Config`` table).
+"""
 from datetime import datetime, timezone
 from uuid import UUID, uuid4
 from sqlalchemy import TEXT, DateTime
@@ -25,6 +28,7 @@ class RetrievalConfig(declarativeBase):
     updated_on: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda:datetime.now(timezone.utc))
     
     def __init__(self, rules: dict | None = None, preset: str = 'generic', created_on: datetime | str | None = None):
+        """Create the config row; empty ``rules`` become ``{"language": "auto"}``."""
         self.id = uuid4()
         self.rules = rules or {"language" : "auto"}
         self.preset = preset

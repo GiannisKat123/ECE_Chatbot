@@ -1,3 +1,4 @@
+"""ORM entity for login sessions (``Session`` table)."""
 from ..config.connection_engine import declarativeBase
 from sqlalchemy.dialects.postgresql import UUID as pgUUID
 from sqlalchemy import TEXT, ForeignKey, DateTime, Boolean
@@ -7,6 +8,16 @@ from datetime import datetime, timezone, timedelta
 
 
 class Session(declarativeBase):
+    """
+    One login session: the JWT issued at login and whether it is still valid.
+
+    Columns:
+        user_id:       Owning User (rows are deleted with the user).
+        session_token: The JWT string; indexed because every authenticated request
+                       looks it up.
+        revoked:       Set to True by logout.
+        expires_at:    When the token stops being accepted.
+    """
     __tablename__ = 'Session'
     id: Mapped[UUID] = mapped_column(pgUUID(as_uuid=True), primary_key=True, default=uuid4)
     user_id: Mapped[UUID] = mapped_column(pgUUID(as_uuid=True), ForeignKey('User.id', ondelete='CASCADE'), nullable=False)
@@ -29,6 +40,7 @@ class Session(declarativeBase):
         revoked: bool = False,
         created_on: datetime | str | None = None
     ):
+        """Create a session; ``expires_at`` defaults to 8 hours from now."""
         # FIX (critical): the signature was
         #     (user_id, session_token, revoked, expires_at, created_on)
         # with everything required, but funcs.create_token constructs it as
@@ -48,6 +60,9 @@ class Session(declarativeBase):
 
     @property
     def is_active(self) -> bool:
+        """
+        True when the session is not revoked and not yet expired (naive times are treated as UTC).
+        """
         expires = self.expires_at
         # FIX: a naive datetime here raises "can't compare offset-naive and
         # offset-aware datetimes". The column is timezone-aware, but a row

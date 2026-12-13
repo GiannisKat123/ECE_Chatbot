@@ -1,10 +1,18 @@
+/*
+ * index.css - global stylesheet, imported once from main.tsx.
+ *
+ * Tailwind CSS v4: `@import "tailwindcss"` pulls in the framework, and the `@theme`
+ * block declares design tokens. Every `--color-<name>` token becomes a set of utility
+ * classes (`text-<name>`, `bg-<name>`, `border-<name>`, ...), e.g. `text-crimson`.
+ */
 @import "tailwindcss";
 
+/* Design tokens of the admin UI. */
 @theme {
-  --color-crimson: #9b1b30;
-  --color-rule:    #e5e5e5;
-  --color-ink:     #1a1a1a;
-  --color-muted:   #6b6b6b;
-  --color-ok:      #16a34a;
-  --color-warn:    #d97706;
+  --color-crimson: #9b1b30;  /* brand / accent colour: links, active tab, errors */
+  --color-rule:    #e5e5e5;  /* hairline borders and dividers */
+  --color-ink:     #1a1a1a;  /* primary text */
+  --color-muted:   #6b6b6b;  /* secondary text, labels, hints */
+  --color-ok:      #16a34a;  /* success state */
+  --color-warn:    #d97706;  /* warning state */
 }

@@ -1,10 +1,24 @@
+/**
+ * @file primitives.tsx
+ * @description Small presentational building blocks shared by all admin pages
+ * (cards, section headings, status tags, spinners, notices, empty/loading states)
+ * plus two display formatters. None of them hold state or fetch data.
+ */
 import { type ReactNode } from "react";
 import type { DocStatus } from "../../models/Type";
 
+/** Horizontal 1px divider line. @param className - Extra classes (e.g. margins). */
 export const Rule = ({className = ''}: {className?:string}) => (<div aria-hidden className={`h-px w-full bg-rule ${className}`} />)
 
+/** Small label rendered above a heading ("eyebrow" text). Styled by the global `.eyebrow` class. */
 export const Eyebrow = ({children, className = ''}: {children: ReactNode; className?:string}) => ( <span className={`eyebrow ${className}`}>{children}</span>)
 
+/**
+ * Card container that every page section is placed in.
+ * @param children  - Card content.
+ * @param className - Extra classes added to the global `.sheet` class.
+ * @param accent    - Draw the 3px crimson strip on top (default true).
+ */
 export const Sheet = ({children, className='', accent = true}:{
     children: ReactNode
     className?:string
@@ -16,6 +30,10 @@ export const Sheet = ({children, className='', accent = true}:{
     </section>
 )
 
+/**
+ * Header row of a {@link Sheet}: small crimson label above a title, with an optional
+ * action (usually a button) aligned to the right.
+ */
 export const SectionHead = ({label, title, action}:{
     label:string
     title:string
@@ -32,6 +50,7 @@ export const SectionHead = ({label, title, action}:{
     </div>
 )
 
+/** Label and colour classes for each document status. */
 const STATUS: Record<DocStatus, {label:string, dot:string, text:string}> = {
     ready: {label:"Ready", dot:"bg-ok", text:'text-ok'},
     processing: {label:"Indexing", dot:"bg-warn animate-pulse", text:'text-warn'},
@@ -39,6 +58,7 @@ const STATUS: Record<DocStatus, {label:string, dot:string, text:string}> = {
     failed: {label:"Failed", dot:"bg-crimson", text:'text-crimson'},
 }
 
+/** Coloured dot + label for a {@link DocStatus}. Unknown values fall back to "Queued". */
 export const StatusTag = ({status}: {status: DocStatus}) =>{
     const s = STATUS[status] ?? STATUS.pending
     return (
@@ -49,6 +69,7 @@ export const StatusTag = ({status}: {status: DocStatus}) =>{
     )
 }
 
+/** Small rotating SVG spinner; inherits the text colour (`currentColor`). */
 export const Spinner = ({className = 'h-3.5 w-3.5'}:{className?:string}) => (
     <svg aria-hidden className={`${className} animate-spin`} viewBox="0 0 24 24" fill='none'>
         <circle cx='12' cy='12' r='10' stroke='currentColor' strokeWidth='3' opacity='0.3'/>
@@ -56,6 +77,10 @@ export const Spinner = ({className = 'h-3.5 w-3.5'}:{className?:string}) => (
     </svg>
 )
 
+/**
+ * Inline message box, announced to screen readers.
+ * @param tone - `error` (crimson, role="alert", assertive) or `info` (grey, role="status", polite).
+ */
 export const Notice = ({tone = 'error', children}: {
     tone?: 'error' | 'info' 
     children:ReactNode
@@ -71,6 +96,7 @@ export const Notice = ({tone = 'error', children}: {
 )
 
 
+/** Placeholder shown in place of an empty list: a title and a hint on what to do next. */
 export const EmptyState = ({title, hint}: {title:string, hint:string}) =>(
     <div className = 'px-6 py-14 text-center'>
         <p className='font-mono text-[11px] uppercase tracking-[0.12em] text-muted'>{title}</p>
@@ -79,6 +105,7 @@ export const EmptyState = ({title, hint}: {title:string, hint:string}) =>(
     </div>
 )
 
+/** Centred spinner with a caption, used while a section's data is loading. */
 export const Loading = ({label = 'Loading'}: {label?:string}) => (
     <div className='flex items-center justify-center gap-2 px-6 py-14 text-muted'>
         <Spinner />
@@ -86,6 +113,12 @@ export const Loading = ({label = 'Loading'}: {label?:string}) => (
     </div>
 )
 
+/**
+ * Formats a byte count for display using 1024-based units, e.g. `1536 -> "1.5 KB"`.
+ * Values of 10 or more (and plain bytes) are rounded to whole numbers.
+ * @param n - Size in bytes, or null when unknown.
+ * @returns The formatted size, or `'-'` when the size is unknown.
+ */
 export const formatBytes = (n: number | null): string => {
     // FIX: `if (!n)` treated 0 as absent, so a genuinely empty file rendered as '-'
     // exactly like a null size. Doc.size_bytes is `number | null`; only null is absent.
@@ -101,4 +134,8 @@ export const formatBytes = (n: number | null): string => {
     return `${value >= 10 || i === 0 ? Math.round(value) : value.toFixed(1)} ${units[i]}`
 }
 
+/**
+ * Formats an ISO-8601 timestamp as a Greek short date (`dd/mm/yyyy`) in the browser's time zone.
+ * @param iso - Timestamp from the API.
+ */
 export const formatDate = (iso:string): string => new Date(iso).toLocaleDateString('el-GR', {day: '2-digit', month:'2-digit', year:'numeric'})

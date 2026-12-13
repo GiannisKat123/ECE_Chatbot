@@ -1,3 +1,25 @@
+"""
+Splitting extracted document text into chunks for indexing.
+
+Pipeline (``chunk_document`` -> ``chunk_text``):
+
+1. ``extract`` the file to text (see extract_file_contents.py).
+2. ``_parse_blocks`` cuts the text into blocks -- headings, prose, tables,
+   code, lists -- remembering each block's page/slide/sheet and its section
+   path (the stack of headings above it).
+3. Blocks are packed into chunks of at most ``max_tokens``, with
+   ``overlap_tokens`` of the previous chunk repeated at the start of the next.
+   Tables are kept apart from prose; a large table is split by rows with its
+   header repeated, and record-like tables become one chunk per row so each
+   row's fields are searchable metadata.
+4. Chunks below ``min_tokens`` are merged into a neighbour; short repeated
+   chunks (headers, footers) are dropped.
+
+Each ``Chunk`` carries metadata (section, page, document title, file name,
+...); ``embed_text`` is what is actually embedded. ``chunk_by_chars`` /
+``chunk_document_by_chars`` run the same pipeline measuring sizes in
+characters (the 'char' strategy).
+"""
 from __future__ import annotations
 import hashlib
 import json
@@ -146,12 +168,24 @@ _OPENS_PUNCT_RE = re.compile(r"^[-–—&+/,·]")
 
 @dataclass
 class Row:
+    """
+    One row of a parsed table.
+
+    Attributes:
+        fields:           Column header -> cell value.
+        index:            Row position in the table.
+        needs_review:     Set when the row looked malformed.
+        header_recovered: Set when the header came from a neighbouring table.
+    """
     fields: dict[str, str]
     index: int
     needs_review: bool = False
     header_recovered: bool = False
 
     def render(self, context: list[str] | None = None) -> str:
+        """
+        The row as text: optional '[section > path]' line, then one 'header: value' line per non-empty cell.
+        """
         head = " > ".join(context) if context else ""
         body = "\n".join(f"{k}: {v}" for k, v in self.fields.items() if v)
         return f"[{head}]\n{body}" if head else body
@@ -162,6 +196,9 @@ class Row:
 # --------------------------------------------------------------------------
 
 def _looks_like_header(cells: list[str]) -> bool:
+    """
+    True if a row has at least 2 filled cells and none of them looks like data (dates, numbers, ...).
+    """
     filled = [c.strip() for c in cells if c and c.strip()]
     if len(filled) < 2:
         return False
@@ -230,6 +267,7 @@ def parse_markdown_table(
         return [], [], []
 
     def cells(line: str) -> list[str]:
+        """Cells of one markdown table line, stripped."""
         return [c.strip() for c in _ROW_RE.match(line).group(1).split("|")]
 
     rows = [cells(l) for l in lines]
@@ -264,6 +302,7 @@ def parse_markdown_table(
 
 
 def _table_width(block: str) -> int:
+    """Number of columns of a markdown table block (widest row, separator lines ignored)."""
     rows = [_ROW_RE.match(l) for l in block.splitlines()]
     widths = [len(m.group(1).split("|")) for m in rows
               if m and not _SEP_RE.match(m.string)]
@@ -363,10 +402,14 @@ def _forward_fill(rows: list[list[str]]) -> list[list[str]]:
 # --------------------------------------------------------------------------
 
 def _cell_lines(cell: str) -> list[str]:
+    """The lines inside a table cell, split at CELL_BREAK, empty ones dropped."""
     return [p.strip() for p in cell.split(CELL_BREAK) if p.strip()]
 
 
 def _is_continuation(line: str, previous: str) -> bool:
+    """
+    True if ``line`` continues ``previous`` (hyphenated break, starts lower-case or with punctuation, or with a connector word).
+    """
     if previous.endswith(("-", "‑", "–")):
         return True
     if _OPENS_LOWER_RE.match(line) or _OPENS_PUNCT_RE.match(line):
@@ -520,6 +563,9 @@ def _make_counter(token_counter=None):
 
 
 def _is_heading_line(line: str) -> bool:
+    """
+    True if a line looks like a heading (numbered, short title-like, upper case, ...) rather than body text or a table row.
+    """
     s = line.strip()
     if not s: return False
     # Checked before the numbered-heading rule, which would otherwise claim it.
@@ -563,14 +609,19 @@ def _parse_blocks(text: str, detect_headings: bool = True) -> list[dict]:
     headings: list[tuple[int, str]] = []
 
     def section_path() -> list[str]:
+        """Titles of the headings currently open, outermost first."""
         return [h[1] for h in headings]
 
     def push_heading(level: int, title: str) -> None:
+        """
+        Open a heading at ``level``, closing any open heading at the same or a deeper level.
+        """
         while headings and headings[-1][0] >= level:
             headings.pop()
         headings.append((level, title))
 
     def new_block(kind: str) -> dict:
+        """Start a block of ``kind`` at the current page/slide/sheet and section."""
         return {'kind': kind, 'lines': [], 'page': page, 'slide': slide,
                 'sheet': sheet, 'section': section_path()}
 
@@ -578,6 +629,7 @@ def _parse_blocks(text: str, detect_headings: bool = True) -> list[dict]:
     in_fence = False
 
     def flush() -> None:
+        """Finish the current block and keep it if it has any text."""
         nonlocal current
         if current and any(l.strip() for l in current['lines']):
             current['text'] = '\n'.join(current['lines']).strip()
@@ -658,10 +710,20 @@ def _parse_blocks(text: str, detect_headings: bool = True) -> list[dict]:
 
 @dataclass
 class Chunk:
+    """
+    One chunk ready for indexing.
+
+    Attributes:
+        text:     The chunk's text.
+        metadata: Where it came from and what it is (section, page, kind, ...).
+    """
     text: str
     metadata: dict = field(default_factory=dict)
 
     def embed_text(self) -> str:
+        """
+        Text that is embedded: a short header (document title or file name, section) followed by the chunk text.
+        """
         m = self.metadata
         bits = []
         for key in ('document_title', 'filename'):
@@ -700,6 +762,7 @@ class Chunk:
         return f"[{header}]\n{self.text}" if header else self.text
 
     def to_dict(self) -> dict:
+        """``{'text': ..., 'metadata': ...}`` for JSON export."""
         return {'text': self.text, 'metadata': self.metadata}
 
 
@@ -729,6 +792,9 @@ def _split_table(text: str, max_tokens: int, count) -> list[str]:
         return ["\n".join(lines)]
 
     def greedy(rs):
+        """
+        Pack table rows into parts that fit ``max_tokens``, repeating the header in each part.
+        """
         parts, buf = [], []
         for row in rs:
             trial = head_txt + "\n" + '\n'.join(buf + [row])
@@ -757,6 +823,7 @@ def _split_table(text: str, max_tokens: int, count) -> list[str]:
 
 
 def _split_code(text: str, max_tokens: int, count) -> list[str]:
+    """Split code into parts of at most ``max_tokens``, only at line boundaries."""
     lines = text.split('\n')
     parts, buf = [], []
     for line in lines:
@@ -771,6 +838,7 @@ def _split_code(text: str, max_tokens: int, count) -> list[str]:
 
 
 def _sentences(text: str) -> list[str]:
+    """Split text into sentences, re-joining splits after abbreviations."""
     parts = _SENT_RE.split(text)
     out: list[str] = []
     for part in parts:
@@ -785,6 +853,7 @@ def _sentences(text: str) -> list[str]:
 
 
 def _split_prose(text: str, max_tokens: int, count) -> list[str]:
+    """Split prose into parts of at most ``max_tokens``, at sentence boundaries."""
     pieces, buf = [], ""
     for sent in _sentences(text):
         candidate = f"{buf} {sent}".strip()
@@ -810,6 +879,9 @@ def _split_prose(text: str, max_tokens: int, count) -> list[str]:
 
 
 def _tail(text: str, budget: int, count) -> str:
+    """
+    The last whole sentences of ``text`` that fit in ``budget`` tokens (used as overlap).
+    """
     out: list[str] = []
     for sent in reversed(_sentences(text)):
         if count(" ".join([sent] + out)) > budget:
@@ -939,6 +1011,30 @@ def chunk_text(
     record_chunking: bool = True,
     extra_metadata: dict | None = None
 ) -> list[Chunk]:
+    """
+    Split extracted text into chunks.
+
+    Args:
+        text:            The document text.
+        source:          Source name stored in each chunk's metadata.
+        max_tokens:      Size limit of a chunk.
+        overlap_tokens:  Text of the previous chunk repeated at the start of the
+                         next (capped at half of ``max_tokens``).
+        min_tokens:      Smaller chunks are merged with a neighbour.
+        token_counter:   Function counting tokens (default: tiktoken if
+                         installed, else a chars/4 estimate).
+        detect_headings: Track headings to build section paths.
+        respect_pages:   Never let a chunk cross a page boundary.
+        isolate_tables:  Keep tables in chunks of their own.
+        drop_duplicates: Drop short chunks (up to a quarter of ``max_tokens``)
+                         whose text already appeared, e.g. repeated headers
+                         and footers.
+        record_chunking: Emit one chunk per row for record-like tables.
+        extra_metadata:  Added to every chunk's metadata.
+
+    Returns:
+        The chunks, in document order.
+    """
 
     count = _make_counter(token_counter)
     blocks = _parse_blocks(text, detect_headings=detect_headings)
@@ -1015,6 +1111,7 @@ def chunk_text(
     cur_reason = 'start'
 
     def cur_tokens() -> int:
+        """Token count of the chunk being built."""
         return count('\n\n'.join(u['text'] for u in cur)) if cur else 0
 
     for u in units:
@@ -1169,6 +1266,9 @@ def table_extraction_report(chunks: list[Chunk]) -> dict:
 # --------------------------------------------------------------------------
 
 def _clean_property(value):
+    """
+    Clean a document property (e.g. title): collapse whitespace; None for placeholders, tool names or file names.
+    """
     if value is None:
         return None
     s = " ".join(str(value).split())
@@ -1180,6 +1280,9 @@ def _clean_property(value):
 
 
 def _pdf_date(value):
+    """
+    Convert a PDF date ('D:YYYYMMDDHHMMSS...') to ISO format; other values are cleaned as is.
+    """
     if not value:
         return None
     m = _PDF_DATE_RE.match(str(value).strip())
@@ -1190,6 +1293,7 @@ def _pdf_date(value):
 
 
 def _pdf_metadata(p: Path) -> dict:
+    """Title, author, subject, dates and page count from a PDF's info dictionary."""
     with open(p, 'rb') as fh:
         reader = PdfReader(fh)
         info = reader.metadata or {}
@@ -1207,6 +1311,7 @@ def _pdf_metadata(p: Path) -> dict:
 
 
 def _ooxml_metadata(p: Path) -> dict:
+    """Title, author and dates from an Office file's docProps/core.xml."""
     out: dict = {}
     with zipfile.ZipFile(p) as z:
         if 'docProps/core.xml' not in z.namelist():
@@ -1223,6 +1328,7 @@ def _ooxml_metadata(p: Path) -> dict:
 
 
 def _epub_metadata(p: Path) -> dict:
+    """Title, author, language and date from an EPUB's package file."""
     out: dict = {}
     with zipfile.ZipFile(p) as z:
         names = z.namelist()
@@ -1278,6 +1384,9 @@ def document_metadata(path) -> dict:
 # --------------------------------------------------------------------------
 
 def chunk_document(path, *, include_document_metadata: bool = True, **kwargs) -> list[Chunk]:
+    """
+    Extract a file and chunk it by tokens; file and document properties are added to every chunk's metadata.
+    """
     p = Path(path)
     text = extract(p)
     extra = dict(kwargs.pop('extra_metadata', None) or {})
@@ -1294,6 +1403,7 @@ def chunk_document(path, *, include_document_metadata: bool = True, **kwargs) ->
 
 
 def to_jsonl(chunks: list[Chunk], path) -> Path:
+    """Write chunks to a JSON Lines file, one chunk per line; returns the path."""
     out = Path(path)
     with out.open('w', encoding='utf-8') as fh:
         for c in chunks:
@@ -1329,6 +1439,13 @@ def chunk_by_chars(text: str, *, max_chars: int = 2000, overlap_chars: int = 200
 def chunk_document_by_chars(path, *, max_chars: int = 2000, overlap_chars: int = 200,
                             min_chars: int = 128, include_document_metadata: bool = True,
                             **kwargs) -> list[Chunk]:
+    """
+    Extract a file and chunk it by characters (the 'char' strategy).
+
+    Same as ``chunk_document`` but sizes are measured in characters, via
+    ``chunk_by_chars``: ``max_chars`` per chunk, ``overlap_chars`` of overlap,
+    ``min_chars`` minimum.
+    """
     p = Path(path)
     text = extract(p)
     extra = dict(kwargs.pop('extra_metadata', None) or {})
@@ -1347,6 +1464,9 @@ DEFAULT_SEPARATORS = ["\n\n", "\n", ". ", "? ", "! ", "; ", ", ", " ", ""]
 
 
 def _recursive_split(text: str, size: int, seps: list[str]) -> list[str]:
+    """
+    Split text into pieces of at most ``size`` characters, trying each separator in ``seps`` in turn.
+    """
     if len(text) <= size:
         return [text] if text else []
     sep = seps[0] if seps else ""

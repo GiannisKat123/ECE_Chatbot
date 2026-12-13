@@ -1,3 +1,13 @@
+"""
+Database engine and ORM base.
+
+Builds the single SQLAlchemy ``Engine`` the application uses, plus the shared
+``MetaData`` and declarative base that every ORM entity inherits from.
+
+Pool sizing note: the pool settings below apply PER PROCESS. With N worker
+processes Postgres can see up to N x (pool_size + max_overflow) connections,
+so keep that below the server's ``max_connections``.
+"""
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
 from sqlalchemy.orm import declarative_base
@@ -23,11 +33,13 @@ Responsible for managing connections, executing SQL, and pooling.
 """
 connection_engine = create_engine(
     connection_url,
-    pool_pre_ping=True,
-    pool_size = 50,
-    max_overflow = 100,
-    pool_recycle=1800,
-    pool_timeout = 30
+    pool_pre_ping=True,      # test a connection before use; drops dead ones
+    # FIX: were hard-coded 50 / 100 per process; now configurable so the
+    # total across workers can be kept under Postgres max_connections.
+    pool_size = settings.DB_POOL_SIZE,          # connections kept open
+    max_overflow = settings.DB_MAX_OVERFLOW,    # extra connections allowed under load
+    pool_recycle=1800,       # replace connections older than 30 minutes
+    pool_timeout = 30        # seconds to wait for a free connection
 )
 
 """ Metadata object: Stores schema-level information about tables, constraints, indexes, etc. Shared across all models. """

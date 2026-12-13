@@ -1,3 +1,20 @@
+"""
+Multi-query retrieval on top of the hybrid retriever.
+
+A single phrasing of a question can miss passages that use different words.
+This module asks the LLM for a few paraphrases, runs hybrid retrieval for the
+original and each paraphrase in parallel, fuses all the rankings with RRF
+(the original weighted higher), and reranks against the ORIGINAL question.
+
+Three configurations, chosen by ``build_pipeline``:
+
+* no ``chat`` function      -> single-query hybrid retrieval;
+* with ``chat``             -> ``MultiQueryRetriever`` (paraphrase + fuse);
+* ``use_langgraph=True``    -> the same steps as a LangGraph state machine
+                               (``build_graph``) that skips expansion for
+                               precise questions and retries once with relaxed
+                               semester/date hints when results are thin.
+"""
 import logging
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -17,9 +34,15 @@ from funcs import identifiers
 
 log = logging.getLogger(__name__)
 
+# (system_prompt, user_prompt) -> parsed JSON dict returned by the LLM.
 ChatFn = Callable[[str, str], dict]
+# (nodes, query, top_n) -> best top_n nodes; usually the cross-encoder.
 RerankFn = Callable[[Sequence[NodeWithScore], str, int], list[NodeWithScore]]
 
+# Prompts for query expansion (Greek). The system prompt tells the model to
+# keep every number, semester, year, course code and course name exactly, to
+# reword rather than change the meaning, to include one formal/administrative
+# phrasing, and to answer only with JSON: {"queries": ["...", "..."]}.
 EXPAND_SYSTEM = """Είσαι βοηθός αναζήτησης για ιστότοπο ελληνικού πανεπιστημιακού τμήματος.
 Δίνεται μια ερώτηση φοιτητή. Γράψε εναλλακτικές διατυπώσεις που θα βοηθούσαν
 την ανάκτηση εγγράφων.
@@ -35,12 +58,25 @@ EXPAND_USER = """Ερώτηση: {query}
 
 
 class LLMQueryExpander:
+    """Generates paraphrases of a question with the LLM."""
     def __init__(self, chat: ChatFn, n_variants: int = 3, max_chars: int = 300):
+        """
+        Args:
+            chat:       LLM call, see ``ChatFn``.
+            n_variants: Paraphrases to request by default.
+            max_chars:  Each query is cut to this length.
+        """
         self.chat = chat
         self.n_variants = n_variants
         self.max_chars = max_chars
 
     def expand(self, query: str, n: int | None = None) -> list[str]:
+        """
+        Return the original question followed by up to ``n`` paraphrases.
+
+        Never raises: if the LLM call fails, the result is ``[query]`` and
+        retrieval simply runs without paraphrases.
+        """
         n = n or self.n_variants
         try:
             out = self.chat(EXPAND_SYSTEM, EXPAND_USER.format(query=query, n=n))
@@ -57,6 +93,11 @@ class LLMQueryExpander:
 
 
 def dedupe_queries(queries: Sequence[Any], max_chars: int = 300) -> list[str]:
+    """
+    Clean a list of queries: drop non-strings and empties, collapse
+    whitespace, cut to ``max_chars``, and remove duplicates (ignoring case and
+    trailing punctuation). Order is preserved.
+    """
     seen: set[str] = set()
     out: list[str] = []
     for q in queries:
@@ -74,6 +115,13 @@ def dedupe_queries(queries: Sequence[Any], max_chars: int = 300) -> list[str]:
 
 
 def should_expand(query: str, hints: QueryHints, min_words: int = 4) -> bool:
+    """
+    Decide whether paraphrasing is worth an LLM call.
+
+    Skipped when the question already names both a semester and a record
+    kind (it is precise enough). Otherwise expand if it has at least
+    ``min_words`` words or no record kind was recognised.
+    """
     if hints.semesters and hints.kinds:
         return False
     return len(query.split()) >= min_words or not hints.kinds
@@ -81,6 +129,17 @@ def should_expand(query: str, hints: QueryHints, min_words: int = 4) -> bool:
 
 @dataclass
 class MultiQueryResult:
+    """
+    Outcome of a multi-query retrieval.
+
+    Attributes:
+        query:    The original question.
+        variants: Queries actually searched (original first).
+        fused:    RRF-fused pool before reranking.
+        reranked: Final passages after reranking.
+        expanded: True if paraphrases were used.
+        widened:  True if hints were relaxed for a retry (graph mode only).
+    """
     query: str
     variants: list[str]
     fused: list[NodeWithScore]
@@ -105,6 +164,16 @@ class MultiQueryRetriever:
                  expander: LLMQueryExpander | None = None, top_n: int = 5,
                  original_weight: float = 1.0, variant_weight: float = 0.6,
                  max_workers: int = 4):
+        """
+        Args:
+            retriever:       Shared HybridRetriever.
+            rerank_fn:       Reranker, see ``RerankFn``.
+            expander:        Paraphrase generator; None disables expansion.
+            top_n:           Passages to keep after reranking.
+            original_weight: RRF weight of the original question's ranking.
+            variant_weight:  RRF weight of each paraphrase's ranking.
+            max_workers:     Threads used to retrieve variants in parallel.
+        """
         self.retriever = retriever
         self.rerank_fn = rerank_fn
         self.expander = expander
@@ -137,6 +206,17 @@ class MultiQueryRetriever:
                  force_expand: bool | None = None,
                  allowed_docs: dict | None = None,
                  where: dict | None = None) -> MultiQueryResult:
+        """
+        Paraphrase (if useful), retrieve for every variant, fuse, rerank.
+
+        Args:
+            query:        The question.
+            hints:        Precomputed QueryHints (inferred if None).
+            force_expand: True/False overrides ``should_expand``.
+            allowed_docs: Document ids in scope (any iterable of ids; only
+                          the keys are used if a dict is passed).
+            where:        Exact-match metadata filter.
+        """
         # `allowed_docs: dict = {}` was a shared mutable default -- anything
         # mutating it would leak into every later call on every instance.
         hints = hints or QueryHints.infer(query, self.retriever.today)
@@ -261,6 +341,7 @@ def build_graph(retriever: HybridRetriever, rerank_fn: RerankFn,
     mq = MultiQueryRetriever(retriever, rerank_fn, expander, top_n)
 
     def infer_node(state: RetrievalState) -> dict:
+        """Graph step: infer hints and initialise the state."""
         return {"hints": QueryHints.infer(state["query"], retriever.today),
                 "attempt": 0, "expanded": False, "widened": False,
                 "variants": [state["query"]],
@@ -268,10 +349,12 @@ def build_graph(retriever: HybridRetriever, rerank_fn: RerankFn,
                 "where": state.get("where") or {}}
 
     def expand_node(state: RetrievalState) -> dict:
+        """Graph step: generate paraphrases."""
         variants = expander.expand(state["query"])
         return {"variants": variants, "expanded": len(variants) > 1}
 
     def retrieve_node(state: RetrievalState) -> dict:
+        """Graph step: retrieve for every variant and fuse with RRF."""
         rankings = mq._fan_out(state["variants"], state["hints"],
                                state.get("doc_ids") or None,
                                state.get("where") or None)
@@ -281,12 +364,15 @@ def build_graph(retriever: HybridRetriever, rerank_fn: RerankFn,
                 "attempt": state.get("attempt", 0) + 1}
 
     def rerank_node(state: RetrievalState) -> dict:
+        """Graph step: rerank the fused pool against the original question."""
         return {"reranked": rerank_fn(state["fused"], state["query"], top_n)}
 
     def widen_node(state: RetrievalState) -> dict:
+        """Graph step: drop semester/date hints before a retry."""
         return {"hints": widen(state["hints"]), "widened": True}
 
     def route_expand(state: RetrievalState) -> str:
+        """Branch: 'expand' if paraphrasing is enabled and useful, else 'retrieve'."""
         if expander is None or getattr(expander, "n_variants", 0) <= 0:
             return "retrieve"
         if not should_expand(state["query"], state["hints"]):
@@ -294,6 +380,10 @@ def build_graph(retriever: HybridRetriever, rerank_fn: RerankFn,
         return "expand"
 
     def route_sufficient(state: RetrievalState) -> str:
+        """
+        Branch after rerank: 'widen' to retry with relaxed hints when too few
+        results came back and there is something to relax; otherwise 'done'.
+        """
         enough = len(state.get("reranked") or []) >= min_results
         if enough or state.get("widened") or state["attempt"] >= max_attempts:
             return "done"

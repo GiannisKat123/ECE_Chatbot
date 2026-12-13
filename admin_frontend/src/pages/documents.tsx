@@ -1,3 +1,17 @@
+/**
+ * @file documents.tsx
+ * @description Documents page (`/documents`), the landing page after sign-in.
+ *
+ * Sections:
+ *  1. Upload card: file, index name, source link (required) and description (optional).
+ *  2. Register: table of all documents with their status, chunk count, size and
+ *     upload date; per-row "use" toggle, Reindex and Delete; a chunk inspector
+ *     opens under the table when a chunk count is clicked.
+ *  3. Delete confirmation dialog.
+ *
+ * Data and actions come from {@link useDocumentsLogic}; this component owns only the
+ * upload form fields and the delete dialog state.
+ */
 import { useState } from 'react'
 import useDocumentsLogic from '../utilities/document_utilities'
 import {
@@ -15,6 +29,7 @@ import {
 } from '../components/ui/primitives'
 import type { Doc } from '../models/Type'
 
+/** Documents page component. */
 const Documents = () => {
     const {
         documents,
@@ -45,6 +60,7 @@ const Documents = () => {
     const [description, setDescription] = useState('')
     const [touched, setTouched] = useState(false)
 
+    // Trimmed copies of the form fields, used for validation and the upload call.
     const trimmedIndex = indexName.trim()
     const trimmedLink = link.trim()
     const trimmedDescription = description.trim()
@@ -61,6 +77,7 @@ const Documents = () => {
         }
     })()
 
+    // Per-field validation messages ('' = OK).
     const problems = {
         file: !file ? 'Choose a file' : '',
         index: !trimmedIndex ? 'Index name is required' : '',
@@ -72,6 +89,11 @@ const Documents = () => {
     }
     const canUpload = !problems.file && !problems.index && !problems.link && !isUploading
 
+    /**
+     * Upload button handler. Marks the form as touched (to reveal field errors) and, if
+     * valid, starts the upload and clears the file and description fields right away
+     * (index name and link are kept, since consecutive uploads usually share them).
+     */
     const submit = () => {
         setTouched(true)
         if (!canUpload || !file) return
@@ -214,7 +236,7 @@ const Documents = () => {
                                 type='file'
                                 disabled={isUploading}
                                 aria-invalid={!!show('file')}
-                                onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+                                onChange={(e) => setFile(e.target.files?.[0] ?? null)} // single file only
                                 className='field file:mr-3 file:border-0 file:bg-neutral-100 file:px-3 file:py-1 file:font-mono file:text-[10.5px] file:uppercase file:tracking-[0.08em] file:text-muted'
                             />
                             {show('file') ? (
@@ -348,6 +370,7 @@ const Documents = () => {
                 <SectionHead label='Register' title='Έγγραφα του chatbot' />
                 <Rule />
 
+                {/* Loading -> empty state -> table. */}
                 {isLoading ? (
                     <Loading label='Φόρτωση' />
                 ) : documents.length === 0 ? (
@@ -375,6 +398,7 @@ const Documents = () => {
                             </thead>
                             <tbody>
                                 {documents.map((doc) => {
+                                    // busy: a reindex/delete request for this row is in flight; open: its chunks are shown below.
                                     const busy = busyIds.has(doc.id)
                                     const open = openId === doc.id
                                     return (
@@ -460,10 +484,12 @@ const Documents = () => {
                                             </td>
 
                                             <td className='px-6 py-4'>
+                                                {/* Status column. */}
                                                 <StatusTag status={doc.status} />
                                             </td>
 
                                             <td className='px-6 py-4'>
+                                                {/* Chunk count; clickable to open the chunk inspector when there are chunks. */}
                                                 {doc.n_chunks > 0 ? (
                                                     <button
                                                         type='button'
@@ -490,6 +516,7 @@ const Documents = () => {
 
                                             <td className='px-6 py-4'>
                                                 <div className='flex items-center justify-end gap-2'>
+                                                    {/* Row actions. Delete only opens the confirmation dialog. */}
                                                     {busy && <Spinner className='h-3 w-3 text-muted' />}
                                                     <button
                                                         type='button'
@@ -527,6 +554,7 @@ const Documents = () => {
                                     </Eyebrow>
                                     <button
                                         type='button'
+                                        // openChunks on the open document toggles it closed.
                                         onClick={() => {
                                             const doc = documents.find((d) => d.id === openId)
                                             if (doc) void openChunks(doc)
@@ -546,6 +574,7 @@ const Documents = () => {
                                                 key={c.id}
                                                 className='grid grid-cols-[2.5rem_1fr] gap-3 border border-rule bg-white p-3'
                                             >
+                                                {/* Chunk number, zero-padded; then a 400-character preview and its metadata line (kind, pages, length). */}
                                                 <span className='font-mono text-[11px] text-crimson'>
                                                     {String(c.chunk_id).padStart(3, '0')}
                                                 </span>
@@ -578,6 +607,7 @@ const Documents = () => {
                     aria-modal='true'
                     aria-labelledby='del-title'
                     className='fixed inset-0 z-50 flex items-center justify-center bg-ink/30 px-6'
+                    // Clicking the backdrop cancels; clicks inside the panel are stopped below.
                     onClick={() => setPendingDelete(null)}
                 >
                     <div
@@ -608,6 +638,7 @@ const Documents = () => {
                                 </button>
                                 <button
                                     type='button'
+                                    // Close the dialog immediately; the row shows its own busy state while the delete runs.
                                     onClick={() => {
                                         void remove(pendingDelete)
                                         setPendingDelete(null)

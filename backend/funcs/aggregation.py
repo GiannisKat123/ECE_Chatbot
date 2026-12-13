@@ -94,6 +94,7 @@ _ASKS_DISTINCT = re.compile(
 
 
 def _distinct_key(folded: str) -> str | None:
+    """Metadata key a 'how many different X' question counts, or None."""
     for pattern, key in _DISTINCT_KEYS:
         if re.search(pattern, folded):
             return key
@@ -199,6 +200,15 @@ _LIST = re.compile(
 
 @dataclass
 class Intent:
+    """
+    A counting / listing question translated into an operation over metadata.
+
+    Attributes:
+        operation:   What to compute (count, list, first, last, missing, ...).
+        filters:     Metadata filters taken from the question.
+        missing_key: For 'missing': the field whose absence is asked about.
+        sort_key:    For 'first' / 'last': the field to order by.
+    """
     operation: Operation
     filters: dict[str, Any] = field(default_factory=dict)
     # Which metadata key `missing` asks about ("ποιο εργαστήριο δεν έχει
@@ -208,6 +218,7 @@ class Intent:
     sort_key: str = "date"
 
     def describe(self) -> str:
+        """Short text form of the intent, for logs."""
         bits = [f"{k}={v}" for k, v in self.filters.items()]
         return f"{self.operation}({', '.join(bits) or 'no filter'})"
 
@@ -340,6 +351,7 @@ def _surname_in(question: str) -> str | None:
 
 
 def _filters_from(question: str) -> dict[str, Any]:
+    """Metadata filters (group, semester, kind, ...) recognised in the question."""
     folded = _fold(question)
     out: dict[str, Any] = {}
 
@@ -458,6 +470,9 @@ _DEFAULT_FIELDS = ("title", "section", "pages")
 
 
 def _row(metadata: dict, kind: str | None) -> str:
+    """
+    One-line summary of a record for listing answers, using the fields relevant to its kind.
+    """
     fields = _ROW_FIELDS.get(kind or "", _DEFAULT_FIELDS)
     parts = [str(metadata[f]) for f in fields if metadata.get(f) not in (None, "")]
     return " | ".join(parts) if parts else str(metadata.get("title") or "?")
